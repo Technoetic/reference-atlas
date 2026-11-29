@@ -937,3 +937,46 @@ test('the eight v0.37.0 semantic-crosscheck covers retain their dedicated artwor
   }
   assert.equal(newOriginals.size,commissioned.length);
 });
+
+test('the ten v0.61.0 agentic-vault covers retain their dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [277,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-59536','article','cve-2025-59536','PRE-TRUST SETTINGS GATE'],
+    [278,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-21852','article','cve-2026-21852','ENV ENDPOINT OVERRIDE'],
+    [279,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-54136','article','cve-2025-54136','MCP MANIFEST DRIFT'],
+    [280,'github:perufitlife/dotclaude-security','project','dotclaude-security','DOTCLAUDE POLICY AUDIT'],
+    [281,'arxiv:2610.13227','paper','cross-session-artifacts','CROSS-SESSION ARTIFACT FILTER'],
+    [282,'arxiv:2603.12277','paper','prompt-injection-role-confusion','ROLE BOUNDARY SANITIZATION'],
+    [283,'arxiv:2507.06185','paper','hidden-prompts-manuscripts','LINE-PRESERVING SANITIZER'],
+    [284,'arxiv:2606.15828','paper','agents-md-smells','INSTRUCTION FILE HYGIENE'],
+    [285,'arxiv:2604.03081','paper','skill-supply-chain-ddipe','SKILL DDIPE QUARANTINE'],
+    [286,'github:cisco-ai-defense/skill-scanner','project','cisco-skill-scanner','STATIC SKILL SCANNER']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,276).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});
