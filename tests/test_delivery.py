@@ -52,6 +52,7 @@ EXPECTED_COVERAGE={
     ('v0.60.0','v0.36.0','v0.2.0+docs'):(74,69,29,268,527),
     ('v0.60.0','v0.36.0','v0.3.0'):(74,69,29,268,552),
     ('v0.60.0','v0.37.0','v0.3.0'):(74,69,29,276,577),
+    ('v0.61.0','v0.37.0','v0.3.0'):(82,71,32,286,610),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -96,7 +97,7 @@ class DeliveryTests(unittest.TestCase):
                       'v0.34.0':(28,80,167,11),
                       'v0.35.0':(30,86,180,11),
                       'v0.36.0':(30,87,183,36 if versions[2:]==('v0.3.0',) else 16 if has_npd else 12),
-                      'v0.37.0':(34,98,208,37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13)}
+                      'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -650,5 +651,48 @@ class DeliveryTests(unittest.TestCase):
         )
         tri_shared_all=[s['id'] for s in catalog['sources'] if len(s['uses'])==3]
         self.assertEqual(len(tri_shared_all),7)
+
+    def test_av0610_references_cover_cve_recall_hygiene_and_savi(self):
+        catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        snap=catalog['snapshots']['agentic-vault']
+        if snap['version']!='v0.61.0':
+            self.skipTest('These citation locations describe the v0.61.0 release')
+        indexed={source['id']:source for source in catalog['sources']}
+        expected_new=[
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-59536','article',3),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-21852','article',3),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-54136','article',3),
+            ('github:perufitlife/dotclaude-security','project',3),
+            ('arxiv:2610.13227','paper',2),
+            ('arxiv:2603.12277','paper',2),
+            ('arxiv:2507.06185','paper',2),
+            ('arxiv:2606.15828','paper',3),
+            ('arxiv:2604.03081','paper',3),
+            ('github:cisco-ai-defense/skill-scanner','project',3),
+        ]
+        for sid,kind,ev_count in expected_new:
+            with self.subTest(new_source=sid):
+                src=indexed[sid]
+                self.assertEqual(src['kind'],kind)
+                use,=src['uses']
+                self.assertEqual((use['plugin'],use['role']),('agentic-vault','reference'))
+                self.assertEqual(len(use['evidence']),ev_count)
+                for row in use['evidence']:
+                    self.assertTrue(row['url'].startswith(
+                        f"https://github.com/Technoetic/agentic-vault/blob/{snap['commit']}/"
+                    ))
+        for sid in (
+            'doi:10.1093/jrsssb/qkae011',
+            'doi:10.1214/23-sts894',
+            'doi:10.1214/20-aos1991',
+        ):
+            with self.subTest(savi_shared=sid):
+                src=indexed[sid]
+                self.assertCountEqual([u['plugin'] for u in src['uses']],['agentic-vault','semantic-crosscheck'])
+                av_use=next(u for u in src['uses'] if u['plugin']=='agentic-vault')
+                self.assertEqual(len(av_use['evidence']),2)
+        self.assertEqual(catalog['counts']['total'],280)
+        self.assertEqual(catalog['counts']['citations'],603)
+        self.assertEqual(catalog['counts']['shared'],40)
 
 if __name__=='__main__':unittest.main()
