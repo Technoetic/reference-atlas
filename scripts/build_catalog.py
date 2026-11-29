@@ -3,6 +3,7 @@ from copy import deepcopy
 import csv
 import json
 from pathlib import Path
+import re
 from reference_identity import validate_catalog
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -67,6 +68,15 @@ def build(root=ROOT):
     excluded = excluded_ids(root)
     missing = excluded-{source['id'] for source in audited}
     if missing:raise ValueError(f'Excluded sources are not in the audit registry: {sorted(missing)}')
+    if excluded:
+        by_id={source['id']:source for source in audited}
+        for entry in json.loads((root/'data/excluded-sources.json').read_text(encoding='utf8'))['sources']:
+            record=by_id[entry['id']]
+            if record['kind']=='research-name':raise ValueError(f"Name-only mentions are already unpublished: {entry['id']}")
+            if entry.get('url')!=record['url'] or entry.get('title')!=record['title']:
+                raise ValueError(f"Exclusion url/title does not match the audited record: {entry['id']}")
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(entry['checkedAt'])):
+                raise ValueError(f"Exclusion check date must be YYYY-MM-DD: {entry['id']}")
     sources = [source for source in audited if source['kind'] != 'research-name' and source['id'] not in excluded]
     catalog={key:value for key,value in data.items() if key!='sources'}
     catalog.update({'schemaVersion':1,'sources':sources,'counts':metrics(sources)})

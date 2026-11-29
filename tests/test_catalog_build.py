@@ -114,12 +114,21 @@ class MergeTests(unittest.TestCase):
             self.assertNotIn(dead['url'], (root / 'data/catalog.json').read_text(encoding='utf-8'))
 
     def test_an_exclusion_must_name_an_audited_source_and_a_dead_link_reason(self):
-        registry = {'schemaVersion': 1, 'sources': [source('agentic-vault')], 'snapshots': {'agentic-vault': {'commit': 'a' * 40}}}
+        pending = source('semantic-crosscheck', 'name:pending title', 'Pending title')
+        pending.update(kind='research-name', url=pending['uses'][0]['evidence'][0]['url'])
+        pending['uses'][0]['role'] = 'unresolved'
+        registry = {'schemaVersion': 1, 'sources': [source('agentic-vault'), pending], 'snapshots': {
+            plugin: {'commit': 'a' * 40} for plugin in ('agentic-vault', 'semantic-crosscheck')}}
+        paper = {'id': 'arxiv:2502.12110', 'url': 'https://arxiv.org/abs/2502.12110', 'title': 'A-MEM', 'reason': 'http-404'}
         bad_lists = {
             'unknown id': [{'id': 'url:https://example.org/missing', 'reason': 'http-404', 'checkedAt': '2026-11-29'}],
             'no reason': [{'id': 'arxiv:2502.12110', 'checkedAt': '2026-11-29'}],
             'other status': [{'id': 'arxiv:2502.12110', 'reason': 'http-403', 'checkedAt': '2026-11-29'}],
             'no date': [{'id': 'arxiv:2502.12110', 'reason': 'http-404'}],
+            'date not ISO': [{**paper, 'checkedAt': '29 Nov 2026'}],
+            'url mismatch': [{**paper, 'url': 'https://example.org/other', 'checkedAt': '2026-11-29'}],
+            'name-only mention': [{'id': pending['id'], 'url': pending['url'], 'title': pending['title'],
+                                   'reason': 'http-404', 'checkedAt': '2026-11-29'}],
         }
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

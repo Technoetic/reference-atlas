@@ -14,7 +14,8 @@ Crosscheck, and Node PG Defense. It is a duplication check, not a prohibition on
 5. Name matches are tentative. Resolve the actual identifier instead of merging
    unrelated works with similar names.
 6. A missing match is not proof of novelty. Check earlier research notes, the
-   name-only mentions in `data/registry.source.json` and the official source.
+   name-only mentions in `data/registry.source.json`, the dead-link exclusions in
+   `data/excluded-sources.json` and the official source.
 7. Update the registry only after verifying public citation evidence. Do not promote
    speculative titles, private documents or dependency lists into adopted research.
 
