@@ -51,36 +51,6 @@
   },
   "sources": [
     {
-      "id": "url:https://artificialanalysis.ai/evaluations/decision-index",
-      "kind": "article",
-      "title": "Artificial Analysis Decision Index",
-      "url": "https://artificialanalysis.ai/evaluations/decision-index",
-      "year": null,
-      "keys": [
-        "url:https://artificialanalysis.ai/evaluations/decision-index"
-      ],
-      "aliases": [
-        "Google Gemini Decision 1 공개 벤치마크 색인",
-        "Decision Index v2.1"
-      ],
-      "tags": [],
-      "note": "No earlier agentic-vault or semantic-crosscheck use of this source is recorded in this catalog (a git grep of the v0.50.0 tree found none). Read 2026-11-16; the page may have changed since. Public benchmark index page (Decision Index v2.1) reporting structured-judgment metrics, calibration and invariance characteristics across models including google/gemini-decision-1. The v0.51.0 release note states that it was consulted only as background context and that external benchmark scores are not claimed as the plugin's own performance. This records a citation, not copied code, a default runtime dependency or reproduced results; external provider or benchmark numbers are not claimed for the plugin.",
-      "uses": [
-        {
-          "plugin": "agentic-vault",
-          "role": "background",
-          "evidence": [
-            {
-              "file": "docs/releases/v0.51.0.md",
-              "line": 44,
-              "url": "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.51.0.md#L44",
-              "excerpt": "| [Google Gemini Decision 1 공개 벤치마크 색인](https://artificialanalysis.ai/evaluations/decision-index) | 정형 판단 지수(Decision Index v2.1)와 모델별 보정·불변성 특성 공개 지표 | 참고 맥락으로만 확인했으며 외부 벤치마크 수치를 이 플러그인의 자체 성능으로 주장하지 않는다 |"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "url:https://bizrouter.ai/docs/decisions",
       "kind": "article",
       "title": "BizRouter Decisions API documentation",
@@ -11168,23 +11138,23 @@
   "counts": {
     "paper": 112,
     "project": 95,
-    "article": 63,
+    "article": 62,
     "format": 10,
     "research-name": 0,
-    "total": 280,
+    "total": 279,
     "shared": 40,
-    "citations": 603
+    "citations": 602
   },
   "countsByPlugin": {
     "agentic-vault": {
       "paper": 82,
       "project": 66,
-      "article": 32,
+      "article": 31,
       "format": 5,
       "research-name": 0,
-      "total": 185,
+      "total": 184,
       "shared": 28,
-      "citations": 351
+      "citations": 350
     },
     "semantic-crosscheck": {
       "paper": 34,

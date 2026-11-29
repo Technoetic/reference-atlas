@@ -45,11 +45,29 @@ def merge_sources(records):
     validate_catalog({'schemaVersion':1,'sources':merged})
     return merged
 
+DEAD_LINK_REASONS={'http-404','http-410'}
+
+def excluded_ids(root):
+    """Return the ids withheld because their original link is gone; records stay in the audit registry."""
+    path=root/'data/excluded-sources.json'
+    if not path.exists():return set()
+    entries=json.loads(path.read_text(encoding='utf8'))['sources']
+    ids=[entry['id'] for entry in entries]
+    if len(ids)!=len(set(ids)):raise ValueError('Duplicate excluded source id')
+    for entry in entries:
+        if entry.get('reason') not in DEAD_LINK_REASONS or not entry.get('checkedAt'):
+            raise ValueError(f"Excluded source needs a dead-link reason and a check date: {entry.get('id')}")
+    return set(ids)
+
 def build(root=ROOT):
     data=json.loads((root/'data/registry.source.json').read_text(encoding='utf8'))
     # Name-only records remain in the audit registry until their source is identified.
     audited = merge_sources(data['sources'])
-    sources = [source for source in audited if source['kind'] != 'research-name']
+    # Sources whose original link returns 404/410 also stay audited but leave every public export.
+    excluded = excluded_ids(root)
+    missing = excluded-{source['id'] for source in audited}
+    if missing:raise ValueError(f'Excluded sources are not in the audit registry: {sorted(missing)}')
+    sources = [source for source in audited if source['kind'] != 'research-name' and source['id'] not in excluded]
     catalog={key:value for key,value in data.items() if key!='sources'}
     catalog.update({'schemaVersion':1,'sources':sources,'counts':metrics(sources)})
     catalog['countsByPlugin']={plugin:metrics([source for source in sources if any(use['plugin']==plugin for use in source['uses'])])

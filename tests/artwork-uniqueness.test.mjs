@@ -7,7 +7,10 @@ import {sourceArtwork,artworkCover} from '../src/screens/art.mjs';
 const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
 const manifest=JSON.parse(await readFile(new URL('../docs/card-artwork-unique-prompts.json',import.meta.url),'utf8'));
 const registry=JSON.parse(await readFile(new URL('../data/registry.source.json',import.meta.url),'utf8'));
-const unpublishedMentions=new Map(registry.sources.filter(source=>source.kind==='research-name').map(source=>[source.id,source]));
+const excludedIds=new Set(JSON.parse(await readFile(new URL('../data/excluded-sources.json',import.meta.url),'utf8')).sources.map(entry=>entry.id));
+// Name-only mentions and dead-link exclusions keep their audit records and artwork history but are not published.
+const unpublishedSources=new Map(registry.sources.filter(source=>source.kind==='research-name'||excludedIds.has(source.id)).map(source=>[source.id,source]));
+const assertExcluded=id=>assert.ok(!catalog.sources.some(source=>source.id===id),`Excluded source is still published: ${id}`);
 const completedArtwork=[
   ['url:https://code.claude.com/docs/en/skills',138],
   ['url:https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2',139],
@@ -145,7 +148,7 @@ test('artwork provenance assigns each generated file and exact prompt to its sou
   assert.equal(new Set(manifest.assets.map(asset=>asset.factualConcept)).size,manifest.assets.length);
   const hashes=[];
   for(const asset of manifest.assets){
-    const source=catalog.sources.find(source=>source.id===asset.sourceId) ?? unpublishedMentions.get(asset.sourceId);
+    const source=catalog.sources.find(source=>source.id===asset.sourceId) ?? unpublishedSources.get(asset.sourceId);
     assert.ok(source,`Unknown artwork source: ${asset.sourceId}`);
     const expected=new URL(`../${asset.output}`,import.meta.url);
     assert.equal(sourceArtwork({id:asset.sourceId}).src,expected.href);
@@ -162,7 +165,7 @@ test('artwork provenance assigns each generated file and exact prompt to its sou
 });
 
 test('every current catalog source renders its dedicated image in the gallery and detail view',()=>{
-  const publicArtwork=manifest.assets.filter(asset=>!unpublishedMentions.has(asset.sourceId));
+  const publicArtwork=manifest.assets.filter(asset=>!unpublishedSources.has(asset.sourceId));
   assert.deepEqual(new Set(publicArtwork.map(asset=>asset.sourceId)),new Set(catalog.sources.map(source=>source.id)));
   const images=[];
   for(const source of catalog.sources){
@@ -491,6 +494,7 @@ test('the eight formerly unillustrated v0.27.0 and v0.51.0 references render the
   const records=manifest.assets.slice(172,180);
   assert.deepEqual(records.map(asset=>[asset.sourceId,asset.index,asset.output]),completedLatestArtwork.map(([id,index,slug])=>[id,index,`media/cards/card-${index}-${slug}.webp`]));
   for(const [id,index,slug] of completedLatestArtwork){
+    if(excludedIds.has(id)){assertExcluded(id);continue;}
     const source=catalog.sources.find(source=>source.id===id);
     assert.ok(source,`Missing catalog source: ${id}`);
     assert.equal(source.kind,id.startsWith('url:')?'article':'project');

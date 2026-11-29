@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "policy": "A source whose original link returns HTTP 404 or 410 leaves the research map, source library, JSON/CSV downloads and counts. Its curated record and pinned plugin evidence stay in data/registry.source.json for audit, so a later plugin update cannot publish it again by accident.",
+  "sources": [
+    {
+      "id": "url:https://artificialanalysis.ai/evaluations/decision-index",
+      "url": "https://artificialanalysis.ai/evaluations/decision-index",
+      "title": "Artificial Analysis Decision Index",
+      "reason": "http-404",
+      "checkedAt": "2026-11-29",
+      "checks": [
+        "2026-11-29 14:14 KST: GET with a browser user agent returned HTTP 404",
+        "2026-11-29 14:16 KST: full sweep of 280 published source links; this was the only HTTP 404 or 410",
+        "2026-11-29 14:30 KST: GET returned HTTP 404 again"
+      ]
+    }
+  ]
+}

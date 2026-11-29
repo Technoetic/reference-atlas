@@ -91,4 +91,45 @@ class MergeTests(unittest.TestCase):
                     sxc = catalog['countsByPlugin']['semantic-crosscheck']
                     self.assertEqual((sxc['total'], sxc['citations']), (int(identified), int(identified)))
 
+    def test_dead_link_sources_stay_audited_but_leave_every_public_export(self):
+        live = source('agentic-vault')
+        dead = source('agentic-vault', 'url:https://example.org/gone', 'Gone article')
+        dead.update(kind='article', url='https://example.org/gone')
+        registry = {'schemaVersion': 1, 'sources': [live, dead], 'snapshots': {'agentic-vault': {'commit': 'a' * 40}}}
+        excluded = {'schemaVersion': 1, 'sources': [
+            {'id': dead['id'], 'url': dead['url'], 'title': dead['title'], 'reason': 'http-404', 'checkedAt': '2026-11-29'}]}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+            original = json.dumps(registry)
+            (root / 'data/registry.source.json').write_text(original, encoding='utf-8')
+            (root / 'data/excluded-sources.json').write_text(json.dumps(excluded), encoding='utf-8')
+            catalog = build(root)
+            self.assertEqual((root / 'data/registry.source.json').read_text(encoding='utf-8'), original)
+            self.assertEqual([s['id'] for s in catalog['sources']], [live['id']])
+            self.assertEqual((catalog['counts']['total'], catalog['counts']['article']), (1, 0))
+            self.assertEqual(catalog['countsByPlugin']['agentic-vault']['citations'], 1)
+            csv_text = (root / 'data/catalog.csv').read_text(encoding='utf-8-sig')
+            self.assertNotIn(dead['url'], csv_text)
+            self.assertNotIn(dead['url'], (root / 'data/catalog.json').read_text(encoding='utf-8'))
+
+    def test_an_exclusion_must_name_an_audited_source_and_a_dead_link_reason(self):
+        registry = {'schemaVersion': 1, 'sources': [source('agentic-vault')], 'snapshots': {'agentic-vault': {'commit': 'a' * 40}}}
+        bad_lists = {
+            'unknown id': [{'id': 'url:https://example.org/missing', 'reason': 'http-404', 'checkedAt': '2026-11-29'}],
+            'no reason': [{'id': 'arxiv:2502.12110', 'checkedAt': '2026-11-29'}],
+            'other status': [{'id': 'arxiv:2502.12110', 'reason': 'http-403', 'checkedAt': '2026-11-29'}],
+            'no date': [{'id': 'arxiv:2502.12110', 'reason': 'http-404'}],
+        }
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/registry.source.json').write_text(json.dumps(registry), encoding='utf-8')
+            for label, entries in bad_lists.items():
+                with self.subTest(label):
+                    (root / 'data/excluded-sources.json').write_text(
+                        json.dumps({'schemaVersion': 1, 'sources': entries}), encoding='utf-8')
+                    with self.assertRaises(ValueError):
+                        build(root)
+
 if __name__=='__main__':unittest.main()
