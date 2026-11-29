@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generationMode": "built-in image_gen",
   "policy": "Every image is generated separately for one catalog source; no topic-image reuse. A source without commissioned artwork uses a text fallback. Unresolved research names depict only their recorded context.",
-  "count": 286,
+  "count": 321,
   "assets": [
     {
       "index": 1,
@@ -367,7 +367,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L37",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/boundary-schema.md#L108",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L15"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L15"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/c7f4bc0f1f863b24971544f95453e42aac68963e/THIRD_PARTY.md#L37",
@@ -376,7 +376,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L37",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/boundary-schema.md#L108",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L15"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L15"
       ]
     },
     {
@@ -2367,7 +2367,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.28.0.md#L67",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L232",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/skills/semantic-crosscheck/references/counterexamples.md#L256",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L33"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L43"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/c7f4bc0f1f863b24971544f95453e42aac68963e/THIRD_PARTY.md#L25",
@@ -2379,7 +2379,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.28.0.md#L67",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L232",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/skills/semantic-crosscheck/references/counterexamples.md#L256",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L33"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L43"
       ]
     },
     {
@@ -2849,7 +2849,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.42.0.md#L45",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.54.1.md#L3",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L13",
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L13",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.37.0.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L348"
       ],
@@ -2866,7 +2866,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.42.0.md#L45",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.54.1.md#L3",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L13",
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L13",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.37.0.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L348"
       ]
@@ -2883,7 +2883,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.42.0.md#L46",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/recoverable-bundles.md#L62",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L32",
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L42",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.37.0.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L348"
       ],
@@ -2901,7 +2901,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.42.0.md#L46",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/recoverable-bundles.md#L62",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L32",
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L42",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.37.0.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L348"
       ]
@@ -3526,7 +3526,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.43.0.md#L345",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/recall-scope.md#L133",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L35"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L45"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/89ce65a7c90e202c601ec50ef7cfa4ada0539c79/docs/releases/v0.43.0.md#L345",
@@ -3535,7 +3535,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.43.0.md#L345",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/recall-scope.md#L133",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L35"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L45"
       ]
     },
     {
@@ -3609,7 +3609,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.43.0.md#L347",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/recall-scope.md#L138",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L35"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L45"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/89ce65a7c90e202c601ec50ef7cfa4ada0539c79/docs/releases/v0.43.0.md#L347",
@@ -3618,7 +3618,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.43.0.md#L347",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/recall-scope.md#L138",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L35"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L45"
       ]
     },
     {
@@ -5027,7 +5027,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.27.0.md#L108",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/README.md#L186",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L54"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L73"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/cf620038d33cae5cf81d8f2e2fc0e16d5f7a424f/docs/releases/v0.27.0.md#L108",
@@ -5036,7 +5036,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.27.0.md#L108",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/README.md#L186",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L54"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L73"
       ],
       "delivery": {
         "sourceSha256": "f815f859c75bec0553be64fd1089b0f1ae23811841ea2325ff3f16c9e36105d2",
@@ -5188,7 +5188,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L509",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.0.md#L56",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L263",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L61"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L92"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L50",
@@ -5199,7 +5199,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L509",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.0.md#L56",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L263",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L61"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L92"
       ],
       "delivery": {
         "sourceSha256": "d6ee2a814f7228f898e5cba334d2ccfd1108d339fe924ded31a4fc0d46147adb",
@@ -5362,7 +5362,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.52.1.md#L79",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L290",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L513",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L61"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L92"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L48",
@@ -5373,7 +5373,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.52.1.md#L79",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L290",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L513",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L61"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L92"
       ],
       "delivery": {
         "sourceSha256": "67257d76eabea96e8953797bf9449c06396d76069e34661254fa748ecb7e5fee",
@@ -5445,14 +5445,14 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.52.1.md#L74",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L20"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L20"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L43"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.52.1.md#L74",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L20"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L20"
       ],
       "delivery": {
         "sourceSha256": "e22775fb1c08c6150afee7262ebe8b07cc3052e1573a10b1e2b5d7c44435e133",
@@ -5565,7 +5565,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.52.1.md#L75",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L218",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L21"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L21"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L44",
@@ -5574,7 +5574,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.52.1.md#L75",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L218",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L21"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L21"
       ],
       "delivery": {
         "sourceSha256": "89e74f9183440bce54b4e621df8aba8c945346b4e2dc558523873869e8ed1207",
@@ -6052,7 +6052,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L57",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L269",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L62"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L93"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/0d741b3287d30d323268b607c06a22d6d68a74b3/docs/releases/v0.31.1.md#L57",
@@ -6061,7 +6061,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L57",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L269",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L62"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L93"
       ],
       "delivery": {
         "sourceSha256": "08bc1808ac0a5aa8d34094cc464db60c2ee16e6f13273fa2a6960e8a086eefdc",
@@ -6099,7 +6099,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L210",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L271",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L44"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L57"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/74a2776cec936cd2cce7274cc9f3cb29bacf0159/docs/releases/v0.54.1.md#L3",
@@ -6112,7 +6112,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L210",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L271",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L44"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L57"
       ],
       "delivery": {
         "sourceSha256": "ef499de6b1947c2c25f27b64a0995c60f274a7b22849bb42289301a1dc0465cd",
@@ -6240,7 +6240,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.54.1.md#L3",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L210",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L12"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L12"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/74a2776cec936cd2cce7274cc9f3cb29bacf0159/docs/releases/v0.54.1.md#L3",
@@ -6249,7 +6249,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.54.1.md#L3",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L210",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L12"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L12"
       ],
       "delivery": {
         "sourceSha256": "9072627624f21a07ce92253e782ba065ddcf7ac23bed12520af8da3dcf084925",
@@ -6468,7 +6468,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L209",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L58",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L270",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L11"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L11"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/74a2776cec936cd2cce7274cc9f3cb29bacf0159/docs/releases/v0.54.1.md#L3",
@@ -6481,7 +6481,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/SECURITY.md#L209",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L58",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L270",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L11"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L11"
       ],
       "delivery": {
         "sourceSha256": "3a8f5f10b801748f4f33c007169273791da951a48982d498656fc927762ac218",
@@ -6820,7 +6820,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L319",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L64",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L279",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L36"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L46"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/74a2776cec936cd2cce7274cc9f3cb29bacf0159/docs/releases/v0.54.1.md#L3",
@@ -6833,7 +6833,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/release-integrity.md#L319",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L64",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L279",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L36"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L46"
       ],
       "delivery": {
         "sourceSha256": "84c5686fa0f6934d96e1e6ca5025b60b0b840858e42311e25efc27a5fd0120df",
@@ -6912,7 +6912,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L280",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L37"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L47"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/0d741b3287d30d323268b607c06a22d6d68a74b3/docs/releases/v0.31.1.md#L65",
@@ -6921,7 +6921,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.31.1.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L280",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L37"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L47"
       ],
       "delivery": {
         "sourceSha256": "a4f8cb3ea91b8cb3b2b0e241ddbfc7d440ae58b060cd7765d5d0110bb395c953",
@@ -6957,7 +6957,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.32.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L293",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L49"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L62"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/ad335c06b27abf8608a209a4f3b967805b7a8888/docs/releases/v0.32.0.md#L61",
@@ -6966,7 +6966,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.32.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L293",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L49"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L62"
       ],
       "delivery": {
         "sourceSha256": "b69bd654300606213c028700a29b06d44d064c093ba9da7347f2c66776b1eb00",
@@ -7249,7 +7249,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.32.0.md#L67",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L296",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L14"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L14"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/ad335c06b27abf8608a209a4f3b967805b7a8888/docs/releases/v0.32.0.md#L67",
@@ -7258,7 +7258,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.32.0.md#L67",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L296",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L14"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L14"
       ],
       "delivery": {
         "sourceSha256": "e2916f2929d59a772a0b566a295bb65bdc3c0b970049ebc352dde538e95ff926",
@@ -7432,7 +7432,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.34.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L315",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L51"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L64"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/381212b8d3f63eebaa3bef48540ec4be1b22bb98/docs/releases/v0.34.0.md#L61",
@@ -7441,7 +7441,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.34.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L315",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L51"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L64"
       ],
       "delivery": {
         "sourceSha256": "4174f96c975761dc50586c6b8752b0856462d591cbf1f88e0a8c478a302bcb60",
@@ -7477,7 +7477,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.34.0.md#L62",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L316",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L52"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L65"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/381212b8d3f63eebaa3bef48540ec4be1b22bb98/docs/releases/v0.34.0.md#L62",
@@ -7486,7 +7486,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.34.0.md#L62",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L316",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L52"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L65"
       ],
       "delivery": {
         "sourceSha256": "eb39e00986b2b29168ef655b0f73bf44c072d4bdcbc0f82bf279da55efb43689",
@@ -7522,7 +7522,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.34.0.md#L63",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L317",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L50"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L63"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/381212b8d3f63eebaa3bef48540ec4be1b22bb98/docs/releases/v0.34.0.md#L63",
@@ -7531,7 +7531,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.34.0.md#L63",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L317",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L50"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L63"
       ],
       "delivery": {
         "sourceSha256": "bc48df9dedeb76f9be1d8929db579f44669bd202449104a05297c71dc8cedd9c",
@@ -7567,7 +7567,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.58.0.md#L8",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L139",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L18"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L18"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/34db74b437ddca715280f7d934d90204405f87c3/docs/releases/v0.58.0.md#L8",
@@ -7576,7 +7576,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.58.0.md#L8",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L139",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L18"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L18"
       ],
       "delivery": {
         "sourceSha256": "12c3d016226137273d5e704c14307bf6a37f03e7791b6743eea80abd8b45b989",
@@ -7790,7 +7790,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.58.0.md#L12",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L139",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L17"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L17"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/34db74b437ddca715280f7d934d90204405f87c3/docs/releases/v0.58.0.md#L12",
@@ -7799,7 +7799,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.58.0.md#L12",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L139",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L17"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L17"
       ],
       "delivery": {
         "sourceSha256": "b26c51d30e2f34005bbf88b8f8e9a42b10230b716f7584a8b856fc396288c737",
@@ -7835,7 +7835,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.35.0.md#L60",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L325",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L53"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L66"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/9e91c7a38973863c9e5ce2d137f422d13a5af7f5/docs/releases/v0.35.0.md#L60",
@@ -7844,7 +7844,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.35.0.md#L60",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L325",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L53"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L66"
       ],
       "delivery": {
         "sourceSha256": "3c4b38dfc33f4bc8512573c6a94fea6161d6da423eefa97afb6a28664eaad061",
@@ -7880,7 +7880,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.35.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L325",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L48"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L61"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/9e91c7a38973863c9e5ce2d137f422d13a5af7f5/docs/releases/v0.35.0.md#L61",
@@ -7889,7 +7889,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.35.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L325",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L48"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L61"
       ],
       "delivery": {
         "sourceSha256": "bac83df3d7afabc55e4d81c62963f9986f52720a48c784a74d60e76ae8d35b9d",
@@ -8105,7 +8105,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.36.0.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L334",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/paired-release.md#L65",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L34"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L44"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/0ce51c04924170a0ef5341e4225ee9fe9798a621/docs/releases/v0.59.0.md#L3",
@@ -8119,7 +8119,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/releases/v0.36.0.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/THIRD_PARTY.md#L334",
         "https://github.com/Technoetic/semantic-crosscheck/blob/4b1c08e0f763d0e2405b1c701503f10701457454/docs/paired-release.md#L65",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L34"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L44"
       ],
       "delivery": {
         "sourceSha256": "2be29e7f311bc53a62ee683a9655d96c9e60f9575d83c7b1bdd0fd912c73bdf9",
@@ -8155,7 +8155,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.60.0.md#L8",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L123",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L19"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L19"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6c472d41ec15c5a304ee67361a408188a12718c2/docs/releases/v0.60.0.md#L8",
@@ -8164,7 +8164,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.60.0.md#L8",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L123",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L19"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L19"
       ],
       "delivery": {
         "sourceSha256": "c2020e7f38c6367f227b8ad2315c59029f409681892f063330a3e1bbd5acd3ed",
@@ -8247,7 +8247,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.60.0.md#L10",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L123",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/policy-drift.md#L3",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L16"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L16"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6c472d41ec15c5a304ee67361a408188a12718c2/docs/releases/v0.60.0.md#L10",
@@ -8258,7 +8258,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/releases/v0.60.0.md#L10",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/README.md#L123",
         "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/policy-drift.md#L3",
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L16"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L16"
       ],
       "delivery": {
         "sourceSha256": "a622d4d747564d4088a9740f906bacb50ccb175c2d8cdd40b4106c6421d6574e",
@@ -8378,13 +8378,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L9"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L9"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L9"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L9"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L9"
       ],
       "delivery": {
         "sourceSha256": "c7cd00e2b8ecd119f9d4330c5f1fb4415447b538493dfca859d69371c08771d6",
@@ -8418,13 +8418,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L10"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L10"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L10"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L10"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L10"
       ],
       "delivery": {
         "sourceSha256": "bb7a3493b4752b52d6fd6b0b7048fefb4158be3618138178fe7d8e2199d9aa57",
@@ -8458,13 +8458,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L27"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L27"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L16"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L27"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L27"
       ],
       "delivery": {
         "sourceSha256": "6e551ec3850d1d2edda7b7af06eb60a56e900b5b86d77ce5e6a2f34f1ceb34c8",
@@ -8498,13 +8498,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L28"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L28"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L17"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L28"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L28"
       ],
       "delivery": {
         "sourceSha256": "96923fefff11306d31071ea1bf0f1ab2aca2d30d82ff345456085bc1e59fa88d",
@@ -8538,13 +8538,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L29"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L29"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L18"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L29"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L29"
       ],
       "delivery": {
         "sourceSha256": "f344ceba7a175ce1ab3e8a6ed55422e9f35c5c347f7184605fbbfae5154c6a14",
@@ -8578,13 +8578,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L30"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L38"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L19"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L30"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L38"
       ],
       "delivery": {
         "sourceSha256": "28c1764f2954ef6c28b2307f0820c5589e0627527ef3781268534fc681f6f721",
@@ -8618,13 +8618,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L31"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L41"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L20"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L31"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L41"
       ],
       "delivery": {
         "sourceSha256": "9288de8876b9fcf405dea4fdef969dd21deff8e318033508fedaf24404eb7079",
@@ -8658,13 +8658,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L43"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L53"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L26"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L43"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L53"
       ],
       "delivery": {
         "sourceSha256": "5d1206338d0d4771eae3cb7df9b2515290d8cf611c3a9639ab6e4f088cf56240",
@@ -8698,13 +8698,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L45"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L58"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L27"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L45"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L58"
       ],
       "delivery": {
         "sourceSha256": "ce4703cb23b715601f9723923f49ddf41f2bf444bc1465b06872aca4557fddae",
@@ -8738,13 +8738,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L46"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L59"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L28"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L46"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L59"
       ],
       "delivery": {
         "sourceSha256": "57ac05112d16c246fda343738c43e25f0c12e80ec6d7f8a56f5a0fd0a3ac811d",
@@ -8778,13 +8778,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L47"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L60"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L29"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L47"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L60"
       ],
       "delivery": {
         "sourceSha256": "82f995f71246a9498be76e76e905f3e8184d93b9214f6a8942378b9b06fa507b",
@@ -8818,13 +8818,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L55"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L74"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L34"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L55"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L74"
       ],
       "delivery": {
         "sourceSha256": "88c9345bc16f1f611e3ba20bcd0166ce675258b0125289a47d9208de53852683",
@@ -8858,13 +8858,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L56"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L87"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L35"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L56"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L87"
       ],
       "delivery": {
         "sourceSha256": "96d76ca0c94f3bc99e7bb7978b9543f9f2e5da60d5801203ce719cda18d43e4d",
@@ -8898,13 +8898,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L57"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L88"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L36"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L57"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L88"
       ],
       "delivery": {
         "sourceSha256": "8958365cc0ccfbdf5129b6f1aaa127627ab57c253886eee36ce6fa65bc8f2f5e",
@@ -8938,13 +8938,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L58"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L89"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L37"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L58"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L89"
       ],
       "delivery": {
         "sourceSha256": "8f1117d1e0e4089d46e945e3aac3b11c303539238e52563259045f1bd0ad3e23",
@@ -8978,13 +8978,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L59"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L90"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L38"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L59"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L90"
       ],
       "delivery": {
         "sourceSha256": "267fba0b9c35404aa1f75d565c138584ec8a6020ccf617fecc381724f78f21e7",
@@ -9018,13 +9018,13 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L60"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L91"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L39"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L60"
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L91"
       ],
       "delivery": {
         "sourceSha256": "dfd659933a7d7e4826e11c79554137611074ef7a8e012074d116d0946e8fe602",
@@ -9850,6 +9850,1406 @@
       },
       "generationReferenceUrls": [
         "https://github.com/cisco-ai-defense/skill-scanner"
+      ]
+    },
+    {
+      "index": 287,
+      "sourceId": "github:porsager/postgres",
+      "title": "Postgres.js (porsager/postgres)",
+      "kind": "project",
+      "label": "TAGGED TEMPLATE ISOLATION",
+      "factualConcept": "Postgres.js binds tagged template expressions as PostgreSQL protocol parameters by default while exposing sql.unsafe() as an explicit raw-SQL escape hatch; Node PG Defense v0.4.0 inspects sql.unsafe() calls via Acorn AST scanning in lib/js-scan.cjs and lib/controls.cjs (Controls 04 and 06).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing Postgres.js tagged-template parameter isolation versus sql.unsafe raw bypass. On a near-black olive seamless tabletop (#10130f), a precision brushed-graphite dual-lane calibration tray holds a row of clear crystal tagged-template interlock tiles glowing softly with warm peach-amber (#ffbf83) sealed data beads underneath, separated by a raised machined-silver safety curb from a single frosted red-amber raw bypass channel blocked by an articulated metallic shutter gate; crisp glass refraction, museum-grade scientific instrument lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-287-postgres-js.webp",
+      "sha256": "fd2259554dfa52e6dbb5a4836cbfbd36f79412f4ed170099b98bee2735ebc70e",
+      "bytes": 48036,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L30"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L30"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L30"
+      ],
+      "delivery": {
+        "sourceSha256": "f940fb1a0d954cbf6e744471787060bb2d6fa342b28857c890b5356a7b1b65c5",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/porsager/postgres"
+      ]
+    },
+    {
+      "index": 288,
+      "sourceId": "github:gajus/slonik",
+      "title": "Slonik (gajus/slonik)",
+      "kind": "project",
+      "label": "TYPED QUERY INTERCEPTOR",
+      "factualConcept": "Slonik enforces tagged SQL templates with runtime schema validation (sql.type) and explicit sql.unsafe boundaries; Node PG Defense v0.4.0 detects slonik stacks in lib/workspace.cjs and flags sql.unsafe calls in lib/js-scan.cjs and lib/controls.cjs (Controls 04 and 06).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing Slonik runtime type-checked PostgreSQL query composition versus sql.unsafe boundaries. On a near-black olive seamless tabletop (#10130f), a machined brushed-graphite optical metrology rail features three precision anodized titanium aperture rings aligning translucent warm-amber (#ffbf83) hexagonal crystal blocks representing runtime type validation, while a single irregular frosted glass prism at the far rail entrance is stopped cleanly at an optical calibration collar; dramatic soft studio rim lighting, tactile metal and crystal refraction, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-288-slonik.webp",
+      "sha256": "e1a0f141927fe298f43eaa0e5152da2b06c3c99c65d1fc3953bb173906b67cba",
+      "bytes": 38290,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L31"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L31"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L31"
+      ],
+      "delivery": {
+        "sourceSha256": "6ee26263d438efca39ea6d0f08a590210b3c71caffdb33288159da6e8cdbaec3",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/gajus/slonik"
+      ]
+    },
+    {
+      "index": 289,
+      "sourceId": "github:kysely-org/kysely",
+      "title": "Kysely (kysely-org/kysely)",
+      "kind": "project",
+      "label": "TYPED BUILDER ESCAPE HATCH",
+      "factualConcept": "Kysely provides a type-safe TypeScript SQL query builder while exposing sql.raw for unparameterized SQL fragments; Node PG Defense v0.4.0 flags dynamic sql.raw calls via Acorn AST scanning in lib/js-scan.cjs and lib/controls.cjs (Controls 04 and 06).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing Kysely type-safe SQL query builder blocks and explicit sql.raw boundary markers. On a near-black olive seamless tabletop (#10130f), four interlocking brushed-silver modular dovetail builder blocks snap together along a dark-graphite alignment beam with warm-amber (#ffbf83) optical dowel pins locking each joint flush, while one detached frosted glass wedge sits inside a separate chamfered titanium inspection cradle off to the side; museum-grade industrial still life, crisp specular edges, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-289-kysely.webp",
+      "sha256": "e203b7fd096272e61182bba737f7cd8214b8102f76568b1def195fc1a3b69f0b",
+      "bytes": 30534,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L32"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L32"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L32"
+      ],
+      "delivery": {
+        "sourceSha256": "cac74c108f2734e6e210af7f41af98151f99c4d98f2e7190d61be9e29d4a219b",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/kysely-org/kysely"
+      ]
+    },
+    {
+      "index": 290,
+      "sourceId": "github:drizzle-team/drizzle-orm",
+      "title": "Drizzle ORM (drizzle-team/drizzle-orm)",
+      "kind": "project",
+      "label": "DRIZZLE IDENTIFIER GUARD",
+      "factualConcept": "Drizzle ORM exposes sql.raw and sql.identifier boundaries and fixed escapeName() identifier injection (CVE-2026-39356) in 0.45.2 / 1.0.0-beta.20; Node PG Defense v0.4.0 checks raw/identifier calls in lib/js-scan.cjs and enforces offline version floors in lib/advisories.cjs (Controls 04, 06, 10, 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing Drizzle ORM typed SQL builder and escaped identifier guardrails. On a near-black olive seamless tabletop (#10130f), a sleek curved brushed-graphite manifold channels twin parallel clear optical-glass streams studded with warm-amber (#ffbf83) faceted crystal droplets into precision cylindrical delimiter sleeves machined from satin silver, with a twin-jaw caliper gate inspecting each droplet sleeve at the junction; crisp optical caustics, soft studio key and rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-290-drizzle-orm.webp",
+      "sha256": "3116fdae6498bed6229845d27980e6b83226679114904c2fe84479aedfc065a2",
+      "bytes": 35312,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L33"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L33"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L33"
+      ],
+      "delivery": {
+        "sourceSha256": "70b383aa38a6a519092fab99e29e258ff4d43bc18c8cc7129df63d7d73193ba1",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/drizzle-team/drizzle-orm"
+      ]
+    },
+    {
+      "index": 291,
+      "sourceId": "github:vitaly-t/pg-promise",
+      "title": "pg-promise (vitaly-t/pg-promise)",
+      "kind": "project",
+      "label": "PROMISE QUERY FORMATTER",
+      "factualConcept": "pg-promise supports client-side formatting modifiers (:raw, :value) and patched negative-number comment injection (CVE-2025-29744) in 11.5.5; Node PG Defense v0.4.0 detects pg-promise stacks, flags raw/value modifiers, and checks lockfiles against 11.5.5 in lib/advisories.cjs (Controls 04, 06, 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing pg-promise client-side query formatting and parameter substitution guardrails. On a near-black olive seamless tabletop (#10130f), a brushed-graphite mechanical slide-rule formatter displays a row of machined silver index slots receiving smooth warm-amber (#ffbf83) cylindrical glass tokens through precision guide funnels, while an unshielded raw-insertion slot on the side is capped by a satin-titanium safety cover plate; crisp studio macro lighting, optical glass reflections, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-291-pg-promise.webp",
+      "sha256": "e797d3c382956d470f7607a80472aafb6e13d69f40e5c02c9bff42a94de7808c",
+      "bytes": 42852,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L34"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L34"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L34"
+      ],
+      "delivery": {
+        "sourceSha256": "357bc8556c9a795a80300e7f373f91dd14d45df7aaf0ab32be275b5a20c5e5de",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/vitaly-t/pg-promise"
+      ]
+    },
+    {
+      "index": 292,
+      "sourceId": "github:datalanche/node-pg-format",
+      "title": "node-pg-format (datalanche/node-pg-format, archived)",
+      "kind": "project",
+      "label": "ARCHIVED STRING FORMATTER",
+      "factualConcept": "datalanche/node-pg-format (archived in 2022) formats SQL strings client-side including unquoted %s; Node PG Defense v0.4.0 flags unquoted %s formatting in Control 06 and surfaces archived-package maintenance advisories for pg-format in lib/advisories.cjs (Control 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing an archived legacy SQL string-formatting utility (node-pg-format) placed behind an archival caution boundary. On a near-black olive seamless tabletop (#10130f), an aged dark-bronze mechanical stencil wheel rests sealed inside a thick frosted optical-glass vitrine box with satin-graphite corner clasps, casting a soft muted warm-amber (#ffbf83) glow beneath a calm silver inspection bar separating the retired instrument from an open foreground path; tactile vintage metal and frosted glass contrast, moody studio rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-292-node-pg-format.webp",
+      "sha256": "d98b3d838322532ae08478e602dc3cd455afe3586d00e2d71ceec8fe7dbac247",
+      "bytes": 43756,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L35"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L35"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L35"
+      ],
+      "delivery": {
+        "sourceSha256": "44d9196529b25d276d1d398ebae722474971706fa1d090af29de880f4e9f4c4c",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/datalanche/node-pg-format"
+      ]
+    },
+    {
+      "index": 293,
+      "sourceId": "github:timescale/pgspot",
+      "title": "pgspot (timescale/pgspot)",
+      "kind": "project",
+      "label": "SQL SCRIPT SPOT CHECKER",
+      "factualConcept": "pgspot statically spots security issues in PostgreSQL SQL scripts such as SECURITY DEFINER routines missing a pinned SET search_path (PS003); Node PG Defense v0.4.0 implements zero-dependency multi-line SECURITY DEFINER routine attribute extraction in lib/sql-scan.cjs (Controls 16 and 32).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing pgspot static security scanning of PostgreSQL SQL scripts and SECURITY DEFINER search_path pinning. On a near-black olive seamless tabletop (#10130f), a precision brushed-graphite optical inspection loupe mounted on an articulated silver gantry hovers over three stacked translucent crystal script wafers: two aligned wafers lock cleanly onto twin steel dowel pins while a third misaligned wafer glowing warm peach-amber (#ffbf83) is highlighted by a focused circular spotlight beam from the overhead lens; crisp optical refraction, studio rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-293-pgspot.webp",
+      "sha256": "b33c2114c502de1478588debbc2008d28188350da4847354ab64d5fdfcf19a17",
+      "bytes": 24708,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L36"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L36"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L36"
+      ],
+      "delivery": {
+        "sourceSha256": "5ed39608ce73dcf8b38aefb216baf034b19fff17a6728c4c71e1be8ea62faeae",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/timescale/pgspot"
+      ]
+    },
+    {
+      "index": 294,
+      "sourceId": "github:supabase/splinter",
+      "title": "Splinter (supabase/splinter)",
+      "kind": "project",
+      "label": "SCHEMA LINT ADVISOR",
+      "factualConcept": "Supabase Splinter defines PostgreSQL security lints including always-true RLS policies, views without security_invoker (0010), mutable function search_path (0011), and extensions in public (0014); Node PG Defense v0.4.0 implements offline SQL static checks for these patterns in lib/sql-scan.cjs (Controls 16, 19, 32).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing Supabase Splinter PostgreSQL schema security linter checking RLS policies, views, and public extensions. On a near-black olive seamless tabletop (#10130f), a stepped brushed-graphite architectural schema model shows layered translucent glass table slabs separated by crisp silver horizontal divider plates; a slender metallic inspection probe with a warm-amber (#ffbf83) optical tip tests a gap where one divider plate is missing between two frosted view strata; clean geometric craftsmanship, soft directional studio light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-294-splinter.webp",
+      "sha256": "a56288de7576ac0adf2b6dadd99b1c82c71633ffb19a73824d8dd2d99016b07a",
+      "bytes": 57420,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L37"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L37"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L37"
+      ],
+      "delivery": {
+        "sourceSha256": "8ad79cbfd1b3629e185c6e2dfa6d4ed6588e5447b85719510743574996b693d5",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/supabase/splinter"
+      ]
+    },
+    {
+      "index": 295,
+      "sourceId": "github:github/codeql",
+      "title": "CodeQL (github/codeql)",
+      "kind": "project",
+      "label": "SEMANTIC SINK DATAFLOW",
+      "factualConcept": "GitHub CodeQL documents JavaScript SQL-injection and disabled TLS certificate verification (rejectUnauthorized: false) query patterns; Node PG Defense v0.4.0 adapts zero-dependency Acorn AST checks for TLS verification downgrades and raw SQL sinks in lib/js-scan.cjs (Controls 24 and 36).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CodeQL static semantic query analysis tracing JavaScript sources to SQL and TLS sinks. On a near-black olive seamless tabletop (#10130f), an intricate brushed-graphite breadboard holds a three-dimensional lattice of polished silver nodes linked by fine illuminated warm-amber (#ffbf83) fiber-optic filaments tracing a single continuous luminous path from a crystal source cube through intermediate prism relays to a recessed cylindrical sink collector; museum-grade scientific optics still life, soft rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-295-codeql.webp",
+      "sha256": "6a07f397e6426d067760210c2a88475cb9d07d9e9bbe035bb3b91076d7f38a05",
+      "bytes": 65738,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L39"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L39"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L39"
+      ],
+      "delivery": {
+        "sourceSha256": "c9d7fa2ac3981a7a8319ec65af491d34307626532418d506feb2561d5461e364",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/github/codeql"
+      ]
+    },
+    {
+      "index": 296,
+      "sourceId": "github:semgrep/semgrep-rules",
+      "title": "Semgrep Rules (semgrep/semgrep-rules)",
+      "kind": "project",
+      "label": "PATTERN RULE TEMPLATES",
+      "factualConcept": "Semgrep community rules catalog Node.js raw SQL sink patterns and NODE_TLS_REJECT_UNAUTHORIZED=0 bypass checks; Node PG Defense v0.4.0 implements pure-JS AST and static pattern checks for these patterns in lib/js-scan.cjs and lib/controls.cjs (Controls 24 and 36) with zero external dependencies.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing Semgrep community static security pattern rules inspecting Node.js code trees. On a near-black olive seamless tabletop (#10130f), a series of three graduated brushed-silver perforated stencil plates stand upright along a matte-graphite optical bench; a warm peach-amber (#ffbf83) collimated light beam passes straight through matching geometric cutouts in the first two crystal rule templates and stops cleanly against an opaque graphite blocker on the third; crisp shadows and glass refraction, studio rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-296-semgrep-rules.webp",
+      "sha256": "0f050710dbb034c934fc1afaee77f693e7071301896999aa49212d2394081b91",
+      "bytes": 41650,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L40"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L40"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L40"
+      ],
+      "delivery": {
+        "sourceSha256": "b994b4623c727f410e5df53af9a69b12e8f90092ca0230405ca9d9585abc9578",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://github.com/semgrep/semgrep-rules"
+      ]
+    },
+    {
+      "index": 297,
+      "sourceId": "url:https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+      "title": "OWASP Database Security Cheat Sheet",
+      "kind": "article",
+      "label": "DATABASE SECURITY LAYERS",
+      "factualConcept": "The OWASP Database Security Cheat Sheet specifies transport encryption, strong authentication, credential separation, and least-privilege DB hardening; Node PG Defense v0.4.0 operationalizes these layers across Controls 35, 36, and 37 (lib/js-scan.cjs, lib/config-scan.cjs, lib/controls.cjs).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing OWASP Database Security Cheat Sheet layered defense architecture (transport, auth, least privilege, secrets). On a near-black olive seamless tabletop (#10130f), four concentric nested octagonal brushed-graphite and frosted-glass architectural rings surround a calm luminous warm-amber (#ffbf83) core cylinder at the center, each ring stepped cleanly upward with satin-silver calibration bevels symbolizing defense in depth; minimalist museum photography, soft overhead and rim illumination, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-297-owasp-db-security.webp",
+      "sha256": "506f81bcb93f59dfe79eb4199f1673e4b8e2b1f3fdce4e0867744424fdfc1923",
+      "bytes": 35116,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L54"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L54"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L54"
+      ],
+      "delivery": {
+        "sourceSha256": "fcd49813206d0ab0730d518e55fbcb70d1a75e4a02ab51600c05977f64905943",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "index": 298,
+      "sourceId": "url:https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "title": "OWASP Transport Layer Security Cheat Sheet",
+      "kind": "article",
+      "label": "CERTIFICATE CHAIN ENFORCEMENT",
+      "factualConcept": "The OWASP TLS Cheat Sheet mandates full certificate chain and hostname verification and forbids disabling TLS validation; Node PG Defense v0.4.0 enforces Control 36 across JS AST (rejectUnauthorized: false, NODE_TLS_REJECT_UNAUTHORIZED=0), DSNs (sslmode=disable/no-verify/uselibpqcompat), and DB configs.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing OWASP Transport Layer Security Cheat Sheet certificate chain and encrypted channel verification. On a near-black olive seamless tabletop (#10130f), a thick-walled clear borosilicate glass optical tube bridges two precision machined brushed-graphite bulkhead flanges; inside the sealed glass conduit, a steady warm peach-amber (#ffbf83) light beam passes through three aligned crystal verification rings seated flush in titanium mounts; crisp optical clarity, dramatic studio rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-298-owasp-tls.webp",
+      "sha256": "eac98efc5a15c75dd99ff08900b490de09b30c5c9c707ee0c59f5ff9e18013cf",
+      "bytes": 35724,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L55"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L55"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L55"
+      ],
+      "delivery": {
+        "sourceSha256": "701eee48e5d2efb88b167a995f398e3f3727599889a9e39735f44b258096bcd5",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "index": 299,
+      "sourceId": "url:https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "title": "OWASP Secrets Management Cheat Sheet",
+      "kind": "article",
+      "label": "EXTERNALIZED SECRET VAULT",
+      "factualConcept": "The OWASP Secrets Management Cheat Sheet directs removing hardcoded credentials from source code and container manifests in favor of external secret injection; Node PG Defense v0.4.0 adds Control 35 content-free detection of hardcoded PostgreSQL DSNs, literal passwords, and compose/Dockerfile secrets.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing OWASP Secrets Management Cheat Sheet separating credentials from source code into sealed vaults. On a near-black olive seamless tabletop (#10130f), a brushed-graphite sealed vault capsule with precision knurled silver end-caps encloses a warm glowing peach-amber (#ffbf83) optical crystal core safely off to the side, while an open clear glass source-code slab rests cleanly empty of embedded capsules on twin satin titanium brackets in the foreground; crisp glass refraction, soft studio rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-299-owasp-secrets.webp",
+      "sha256": "eca8f70f3afc5b270c124a5060289e0f494fb3af8404f219cab848fde1a562c7",
+      "bytes": 38632,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L56"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L56"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L56"
+      ],
+      "delivery": {
+        "sourceSha256": "e906bbfd15b28305e58339e5c7a40181db914cfeb92fcc0b30bf7a15c1719674",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "index": 300,
+      "sourceId": "url:https://www.postgresql.org/docs/17/ssl-tcp.html",
+      "title": "PostgreSQL 17 Documentation — 18.9. Secure TCP/IP Connections with SSL",
+      "kind": "article",
+      "label": "VERIFIED TLS TRANSPORT",
+      "factualConcept": "PostgreSQL 17 Section 18.9 defines server SSL configuration (ssl = on) and client sslmode=verify-full certificate and hostname verification; Node PG Defense v0.4.0 audits postgresql.conf ssl = off and weak client sslmode parameters in Control 36 (lib/config-scan.cjs, lib/js-scan.cjs).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing PostgreSQL 17 Secure TCP/IP Connections with SSL (verify-full server identity and encrypted channel). On a near-black olive seamless tabletop (#10130f), two heavy brushed-graphite coaxial terminal drums face each other across a precision optical-glass tunnel wrapped in spiral satin-silver shielding; a focused warm peach-amber (#ffbf83) laser beam travels dead-center through twin crystal alignment disks confirming exact end-to-end match; museum-grade scientific optics still life, soft key and rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-300-pg17-ssl-tcp.webp",
+      "sha256": "a9991dc3cacd8a49133c7f8141f9ebf30e9a0813f108a48a1f84f8ac6d304325",
+      "bytes": 42420,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L67"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L67"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L67"
+      ],
+      "delivery": {
+        "sourceSha256": "086bdde5e18d366d7b48f3e3ed515d7afa72f439c759421266dd8f5100f4e5bb",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/ssl-tcp.html"
+      ]
+    },
+    {
+      "index": 301,
+      "sourceId": "url:https://www.postgresql.org/docs/17/auth-pg-hba-conf.html",
+      "title": "PostgreSQL 17 Documentation — 20.1. The pg_hba.conf File",
+      "kind": "article",
+      "label": "HOST-BASED AUTH MATRIX",
+      "factualConcept": "PostgreSQL 17 Section 20.1 defines pg_hba.conf hostssl enforcement, CIDR scoping, and authentication methods; Node PG Defense v0.4.0 scans pg_hba.conf in lib/config-scan.cjs for hostnossl, trust, plaintext password, md5, and wildcard 0.0.0.0/0 or ::/0 entries (Controls 36 and 37).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing PostgreSQL 17 pg_hba.conf host-based authentication rules filtering subnets and authentication methods. On a near-black olive seamless tabletop (#10130f), a stepped brushed-graphite rule-matrix gate holds five staggered satin-silver mechanical sluice baffles arranged in strict top-to-bottom priority order; two broad matte dark blocks representing unencrypted wildcard entry are stopped firmly at the outer lip, while a single narrow translucent warm-amber (#ffbf83) crystal key rod slides smoothly through the innermost precision aperture; crisp tactile metal craftsmanship, studio rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-301-pg17-hba-conf.webp",
+      "sha256": "a4ea121882da5f56429599431ad1552fec83d1b43a09a6e4df9d159a533204be",
+      "bytes": 53556,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L68"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L68"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L68"
+      ],
+      "delivery": {
+        "sourceSha256": "75b8121463d7a9caecfb0e93640e23bead3eb62e4827ad9d686bf7fb83d68019",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/auth-pg-hba-conf.html"
+      ]
+    },
+    {
+      "index": 302,
+      "sourceId": "url:https://www.postgresql.org/docs/17/auth-password.html",
+      "title": "PostgreSQL 17 Documentation — 20.5. Password Authentication",
+      "kind": "article",
+      "label": "SCRAM PASSWORD EXCHANGE",
+      "factualConcept": "PostgreSQL 17 Section 20.5 documents SCRAM-SHA-256 password authentication and deprecation of legacy MD5 hashes; Node PG Defense v0.4.0 checks postgresql.conf password_encryption = md5 and pgbouncer.ini auth_type = md5/trust/any/plain in lib/config-scan.cjs (Control 37).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing PostgreSQL 17 SCRAM-SHA-256 password authentication replacing legacy MD5 hashes. On a near-black olive seamless tabletop (#10130f), a multi-chamber brushed-graphite optical challenge-response resonator pairs two synchronized crystal diffraction chambers linked by twin warm peach-amber (#ffbf83) light fibers, while an older cracked frosted-glass cylindrical dial sits retired and unlit outside the silver calibration frame; crisp optical caustics, museum-grade scientific instrument lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-302-pg17-auth-password.webp",
+      "sha256": "160b8c49715dca36649f46638a2455901ebc34a029866dd69ec23521fddbf0b3",
+      "bytes": 37740,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L69"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L69"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L69"
+      ],
+      "delivery": {
+        "sourceSha256": "b0ff1955a6d28220acbf911c5719663c8a8602b506ae5113d9b663e7003548fb",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/auth-password.html"
+      ]
+    },
+    {
+      "index": 303,
+      "sourceId": "url:https://www.postgresql.org/docs/17/logicaldecoding-explanation.html",
+      "title": "PostgreSQL 17 Documentation — 47.2. Logical Decoding Concepts",
+      "kind": "article",
+      "label": "LOGICAL DECODING BOUNDARY",
+      "factualConcept": "PostgreSQL 17 Section 47.2 describes logical replication slots, output plugins, and REPLICATION privilege boundaries; Node PG Defense v0.4.0 adds Control 38 checks flagging pg_create_logical_replication_slot and logical decoding output plugin invocations in SQL/JS alongside CVE-2026-6471.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing PostgreSQL 17 Logical Decoding WAL stream replication slots and plugin permission boundaries. On a near-black olive seamless tabletop (#10130f), a linear brushed-graphite precision conveyor holds a sequential ribbon of clear glass journal prisms advancing toward a machined silver decoding collar; a warm-amber (#ffbf83) optical tap splits off a controlled parallel stream through a locked titanium bayonet ring; refined engineering still life, crisp reflections, soft rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-303-pg17-logical-decoding.webp",
+      "sha256": "e176cda5c4f35e19186dcd5d372a75b81d81aec7994de831920955168a185518",
+      "bytes": 25946,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L70"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L70"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L70"
+      ],
+      "delivery": {
+        "sourceSha256": "02d8104319a9812ff66ab53ff21f60df515ddd4e4c572395e664b9c2f78abf92",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/logicaldecoding-explanation.html"
+      ]
+    },
+    {
+      "index": 304,
+      "sourceId": "url:https://node-postgres.com/features/ssl",
+      "title": "node-postgres Documentation — SSL",
+      "kind": "article",
+      "label": "CLIENT SSL VERIFY-FULL",
+      "factualConcept": "The node-postgres SSL guide documents TLS verification options and the pg v9 / pg-connection-string v3 shift requiring explicit sslmode=verify-full instead of legacy sslmode=require; Node PG Defense v0.4.0 checks client ssl options, uselibpqcompat downgrades, and pg-connection-string warnings (Controls 30, 36).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing node-postgres SSL configuration and explicit sslmode=verify-full versus pg v9 downgrade semantics. On a near-black olive seamless tabletop (#10130f), a brushed-graphite precision rotary selector switch features a satin-silver detent dial firmly locked into its uppermost glowing warm-amber (#ffbf83) crystal notch, while three lower matte-dark legacy positions sit mechanically pinned off with slender silver lockout rods; tactile machined knurling and clear glass highlights, soft studio rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-304-node-postgres-ssl.webp",
+      "sha256": "7979a3258f290d8f7a00afd9ce5f60853b00a5e0f5fe9e279b9e332520e38f91",
+      "bytes": 31714,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L71"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L71"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L71"
+      ],
+      "delivery": {
+        "sourceSha256": "9a981dfbb5309998a25bc1476f92296c16a80adbf909765b9bbd341e9e955cb1",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://node-postgres.com/features/ssl"
+      ]
+    },
+    {
+      "index": 305,
+      "sourceId": "url:https://knvd.krcert.or.kr/info/cve",
+      "title": "KISA KNVD (Korea National Vulnerability Database — CVE Portal)",
+      "kind": "article",
+      "label": "NATIONAL CVE CATALOG",
+      "factualConcept": "KISA KNVD indexes live CVE advisories across PostgreSQL, PgBouncer, and Node.js ORM/driver ecosystems; Node PG Defense v0.4.0 cross-checks 2025-2026 PostgreSQL, PgBouncer, and Node.js ORM CVEs sourced from KNVD/NVD in its deterministic offline baseline lib/advisories.cjs (Controls 30 and 38).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing KISA KNVD national cybersecurity vulnerability catalog indexing live CVE advisories. On a near-black olive seamless tabletop (#10130f), a precision brushed-graphite architectural card-index cabinet displays neatly arrayed translucent smoked-glass archival fins with fine satin-silver index tabs; three raised fins near the center illuminate softly in warm peach-amber (#ffbf83) as a sleek optical reader carriage glides effortlessly along twin steel guide rails; minimalist museum studio lighting, crisp glass refraction, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-305-kisa-knvd.webp",
+      "sha256": "fffc9ba6e48051a64b3c4ac0dfb7130cb429788a6d7878a01703b69d90c4c26a",
+      "bytes": 61104,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L72"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L72"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L72"
+      ],
+      "delivery": {
+        "sourceSha256": "a750adc0dc65a7b4ff5b1c73a8033cfd3c045ad9f0819dba5184f8f9acb46fec",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://knvd.krcert.or.kr/info/cve"
+      ]
+    },
+    {
+      "index": 306,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2025-1094",
+      "title": "PostgreSQL Security Information — CVE-2025-1094 (Quoting API Invalid UTF-8 SQL Injection)",
+      "kind": "article",
+      "label": "INVALID UTF-8 QUOTING GAP",
+      "factualConcept": "CVE-2025-1094 documents incomplete escaping in PostgreSQL quoting APIs on invalid UTF-8 byte sequences (patched in PostgreSQL 17.3 and sibling branches); Node PG Defense v0.4.0 cites it across Control 06 (string-quoting pitfalls) and Control 30 server version floors.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2025-1094 PostgreSQL quoting API failure on invalid UTF-8 byte sequences. On a near-black olive seamless tabletop (#10130f), a row of uniform clear glass encoding blocks moves through a brushed-graphite quoting press with twin satin-silver clamping jaws; one jagged malformed frosted-amber (#ffbf83) shard attempts to slip past a clamping jaw without triggering the mechanical latch, caught by an adjacent secondary silver optical validation gauge; dramatic studio rim lighting, sharp crystal refraction, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-306-cve-2025-1094.webp",
+      "sha256": "d79fe180c4a7aab62ac6f1a06f373b0fc4d3d35b11e6c0c9add53e21a336d29b",
+      "bytes": 58030,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L75"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L75"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L75"
+      ],
+      "delivery": {
+        "sourceSha256": "509b12381a21241aeb352d29e1678e22a50c77a9a0c7d0f66cc4c62288defbd4",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2025-1094/"
+      ]
+    },
+    {
+      "index": 307,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2025-8714",
+      "title": "PostgreSQL Security Information — CVE-2025-8714 (Untrusted pg_dump Client Code Execution)",
+      "kind": "article",
+      "label": "UNTRUSTED DUMP EXECUTION",
+      "factualConcept": "CVE-2025-8714 shows that untrusted pg_dump outputs can embed psql meta-commands causing arbitrary client code execution during restore; Node PG Defense v0.4.0 adds Control 38 checks in lib/controls.cjs and lib/sql-scan.cjs detecting \\! and \\unrestrict meta-command lines in scanned SQL/source files alongside manual dump-restore verification guidance in docs/controls.md.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2025-8714 untrusted pg_dump backup archive containing executable client meta-commands. On a near-black olive seamless tabletop (#10130f), an open brushed-graphite cylindrical archive canister spills a neat stack of clear glass backup discs onto a matte calibration tray, while a concealed warm peach-amber (#ffbf83) hooked metallic wire buried inside one frosted disc is halted right before a silver client-terminal receiver slot by a vertical transparent quarantine plate; sharp studio lighting, crisp glass and metal reflections, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-307-cve-2025-8714.webp",
+      "sha256": "df8fce9b20aeb4ef4aa13b30a6d0e24319855fd24ec5afb09ce400a234e8d4e9",
+      "bytes": 39288,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "delivery": {
+        "sourceSha256": "ef405aeb1a47eb8743da49d7cb69735fae126e3813ace7a5c05e2394b8b4bfed",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2025-8714/"
+      ]
+    },
+    {
+      "index": 308,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2025-8715",
+      "title": "PostgreSQL Security Information — CVE-2025-8715 (Newlines in Object Names during pg_dump)",
+      "kind": "article",
+      "label": "OBJECT NAME NEWLINE SPLIT",
+      "factualConcept": "CVE-2025-8715 documents newline characters inside PostgreSQL object names escaping SQL comments during pg_dump and triggering arbitrary client execution on restore; Node PG Defense v0.4.0 detects \\! and \\unrestrict meta-command lines in scanned SQL/source files (Control 38, paired with docs/controls.md restore verification guidance) and enforces server patch floors in Control 30.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2025-8715 newline CRLF injection inside PostgreSQL object names during pg_dump restore. On a near-black olive seamless tabletop (#10130f), a brushed-graphite precision line-printer platen holds parallel silver ruler tracks separating uniform crystal object-name bars; a single split bar fractures diagonally downward across a track boundary with a glowing warm-amber (#ffbf83) seam where a stepped titanium guardrail intercepts the cross-track intrusion; refined industrial photography, crisp metallic bevels, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-308-cve-2025-8715.webp",
+      "sha256": "54574819b66a37a9ccc5fc4455e2936845488f1541c399ff7eb3127105d608fd",
+      "bytes": 44380,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "delivery": {
+        "sourceSha256": "61a9e8aef6bf16455af683f4d3d77d869d5f59dfa8a95457e3315773e798264e",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2025-8715/"
+      ]
+    },
+    {
+      "index": 309,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2026-18408",
+      "title": "PostgreSQL Security Information — CVE-2026-18408 (psql \\unrestrict Restore Bypass)",
+      "kind": "article",
+      "label": "UNRESTRICT GUARD BYPASS",
+      "factualConcept": "CVE-2026-18408 documents bypassing psql \\restrict safeguards via crafted \\unrestrict sequences in untrusted pg_dump files (patched in 18.6/17.11); Node PG Defense v0.4.0 detects \\unrestrict and \\! meta-command lines in scanned SQL/source files (Control 38, paired with docs/controls.md restore guidance) and enforces updated PG floors in lib/advisories.cjs.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-18408 PostgreSQL psql \\unrestrict meta-command bypass during untrusted dump restoration. On a near-black olive seamless tabletop (#10130f), a precision brushed-graphite dual-interlock safety gate holds a satin-silver retaining bolt locked across a clear glass restoration channel; an unauthorized warm-amber (#ffbf83) counter-key probe attempting to lift the latch from inside the stream is blocked cleanly by a secondary fixed titanium collar ring; crisp optical clarity, dramatic studio rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-309-cve-2026-18408.webp",
+      "sha256": "073a9a70d5897706b1faa9779ff6215a45c2cf8b5b9aa6700531aa62adb83d8a",
+      "bytes": 31974,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76"
+      ],
+      "delivery": {
+        "sourceSha256": "97f527eb339ef471b276ff1dda2a84b341a5adc902f0b0b89b8e0f3201f04276",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2026-18408/"
+      ]
+    },
+    {
+      "index": 310,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2026-6471",
+      "title": "PostgreSQL Security Information — CVE-2026-6471 (Logical Decoding Missing Authorization dlopen)",
+      "kind": "article",
+      "label": "DECODING PLUGIN DLOPEN GATE",
+      "factualConcept": "CVE-2026-6471 reports missing authorization in PostgreSQL logical decoding output plugin loading, allowing arbitrary file dlopen execution (patched in 18.6/17.11); Node PG Defense v0.4.0 surfaces logical decoding slot/plugin calls in Control 38 and checks server patch baselines in Control 30.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-6471 PostgreSQL logical decoding unauthorized shared-library dlopen execution. On a near-black olive seamless tabletop (#10130f), a brushed-graphite modular cylindrical rotor housing has three sealed silver plugin bays; an unverified dark-bronze foreign cartridge glowing warm peach-amber (#ffbf83) at its insertion rim is physically stopped outside the open bay by a precision stepped titanium collar flange before it can seat into the spinning core; museum-grade precision instrument photography, soft rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-310-cve-2026-6471.webp",
+      "sha256": "c876f530660f64af8717401243325dbbef088e085cd5477d73e4a5abc60d9493",
+      "bytes": 34286,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L77"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L77"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L77"
+      ],
+      "delivery": {
+        "sourceSha256": "0f30386b4774eeba60afd43627577c36e864e22a46933d1acff81e23685f47c7",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2026-6471/"
+      ]
+    },
+    {
+      "index": 311,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2026-15741",
+      "title": "PostgreSQL Security Information — CVE-2026-15741 (EXTRACT() Expression Deparse SQL Injection)",
+      "kind": "article",
+      "label": "EXTRACT DEPARSER INJECTION",
+      "factualConcept": "CVE-2026-15741 documents SQL injection during PostgreSQL deparsing of EXTRACT() expressions (patched in 18.6/17.11); Node PG Defense v0.4.0 incorporates this advisory into its deterministic Control 30 PostgreSQL server version floor checks in lib/advisories.cjs.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-15741 PostgreSQL EXTRACT expression deparser SQL injection. On a near-black olive seamless tabletop (#10130f), a precision brushed-graphite optical prism spectrometer disassembles a clear crystal expression bar into smooth silver output slices; an irregular warm-amber (#ffbf83) splintered argument wedge lodged inside the entry slit tries to refract a stray beam outside the calibrated silver exit baffle and is cleanly trapped by a machined titanium beam-stop; museum-grade studio lighting, crisp glass caustics, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-311-cve-2026-15741.webp",
+      "sha256": "c5712e509759f49974d1b89eed24383c16c32a19a8607c31d7adecf3ee8dbfc2",
+      "bytes": 56164,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L78"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L78"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L78"
+      ],
+      "delivery": {
+        "sourceSha256": "470b22a1d68c76df0cf4ccf129d7e86caa9fd7088774953bede3004b71481aea",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2026-15741/"
+      ]
+    },
+    {
+      "index": 312,
+      "sourceId": "url:https://www.postgresql.org/support/security/CVE-2026-120154",
+      "title": "PostgreSQL Security Information — CVE-2026-120154 (INSERT ON CONFLICT DO UPDATE RLS Bypass)",
+      "kind": "article",
+      "label": "UPSERT RLS READ BYPASS",
+      "factualConcept": "CVE-2026-120154 documents row-level security bypass reading restricted rows via INSERT ... ON CONFLICT DO UPDATE (patched in 18.7/17.12/16.16/15.20/14.25); Node PG Defense v0.4.0 flags ON CONFLICT DO UPDATE in SQL migrations (lib/sql-scan.cjs, Control 19) and enforces PG 18.7/17.12/16.16/15.20/14.25 floors (Control 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-120154 PostgreSQL INSERT ... ON CONFLICT DO UPDATE row-level security read bypass. On a near-black olive seamless tabletop (#10130f), a brushed-graphite multi-slot row-isolation tray divides translucent glass tenant compartments with vertical satin-silver security walls; at a center collision junction where an incoming warm peach-amber (#ffbf83) update peg meets an occupied slot, a vertical frosted-glass optical blind shields the neighboring hidden tenant cell from side-channel reflection; clean engineering still life, crisp reflections, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-312-cve-2026-120154.webp",
+      "sha256": "4c247a0eaac5d17ff6ba96648898d99bbd33f1ad0870f209f776e5eb037e3489",
+      "bytes": 34418,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L79"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L79"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L79"
+      ],
+      "delivery": {
+        "sourceSha256": "35ab01708d6e2fdf1b9db9ef9a555eaec5182dc8b0d3da7a48da0aff77966792",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/support/security/CVE-2026-120154/"
+      ]
+    },
+    {
+      "index": 313,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-107350",
+      "title": "CVE-2026-107350 — PgBouncer SCRAM Authentication Bypass via Second StartupMessage",
+      "kind": "article",
+      "label": "PGBOUNCER SCRAM BYPASS",
+      "factualConcept": "CVE-2026-107350 reports SCRAM authentication bypass in PgBouncer 1.17.0-1.26.0 fixed in 1.26.1; Node PG Defense v0.4.0 checks Dockerfile/compose PgBouncer image tags against <1.26.1 in lib/advisories.cjs (Controls 03 and 30) alongside pgbouncer.ini auth_type and TLS directives in lib/config-scan.cjs (Control 37).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-107350 PgBouncer SCRAM authentication bypass via a second StartupMessage. On a near-black olive seamless tabletop (#10130f), a brushed-graphite rotary airlock chamber between twin cylindrical titanium manifolds accepts a single clear crystal handshake cylinder inside its sealed central rotor, while a second unauthorized warm-amber (#ffbf83) startup cylinder pushing against the outer flap is firmly barred by an interlocked satin-silver ratchet latch; dramatic studio rim lighting, crisp machined metal and glass contrast, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-313-cve-2026-107350.webp",
+      "sha256": "8f8f7d3f0b885abab898b2e0f643e629d29a6ca05a33714a4defcbb71db6a62e",
+      "bytes": 28028,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L80"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L80"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L80"
+      ],
+      "delivery": {
+        "sourceSha256": "c78f95bbf42d57404e6f0f888084aa15db05b7d74ed962864343acd3be95d1f6",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-107350"
+      ]
+    },
+    {
+      "index": 314,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-29744",
+      "title": "CVE-2025-29744 — pg-promise Negative-Number Double-Dash SQL Comment Injection",
+      "kind": "article",
+      "label": "DOUBLE-DASH COMMENT SPLIT",
+      "factualConcept": "CVE-2025-29744 documents SQL comment injection in pg-promise <11.5.5 when negative numeric parameters substituted next to a minus sign formed a -- comment; Node PG Defense v0.4.0 checks package/lockfile versions against pg-promise <11.5.5 in lib/advisories.cjs (Controls 06 and 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2025-29744 pg-promise negative-number double-dash SQL comment injection. On a near-black olive seamless tabletop (#10130f), a brushed-graphite precision mechanical spacing caliper sits between two sleek horizontal silver bar tokens resting on a crystal query rail; a slender glowing warm peach-amber (#ffbf83) glass spacer pin drops cleanly between the twin bars to prevent them from fusing into a single comment beam; refined scientific macro photography, crisp specular edges, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-314-cve-2025-29744.webp",
+      "sha256": "8aca923b0a568a42b82a383b249176126795e20961403bf912d9ea2d3f9be818",
+      "bytes": 22604,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L81"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L81"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L81"
+      ],
+      "delivery": {
+        "sourceSha256": "b39efebb3884c03db09ec97332ce4e864556edb5612b5cece604d8fdd663a018",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-29744"
+      ]
+    },
+    {
+      "index": 315,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-39356",
+      "title": "CVE-2026-39356 — Drizzle ORM escapeName() SQL Identifier Injection",
+      "kind": "article",
+      "label": "ESCAPENAME DELIMITER BREAK",
+      "factualConcept": "CVE-2026-39356 documents SQL identifier injection in drizzle-orm <0.45.2 and <1.0.0-beta.20 via escapeName(); Node PG Defense v0.4.0 flags vulnerable drizzle-orm ranges in package manifests/lockfiles via lib/advisories.cjs and dynamic sql.identifier calls in lib/js-scan.cjs (Controls 10 and 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-39356 Drizzle ORM escapeName SQL identifier delimiter injection. On a near-black olive seamless tabletop (#10130f), a pair of thick curved brushed-silver quotation-clamp brackets tightly encase a polished crystal identifier prism; inside the prism a hidden sharp warm-amber (#ffbf83) fracture plane attempts to split the clamp open prematurely, held intact by an outer stepped titanium reinforcement collar; sharp optical glass refraction, soft studio rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-315-cve-2026-39356.webp",
+      "sha256": "ec8aa52a8bc744c6e9efd4371c6ad8ecf9f82f66520d0aa42972e46ab903ca69",
+      "bytes": 32752,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L82"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L82"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L82"
+      ],
+      "delivery": {
+        "sourceSha256": "a2dc4d9a3878f9fe7d9f16c631ae899e401d9bd79de4f906edbc4a9c33d4610e",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-39356"
+      ]
+    },
+    {
+      "index": 316,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-30951",
+      "title": "CVE-2026-30951 — Sequelize v6 JSON/JSONB Cast-Type SQL Injection",
+      "kind": "article",
+      "label": "JSONB CAST SPLIT INJECTION",
+      "factualConcept": "CVE-2026-30951 documents SQL injection in Sequelize v6 (<6.37.8) when splitting JSON/JSONB path :: type casts; Node PG Defense v0.4.0 checks sequelize 6.x lockfile floors (<6.37.8) in lib/advisories.cjs and reviews JSON path handling in Controls 13 and 30.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-30951 Sequelize v6 JSONB double-colon cast-type SQL injection. On a near-black olive seamless tabletop (#10130f), a translucent smoked-glass nested JSON cube assembly routes a narrow path beam across twin vertical satin-silver twin-dot divider posts into a precision casting mold; an oversized warm-amber (#ffbf83) rogue type-cast wedge trying to enter past the twin posts is arrested cleanly by a chamfered graphite sizing block; museum-grade macro still life, crisp reflections, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-316-cve-2026-30951.webp",
+      "sha256": "9469ba7fdce4c8e9dd520a350142de144f9dedcd6557b6b2a0c1b6cc5f015427",
+      "bytes": 20946,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L83"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L83"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L83"
+      ],
+      "delivery": {
+        "sourceSha256": "b832166f296f12f513ecb39df35fdc77700e25a050fc9869609d18cf07e0bff2",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30951"
+      ]
+    },
+    {
+      "index": 317,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-34220",
+      "title": "CVE-2026-34220 — MikroORM SQL Injection via Crafted Raw Query Fragment Objects",
+      "kind": "article",
+      "label": "RAW FRAGMENT OBJECT TRAP",
+      "factualConcept": "CVE-2026-34220 reports SQL injection in MikroORM (<6.6.16 / <7.1.7) through crafted raw query fragment objects; Node PG Defense v0.4.0 checks @mikro-orm/core and @mikro-orm/postgresql lockfile floors in lib/advisories.cjs (Controls 10, 13, and 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-34220 MikroORM SQL injection via specially crafted raw query fragment objects. On a near-black olive seamless tabletop (#10130f), a brushed-graphite object-sorting balance tray weighs three smooth uniform clear glass data spheres on the left pan, while a disguised hollow frosted sphere cracked open on the right reveals a glowing warm-amber (#ffbf83) jagged raw-fragment core rejected by a sleek silver optical trap gate; tactile metal and crystal surfaces, dramatic soft studio rim lighting, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-317-cve-2026-34220.webp",
+      "sha256": "09d73c2cf73eaad243ebabbfdbba6498bd368a80182d33096a2d38dece5ff251",
+      "bytes": 47618,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "delivery": {
+        "sourceSha256": "a20563ca7f4fd5cf455156b0ed305cbc79f864b0f50092fecff3c15e3010544b",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-34220"
+      ]
+    },
+    {
+      "index": 318,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-44680",
+      "title": "CVE-2026-44680 — MikroORM/Knex Runtime-Controlled Identifier and JSON Path SQL Injection",
+      "kind": "article",
+      "label": "RUNTIME IDENTIFIER SWITCHYARD",
+      "factualConcept": "CVE-2026-44680 documents SQL injection in MikroORM/Knex from runtime-controlled SQL identifiers and JSON path keys; Node PG Defense v0.4.0 checks @mikro-orm/knex >= 6.6.14, @mikro-orm/sql >= 7.0.14, and combined @mikro-orm/postgresql >= 6.6.16 / 7.1.7 floors in lib/advisories.cjs (Controls 10, 13, 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-44680 MikroORM and Knex runtime-controlled SQL identifier and JSON-path key injection. On a near-black olive seamless tabletop (#10130f), a dual-track brushed-graphite precision switchyard guides clear crystal path pins along engraved silver key channels; at the central Y-junction, a protruding warm peach-amber (#ffbf83) runtime-injected barb attempting to jump lanes is sheared cleanly off by a mirrored titanium guide vane; crisp studio lighting, optical glass caustics, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-318-cve-2026-44680.webp",
+      "sha256": "632ae549b2c7db7c15f249d2626ce8c575fd019571c175d09dec65d067f082a3",
+      "bytes": 22644,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "delivery": {
+        "sourceSha256": "2ca9fa40d53e5c7e2b7d74b4d7877b82db4da6ec319dc55de5506fc70f4076ae",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-44680"
+      ]
+    },
+    {
+      "index": 319,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993",
+      "title": "CVE-2026-84993 — MikroORM SQL Injection via Unvalidated orderBy Sort Direction",
+      "kind": "article",
+      "label": "SORT DIRECTION LOCKOUT",
+      "factualConcept": "CVE-2026-84993 documents SQL injection in MikroORM (<6.6.16 / <7.1.7) via unvalidated orderBy sort directions; Node PG Defense v0.4.0 enforces offline MikroORM version floors in lib/advisories.cjs and requires strict ASC/DESC allowlists (Controls 10, 13, and 30).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-84993 MikroORM SQL injection via unvalidated orderBy sort direction. On a near-black olive seamless tabletop (#10130f), a brushed-graphite twin-detent directional toggle lever on a machined silver pedestal clicks strictly between two calibrated crystal stops (ascending and descending) glowing calm neutral light, while a rogue third sideways warm-amber (#ffbf83) deflector pin is locked out by solid titanium end-stops; tactile industrial design photography, soft directional studio light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-319-cve-2026-84993.webp",
+      "sha256": "2c6912a9384b9b4a0959512e0bc70103babe81280b9ead677ebccc061d8b402c",
+      "bytes": 28226,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84"
+      ],
+      "delivery": {
+        "sourceSha256": "c2b9edb78985efe9e326d7a7c2513dd4622b57883d0c098d8220698c5c0238d3",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84993"
+      ]
+    },
+    {
+      "index": 320,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872",
+      "title": "CVE-2026-104872 — OpenTelemetry Knex Instrumentation Database Username Exposure in Spans",
+      "kind": "article",
+      "label": "TELEMETRY CREDENTIAL REDACTION",
+      "factualConcept": "CVE-2026-104872 documents unintended exposure of database usernames inside telemetry span attributes by OpenTelemetry Knex instrumentation; Node PG Defense v0.4.0 cites it in Control 27 (lib/controls.cjs) which flags @opentelemetry/instrumentation-knex and -pg usage plus unredacted error/query logging (logger, console, err.detail/stack/query/message).",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2026-104872 OpenTelemetry database instrumentation leaking DB usernames via telemetry span attributes. On a near-black olive seamless tabletop (#10130f), a precision brushed-graphite fiber-optic telemetry tap clamps gently around a clear glass pipeline, drawing a delicate translucent trace ribbon into an anodized silver recorder prism; a small frosted titanium redaction shutter blocks a glowing warm peach-amber (#ffbf83) credential glint from passing out into the side telemetry beam; museum-grade scientific optics photography, soft rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-320-cve-2026-104872.webp",
+      "sha256": "ad475a9368159ed840e383e66f12a143d8be261bd1c8413fe54f59c69a63fa5e",
+      "bytes": 27028,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L85"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L85"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L85"
+      ],
+      "delivery": {
+        "sourceSha256": "163f5fde014fd3325938b104ebbd1f57b3b8c8a4304f49cd67edd96edb9a4805",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-104872"
+      ]
+    },
+    {
+      "index": 321,
+      "sourceId": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757",
+      "title": "CVE-2025-48757 — Broken Access Control via Missing or Permissive PostgreSQL RLS Policies",
+      "kind": "article",
+      "label": "MISSING RLS TENANT VAULT",
+      "factualConcept": "CVE-2025-48757 exemplifies unauthorized tenant data access when PostgreSQL tables lack Row-Level Security or use always-true policies; Node PG Defense v0.4.0 extends Control 19 (lib/sql-scan.cjs) to flag always-true RLS predicates (USING (true)), views missing security_invoker, and ON CONFLICT DO UPDATE.",
+      "prompt": "Macro isometric studio product photograph (no text, no letters, no digits, no logos, no icons, no borders) representing CVE-2025-48757 broken access control from missing or always-true Row-Level Security policies on PostgreSQL tables. On a near-black olive seamless tabletop (#10130f), an architectural brushed-graphite grid of six recessed translucent glass tenant vaults shows five sealed compartments capped by crisp satin-silver row-security lids, while one unguarded front vault left completely wide open radiates warm peach-amber (#ffbf83) light upward as a precision silver security plate hovers directly above ready to drop into place; crisp architectural still life, soft studio rim light, shallow depth of field, centered crop-safe composition with generous dark olive margins.",
+      "output": "media/cards/card-321-cve-2025-48757.webp",
+      "sha256": "4727dc894266f7a817841cc1bfb8f85957e861e8647f7141acd1b350d5a8b054",
+      "bytes": 34074,
+      "dimensions": [
+        960,
+        640
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L86"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L86"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L86"
+      ],
+      "delivery": {
+        "sourceSha256": "700a091adfd2b8990e5ee139433d0eb99aff5c2551583e388f09139dcabf8c2b",
+        "sourceDimensions": [
+          1264,
+          848
+        ],
+        "operation": "Full-frame Lanczos resize and WebP encoding only; no crop, compositing or semantic edit",
+        "tool": "Pillow 12.3.0 (Python WebP encoder)",
+        "quality": 90,
+        "compressionLevel": 6,
+        "commandTemplate": "python -c \"from PIL import Image; Image.open('INPUT').convert('RGB').resize((960, 640), Image.Resampling.LANCZOS).save('OUTPUT.webp', format='WEBP', quality=90, method=6)\""
+      },
+      "generationReferenceUrls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-48757"
       ]
     }
   ],

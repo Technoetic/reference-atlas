@@ -984,3 +984,71 @@ test('the ten v0.61.0 agentic-vault covers retain their dedicated artwork and pr
   }
   assert.equal(newOriginals.size,commissioned.length);
 });
+
+test('the thirty-five v0.4.0 node-pg-defense covers retain their dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [287,'github:porsager/postgres','project','postgres-js','TAGGED TEMPLATE ISOLATION'],
+    [288,'github:gajus/slonik','project','slonik','TYPED QUERY INTERCEPTOR'],
+    [289,'github:kysely-org/kysely','project','kysely','TYPED BUILDER ESCAPE HATCH'],
+    [290,'github:drizzle-team/drizzle-orm','project','drizzle-orm','DRIZZLE IDENTIFIER GUARD'],
+    [291,'github:vitaly-t/pg-promise','project','pg-promise','PROMISE QUERY FORMATTER'],
+    [292,'github:datalanche/node-pg-format','project','node-pg-format','ARCHIVED STRING FORMATTER'],
+    [293,'github:timescale/pgspot','project','pgspot','SQL SCRIPT SPOT CHECKER'],
+    [294,'github:supabase/splinter','project','splinter','SCHEMA LINT ADVISOR'],
+    [295,'github:github/codeql','project','codeql','SEMANTIC SINK DATAFLOW'],
+    [296,'github:semgrep/semgrep-rules','project','semgrep-rules','PATTERN RULE TEMPLATES'],
+    [297,'url:https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html','article','owasp-db-security','DATABASE SECURITY LAYERS'],
+    [298,'url:https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html','article','owasp-tls','CERTIFICATE CHAIN ENFORCEMENT'],
+    [299,'url:https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html','article','owasp-secrets','EXTERNALIZED SECRET VAULT'],
+    [300,'url:https://www.postgresql.org/docs/17/ssl-tcp.html','article','pg17-ssl-tcp','VERIFIED TLS TRANSPORT'],
+    [301,'url:https://www.postgresql.org/docs/17/auth-pg-hba-conf.html','article','pg17-hba-conf','HOST-BASED AUTH MATRIX'],
+    [302,'url:https://www.postgresql.org/docs/17/auth-password.html','article','pg17-auth-password','SCRAM PASSWORD EXCHANGE'],
+    [303,'url:https://www.postgresql.org/docs/17/logicaldecoding-explanation.html','article','pg17-logical-decoding','LOGICAL DECODING BOUNDARY'],
+    [304,'url:https://node-postgres.com/features/ssl','article','node-postgres-ssl','CLIENT SSL VERIFY-FULL'],
+    [305,'url:https://knvd.krcert.or.kr/info/cve','article','kisa-knvd','NATIONAL CVE CATALOG'],
+    [306,'url:https://www.postgresql.org/support/security/CVE-2025-1094','article','cve-2025-1094','INVALID UTF-8 QUOTING GAP'],
+    [307,'url:https://www.postgresql.org/support/security/CVE-2025-8714','article','cve-2025-8714','UNTRUSTED DUMP EXECUTION'],
+    [308,'url:https://www.postgresql.org/support/security/CVE-2025-8715','article','cve-2025-8715','OBJECT NAME NEWLINE SPLIT'],
+    [309,'url:https://www.postgresql.org/support/security/CVE-2026-18408','article','cve-2026-18408','UNRESTRICT GUARD BYPASS'],
+    [310,'url:https://www.postgresql.org/support/security/CVE-2026-6471','article','cve-2026-6471','DECODING PLUGIN DLOPEN GATE'],
+    [311,'url:https://www.postgresql.org/support/security/CVE-2026-15741','article','cve-2026-15741','EXTRACT DEPARSER INJECTION'],
+    [312,'url:https://www.postgresql.org/support/security/CVE-2026-120154','article','cve-2026-120154','UPSERT RLS READ BYPASS'],
+    [313,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-107350','article','cve-2026-107350','PGBOUNCER SCRAM BYPASS'],
+    [314,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-29744','article','cve-2025-29744','DOUBLE-DASH COMMENT SPLIT'],
+    [315,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-39356','article','cve-2026-39356','ESCAPENAME DELIMITER BREAK'],
+    [316,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-30951','article','cve-2026-30951','JSONB CAST SPLIT INJECTION'],
+    [317,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-34220','article','cve-2026-34220','RAW FRAGMENT OBJECT TRAP'],
+    [318,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-44680','article','cve-2026-44680','RUNTIME IDENTIFIER SWITCHYARD'],
+    [319,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993','article','cve-2026-84993','SORT DIRECTION LOCKOUT'],
+    [320,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872','article','cve-2026-104872','TELEMETRY CREDENTIAL REDACTION'],
+    [321,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757','article','cve-2025-48757','MISSING RLS TENANT VAULT']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,286).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});

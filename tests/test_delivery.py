@@ -53,6 +53,7 @@ EXPECTED_COVERAGE={
     ('v0.60.0','v0.36.0','v0.3.0'):(74,69,29,268,552),
     ('v0.60.0','v0.37.0','v0.3.0'):(74,69,29,276,577),
     ('v0.61.0','v0.37.0','v0.3.0'):(82,71,32,286,610),
+    ('v0.61.0','v0.37.0','v0.4.0'):(82,71,32,321,645),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -117,7 +118,7 @@ class DeliveryTests(unittest.TestCase):
                           sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage[versions[1]])
         if has_npd:
             npd=coverage('node-pg-defense')
-            npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29)}
+            npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
@@ -722,13 +723,92 @@ class DeliveryTests(unittest.TestCase):
                 self.assertCountEqual([u['plugin'] for u in src['uses']],['agentic-vault','semantic-crosscheck'])
                 av_use=next(u for u in src['uses'] if u['plugin']=='agentic-vault')
                 self.assertEqual(len(av_use['evidence']),2)
-        # The v0.61.0 snapshot published 280 sources; dead-link exclusions leave the public catalog
-        # but stay in the audit registry, so they are added back for this snapshot total.
+        if catalog['snapshots'].get('node-pg-defense',{}).get('version')=='v0.3.0':
+            # The v0.61.0 snapshot published 280 sources; dead-link exclusions leave the public catalog
+            # but stay in the audit registry, so they are added back for this snapshot total.
+            excluded_ids={entry['id'] for entry in json.loads((ROOT/'data/excluded-sources.json').read_text(encoding='utf8'))['sources']}
+            registry=json.loads((ROOT/'data/registry.source.json').read_text(encoding='utf8'))
+            retired=[s for s in merge_sources(registry['sources']) if s['id'] in excluded_ids]
+            self.assertEqual(catalog['counts']['total']+len(retired),280)
+            self.assertEqual(catalog['counts']['citations']+metrics(retired)['citations'],603)
+            self.assertEqual(catalog['counts']['shared']+metrics(retired)['shared'],40)
+
+    def test_npd040_references_cover_tls_auth_drivers_and_knvd_cves(self):
+        catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        snap=catalog['snapshots'].get('node-pg-defense')
+        self.assertIsNotNone(snap)
+        if snap['version']!='v0.4.0':
+            self.skipTest('These citation locations describe the v0.4.0 snapshot')
+        indexed={source['id']:source for source in catalog['sources']}
+        expected_new=[
+            ('github:porsager/postgres','project'),
+            ('github:gajus/slonik','project'),
+            ('github:kysely-org/kysely','project'),
+            ('github:drizzle-team/drizzle-orm','project'),
+            ('github:vitaly-t/pg-promise','project'),
+            ('github:datalanche/node-pg-format','project'),
+            ('github:timescale/pgspot','project'),
+            ('github:supabase/splinter','project'),
+            ('github:github/codeql','project'),
+            ('github:semgrep/semgrep-rules','project'),
+            ('url:https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html','article'),
+            ('url:https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html','article'),
+            ('url:https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html','article'),
+            ('url:https://www.postgresql.org/docs/17/ssl-tcp.html','article'),
+            ('url:https://www.postgresql.org/docs/17/auth-pg-hba-conf.html','article'),
+            ('url:https://www.postgresql.org/docs/17/auth-password.html','article'),
+            ('url:https://www.postgresql.org/docs/17/logicaldecoding-explanation.html','article'),
+            ('url:https://node-postgres.com/features/ssl','article'),
+            ('url:https://knvd.krcert.or.kr/info/cve','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2025-1094','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2025-8714','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2025-8715','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2026-18408','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2026-6471','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2026-15741','article'),
+            ('url:https://www.postgresql.org/support/security/CVE-2026-120154','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-107350','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-29744','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-39356','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-30951','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-34220','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-44680','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757','article'),
+        ]
+        self.assertEqual(len(expected_new),35)
+        for sid,kind in expected_new:
+            with self.subTest(new_source=sid):
+                src=indexed[sid]
+                self.assertEqual(src['kind'],kind)
+                use,=src['uses']
+                self.assertEqual((use['plugin'],use['role']),('node-pg-defense','reference'))
+                self.assertEqual([row['file'] for row in use['evidence']],['docs/references.md'])
+                self.assertTrue(use['evidence'][0]['url'].startswith(
+                    f"https://github.com/Technoetic/node-pg-defense/blob/{snap['commit']}/docs/references.md#L"
+                ))
+        all_npd_uses=[
+            (source['id'],use)
+            for source in catalog['sources']
+            for use in source['uses']
+            if use['plugin']=='node-pg-defense'
+        ]
+        self.assertEqual(len(all_npd_uses),81)
+        for sid,use in all_npd_uses:
+            with self.subTest(pinned_npd=sid):
+                self.assertEqual(use['role'],'reference')
+                self.assertEqual([row['file'] for row in use['evidence']],['docs/references.md'])
+                self.assertTrue(use['evidence'][0]['url'].startswith(
+                    f"https://github.com/Technoetic/node-pg-defense/blob/{snap['commit']}/docs/references.md#L"
+                ))
         excluded_ids={entry['id'] for entry in json.loads((ROOT/'data/excluded-sources.json').read_text(encoding='utf8'))['sources']}
         registry=json.loads((ROOT/'data/registry.source.json').read_text(encoding='utf8'))
         retired=[s for s in merge_sources(registry['sources']) if s['id'] in excluded_ids]
-        self.assertEqual(catalog['counts']['total']+len(retired),280)
-        self.assertEqual(catalog['counts']['citations']+metrics(retired)['citations'],603)
+        self.assertEqual(catalog['counts']['total']+len(retired),315)
+        self.assertEqual(catalog['counts']['citations']+metrics(retired)['citations'],638)
         self.assertEqual(catalog['counts']['shared']+metrics(retired)['shared'],40)
+        tri_shared_all=[s['id'] for s in catalog['sources'] if len(s['uses'])==3]
+        self.assertEqual(len(tri_shared_all),7)
 
 if __name__=='__main__':unittest.main()

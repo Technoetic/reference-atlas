@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T05:55:45.506164+00:00",
+  "updatedAt": "2026-11-29T06:26:10.749807+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -16,9 +16,9 @@
     },
     "node-pg-defense": {
       "name": "Node PG Defense",
-      "version": "v0.3.0",
-      "commit": "3677b4bf1e2974c7f51515c78ca62021eeb6cc76",
-      "url": "https://github.com/Technoetic/node-pg-defense/tree/3677b4bf1e2974c7f51515c78ca62021eeb6cc76"
+      "version": "v0.4.0",
+      "commit": "70204fbf4b508aa1a9a8278fd24524afe1656fc3",
+      "url": "https://github.com/Technoetic/node-pg-defense/tree/70204fbf4b508aa1a9a8278fd24524afe1656fc3"
     }
   },
   "method": {
@@ -3072,7 +3072,7 @@
             {
               "file": "docs/references.md",
               "line": 15,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L15",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L15",
               "excerpt": "| 25–26 | [Data Generation for Testing and Grading SQL Queries (XData, arXiv:1411.6704)](https://arxiv.org/abs/1411.6704) | 단일·다중 조건(`AND`) 및 경계 데이터셋 기반 SQL 의미 동치·주입 차단 대조 설계(`scripts/verify-postgres.cjs`) |"
             }
           ]
@@ -3428,8 +3428,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 33,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L33",
+              "line": 43,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L43",
               "excerpt": "| 25–26 | [SQLancer (`sqlancer/sqlancer`)](https://github.com/sqlancer/sqlancer) | 변환 전후 쿼리 결과 집합과 주입 차단 동치 대조 오라클 개념 참고(코드 복사·의존성 없음) |"
             }
           ]
@@ -4000,7 +4000,7 @@
             {
               "file": "docs/references.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L13",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L13",
               "excerpt": "| 복구·저널 | [All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications (Pillai et al., OSDI 2014)](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai) "
             }
           ]
@@ -4064,8 +4064,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 32,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L32",
+              "line": 42,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L42",
               "excerpt": "| 복구·저널 | [ALICE (`madthanu/alice`)](https://github.com/madthanu/alice) | 중단된 파일 연산과 디렉터리 항목 내구성 순서의 개념적 참고(코드 복사·의존성 없음) |"
             }
           ]
@@ -4334,8 +4334,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 35,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L35",
+              "line": 45,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L45",
               "excerpt": "| 보고서·범위 | [Sourcegraph public snapshot (`sourcegraph/sourcegraph-public-snapshot`)](https://github.com/sourcegraph/sourcegraph-public-snapshot) · [Zoekt (`sourcegraph/zoekt`)](https://github.com/sourcegraph/zoekt) | “검사"
             }
           ]
@@ -4381,8 +4381,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 35,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L35",
+              "line": 45,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L45",
               "excerpt": "| 보고서·범위 | [Sourcegraph public snapshot (`sourcegraph/sourcegraph-public-snapshot`)](https://github.com/sourcegraph/sourcegraph-public-snapshot) · [Zoekt (`sourcegraph/zoekt`)](https://github.com/sourcegraph/zoekt) | “검사"
             }
           ]
@@ -6560,8 +6560,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 54,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L54",
+              "line": 73,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L73",
               "excerpt": "| 30 | [PostgreSQL: Versioning Policy](https://www.postgresql.org/support/versioning/) | PostgreSQL 메이저·마이너 지원 주기와 배포 서버 패치 버전 대조 기준 |"
             }
           ]
@@ -6764,7 +6764,7 @@
             {
               "file": "docs/references.md",
               "line": 20,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L20",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L20",
               "excerpt": "| 스킬·보안 | [Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., arXiv:2403.14720)](https://arxiv.org/abs/2403.14720) | 비신뢰 저장소 데이터와 실행 지시 간 경계 분리 원칙(`skills/node-pg-defense/SKILL.md`) |"
             }
           ]
@@ -6811,7 +6811,7 @@
             {
               "file": "docs/references.md",
               "line": 21,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L21",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L21",
               "excerpt": "| 스킬·보안 | [The Attacker Moves Second (Nasr et al., arXiv:2510.09023)](https://arxiv.org/abs/2510.09023) | 프롬프트 지침은 위생 보조 수단이며 최종 쓰기 안전은 결정적 엔진 경계에 둔다는 한계 명시(`SECURITY.md`, `SKILL.md`) |"
             }
           ]
@@ -6948,8 +6948,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 61,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L61",
+              "line": 92,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L92",
               "excerpt": "| 릴리스·무결성 | [GitHub Docs: About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) · [SLSA v1.2 Source requirements](https://slsa.dev/sp"
             }
           ]
@@ -7048,8 +7048,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 61,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L61",
+              "line": 92,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L92",
               "excerpt": "| 릴리스·무결성 | [GitHub Docs: About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) · [SLSA v1.2 Source requirements](https://slsa.dev/sp"
             }
           ]
@@ -7827,8 +7827,8 @@
             {
               "file": "docs/references.md",
               "line": 11,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L11",
-              "excerpt": "| 01, 23, 31–34 | [Trojan Source: Invisible Vulnerabilities (Boucher & Anderson, USENIX Security 2023)](https://www.usenix.org/conference/usenixsecurity23/presentation/boucher) | 양방향(Bidi) 유니코드 제어 문자를 이용한 시각·논리 순서 괴리 탐지("
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L11",
+              "excerpt": "| 01, 23, 31–38 | [Trojan Source: Invisible Vulnerabilities (Boucher & Anderson, USENIX Security 2023)](https://www.usenix.org/conference/usenixsecurity23/presentation/boucher) | 양방향(Bidi) 유니코드 제어 문자를 이용한 시각·논리 순서 괴리 탐지("
             }
           ]
         }
@@ -7894,9 +7894,9 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 44,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L44",
-              "excerpt": "| 01, 23, 31–34 | [Unicode Technical Standard #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) | 위험 `Default_Ignorable` 및 양방향 제어 코드 포인트 보안 기준(`lib/unicode.cjs`) |"
+              "line": 57,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L57",
+              "excerpt": "| 01, 23, 31–38 | [Unicode Technical Standard #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) | 위험 `Default_Ignorable` 및 양방향 제어 코드 포인트 보안 기준(`lib/unicode.cjs`) |"
             }
           ]
         }
@@ -7945,8 +7945,8 @@
             {
               "file": "docs/references.md",
               "line": 12,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L12",
-              "excerpt": "| 01, 23, 31–34 | [Bad Characters: Imperceptible NLP Attacks (Boucher et al., IEEE S&P 2022, arXiv:2106.09898)](https://arxiv.org/abs/2106.09898) | 불가시 `Default_Ignorable` 문자를 삽입한 키워드·패턴 우회 방어(`lib/unicode.cjs`, `lib/con"
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L12",
+              "excerpt": "| 01, 23, 31–38 | [Bad Characters: Imperceptible NLP Attacks (Boucher et al., IEEE S&P 2022, arXiv:2106.09898)](https://arxiv.org/abs/2106.09898) | 불가시 `Default_Ignorable` 문자를 삽입한 키워드·패턴 우회 방어(`lib/unicode.cjs`, `lib/con"
             }
           ]
         }
@@ -8012,8 +8012,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 36,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L36",
+              "line": 46,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L46",
               "excerpt": "| CI 위생 | [rhysd/actionlint (`rhysd/actionlint`)](https://github.com/rhysd/actionlint) | CI 전용(SHA-256 검증 `v1.7.12` 바이너리) GitHub Actions 워크플로 구문·표현식 정적 검사 |"
             }
           ]
@@ -8063,8 +8063,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 62,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L62",
+              "line": 93,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L93",
               "excerpt": "| 릴리스·재현성 | [SOURCE_DATE_EPOCH specification (Reproducible Builds)](https://reproducible-builds.org/specs/source-date-epoch/) | 타임존 독립적 결정적 릴리스 아카이브 패키징 및 `SHA256SUMS.txt` 검증 기준 |"
             }
           ]
@@ -8276,8 +8276,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 37,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L37",
+              "line": 47,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L47",
               "excerpt": "| CI 보안 | [zizmorcore/zizmor (`zizmorcore/zizmor`)](https://github.com/zizmorcore/zizmor) | CI 전용(고정 `1.32.0`) GitHub Actions 워크플로 정적 보안 감사(`zizmor --offline`) |"
             }
           ]
@@ -8524,8 +8524,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 49,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L49",
+              "line": 62,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L62",
               "excerpt": "| 19–20 | [PostgreSQL 17 Documentation — 5.9. Row Security Policies](https://www.postgresql.org/docs/17/ddl-rowsecurity.html) | RLS `USING`·`WITH CHECK` 정책, 소유자 대상 `FORCE ROW LEVEL SECURITY` 및 `BYPASSRLS` |"
             }
           ]
@@ -8882,7 +8882,7 @@
             {
               "file": "docs/references.md",
               "line": 14,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L14",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L14",
               "excerpt": "| 25–26 | [Understanding and Detecting SQL Function Bugs: Using Simple Boundary Arguments (Fu et al., EuroSys 2025)](https://doi.org/10.1145/3689031.3696064) | 빈 문자열·역슬래시·결합 유니코드·경계값 입력을 이용한 일회용 PostgreSQL 17 동치 검증(`scri"
             }
           ]
@@ -9077,8 +9077,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 51,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L51",
+              "line": 64,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L64",
               "excerpt": "| 19 | [PostgreSQL 17 Documentation — 51.11. pg_class](https://www.postgresql.org/docs/17/catalog-pg-class.html) | 테이블 재작성 규칙(`CREATE RULE`, `relhasrules`)이 RLS·조회 의미에 미치는 영향 검토 기준 |"
             }
           ]
@@ -9129,8 +9129,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 52,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L52",
+              "line": 65,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L65",
               "excerpt": "| 19 | [PostgreSQL 17 Documentation — 51.13. pg_constraint](https://www.postgresql.org/docs/17/catalog-pg-constraint.html) | 미검증 `NOT VALID` 제약(`convalidated = false`)을 검증된 불변식으로 오인하지 않도록 하는 검토 기준 |"
             }
           ]
@@ -9182,8 +9182,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 50,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L50",
+              "line": 63,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L63",
               "excerpt": "| 19 | [PostgreSQL 17 Documentation — 5.12. Table Partitioning](https://www.postgresql.org/docs/17/ddl-partitioning.html) | 선언적 파티션 자식 테이블(`PARTITION OF`) 직접 조회 시 부모 RLS 비대칭 검토 기준 |"
             }
           ]
@@ -9234,7 +9234,7 @@
             {
               "file": "docs/references.md",
               "line": 18,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L18",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L18",
               "excerpt": "| 스킬·보안 | [Who Is Prompt-Injecting Coding Agents? Hidden AI-Directed Text on GitHub (Nakibly & Babo, arXiv:2611.28763)](https://arxiv.org/abs/2611.28763) | 대상 저장소의 주석·README·숨김 텍스트를 비신뢰 데이터로 격리하는 스킬 경계 지침(`skills/node-pg"
             }
           ]
@@ -9464,7 +9464,7 @@
             {
               "file": "docs/references.md",
               "line": 17,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L17",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L17",
               "excerpt": "| CLI·에이전트 | [Control-Flow Integrity for Agent Skills (SkillCFI, arXiv:2611.24185)](https://arxiv.org/abs/2611.24185) | 오류·거절 응답에 결정적·내용 비노출 `nextLegalSteps` 복구 안내를 제공해 에이전트 복구력을 높이는 패턴(`scripts/pg-defense.cjs`) |"
             }
           ]
@@ -9516,8 +9516,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 53,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L53",
+              "line": 66,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L66",
               "excerpt": "| 19 | [PostgreSQL 17 Documentation — CREATE VIEW](https://www.postgresql.org/docs/17/sql-createview.html) | RLS 테이블 조회 뷰의 `security_invoker = true` 옵션 적용 기준 |"
             }
           ]
@@ -9568,8 +9568,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 48,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L48",
+              "line": 61,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L61",
               "excerpt": "| 18–19 | [PostgreSQL 17 Documentation — 39.5. Rules and Privileges](https://www.postgresql.org/docs/17/rules-privileges.html) | 뷰 소유자 대 호출자 권한 평가 및 RLS 경계 검토 기준 |"
             }
           ]
@@ -9816,8 +9816,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 34,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L34",
+              "line": 44,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L44",
               "excerpt": "| 검증·이식성 | [openai/math (`openai/math`)](https://github.com/openai/math) | 정확한 배포 트리 소속 검증, 벤더 파일 해시 대조 및 타 CWD 이식성 실행 시험 패턴(`test/integrity.test.cjs`) |"
             }
           ]
@@ -9870,7 +9870,7 @@
             {
               "file": "docs/references.md",
               "line": 19,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L19",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L19",
               "excerpt": "| 스킬·보안 | [When Skills Lie: Hidden-Comment Injection in LLM Agents (Wang et al., arXiv:2602.10498)](https://arxiv.org/abs/2602.10498) | 숨김 주석·비표시 문자를 통한 에이전트 지시 가로채기 위험과 원시 바이트 확인 지침(`skills/node-pg-defense/SKILL.md`) |"
             }
           ]
@@ -9975,7 +9975,7 @@
             {
               "file": "docs/references.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L16",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L16",
               "excerpt": "| 공급망·무결성 | [Beyond Prompt Injection: The Tool Update Gap in LLM Agent Security (Kan et al., arXiv:2611.01976)](https://arxiv.org/abs/2611.01976) | 내장 파서(`vendor/acorn.cjs`) SHA-256 고정 대조를 통한 테스트 시점(`node --test`) 도구 변조 "
             }
           ]
@@ -10089,7 +10089,7 @@
             {
               "file": "docs/references.md",
               "line": 9,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L9",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L9",
               "excerpt": "| 01, 04–06 | [The Essence of Command Injection Attacks in Web Applications (Su & Wassermann, POPL 2006)](https://doi.org/10.1145/1111037.1111070) | 사용자 입력이 SQL 구문 구조를 바꾸지 못하도록 본문과 값을 엄격히 분리하는 형식적 근거 |"
             }
           ]
@@ -10123,7 +10123,7 @@
             {
               "file": "docs/references.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L10",
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L10",
               "excerpt": "| 23–26 | [Obfuscating Code Vulnerabilities against Static Analysis in JavaScript Code (arXiv:2604.01131)](https://arxiv.org/abs/2604.01131) | JavaScript 정적 패턴 검사 단독의 한계와 데이터 흐름·회귀·실 DB 통합 검증 병행 근거 |"
             }
           ]
@@ -10157,8 +10157,8 @@
             {
               "file": "docs/references.md",
               "line": 27,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L27",
-              "excerpt": "| 01–30 | [OWASP Application Security Verification Standard (ASVS)](https://github.com/OWASP/ASVS) | 데이터 검증, 매개변수화 쿼리, 접근 통제, 오류 처리·감사 로그 검증 기준 |"
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L27",
+              "excerpt": "| 01–38 | [OWASP Application Security Verification Standard (ASVS)](https://github.com/OWASP/ASVS) | 데이터 검증, 매개변수화 쿼리, 전송 보안, 접근 통제, 오류 처리·감사 로그 검증 기준 |"
             }
           ]
         }
@@ -10190,8 +10190,8 @@
             {
               "file": "docs/references.md",
               "line": 28,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L28",
-              "excerpt": "| 01–02, 15 | [node-postgres (`brianc/node-postgres`)](https://github.com/brianc/node-postgres) | `pg.Pool`·`pg.Client` 위치 매개변수 `$1` 바인딩과 트랜잭션 클라이언트 생명주기 |"
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L28",
+              "excerpt": "| 01–02, 15, 36 | [node-postgres (`brianc/node-postgres`)](https://github.com/brianc/node-postgres) | `pg.Pool`·`pg.Client` 위치 매개변수 `$1` 바인딩, 트랜잭션 생명주기 및 SSL 연결 옵션 |"
             }
           ]
         }
@@ -10223,8 +10223,8 @@
             {
               "file": "docs/references.md",
               "line": 29,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L29",
-              "excerpt": "| 03 | [PgBouncer (`pgbouncer/pgbouncer`)](https://github.com/pgbouncer/pgbouncer) | 트랜잭션 풀링 모드에서의 준비된 문장(`max_prepared_statements`) 및 연결 재사용 제약 |"
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L29",
+              "excerpt": "| 03, 30, 36–37 | [PgBouncer (`pgbouncer/pgbouncer`)](https://github.com/pgbouncer/pgbouncer) | 트랜잭션 풀링 모드 제약, TLS/SCRAM 인증 설정(`pgbouncer.ini`) 및 패치 기준 |"
             }
           ]
         }
@@ -10255,8 +10255,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 30,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L30",
+              "line": 38,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L38",
               "excerpt": "| 22 | [SafeQL (`ts-safeql/safeql`)](https://github.com/ts-safeql/safeql) | 실제 PostgreSQL 스키마 대비 원시 SQL 열·타입 정적 검증 모델 |"
             }
           ]
@@ -10289,8 +10289,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 31,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L31",
+              "line": 41,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L41",
               "excerpt": "| 28 | [pgAudit (`pgaudit/pgaudit`)](https://github.com/pgaudit/pgaudit) | PostgreSQL 세션·객체 단위 감사 로그 수집 및 검토 범위 기준 |"
             }
           ]
@@ -10322,8 +10322,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 43,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L43",
+              "line": 53,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L53",
               "excerpt": "| 01–16 | [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | 매개변수화 쿼리, 식별자 허용 목록, 패턴 검색 및 최소 권한 방어 지침 |"
             }
           ]
@@ -10356,8 +10356,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 45,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L45",
+              "line": 58,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L58",
               "excerpt": "| 01–02 | [PostgreSQL 17 Documentation — 53.2. Message Flow](https://www.postgresql.org/docs/17/protocol-flow.html) | Extended Query 프로토콜(Parse/Bind/Execute)과 서버 측 매개변수 바인딩 |"
             }
           ]
@@ -10389,8 +10389,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 46,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L46",
+              "line": 59,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L59",
               "excerpt": "| 16 | [PostgreSQL 17 Documentation — 41.5. Basic Statements](https://www.postgresql.org/docs/17/plpgsql-statements.html) | PL/pgSQL 동적 SQL의 `format('%I', ...)` 식별자 조합과 `EXECUTE ... USING` 값 분리 |"
             }
           ]
@@ -10423,8 +10423,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 47,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L47",
+              "line": 60,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L60",
               "excerpt": "| 16 | [PostgreSQL 17 Documentation — CREATE FUNCTION](https://www.postgresql.org/docs/17/sql-createfunction.html) | `SECURITY DEFINER` 함수의 `SET search_path` 고정과 `PUBLIC` `EXECUTE` 회수 |"
             }
           ]
@@ -10457,8 +10457,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 55,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L55",
+              "line": 74,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L74",
               "excerpt": "| 30 | [PostgreSQL Security Information — CVE-2024-4317](https://www.postgresql.org/support/security/CVE-2024-4317/) | 마이너 수정판 설치 뒤 클러스터 모든 DB·템플릿에 보정 SQL 실행이 필요한 사례 |"
             }
           ]
@@ -10491,8 +10491,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 56,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L56",
+              "line": 87,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L87",
               "excerpt": "| 31 | [PostgreSQL 17 Documentation — COPY](https://www.postgresql.org/docs/17/sql-copy.html) | `COPY ... PROGRAM` 및 서버 파일 경로 접근 제한과 `FROM STDIN` 대안 |"
             }
           ]
@@ -10524,8 +10524,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 57,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L57",
+              "line": 88,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L88",
               "excerpt": "| 32 | [PostgreSQL 17 Documentation — F.11. dblink](https://www.postgresql.org/docs/17/dblink.html) | 서버 밖 외부 DB 연결 확장, `dblink_connect_u` 및 `PUBLIC` 사용자 매핑 위험 통제 |"
             }
           ]
@@ -10558,8 +10558,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 58,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L58",
+              "line": 89,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L89",
               "excerpt": "| 17, 33 | [PostgreSQL 17 Documentation — 21.2. Role Attributes](https://www.postgresql.org/docs/17/role-attributes.html) | `SUPERUSER`·`BYPASSRLS`·`CREATEROLE`·`REPLICATION`·`VALID UNTIL` 역할 속성 점검 |"
             }
           ]
@@ -10593,8 +10593,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 59,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L59",
+              "line": 90,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L90",
               "excerpt": "| 18, 33 | [PostgreSQL 17 Documentation — 21.5. Predefined Roles](https://www.postgresql.org/docs/17/predefined-roles.html) | `pg_read/write_server_files`·`pg_execute_server_program`·`pg_read/write_all_data` 권한 범위 |"
             }
           ]
@@ -10626,8 +10626,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 60,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/3677b4bf1e2974c7f51515c78ca62021eeb6cc76/docs/references.md#L60",
+              "line": 91,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L91",
               "excerpt": "| 34 | [PostgreSQL 17 Documentation — ALTER SYSTEM](https://www.postgresql.org/docs/17/sql-altersystem.html) | `ALTER SYSTEM` 및 `GRANT ... ON PARAMETER` 매개변수 권한 위임 제한 |"
             }
           ]
@@ -11389,6 +11389,1189 @@
               "line": 3,
               "url": "https://github.com/Technoetic/agentic-vault/blob/6eb020c1fe5e09f0d3631d59b2fdb901b40d7f5f/docs/instruction-hygiene.md#L3",
               "excerpt": "`skills/agentic-vault/scripts/vault_instruction_hygiene.py` is an opt-in, offline, standard-library helper added in `v0.61.0` (grounded in [arXiv:2606.15828](https://arxiv.org/abs/2606.15828) on `AGENTS.md`/`CLAUDE.md` c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:porsager/postgres",
+      "kind": "project",
+      "title": "Postgres.js (porsager/postgres)",
+      "url": "https://github.com/porsager/postgres",
+      "year": null,
+      "keys": [
+        "github:porsager/postgres"
+      ],
+      "aliases": [
+        "Postgres.js",
+        "porsager/postgres"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전"
+      ],
+      "note": "PostgreSQL client for Node.js using tagged template literals for default parameter binding with sql.unsafe() as an explicit raw-SQL boundary. Referenced by Node PG Defense v0.4.0 (Controls 04 and 06) for AST-backed raw escape-hatch detection in lib/js-scan.cjs; no code or runtime dependency is copied.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 30,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L30",
+              "excerpt": "| 04, 06 | [Postgres.js (`porsager/postgres`)](https://github.com/porsager/postgres) | 태그 템플릿 기본 바인딩과 `sql.unsafe()` 비안전 원시 SQL 경계 식별(`lib/controls.cjs`, `lib/js-scan.cjs`) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:gajus/slonik",
+      "kind": "project",
+      "title": "Slonik (gajus/slonik)",
+      "url": "https://github.com/gajus/slonik",
+      "year": null,
+      "keys": [
+        "github:gajus/slonik"
+      ],
+      "aliases": [
+        "Slonik",
+        "gajus/slonik"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL client for Node.js emphasizing tagged SQL templates, runtime type validation, and explicit sql.unsafe boundaries. Referenced by Node PG Defense v0.4.0 (Controls 04 and 06) for stack detection and raw-SQL escape-hatch scanning; no code or runtime dependency is copied.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L31",
+              "excerpt": "| 04, 06 | [Slonik (`gajus/slonik`)](https://github.com/gajus/slonik) | `sql.type` 타입 쿼리와 `sql.unsafe` 원시 SQL 경계 식별(`lib/controls.cjs`, `lib/js-scan.cjs`) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:kysely-org/kysely",
+      "kind": "project",
+      "title": "Kysely (kysely-org/kysely)",
+      "url": "https://github.com/kysely-org/kysely",
+      "year": null,
+      "keys": [
+        "github:kysely-org/kysely"
+      ],
+      "aliases": [
+        "Kysely",
+        "kysely-org/kysely"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전"
+      ],
+      "note": "Type-safe TypeScript SQL query builder with explicit sql.raw raw-SQL escape hatches. Referenced by Node PG Defense v0.4.0 (Controls 04 and 06) for AST-backed raw-fragment boundary auditing; no code or runtime dependency is copied.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 32,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L32",
+              "excerpt": "| 04, 06 | [Kysely (`kysely-org/kysely`)](https://github.com/kysely-org/kysely) | 타입 안전 쿼리 빌더 및 `sql.raw` 원시 SQL 탈출구 경계 식별 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:drizzle-team/drizzle-orm",
+      "kind": "project",
+      "title": "Drizzle ORM (drizzle-team/drizzle-orm)",
+      "url": "https://github.com/drizzle-team/drizzle-orm",
+      "year": null,
+      "keys": [
+        "github:drizzle-team/drizzle-orm"
+      ],
+      "aliases": [
+        "Drizzle ORM",
+        "drizzle-orm",
+        "drizzle-team/drizzle-orm"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "TypeScript ORM with sql.raw and sql.identifier APIs. Referenced by Node PG Defense v0.4.0 (Controls 04, 06, 10, and 30) for raw/identifier boundary scanning and offline lockfile floor checks against CVE-2026-39356 (<0.45.2 and <1.0.0-beta.20) in lib/advisories.cjs; no code or dependency is copied.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L33",
+              "excerpt": "| 04, 06, 10, 30 | [Drizzle ORM (`drizzle-team/drizzle-orm`)](https://github.com/drizzle-team/drizzle-orm) | `sql.raw`·`sql.identifier` 경계 및 `CVE-2026-39356` 수정 하한 대조(`lib/advisories.cjs`) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:vitaly-t/pg-promise",
+      "kind": "project",
+      "title": "pg-promise (vitaly-t/pg-promise)",
+      "url": "https://github.com/vitaly-t/pg-promise",
+      "year": null,
+      "keys": [
+        "github:vitaly-t/pg-promise"
+      ],
+      "aliases": [
+        "pg-promise",
+        "vitaly-t/pg-promise"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL promise interface for Node.js featuring client-side query formatting modifiers (:raw, :value). Referenced by Node PG Defense v0.4.0 (Controls 04, 06, and 30) for raw-modifier review and offline version-floor checks against CVE-2025-29744 (<11.5.5) in lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L34",
+              "excerpt": "| 04, 06, 30 | [pg-promise (`vitaly-t/pg-promise`)](https://github.com/vitaly-t/pg-promise) | `:raw`/`:value`·음수 치환(`CVE-2025-29744`) 경계 및 `11.5.5` 수정 하한 대조 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:datalanche/node-pg-format",
+      "kind": "project",
+      "title": "node-pg-format (datalanche/node-pg-format, archived)",
+      "url": "https://github.com/datalanche/node-pg-format",
+      "year": null,
+      "keys": [
+        "github:datalanche/node-pg-format"
+      ],
+      "aliases": [
+        "pg-format",
+        "node-pg-format",
+        "datalanche/node-pg-format"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "Client-side PostgreSQL SQL string formatting utility archived upstream in 2022. Referenced by Node PG Defense v0.4.0 (Controls 06 and 30) to flag unquoted %s formatting and warn on archived pg-format dependencies in lockfiles via lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 35,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L35",
+              "excerpt": "| 06, 30 | [node-pg-format (`datalanche/node-pg-format`, archived)](https://github.com/datalanche/node-pg-format) | 2022년 아카이브된 미유지보수 패키지 주의 및 `%s` 비인용 포맷 경계 점검 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:timescale/pgspot",
+      "kind": "project",
+      "title": "pgspot (timescale/pgspot)",
+      "url": "https://github.com/timescale/pgspot",
+      "year": null,
+      "keys": [
+        "github:timescale/pgspot"
+      ],
+      "aliases": [
+        "pgspot",
+        "timescale/pgspot"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "검증"
+      ],
+      "note": "Open-source static security checker for PostgreSQL SQL scripts (including PS003 SECURITY DEFINER search_path checks). Referenced conceptually by Node PG Defense v0.4.0 (Controls 16 and 32) for zero-dependency SQL routine auditing in lib/sql-scan.cjs; no code or dependency is copied.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 36,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L36",
+              "excerpt": "| 16, 32 | [pgspot (`timescale/pgspot`)](https://github.com/timescale/pgspot) | `SECURITY DEFINER` 함수의 `SET search_path` 누락(`PS003`) 등 PostgreSQL SQL 정적 보안 규칙 개념 참고 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:supabase/splinter",
+      "kind": "project",
+      "title": "Splinter (supabase/splinter)",
+      "url": "https://github.com/supabase/splinter",
+      "year": null,
+      "keys": [
+        "github:supabase/splinter"
+      ],
+      "aliases": [
+        "Splinter",
+        "supabase/splinter"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "검증"
+      ],
+      "note": "PostgreSQL schema and security linter cataloging rules for always-true RLS policies, views missing security_invoker (0010), mutable search_path (0011), and extensions installed in public (0014). Referenced conceptually by Node PG Defense v0.4.0 in lib/sql-scan.cjs; no code or dependency is copied.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 37,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L37",
+              "excerpt": "| 16, 19, 32 | [Splinter (`supabase/splinter`)](https://github.com/supabase/splinter) | 항상 참 RLS 정책(`rls_policy_always_true`), `security_invoker` 없는 뷰(`0010`), `function_search_path_mutable`(`0011`), `extension_in_public"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:github/codeql",
+      "kind": "project",
+      "title": "CodeQL (github/codeql)",
+      "url": "https://github.com/github/codeql",
+      "year": null,
+      "keys": [
+        "github:github/codeql"
+      ],
+      "aliases": [
+        "CodeQL",
+        "github/codeql"
+      ],
+      "tags": [
+        "보안·안전",
+        "검증"
+      ],
+      "note": "Semantic code analysis engine and public JavaScript security query suite covering SQL injection and disabled TLS certificate verification. Referenced conceptually by Node PG Defense v0.4.0 (Controls 24 and 36) for Acorn AST static checks in lib/js-scan.cjs; no CodeQL code or runtime tool is bundled.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 39,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L39",
+              "excerpt": "| 24, 36 | [CodeQL (`github/codeql`)](https://github.com/github/codeql) | JavaScript SQL 인젝션 및 TLS 인증서 검증 비활성(`rejectUnauthorized: false`) 탐지 규칙 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:semgrep/semgrep-rules",
+      "kind": "project",
+      "title": "Semgrep Rules (semgrep/semgrep-rules)",
+      "url": "https://github.com/semgrep/semgrep-rules",
+      "year": null,
+      "keys": [
+        "github:semgrep/semgrep-rules"
+      ],
+      "aliases": [
+        "Semgrep Rules",
+        "semgrep/semgrep-rules"
+      ],
+      "tags": [
+        "보안·안전",
+        "검증"
+      ],
+      "note": "Public static security rule repository covering Node.js raw SQL sinks and TLS verification bypasses (NODE_TLS_REJECT_UNAUTHORIZED). Referenced conceptually by Node PG Defense v0.4.0 (Controls 24 and 36) for zero-dependency AST and static pattern checks in lib/js-scan.cjs and lib/controls.cjs; no Semgrep rules or runtime binary are bundled.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 40,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L40",
+              "excerpt": "| 24, 36 | [Semgrep Rules (`semgrep/semgrep-rules`)](https://github.com/semgrep/semgrep-rules) | Node.js SQL 원시 호출 및 `NODE_TLS_REJECT_UNAUTHORIZED` 탐지 패턴 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+      "kind": "article",
+      "title": "OWASP Database Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+      "year": null,
+      "keys": [
+        "url:https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+      ],
+      "aliases": [
+        "OWASP Database Security Cheat Sheet"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "OWASP guidance for database transport encryption, strong authentication, credential isolation, and least privilege. Referenced by Node PG Defense v0.4.0 for the new Connection, Transport, and Operational Boundary controls (Controls 35-37).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 54,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L54",
+              "excerpt": "| 35–37 | [OWASP Database Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html) | DB 전송 암호화, 인증 강화, 자격증명 분리 및 최소 권한 구성 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "kind": "article",
+      "title": "OWASP Transport Layer Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "year": null,
+      "keys": [
+        "url:https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+      ],
+      "aliases": [
+        "OWASP TLS Cheat Sheet",
+        "OWASP Transport Layer Security Cheat Sheet"
+      ],
+      "tags": [
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "OWASP guidance requiring full TLS certificate chain and hostname validation and disallowing verification bypasses. Referenced by Node PG Defense v0.4.0 (Control 36) across AST, DSN, and server config checks.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 55,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L55",
+              "excerpt": "| 36 | [OWASP Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) | TLS 인증서 체인·호스트명 검증 강제 및 검증 비활성 금지 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "kind": "article",
+      "title": "OWASP Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "year": null,
+      "keys": [
+        "url:https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      ],
+      "aliases": [
+        "OWASP Secrets Management Cheat Sheet"
+      ],
+      "tags": [
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "OWASP guidance on keeping credentials out of source files, Dockerfiles, and compose manifests. Referenced by Node PG Defense v0.4.0 (Control 35) for content-free hardcoded PostgreSQL credential detection in lib/js-scan.cjs and lib/config-scan.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 56,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L56",
+              "excerpt": "| 35 | [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | 소스·컨테이너 설정 내 하드코딩 자격증명 제거 및 시크릿 외부 주입 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/ssl-tcp.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 Documentation — 18.9. Secure TCP/IP Connections with SSL",
+      "url": "https://www.postgresql.org/docs/17/ssl-tcp.html",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/ssl-tcp.html"
+      ],
+      "aliases": [
+        "PostgreSQL 17 ssl-tcp",
+        "PostgreSQL Secure TCP/IP SSL"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "Official PostgreSQL 17 documentation covering server TLS settings and sslmode=verify-full certificate and hostname verification. Referenced by Node PG Defense v0.4.0 (Control 36) for postgresql.conf and client TLS auditing.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 67,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L67",
+              "excerpt": "| 36 | [PostgreSQL 17 Documentation — 18.9. Secure TCP/IP Connections with SSL](https://www.postgresql.org/docs/17/ssl-tcp.html) | 서버 TLS 설정(`ssl`) 및 `verify-full` 인증서·호스트명 검증 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/auth-pg-hba-conf.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 Documentation — 20.1. The pg_hba.conf File",
+      "url": "https://www.postgresql.org/docs/17/auth-pg-hba-conf.html",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/auth-pg-hba-conf.html"
+      ],
+      "aliases": [
+        "PostgreSQL 17 pg_hba.conf",
+        "auth-pg-hba-conf"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "Official PostgreSQL 17 reference for pg_hba.conf record types, CIDR rules, and authentication methods. Referenced by Node PG Defense v0.4.0 (Controls 36 and 37) for static pg_hba.conf auditing in lib/config-scan.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 68,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L68",
+              "excerpt": "| 36–37 | [PostgreSQL 17 Documentation — 20.1. The pg_hba.conf File](https://www.postgresql.org/docs/17/auth-pg-hba-conf.html) | `pg_hba.conf` `hostssl` 강제, `trust`/`password`/`md5` 배제 및 CIDR 제한 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/auth-password.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 Documentation — 20.5. Password Authentication",
+      "url": "https://www.postgresql.org/docs/17/auth-password.html",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/auth-password.html"
+      ],
+      "aliases": [
+        "PostgreSQL 17 Password Authentication",
+        "scram-sha-256"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "Official PostgreSQL 17 documentation on password_encryption = scram-sha-256 and deprecating MD5 hashes. Referenced by Node PG Defense v0.4.0 (Control 37) for postgresql.conf and pgbouncer.ini authentication configuration checks.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 69,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L69",
+              "excerpt": "| 37 | [PostgreSQL 17 Documentation — 20.5. Password Authentication](https://www.postgresql.org/docs/17/auth-password.html) | `password_encryption = scram-sha-256` 전환 및 MD5 해시 폐기 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/logicaldecoding-explanation.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 Documentation — 47.2. Logical Decoding Concepts",
+      "url": "https://www.postgresql.org/docs/17/logicaldecoding-explanation.html",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/logicaldecoding-explanation.html"
+      ],
+      "aliases": [
+        "PostgreSQL 17 Logical Decoding",
+        "logicaldecoding-explanation"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "Official PostgreSQL 17 guide to logical decoding slots, output plugins, and REPLICATION privilege boundaries. Referenced by Node PG Defense v0.4.0 (Control 38) for logical decoding plugin review.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 70,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L70",
+              "excerpt": "| 38 | [PostgreSQL 17 Documentation — 47.2. Logical Decoding Concepts](https://www.postgresql.org/docs/17/logicaldecoding-explanation.html) | 논리 복제 슬롯 및 출력 플러그인 권한 경계(`REPLICATION`) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://node-postgres.com/features/ssl",
+      "kind": "article",
+      "title": "node-postgres Documentation — SSL",
+      "url": "https://node-postgres.com/features/ssl",
+      "year": null,
+      "keys": [
+        "url:https://node-postgres.com/features/ssl"
+      ],
+      "aliases": [
+        "node-postgres SSL",
+        "pg-connection-string sslmode"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전"
+      ],
+      "note": "Official node-postgres SSL documentation covering rejectUnauthorized and explicit sslmode=verify-full semantics ahead of pg v9 / pg-connection-string v3. Referenced by Node PG Defense v0.4.0 (Controls 30 and 36).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L71",
+              "excerpt": "| 30, 36 | [node-postgres Documentation — SSL](https://node-postgres.com/features/ssl) | `rejectUnauthorized` 검증과 `pg` v9 / `pg-connection-string` v3 `sslmode=verify-full` 명시 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://knvd.krcert.or.kr/info/cve",
+      "kind": "article",
+      "title": "KISA KNVD (Korea National Vulnerability Database — CVE Portal)",
+      "url": "https://knvd.krcert.or.kr/info/cve",
+      "year": null,
+      "keys": [
+        "url:https://knvd.krcert.or.kr/info/cve"
+      ],
+      "aliases": [
+        "KISA KNVD",
+        "KNVD",
+        "사이버 보안 취약점 정보 포털"
+      ],
+      "tags": [
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "Korea Internet & Security Agency (KISA) National Vulnerability Database CVE portal used to cross-check 2025-2026 PostgreSQL, PgBouncer, and Node.js ORM vulnerability floors in Node PG Defense v0.4.0 (Controls 30 and 38).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 72,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L72",
+              "excerpt": "| 30, 38 | [KISA KNVD (사이버 보안 취약점 정보 포털)](https://knvd.krcert.or.kr/info/cve) | PostgreSQL·PgBouncer·Node.js ORM 2025–2026 CVE 교차 확인 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2025-1094",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2025-1094 (Quoting API Invalid UTF-8 SQL Injection)",
+      "url": "https://www.postgresql.org/support/security/CVE-2025-1094/",
+      "year": 2025,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2025-1094"
+      ],
+      "aliases": [
+        "CVE-2025-1094",
+        "PostgreSQL CVE-2025-1094"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2025-1094 where quoting APIs failed to neutralize invalid UTF-8 sequences, enabling SQL injection in callers relying on client-side quoting rather than parameter binding (patched in 17.3). Referenced by Node PG Defense v0.4.0 (Controls 06 and 30).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 75,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L75",
+              "excerpt": "| 06, 30 | [PostgreSQL Security Information — CVE-2025-1094](https://www.postgresql.org/support/security/CVE-2025-1094/) | 유효하지 않은 UTF-8에서 인용 API 이스케이프 누락으로 인한 SQLi(17.3 패치) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2025-8714",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2025-8714 (Untrusted pg_dump Client Code Execution)",
+      "url": "https://www.postgresql.org/support/security/CVE-2025-8714/",
+      "year": 2025,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2025-8714"
+      ],
+      "aliases": [
+        "CVE-2025-8714",
+        "PostgreSQL CVE-2025-8714"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2025-8714 where malicious pg_dump outputs execute arbitrary code on the restoring client via psql meta-commands. Referenced by Node PG Defense v0.4.0 (Controls 30 and 38).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 76,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76",
+              "excerpt": "| 30, 38 | [PostgreSQL Security Information — CVE-2025-8714](https://www.postgresql.org/support/security/CVE-2025-8714/) · [CVE-2025-8715](https://www.postgresql.org/support/security/CVE-2025-8715/) · [CVE-2026-18408](ht"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2025-8715",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2025-8715 (Newlines in Object Names during pg_dump)",
+      "url": "https://www.postgresql.org/support/security/CVE-2025-8715/",
+      "year": 2025,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2025-8715"
+      ],
+      "aliases": [
+        "CVE-2025-8715",
+        "PostgreSQL CVE-2025-8715"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2025-8715 involving newline injection in object names emitted by pg_dump leading to client-side command execution. Referenced by Node PG Defense v0.4.0 (Controls 30 and 38).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 76,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76",
+              "excerpt": "| 30, 38 | [PostgreSQL Security Information — CVE-2025-8714](https://www.postgresql.org/support/security/CVE-2025-8714/) · [CVE-2025-8715](https://www.postgresql.org/support/security/CVE-2025-8715/) · [CVE-2026-18408](ht"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2026-18408",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2026-18408 (psql \\unrestrict Restore Bypass)",
+      "url": "https://www.postgresql.org/support/security/CVE-2026-18408/",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2026-18408"
+      ],
+      "aliases": [
+        "CVE-2026-18408",
+        "PostgreSQL CVE-2026-18408"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2026-18408 covering bypass of psql \\restrict protections during untrusted dump restoration (patched in 18.6/17.11). Referenced by Node PG Defense v0.4.0 (Controls 30 and 38).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 76,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L76",
+              "excerpt": "| 30, 38 | [PostgreSQL Security Information — CVE-2025-8714](https://www.postgresql.org/support/security/CVE-2025-8714/) · [CVE-2025-8715](https://www.postgresql.org/support/security/CVE-2025-8715/) · [CVE-2026-18408](ht"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2026-6471",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2026-6471 (Logical Decoding Missing Authorization dlopen)",
+      "url": "https://www.postgresql.org/support/security/CVE-2026-6471/",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2026-6471"
+      ],
+      "aliases": [
+        "CVE-2026-6471",
+        "PostgreSQL CVE-2026-6471"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2026-6471 where missing authorization in logical decoding enabled arbitrary shared-library dlopen execution (patched in 18.6/17.11). Referenced by Node PG Defense v0.4.0 (Controls 30 and 38).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 77,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L77",
+              "excerpt": "| 30, 38 | [PostgreSQL Security Information — CVE-2026-6471](https://www.postgresql.org/support/security/CVE-2026-6471/) | 논리 디코딩 플러그인 인가 누락으로 인한 임의 파일 `dlopen` 실행(18.6/17.11 패치) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2026-15741",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2026-15741 (EXTRACT() Expression Deparse SQL Injection)",
+      "url": "https://www.postgresql.org/support/security/CVE-2026-15741/",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2026-15741"
+      ],
+      "aliases": [
+        "CVE-2026-15741",
+        "PostgreSQL CVE-2026-15741"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2026-15741 documenting SQL injection when deparsing EXTRACT() expressions (patched in 18.6/17.11). Referenced by Node PG Defense v0.4.0 (Control 30) in lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 78,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L78",
+              "excerpt": "| 30 | [PostgreSQL Security Information — CVE-2026-15741](https://www.postgresql.org/support/security/CVE-2026-15741/) | `EXTRACT()` 식 deparse 시 SQL 인젝션(18.6/17.11 패치) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/support/security/CVE-2026-120154",
+      "kind": "article",
+      "title": "PostgreSQL Security Information — CVE-2026-120154 (INSERT ON CONFLICT DO UPDATE RLS Bypass)",
+      "url": "https://www.postgresql.org/support/security/CVE-2026-120154/",
+      "year": 2026,
+      "keys": [
+        "url:https://www.postgresql.org/support/security/CVE-2026-120154"
+      ],
+      "aliases": [
+        "CVE-2026-120154",
+        "PostgreSQL CVE-2026-120154"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "PostgreSQL security advisory for CVE-2026-120154 where INSERT ... ON CONFLICT DO UPDATE could read rows disallowed by RLS SELECT policies (patched in 18.7/17.12/16.16/15.20/14.25). Referenced by Node PG Defense v0.4.0 (Controls 19 and 30).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 79,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L79",
+              "excerpt": "| 19, 30 | [PostgreSQL Security Information — CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154/) | `INSERT ... ON CONFLICT DO UPDATE`를 통한 RLS 정책 우회 행 읽기(18.7/17.12/16.16/15.20/14.25 패치) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-107350",
+      "kind": "article",
+      "title": "CVE-2026-107350 — PgBouncer SCRAM Authentication Bypass via Second StartupMessage",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107350",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-107350"
+      ],
+      "aliases": [
+        "CVE-2026-107350",
+        "PgBouncer CVE-2026-107350"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-107350 documenting SCRAM authentication bypass in PgBouncer 1.17.0 through 1.26.0 (patched in 1.26.1). Referenced by Node PG Defense v0.4.0 (Controls 03, 30, and 37) for container image tag floor checks in lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L80",
+              "excerpt": "| 03, 30, 37 | [NVD — CVE-2026-107350](https://nvd.nist.gov/vuln/detail/CVE-2026-107350) | PgBouncer 1.17.0–1.26.0 SCRAM 인증 우회(1.26.1 패치) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-29744",
+      "kind": "article",
+      "title": "CVE-2025-29744 — pg-promise Negative-Number Double-Dash SQL Comment Injection",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29744",
+      "year": 2025,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2025-29744"
+      ],
+      "aliases": [
+        "CVE-2025-29744",
+        "pg-promise CVE-2025-29744"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2025-29744 where pg-promise <11.5.5 could turn unary minus plus negative numeric substitution into a SQL -- comment. Referenced by Node PG Defense v0.4.0 (Controls 06 and 30) in lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 81,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L81",
+              "excerpt": "| 06, 30 | [NVD — CVE-2025-29744](https://nvd.nist.gov/vuln/detail/CVE-2025-29744) | `pg-promise < 11.5.5` 음수 매개변수 치환 시 `--` 주석 주입 SQL 인젝션 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-39356",
+      "kind": "article",
+      "title": "CVE-2026-39356 — Drizzle ORM escapeName() SQL Identifier Injection",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39356",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-39356"
+      ],
+      "aliases": [
+        "CVE-2026-39356",
+        "drizzle-orm CVE-2026-39356"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-39356 covering SQL identifier injection in drizzle-orm escapeName() prior to 0.45.2 and 1.0.0-beta.20. Referenced by Node PG Defense v0.4.0 (Controls 10 and 30) in lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L82",
+              "excerpt": "| 10, 30 | [NVD — CVE-2026-39356](https://nvd.nist.gov/vuln/detail/CVE-2026-39356) | `drizzle-orm < 0.45.2` / `< 1.0.0-beta.20` `escapeName()` SQL 식별자 인젝션 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-30951",
+      "kind": "article",
+      "title": "CVE-2026-30951 — Sequelize v6 JSON/JSONB Cast-Type SQL Injection",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-30951",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-30951"
+      ],
+      "aliases": [
+        "CVE-2026-30951",
+        "sequelize CVE-2026-30951"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-30951 documenting JSON/JSONB :: cast-splitting SQL injection in Sequelize 6.x prior to 6.37.8. Referenced by Node PG Defense v0.4.0 (Controls 13 and 30) in lib/advisories.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 83,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L83",
+              "excerpt": "| 13, 30 | [NVD — CVE-2026-30951](https://nvd.nist.gov/vuln/detail/CVE-2026-30951) | `sequelize` v6 `< 6.37.8` JSON/JSONB `::` 캐스트 분할 SQL 인젝션 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-34220",
+      "kind": "article",
+      "title": "CVE-2026-34220 — MikroORM SQL Injection via Crafted Raw Query Fragment Objects",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34220",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-34220"
+      ],
+      "aliases": [
+        "CVE-2026-34220",
+        "MikroORM CVE-2026-34220"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-34220 documenting SQL injection via specially crafted raw query fragment objects in MikroORM (patched in 6.6.16 and 7.1.7). Referenced by Node PG Defense v0.4.0 in lib/advisories.cjs for @mikro-orm/core and @mikro-orm/postgresql version floors.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 84,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84",
+              "excerpt": "| 10, 13, 30 | [NVD — CVE-2026-34220](https://nvd.nist.gov/vuln/detail/CVE-2026-34220) · [CVE-2026-44680](https://nvd.nist.gov/vuln/detail/CVE-2026-44680) · [CVE-2026-84993](https://nvd.nist.gov/vuln/detail/CVE-2026-8499"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-44680",
+      "kind": "article",
+      "title": "CVE-2026-44680 — MikroORM/Knex Runtime-Controlled Identifier and JSON Path SQL Injection",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44680",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-44680"
+      ],
+      "aliases": [
+        "CVE-2026-44680",
+        "MikroORM CVE-2026-44680"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-44680 covering SQL injection via runtime-controlled identifiers and JSON path keys in MikroORM/Knex (checked in lib/advisories.cjs at @mikro-orm/knex >= 6.6.14, @mikro-orm/sql >= 7.0.14, and combined @mikro-orm/postgresql >= 6.6.16 / 7.1.7).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 84,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84",
+              "excerpt": "| 10, 13, 30 | [NVD — CVE-2026-34220](https://nvd.nist.gov/vuln/detail/CVE-2026-34220) · [CVE-2026-44680](https://nvd.nist.gov/vuln/detail/CVE-2026-44680) · [CVE-2026-84993](https://nvd.nist.gov/vuln/detail/CVE-2026-8499"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993",
+      "kind": "article",
+      "title": "CVE-2026-84993 — MikroORM SQL Injection via Unvalidated orderBy Sort Direction",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84993",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993"
+      ],
+      "aliases": [
+        "CVE-2026-84993",
+        "MikroORM CVE-2026-84993"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-84993 documenting SQL injection via unvalidated orderBy sort directions in MikroORM (patched in 6.6.16 and 7.1.7). Referenced by Node PG Defense v0.4.0 (Controls 10, 13, and 30).",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 84,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L84",
+              "excerpt": "| 10, 13, 30 | [NVD — CVE-2026-34220](https://nvd.nist.gov/vuln/detail/CVE-2026-34220) · [CVE-2026-44680](https://nvd.nist.gov/vuln/detail/CVE-2026-44680) · [CVE-2026-84993](https://nvd.nist.gov/vuln/detail/CVE-2026-8499"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872",
+      "kind": "article",
+      "title": "CVE-2026-104872 — OpenTelemetry Knex Instrumentation Database Username Exposure in Spans",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104872",
+      "year": 2026,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872"
+      ],
+      "aliases": [
+        "CVE-2026-104872",
+        "OpenTelemetry Knex db.user exposure"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2026-104872 where OpenTelemetry Knex instrumentation exposed database usernames in span attributes. Referenced by Node PG Defense v0.4.0 (Control 27) for telemetry and query-log redaction checks.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 85,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L85",
+              "excerpt": "| 27 | [NVD — CVE-2026-104872](https://nvd.nist.gov/vuln/detail/CVE-2026-104872) | `@opentelemetry/instrumentation-knex` 등의 DB 사용자명 트레이스 속성 노출 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757",
+      "kind": "article",
+      "title": "CVE-2025-48757 — Broken Access Control via Missing or Permissive PostgreSQL RLS Policies",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48757",
+      "year": 2025,
+      "keys": [
+        "url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757"
+      ],
+      "aliases": [
+        "CVE-2025-48757",
+        "RLS missing policy broken access control"
+      ],
+      "tags": [
+        "SQL",
+        "보안·안전",
+        "신뢰성"
+      ],
+      "note": "NVD advisory for CVE-2025-48757 illustrating broken access control from missing or overly permissive PostgreSQL/Supabase Row-Level Security policies. Referenced by Node PG Defense v0.4.0 (Control 19) in lib/sql-scan.cjs.",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 86,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L86",
+              "excerpt": "| 19 | [NVD — CVE-2025-48757](https://nvd.nist.gov/vuln/detail/CVE-2025-48757) | PostgreSQL/Supabase 앱의 RLS 정책 누락·항상 참 정책으로 인한 비인가 접근 사례 |"
             }
           ]
         }
