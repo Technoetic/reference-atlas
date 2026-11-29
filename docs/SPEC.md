@@ -38,6 +38,12 @@ Canonical keys: `arxiv:YYMM.NNNNN`, `doi:lowercase`,
 Cross-plugin duplicates merge into one source with multiple uses. The curation
 input keeps `research-name` mentions and their pinned evidence for later review.
 The map, library, download files and their metrics omit these mentions.
+`data/excluded-sources.json` lists sources whose original link returns HTTP 404
+or 410, each with a reason, a check date and the checks behind it. The same public
+outputs omit them, while the curated record stays in the registry for audit. CI
+rebuilds the catalog with this list, and the delivery tests fail if an excluded
+source reappears. A plugin citation that later uses a different, working URL is
+a different identity and is published normally.
 An article URL and a repository identity stay distinct even when the article
 discusses that project; a shared topic is not evidence of an identity alias.
 

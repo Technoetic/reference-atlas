@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "policy": "A source whose original link returns HTTP 404 or 410 leaves the research map, source library, JSON/CSV downloads and counts. Its curated record and pinned plugin evidence stay in data/registry.source.json for audit. CI rebuilds the catalog with this list and the delivery tests fail if an excluded source reappears, so a later plugin update cannot republish it by accident. A plugin citation that later uses a different, working URL is a different identity and is published normally.",
+  "sources": [
+    {
+      "id": "url:https://artificialanalysis.ai/evaluations/decision-index",
+      "url": "https://artificialanalysis.ai/evaluations/decision-index",
+      "title": "Artificial Analysis Decision Index",
+      "reason": "http-404",
+      "checkedAt": "2026-11-29",
+      "checks": [
+        "2026-11-29 14:14 KST: GET with a browser user agent returned HTTP 404",
+        "2026-11-29 14:16 KST: full sweep of 280 published source links; this was the only HTTP 404 or 410",
+        "2026-11-29 14:30 KST: GET returned HTTP 404 again",
+        "2026-11-29 14:45 KST: independent sweep of the remaining 279 links found no HTTP 404 or 410"
+      ],
+      "note": "The cited page appears under another address: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index returned HTTP 200 with the title 'Artificial Analysis Decision Index v2.1' on 2026-11-29. The Internet Archive has no capture of the cited address but has captures of that address from 2026-10-13. The citation in agentic-vault docs/releases/v0.51.0.md line 44 therefore looks mistyped rather than moved; this is not proven."
+    }
+  ]
+}

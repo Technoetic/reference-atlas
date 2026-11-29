@@ -67,7 +67,17 @@ class DeliveryTests(unittest.TestCase):
         registry = json.loads((ROOT / 'data/registry.source.json').read_text(encoding='utf8'))
         audited = merge_sources(registry['sources'])
         withheld = [s for s in audited if s['kind'] == 'research-name']
-        self.assertEqual(catalog['sources'], [s for s in audited if s['kind'] != 'research-name'])
+        # Dead-link exclusions leave the public catalog but stay in the audit registry, so pinned
+        # coverage below is counted over published plus excluded sources.
+        excluded_ids = {entry['id'] for entry in json.loads((ROOT / 'data/excluded-sources.json').read_text(encoding='utf8'))['sources']}
+        retired = [s for s in audited if s['id'] in excluded_ids]
+        self.assertEqual(catalog['sources'], [s for s in audited if s['kind'] != 'research-name' and s['id'] not in excluded_ids])
+
+        def coverage(plugin):
+            rows = [s for s in catalog['sources'] + retired if any(u['plugin'] == plugin for u in s['uses'])]
+            counts = metrics(rows)
+            counts['citations'] = sum(len(u['evidence']) for s in rows for u in s['uses'] if u['plugin'] == plugin)
+            return counts
         self.assertEqual(catalog['counts']['total'], len(catalog['sources']))
         self.assertEqual(catalog['counts'], metrics(catalog['sources']))
         for plugin, counts in catalog['countsByPlugin'].items():
@@ -78,12 +88,13 @@ class DeliveryTests(unittest.TestCase):
         has_npd='node-pg-defense' in catalog['snapshots']
         versions=tuple(catalog['snapshots'][plugin]['version'] for plugin in (('agentic-vault','semantic-crosscheck','node-pg-defense') if has_npd else ('agentic-vault','semantic-crosscheck')))
         expected=EXPECTED_COVERAGE[versions]
-        self.assertEqual(catalog['countsByPlugin']['agentic-vault']['paper'],expected[0])
-        self.assertEqual(catalog['countsByPlugin']['agentic-vault']['project']+catalog['countsByPlugin']['agentic-vault']['format'],expected[1])
-        self.assertEqual(catalog['countsByPlugin']['agentic-vault'].get('article',0),expected[2])
+        av=coverage('agentic-vault')
+        self.assertEqual(av['paper'],expected[0])
+        self.assertEqual(av['project']+av['format'],expected[1])
+        self.assertEqual(av.get('article',0),expected[2])
         # Historical coverage includes the name-only rows retained in the audit registry.
         self.assertEqual((len(audited), metrics(audited)['citations']), expected[3:])
-        sxc=catalog['countsByPlugin']['semantic-crosscheck']
+        sxc=coverage('semantic-crosscheck')
         sxc_coverage={'v0.19.1':(13,26,41,3),'v0.20.0':(13,28,45,5),
                       'v0.21.0':(14,34,58,5),'v0.21.1':(14,34,58,5),
                       'v0.24.0':(15,38,66,5),
@@ -101,17 +112,37 @@ class DeliveryTests(unittest.TestCase):
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
-        audit_shared = catalog['counts']['shared'] + metrics(withheld)['shared']
+        audit_shared = catalog['counts']['shared'] + metrics(withheld)['shared'] + metrics(retired)['shared']
         self.assertEqual((sxc['paper'], sxc['total'] + len(sxc_withheld),
                           sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage[versions[1]])
         if has_npd:
-            npd=catalog['countsByPlugin']['node-pg-defense']
+            npd=coverage('node-pg-defense')
             npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
             )
         self.assertEqual(sum(x['citations'] for x in catalog['countsByPlugin'].values()),catalog['counts']['citations'])
+
+    def test_dead_link_exclusions_are_documented_and_absent_from_public_data(self):
+        excluded = json.loads((ROOT / 'data/excluded-sources.json').read_text(encoding='utf8'))
+        registry = json.loads((ROOT / 'data/registry.source.json').read_text(encoding='utf8'))
+        audited = {s['id']: s for s in merge_sources(registry['sources'])}
+        catalog_text = (ROOT / 'data/catalog.json').read_text(encoding='utf8')
+        published = {s['id'] for s in json.loads(catalog_text)['sources']}
+        csv_text = (ROOT / 'data/catalog.csv').read_text(encoding='utf-8-sig')
+        self.assertTrue(excluded['sources'])
+        for entry in excluded['sources']:
+            with self.subTest(entry['id']):
+                self.assertIn(entry['id'], audited)
+                self.assertEqual(entry['url'], audited[entry['id']]['url'])
+                self.assertEqual(entry['title'], audited[entry['id']]['title'])
+                self.assertIn(entry['reason'], {'http-404', 'http-410'})
+                self.assertRegex(entry['checkedAt'], r'^\d{4}-\d{2}-\d{2}$')
+                self.assertTrue(entry['checks'])
+                self.assertNotIn(entry['id'], published)
+                self.assertNotIn(entry['url'], catalog_text)
+                self.assertNotIn(entry['url'], csv_text)
 
     def test_v042_coverage_adds_two_papers_three_projects_and_eight_citations_without_rewriting_history(self):
         self.assertEqual(EXPECTED_COVERAGE[('v0.40.1','v0.19.1')],(42,33,0,102,165))
@@ -691,8 +722,13 @@ class DeliveryTests(unittest.TestCase):
                 self.assertCountEqual([u['plugin'] for u in src['uses']],['agentic-vault','semantic-crosscheck'])
                 av_use=next(u for u in src['uses'] if u['plugin']=='agentic-vault')
                 self.assertEqual(len(av_use['evidence']),2)
-        self.assertEqual(catalog['counts']['total'],280)
-        self.assertEqual(catalog['counts']['citations'],603)
-        self.assertEqual(catalog['counts']['shared'],40)
+        # The v0.61.0 snapshot published 280 sources; dead-link exclusions leave the public catalog
+        # but stay in the audit registry, so they are added back for this snapshot total.
+        excluded_ids={entry['id'] for entry in json.loads((ROOT/'data/excluded-sources.json').read_text(encoding='utf8'))['sources']}
+        registry=json.loads((ROOT/'data/registry.source.json').read_text(encoding='utf8'))
+        retired=[s for s in merge_sources(registry['sources']) if s['id'] in excluded_ids]
+        self.assertEqual(catalog['counts']['total']+len(retired),280)
+        self.assertEqual(catalog['counts']['citations']+metrics(retired)['citations'],603)
+        self.assertEqual(catalog['counts']['shared']+metrics(retired)['shared'],40)
 
 if __name__=='__main__':unittest.main()
