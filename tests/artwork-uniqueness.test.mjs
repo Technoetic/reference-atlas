@@ -238,7 +238,7 @@ test('the v0.24 catalog publishes four distinct source-specific raster assignmen
     'arxiv:2004.00481',
     'github:georgia-tech-db/spes'
   ];
-  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
+  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
   for(const id of ids){
     const source=catalog.sources.find(source=>source.id===id);
     const record=manifest.assets.find(asset=>asset.sourceId===id);
@@ -1051,4 +1051,32 @@ test('the thirty-five v0.4.0 node-pg-defense covers retain their dedicated artwo
     }
   }
   assert.equal(newOriginals.size,commissioned.length);
+});
+
+test('the tri-axis shirudo cover retains its dedicated artwork and provenance',()=>{
+  const previousOriginals=new Set(manifest.assets.slice(0,321).map(asset=>asset.delivery?.sourceSha256));
+  const id='github:shirudo-dev/shirudo';
+  const source=catalog.sources.find(item=>item.id===id);
+  assert.ok(source,`Missing catalog source: ${id}`);
+  assert.equal(source.kind,'project');
+  assert.equal(source.uses.length,3);
+  const record=manifest.assets.find(asset=>asset.sourceId===id);
+  assert.ok(record,`Missing commissioned artwork: ${id}`);
+  assert.equal(record.index,322);
+  assert.equal(record.output,'media/cards/card-322-shirudo.webp');
+  assert.equal(record.label,'ADVERSARIAL AUDIT GATE');
+  assert.deepEqual(record.dimensions,[960,640]);
+  assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+  assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+  assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+  assert.ok(record.generationReferenceUrls.includes(source.url));
+  const expected=new URL(`../${record.output}`,import.meta.url).href;
+  assert.equal(sourceArtwork(source).src,expected);
+  assert.equal(sourceArtwork(source).label,'ADVERSARIAL AUDIT GATE');
+  for(const detail of [false,true]){
+    const html=artworkCover(source,{detail});
+    assert.ok(!html.includes('is-art-fallback'));
+    assert.ok(html.includes('<img data-source-artwork'));
+    assert.ok(html.includes(`src="${expected}"`));
+  }
 });

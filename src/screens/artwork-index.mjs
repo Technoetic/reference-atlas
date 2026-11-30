@@ -321,4 +321,5 @@ export const artworkIndex = Object.freeze({
   "url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993": Object.freeze({key: "card-319-cve-2026-84993", src: new URL("../../media/cards/card-319-cve-2026-84993.webp", import.meta.url).href, label: "SORT DIRECTION LOCKOUT", word: "SORT DIRECTION LOCKOUT"}),
   "url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872": Object.freeze({key: "card-320-cve-2026-104872", src: new URL("../../media/cards/card-320-cve-2026-104872.webp", import.meta.url).href, label: "TELEMETRY CREDENTIAL REDACTION", word: "TELEMETRY CREDENTIAL REDACTION"}),
   "url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757": Object.freeze({key: "card-321-cve-2025-48757", src: new URL("../../media/cards/card-321-cve-2025-48757.webp", import.meta.url).href, label: "MISSING RLS TENANT VAULT", word: "MISSING RLS TENANT VAULT"}),
+  "github:shirudo-dev/shirudo": Object.freeze({key: "card-322-shirudo", src: new URL("../../media/cards/card-322-shirudo.webp", import.meta.url).href, label: "ADVERSARIAL AUDIT GATE", word: "ADVERSARIAL AUDIT GATE"}),
 });
