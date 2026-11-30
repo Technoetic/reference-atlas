@@ -54,6 +54,7 @@ EXPECTED_COVERAGE={
     ('v0.60.0','v0.37.0','v0.3.0'):(74,69,29,276,577),
     ('v0.61.0','v0.37.0','v0.3.0'):(82,71,32,286,610),
     ('v0.61.0','v0.37.0','v0.4.0'):(82,71,32,321,645),
+    ('v0.62.0','v0.38.0','v0.5.0'):(82,72,32,322,655),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -109,7 +110,8 @@ class DeliveryTests(unittest.TestCase):
                       'v0.34.0':(28,80,167,11),
                       'v0.35.0':(30,86,180,11),
                       'v0.36.0':(30,87,183,36 if versions[2:]==('v0.3.0',) else 16 if has_npd else 12),
-                      'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13)}
+                      'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13),
+                      'v0.38.0':(34,99,212,41)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -118,7 +120,7 @@ class DeliveryTests(unittest.TestCase):
                           sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage[versions[1]])
         if has_npd:
             npd=coverage('node-pg-defense')
-            npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29)}
+            npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,30)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
@@ -810,5 +812,29 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(catalog['counts']['shared']+metrics(retired)['shared'],40)
         tri_shared_all=[s['id'] for s in catalog['sources'] if len(s['uses'])==3]
         self.assertEqual(len(tri_shared_all),7)
+
+    def test_shirudo_tri_axis_release_links_all_three_plugins(self):
+        catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        snaps=catalog['snapshots']
+        if (snaps['agentic-vault']['version'],snaps['semantic-crosscheck']['version'],snaps['node-pg-defense']['version'])!=('v0.62.0','v0.38.0','v0.5.0'):
+            self.skipTest('These assertions describe the v0.62.0 / v0.38.0 / v0.5.0 tri-axis snapshot')
+        indexed={source['id']:source for source in catalog['sources']}
+        shirudo=indexed['github:shirudo-dev/shirudo']
+        self.assertEqual(shirudo['kind'],'project')
+        self.assertEqual(shirudo['url'],'https://github.com/shirudo-dev/shirudo')
+        self.assertCountEqual([u['plugin'] for u in shirudo['uses']],['agentic-vault','semantic-crosscheck','node-pg-defense'])
+        total_ev=sum(len(u['evidence']) for u in shirudo['uses'])
+        self.assertEqual(total_ev,10)
+        for u in shirudo['uses']:
+            snap=snaps[u['plugin']]
+            prefix=f"https://github.com/Technoetic/{u['plugin']}/blob/{snap['commit']}/"
+            for row in u['evidence']:
+                self.assertTrue(row['url'].startswith(prefix))
+        tri_shared=[s['id'] for s in catalog['sources'] if len(s['uses'])==3]
+        self.assertEqual(len(tri_shared),8)
+        self.assertIn('github:shirudo-dev/shirudo',tri_shared)
+        self.assertEqual(catalog['counts']['total'],315)
+        self.assertEqual(catalog['counts']['shared'],41)
+        self.assertEqual(catalog['counts']['citations'],647)
 
 if __name__=='__main__':unittest.main()
