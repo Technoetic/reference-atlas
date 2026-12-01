@@ -1080,3 +1080,46 @@ test('the tri-axis shirudo cover retains its dedicated artwork and provenance',(
     assert.ok(html.includes(`src="${expected}"`));
   }
 });
+
+test('the ten Agentic Vault v0.63.0 covers retain dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [323,'arxiv:2611.29546','paper','parsegap','PARSER GAP ALIGNMENT'],
+    [324,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-61260','article','cve-2025-61260','PROJECT CONFIG ISOLATION'],
+    [325,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-54135','article','cve-2025-54135','WORKSPACE MANIFEST LOCK'],
+    [326,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-53773','article','cve-2025-53773','AUTO-APPROVE CIRCUIT BREAK'],
+    [327,'arxiv:2611.02611','paper','owasp-mcp-top10','TEN-SLOT TOOL INSPECTOR'],
+    [328,'arxiv:2611.06585','paper','signed-sealed-leaked','SEALED ENVELOPE AUDIT'],
+    [329,'github:paulgb/emoji-encoder','project','emoji-encoder','INVISIBLE GLYPH SIEVE'],
+    [330,'arxiv:2611.11571','paper','untrusted-model','UNTRUSTED COMPONENT BULKHEAD'],
+    [331,'arxiv:2611.06545','paper','summaries-instructions','SUMMARY DIRECTIVE FILTER'],
+    [332,'arxiv:2611.03223','paper','compaction-compliance','COMPACTION RULE PRESERVATION']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,322).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});

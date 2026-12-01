@@ -55,6 +55,7 @@ EXPECTED_COVERAGE={
     ('v0.61.0','v0.37.0','v0.3.0'):(82,71,32,286,610),
     ('v0.61.0','v0.37.0','v0.4.0'):(82,71,32,321,645),
     ('v0.62.0','v0.38.0','v0.5.0'):(82,72,32,322,655),
+    ('v0.63.0','v0.38.0','v0.5.0'):(88,73,35,332,685),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -836,5 +837,40 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(catalog['counts']['total'],315)
         self.assertEqual(catalog['counts']['shared'],41)
         self.assertEqual(catalog['counts']['citations'],647)
+
+    def test_av063_release_adds_ten_verified_primary_sources(self):
+        catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        snaps=catalog['snapshots']
+        if (snaps['agentic-vault']['version'],snaps['semantic-crosscheck']['version'],snaps['node-pg-defense']['version'])!=('v0.63.0','v0.38.0','v0.5.0'):
+            self.skipTest('These assertions describe the v0.63.0 / v0.38.0 / v0.5.0 snapshot')
+        indexed={source['id']:source for source in catalog['sources']}
+        expected_new=[
+            ('arxiv:2611.29546','paper'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-61260','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-54135','article'),
+            ('url:https://nvd.nist.gov/vuln/detail/CVE-2025-53773','article'),
+            ('arxiv:2611.02611','paper'),
+            ('arxiv:2611.06585','paper'),
+            ('github:paulgb/emoji-encoder','project'),
+            ('arxiv:2611.11571','paper'),
+            ('arxiv:2611.06545','paper'),
+            ('arxiv:2611.03223','paper'),
+        ]
+        av_commit=snaps['agentic-vault']['commit']
+        prefix=f"https://github.com/Technoetic/agentic-vault/blob/{av_commit}/"
+        for sid,kind in expected_new:
+            with self.subTest(new_source=sid):
+                src=indexed[sid]
+                self.assertEqual(src['kind'],kind)
+                use,=src['uses']
+                self.assertEqual((use['plugin'],use['role']),('agentic-vault','reference'))
+                self.assertEqual(len(use['evidence']),3)
+                for row in use['evidence']:
+                    self.assertTrue(row['url'].startswith(prefix))
+        self.assertEqual(catalog['counts']['total'],325)
+        self.assertEqual(catalog['counts']['shared'],41)
+        self.assertEqual(catalog['counts']['citations'],677)
+        self.assertEqual(catalog['countsByPlugin']['agentic-vault']['total'],195)
+        self.assertEqual(catalog['countsByPlugin']['agentic-vault']['citations'],384)
 
 if __name__=='__main__':unittest.main()
