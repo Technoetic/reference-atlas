@@ -1168,3 +1168,48 @@ test('the twelve Semantic Crosscheck v0.39.0 covers retain dedicated artwork and
   }
   assert.equal(newOriginals.size,commissioned.length);
 });
+
+
+test('the eleven Agentic Vault v0.64.0 covers retain dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [345,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-58160','article','cve-2025-58160-ansi-terminal','OPTICAL ESCAPE BAFFLE'],
+    [346,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-32711','article','cve-2025-32711-echoleak','ACOUSTIC RIPPLE BAFFLE'],
+    [347,'arxiv:2509.10540','paper','arxiv-2509-10540-echoleak-paper','PARTITIONED GLASS CHAMBERS'],
+    [348,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-26268','article','cve-2026-26268-git-config-rce','ARRESTED SWITCH SPUR'],
+    [349,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-48384','article','cve-2025-48384-gitmodules-cr','OFFSET COPPER SHIM'],
+    [350,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-6514','article','cve-2025-6514-mcp-remote','ISOLATED BRIDGE SPAN'],
+    [351,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-59828','article','cve-2025-59828-yarn-autoload','HALTED LOOM FILAMENT'],
+    [352,'url:https://nvd.nist.gov/vuln/detail/CVE-2025-64755','article','cve-2025-64755-sed-file-write','SEALED BYPASS MANIFOLD'],
+    [353,'arxiv:2607.21642','paper','arxiv-2607-21642-care','INLINE GATE PRISM'],
+    [354,'arxiv:2610.36108','paper','arxiv-2610-36108-log-to-leak','REVEALED OVERFLOW CONDUIT'],
+    [355,'github:nvidia/skillspector','project','nvidia-skillspector','ASSAY GRID LOUPE']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,344).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});
