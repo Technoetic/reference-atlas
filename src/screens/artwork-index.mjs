@@ -355,4 +355,5 @@ export const artworkIndex = Object.freeze({
   "arxiv:2607.21642": Object.freeze({key: "card-353-arxiv-2607-21642-care", src: new URL("../../media/cards/card-353-arxiv-2607-21642-care.webp", import.meta.url).href, label: "INLINE GATE PRISM", word: "INLINE GATE PRISM"}),
   "arxiv:2610.36108": Object.freeze({key: "card-354-arxiv-2610-36108-log-to-leak", src: new URL("../../media/cards/card-354-arxiv-2610-36108-log-to-leak.webp", import.meta.url).href, label: "REVEALED OVERFLOW CONDUIT", word: "REVEALED OVERFLOW CONDUIT"}),
   "github:nvidia/skillspector": Object.freeze({key: "card-355-nvidia-skillspector", src: new URL("../../media/cards/card-355-nvidia-skillspector.webp", import.meta.url).href, label: "ASSAY GRID LOUPE", word: "ASSAY GRID LOUPE"}),
+  "github:morluto/rea": Object.freeze({key: "card-356-morluto-rea", src: new URL("../../media/cards/card-356-morluto-rea.webp", import.meta.url).href, label: "SPLIT-BARREL DECODER STAGE", word: "SPLIT-BARREL DECODER STAGE"}),
 });
