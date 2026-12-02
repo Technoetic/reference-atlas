@@ -296,7 +296,7 @@ class IdentityTests(unittest.TestCase):
             ('https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html','url:https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/protocol-flow.html','url:https://www.postgresql.org/docs/17/protocol-flow.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/plpgsql-statements.html','url:https://www.postgresql.org/docs/17/plpgsql-statements.html','article',['node-pg-defense']),
-            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense']),
+            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense','semantic-crosscheck']),
             ('https://www.postgresql.org/support/security/CVE-2024-4317/','url:https://www.postgresql.org/support/security/CVE-2024-4317','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/sql-copy.html','url:https://www.postgresql.org/docs/17/sql-copy.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/dblink.html','url:https://www.postgresql.org/docs/17/dblink.html','article',['node-pg-defense']),
@@ -330,6 +330,32 @@ class IdentityTests(unittest.TestCase):
             ('https://github.com/madthanu/alice','github:madthanu/alice','project',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://www.jstor.org/stable/4615733','doi:10.2307/4615733','paper',['agentic-vault','semantic-crosscheck']),
             ('https://doi.org/10.2307/4615733','doi:10.2307/4615733','paper',['agentic-vault','semantic-crosscheck']),
+        ]
+        for url,sid,kind,plugins in cases:
+            with self.subTest(url=url):
+                result=find_matches(catalog,url)
+                self.assertEqual(result['status'],'known')
+                source,=result['matches']
+                self.assertEqual((source['id'],source['kind']),(sid,kind))
+                self.assertCountEqual([u['plugin'] for u in source['uses']],plugins)
+
+    def test_sxc0390_twelve_new_and_two_crosslinked_references_resolve_as_known(self):
+        catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        cases=[
+            ('https://www.postgresql.org/docs/17/libpq-connect.html','url:https://www.postgresql.org/docs/17/libpq-connect.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/libpq-envars.html','url:https://www.postgresql.org/docs/17/libpq-envars.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/catalog-pg-trigger.html','url:https://www.postgresql.org/docs/17/catalog-pg-trigger.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/rules-materializedviews.html','url:https://www.postgresql.org/docs/17/rules-materializedviews.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/functions-math.html','url:https://www.postgresql.org/docs/17/functions-math.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/functions-sequence.html','url:https://www.postgresql.org/docs/17/functions-sequence.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/ddl-constraints.html','url:https://www.postgresql.org/docs/17/ddl-constraints.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/18/catalog-pg-constraint.html','url:https://www.postgresql.org/docs/18/catalog-pg-constraint.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/18/ddl-generated-columns.html','url:https://www.postgresql.org/docs/18/ddl-generated-columns.html','article',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/18/functions-uuid.html','url:https://www.postgresql.org/docs/18/functions-uuid.html','article',['semantic-crosscheck']),
+            ('https://arxiv.org/abs/2611.20969','arxiv:2611.20969','paper',['semantic-crosscheck']),
+            ('https://arxiv.org/abs/2610.36418','arxiv:2610.36418','paper',['semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense','semantic-crosscheck']),
+            ('https://www.postgresql.org/docs/17/collation.html','url:https://www.postgresql.org/docs/17/collation.html','article',['semantic-crosscheck']),
         ]
         for url,sid,kind,plugins in cases:
             with self.subTest(url=url):

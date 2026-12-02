@@ -56,6 +56,7 @@ EXPECTED_COVERAGE={
     ('v0.61.0','v0.37.0','v0.4.0'):(82,71,32,321,645),
     ('v0.62.0','v0.38.0','v0.5.0'):(82,72,32,322,655),
     ('v0.63.0','v0.38.0','v0.5.0'):(88,73,35,332,685),
+    ('v0.63.0','v0.39.0','v0.5.0'):(88,73,35,344,700),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -112,7 +113,8 @@ class DeliveryTests(unittest.TestCase):
                       'v0.35.0':(30,86,180,11),
                       'v0.36.0':(30,87,183,36 if versions[2:]==('v0.3.0',) else 16 if has_npd else 12),
                       'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13),
-                      'v0.38.0':(34,99,212,41)}
+                      'v0.38.0':(34,99,212,41),
+                      'v0.39.0':(36,112,227,42)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -121,7 +123,7 @@ class DeliveryTests(unittest.TestCase):
                           sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage[versions[1]])
         if has_npd:
             npd=coverage('node-pg-defense')
-            npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,30)}
+            npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,31 if versions[1]=='v0.39.0' else 30)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
@@ -872,5 +874,51 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(catalog['counts']['citations'],677)
         self.assertEqual(catalog['countsByPlugin']['agentic-vault']['total'],195)
         self.assertEqual(catalog['countsByPlugin']['agentic-vault']['citations'],384)
+
+    def test_sxc039_release_adds_twelve_verified_primary_sources_and_two_crosslinks(self):
+        catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        snaps=catalog['snapshots']
+        if (snaps['agentic-vault']['version'],snaps['semantic-crosscheck']['version'],snaps['node-pg-defense']['version'])!=('v0.63.0','v0.39.0','v0.5.0'):
+            self.skipTest('These assertions describe the v0.63.0 / v0.39.0 / v0.5.0 snapshot')
+        indexed={source['id']:source for source in catalog['sources']}
+        expected_new=[
+            ('url:https://www.postgresql.org/docs/17/libpq-connect.html','article',1),
+            ('url:https://www.postgresql.org/docs/17/libpq-envars.html','article',1),
+            ('url:https://www.postgresql.org/docs/17/catalog-pg-trigger.html','article',1),
+            ('url:https://www.postgresql.org/docs/17/rules-materializedviews.html','article',1),
+            ('url:https://www.postgresql.org/docs/17/functions-math.html','article',1),
+            ('url:https://www.postgresql.org/docs/17/functions-sequence.html','article',1),
+            ('url:https://www.postgresql.org/docs/17/ddl-constraints.html','article',1),
+            ('url:https://www.postgresql.org/docs/18/catalog-pg-constraint.html','article',1),
+            ('url:https://www.postgresql.org/docs/18/ddl-generated-columns.html','article',1),
+            ('url:https://www.postgresql.org/docs/18/functions-uuid.html','article',1),
+            ('arxiv:2611.20969','paper',2),
+            ('arxiv:2610.36418','paper',1),
+        ]
+        sxc_commit=snaps['semantic-crosscheck']['commit']
+        prefix=f"https://github.com/Technoetic/semantic-crosscheck/blob/{sxc_commit}/"
+        for sid,kind,ev_count in expected_new:
+            with self.subTest(new_source=sid):
+                src=indexed[sid]
+                self.assertEqual(src['kind'],kind)
+                use,=src['uses']
+                self.assertEqual((use['plugin'],use['role']),('semantic-crosscheck','reference'))
+                self.assertEqual(len(use['evidence']),ev_count)
+                for row in use['evidence']:
+                    self.assertTrue(row['url'].startswith(prefix))
+        create_fn=indexed['url:https://www.postgresql.org/docs/17/sql-createfunction.html']
+        self.assertCountEqual([u['plugin'] for u in create_fn['uses']],['node-pg-defense','semantic-crosscheck'])
+        sxc_fn=next(u for u in create_fn['uses'] if u['plugin']=='semantic-crosscheck')
+        self.assertEqual([row['file'] for row in sxc_fn['evidence']],['docs/releases/v0.39.0.md'])
+        coll=indexed['url:https://www.postgresql.org/docs/17/collation.html']
+        sxc_coll=next(u for u in coll['uses'] if u['plugin']=='semantic-crosscheck')
+        self.assertEqual(len(sxc_coll['evidence']),4)
+        self.assertIn('docs/releases/v0.39.0.md',[row['file'] for row in sxc_coll['evidence']])
+        self.assertEqual(catalog['counts']['total'],337)
+        self.assertEqual(catalog['counts']['shared'],42)
+        self.assertEqual(catalog['counts']['citations'],692)
+        self.assertEqual(catalog['countsByPlugin']['semantic-crosscheck']['total'],110)
+        self.assertEqual(catalog['countsByPlugin']['semantic-crosscheck']['citations'],225)
+        self.assertEqual(catalog['countsByPlugin']['node-pg-defense']['shared'],31)
 
 if __name__=='__main__':unittest.main()
