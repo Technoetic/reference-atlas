@@ -356,4 +356,10 @@ export const artworkIndex = Object.freeze({
   "arxiv:2610.36108": Object.freeze({key: "card-354-arxiv-2610-36108-log-to-leak", src: new URL("../../media/cards/card-354-arxiv-2610-36108-log-to-leak.webp", import.meta.url).href, label: "REVEALED OVERFLOW CONDUIT", word: "REVEALED OVERFLOW CONDUIT"}),
   "github:nvidia/skillspector": Object.freeze({key: "card-355-nvidia-skillspector", src: new URL("../../media/cards/card-355-nvidia-skillspector.webp", import.meta.url).href, label: "ASSAY GRID LOUPE", word: "ASSAY GRID LOUPE"}),
   "github:morluto/rea": Object.freeze({key: "card-356-morluto-rea", src: new URL("../../media/cards/card-356-morluto-rea.webp", import.meta.url).href, label: "SPLIT-BARREL DECODER STAGE", word: "SPLIT-BARREL DECODER STAGE"}),
+  "url:https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/mehta": Object.freeze({key: "card-357-qapla", src: new URL("../../media/cards/card-357-qapla.webp", import.meta.url).href, label: "POLICY OVERLAY", word: "POLICY OVERLAY"}),
+  "doi:10.1145/199448.199462": Object.freeze({key: "card-358-reps", src: new URL("../../media/cards/card-358-reps.webp", import.meta.url).href, label: "CALL AND RETURN", word: "CALL AND RETURN"}),
+  "github:theory/pgtap": Object.freeze({key: "card-359-pgtap", src: new URL("../../media/cards/card-359-pgtap.webp", import.meta.url).href, label: "TENANT TEST BENCH", word: "TENANT TEST BENCH"}),
+  "github:google/osv-scanner": Object.freeze({key: "card-360-osv", src: new URL("../../media/cards/card-360-osv.webp", import.meta.url).href, label: "RESOLVED INVENTORY", word: "RESOLVED INVENTORY"}),
+  "github:typescript-eslint/typescript-eslint": Object.freeze({key: "card-361-tsestree", src: new URL("../../media/cards/card-361-tsestree.webp", import.meta.url).href, label: "PAIRED SYNTAX TREES", word: "PAIRED SYNTAX TREES"}),
+  "url:https://www.postgresql.org/support/security/CVE-2026-6477": Object.freeze({key: "card-362-libpq", src: new URL("../../media/cards/card-362-libpq.webp", import.meta.url).href, label: "CLIENT LIBRARY", word: "CLIENT LIBRARY"}),
 });
