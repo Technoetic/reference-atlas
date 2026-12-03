@@ -1284,3 +1284,40 @@ test('the Agentic Vault v0.65.0 morluto/rea cover retains dedicated artwork and 
   }
   assert.equal(newOriginals.size,commissioned.length);
 });
+
+
+test('the Agentic Vault v0.66.0 Sakana AI covers retain dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [368,'github:sakanaai/plastic-rnns','project','sakana-plastic-rnns','PAIRED ABLATION STAGE',null],
+    [369,'arxiv:2610.07907','paper','sakana-continuous-memory-machines','ANCHORED SCALE BENCH','github:sakanaai/continuous-memory-machines']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,367).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label,alternateKey] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    if(alternateKey) assert.ok(source.keys.includes(alternateKey),`Missing alternate key ${alternateKey} on ${id}`);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});
