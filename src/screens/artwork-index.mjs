@@ -362,4 +362,9 @@ export const artworkIndex = Object.freeze({
   "github:google/osv-scanner": Object.freeze({key: "card-360-osv", src: new URL("../../media/cards/card-360-osv.webp", import.meta.url).href, label: "RESOLVED INVENTORY", word: "RESOLVED INVENTORY"}),
   "github:typescript-eslint/typescript-eslint": Object.freeze({key: "card-361-tsestree", src: new URL("../../media/cards/card-361-tsestree.webp", import.meta.url).href, label: "PAIRED SYNTAX TREES", word: "PAIRED SYNTAX TREES"}),
   "url:https://www.postgresql.org/support/security/CVE-2026-6477": Object.freeze({key: "card-362-libpq", src: new URL("../../media/cards/card-362-libpq.webp", import.meta.url).href, label: "CLIENT LIBRARY", word: "CLIENT LIBRARY"}),
+  "github:reata/sqllineage": Object.freeze({key: "card-363-sqllineage", src: new URL("../../media/cards/card-363-sqllineage.webp", import.meta.url).href, label: "VIEW DEPENDENCY", word: "VIEW DEPENDENCY"}),
+  "doi:10.1145/1989284.1989302": Object.freeze({key: "card-364-provenance", src: new URL("../../media/cards/card-364-provenance.webp", import.meta.url).href, label: "CONTRIBUTION COUNTER", word: "CONTRIBUTION COUNTER"}),
+  "github:dbt-labs/metricflow": Object.freeze({key: "card-365-metricflow", src: new URL("../../media/cards/card-365-metricflow.webp", import.meta.url).href, label: "LAST OBSERVATION", word: "LAST OBSERVATION"}),
+  "doi:10.1109/ecbs.2007.47": Object.freeze({key: "card-366-ipog", src: new URL("../../media/cards/card-366-ipog.webp", import.meta.url).href, label: "PAIR COVERAGE", word: "PAIR COVERAGE"}),
+  "github:microsoft/pict": Object.freeze({key: "card-367-pict", src: new URL("../../media/cards/card-367-pict.webp", import.meta.url).href, label: "COMBINATION MATRIX", word: "COMBINATION MATRIX"}),
 });

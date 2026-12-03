@@ -164,6 +164,42 @@ test('artwork provenance assigns each generated file and exact prompt to its sou
   assert.equal(new Set(hashes).size,manifest.assets.length);
 });
 
+test('the five Semantic Crosscheck v0.40.0 sources retain their original release evidence and identity', () => {
+  const assigned = [
+    ['github:reata/sqllineage', 'sqllineage', 'reference'],
+    ['doi:10.1145/1989284.1989302', 'provenance', 'background', 'arxiv:1101.1110'],
+    ['github:dbt-labs/metricflow', 'metricflow', 'reference'],
+    ['doi:10.1109/ecbs.2007.47', 'ipog', 'background', 'url:https://www.nist.gov/publications/ipog-general-strategy-t-way-software-testing'],
+    ['github:microsoft/pict', 'pict', 'reference'],
+  ];
+  const snapshot = catalog.snapshots['semantic-crosscheck'];
+  const releaseFile = 'docs/releases/v0.40.0.md';
+  const originals = new Set(manifest.assets.slice(0, 362).map(asset => asset.delivery?.sourceSha256));
+  for (const [offset, [id, slug, role, alternateKey]] of assigned.entries()) {
+    const source = catalog.sources.find(row => row.id === id);
+    const card = manifest.assets.find(row => row.sourceId === id);
+    assert.ok(source && card, id);
+    if (alternateKey) assert.ok(source.keys.includes(alternateKey), alternateKey);
+    assert.equal(card.output, `media/cards/card-${363 + offset}-${slug}.webp`);
+    assert.deepEqual(card.generationReferenceUrls, [source.url]);
+    assert.equal(card.generationEvidenceUrls.length, 1);
+    assert.match(card.generationEvidenceUrls[0], /^https:\/\/github\.com\/Technoetic\/semantic-crosscheck\/blob\/[a-f0-9]{40}\/docs\/releases\/v0\.40\.0\.md#L[1-9]\d*$/);
+    assert.match(card.delivery.sourceSha256, /^[a-f0-9]{64}$/);
+    assert.ok(!originals.has(card.delivery.sourceSha256), id);
+    originals.add(card.delivery.sourceSha256);
+    if (snapshot.version === 'v0.40.0') {
+      const use = source.uses.find(row => row.plugin === 'semantic-crosscheck');
+      assert.equal(use.role, role);
+      assert.equal(use.evidence.length, 1);
+      const [evidence] = use.evidence;
+      assert.equal(evidence.file, releaseFile);
+      assert.ok(evidence.excerpt.includes(`(${source.url})`));
+      assert.deepEqual(card.generationEvidenceUrls, [evidence.url]);
+      assert.equal(evidence.url, `https://github.com/Technoetic/semantic-crosscheck/blob/${snapshot.commit}/${releaseFile}#L${evidence.line}`);
+    }
+  }
+});
+
 test('every current catalog source renders its dedicated image in the gallery and detail view',()=>{
   const publicArtwork=manifest.assets.filter(asset=>!unpublishedSources.has(asset.sourceId));
   assert.deepEqual(new Set(publicArtwork.map(asset=>asset.sourceId)),new Set(catalog.sources.map(source=>source.id)));
@@ -238,7 +274,7 @@ test('the v0.24 catalog publishes four distinct source-specific raster assignmen
     'arxiv:2004.00481',
     'github:georgia-tech-db/spes'
   ];
-  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
+  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
   for(const id of ids){
     const source=catalog.sources.find(source=>source.id===id);
     const record=manifest.assets.find(asset=>asset.sourceId===id);
