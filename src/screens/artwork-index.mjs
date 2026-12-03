@@ -367,4 +367,6 @@ export const artworkIndex = Object.freeze({
   "github:dbt-labs/metricflow": Object.freeze({key: "card-365-metricflow", src: new URL("../../media/cards/card-365-metricflow.webp", import.meta.url).href, label: "LAST OBSERVATION", word: "LAST OBSERVATION"}),
   "doi:10.1109/ecbs.2007.47": Object.freeze({key: "card-366-ipog", src: new URL("../../media/cards/card-366-ipog.webp", import.meta.url).href, label: "PAIR COVERAGE", word: "PAIR COVERAGE"}),
   "github:microsoft/pict": Object.freeze({key: "card-367-pict", src: new URL("../../media/cards/card-367-pict.webp", import.meta.url).href, label: "COMBINATION MATRIX", word: "COMBINATION MATRIX"}),
+  "github:sakanaai/plastic-rnns": Object.freeze({key: "card-368-sakana-plastic-rnns", src: new URL("../../media/cards/card-368-sakana-plastic-rnns.webp", import.meta.url).href, label: "PAIRED ABLATION STAGE", word: "PAIRED ABLATION STAGE"}),
+  "arxiv:2610.07907": Object.freeze({key: "card-369-sakana-continuous-memory-machines", src: new URL("../../media/cards/card-369-sakana-continuous-memory-machines.webp", import.meta.url).href, label: "ANCHORED SCALE BENCH", word: "ANCHORED SCALE BENCH"}),
 });
