@@ -1321,3 +1321,49 @@ test('the Agentic Vault v0.66.0 Sakana AI covers retain dedicated artwork and pr
   }
   assert.equal(newOriginals.size,commissioned.length);
 });
+
+
+test('the Agentic Vault v0.67.0 security and context-rot covers retain dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [371,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-22708','article','cve-2026-22708-env-allowlist','SEALED ENVIRONMENT VALVE'],
+    [372,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-55607','article','cve-2026-55607-worktree-escape','ARRESTED WORKTREE SPUR'],
+    [373,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-39861','article','cve-2026-39861-symlink-escape','SEVERED LINK CONDUIT'],
+    [374,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-50549','article','cve-2026-50549-canonical-fallback','FAIL-CLOSED PATH GAUGE'],
+    [375,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-63093','article','cve-2026-63093-binary-planting','SHADOWED TOOL PLINTH'],
+    [376,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-30615','article','cve-2026-30615-windsurf-mcp','PINNED CONFIG CASSETTE'],
+    [377,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-42856','article','cve-2026-42856-wildcard-mcp','CLOSED WILDCARD APERTURE'],
+    [378,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-34742','article','cve-2026-34742-localhost-rebinding','LOOPBACK ORIGIN BAFFLE'],
+    [379,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-75130','article','cve-2026-75130-custom-instructions','COMPANION RULE LOUPE'],
+    [380,'url:https://nvd.nist.gov/vuln/detail/CVE-2026-86063','article','cve-2026-86063-plugin-pin','VERIFIED HEAD PIN'],
+    [381,'arxiv:2606.09090','paper','arxiv-2606-09090-context-rot','STALE SCRIPT DRIFT'],
+    [382,'arxiv:2607.17937','paper','arxiv-2607-17937-skill-rot','TRAJECTORY CHECK DECAY']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,370).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});
