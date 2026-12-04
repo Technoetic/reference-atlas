@@ -369,4 +369,5 @@ export const artworkIndex = Object.freeze({
   "github:microsoft/pict": Object.freeze({key: "card-367-pict", src: new URL("../../media/cards/card-367-pict.webp", import.meta.url).href, label: "COMBINATION MATRIX", word: "COMBINATION MATRIX"}),
   "github:sakanaai/plastic-rnns": Object.freeze({key: "card-368-sakana-plastic-rnns", src: new URL("../../media/cards/card-368-sakana-plastic-rnns.webp", import.meta.url).href, label: "PAIRED ABLATION STAGE", word: "PAIRED ABLATION STAGE"}),
   "arxiv:2610.07907": Object.freeze({key: "card-369-sakana-continuous-memory-machines", src: new URL("../../media/cards/card-369-sakana-continuous-memory-machines.webp", import.meta.url).href, label: "ANCHORED SCALE BENCH", word: "ANCHORED SCALE BENCH"}),
+  "url:https://eon.systems/updates/embodied-brain-emulation": Object.freeze({key: "card-370-eon-embodied-fly", src: new URL("../../media/cards/card-370-eon-embodied-fly.webp", import.meta.url).href, label: "EMBODIED FEEDBACK", word: "EMBODIED FEEDBACK"}),
 });
