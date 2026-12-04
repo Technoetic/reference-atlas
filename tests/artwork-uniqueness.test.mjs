@@ -274,7 +274,7 @@ test('the v0.24 catalog publishes four distinct source-specific raster assignmen
     'arxiv:2004.00481',
     'github:georgia-tech-db/spes'
   ];
-  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
+  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0','v0.42.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
   for(const id of ids){
     const source=catalog.sources.find(source=>source.id===id);
     const record=manifest.assets.find(asset=>asset.sourceId===id);
@@ -1351,6 +1351,45 @@ test('the Agentic Vault v0.67.0 security and context-rot covers retain dedicated
     assert.equal(record.label,label);
     assert.deepEqual(record.dimensions,[960,640]);
     assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});
+
+test('the Semantic Crosscheck v0.42.0 deployed-lineage and temporal-coverage covers retain dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [383,'url:https://www.rfc-editor.org/rfc/rfc3339','format','rfc3339','OFFSET MINUTE LIMIT'],
+    [384,'github:dateutil/dateutil','project','dateutil','OFFSET PARSER GAUGE'],
+    [385,'doi:10.1007/s11334-015-0266-2','paper','interaction-coverage','THREE FACTOR CORNERS'],
+    [386,'doi:10.6028/nist.ir.7878','paper','nistir7878','UNOBSERVED CONFIGURATION'],
+    [387,'github:stripe/pg-schema-diff','project','pg-schema-diff','VIEW RELATION EDGES'],
+    [388,'doi:10.14778/3311880.3311882','paper','temporal-multisets','SNAPSHOT MULTIPLICITY']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,382).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1536,1024]);
     assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
     assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
     newOriginals.add(record.delivery.sourceSha256);
