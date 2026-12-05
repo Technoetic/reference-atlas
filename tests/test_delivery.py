@@ -66,6 +66,7 @@ EXPECTED_COVERAGE={
     ('v0.67.0','v0.41.0','v0.8.0'):(94,76,52,382,810),
     ('v0.67.0','v0.42.0','v0.8.0'):(94,76,52,388,820),
     ('v0.67.0','v0.43.0','v0.8.0'):(94,76,52,389,822),
+    ('v0.68.0','v0.43.0','v0.8.0'):(94,77,52,389,825),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -124,7 +125,7 @@ class DeliveryTests(unittest.TestCase):
                       'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13),
                       'v0.38.0':(34,99,212,41),
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
-                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,46)}
+                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,47 if versions[0]=='v0.68.0' else 46)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -236,6 +237,31 @@ class DeliveryTests(unittest.TestCase):
         bp_use = next(use for use in bp['uses'] if use['plugin'] == 'semantic-crosscheck')
         self.assertEqual(bp_use['role'], 'reference')
         self.assertTrue(any(row['file'] == release for row in bp_use['evidence']))
+
+    def test_av068_promotes_formal_math_to_two_axis_shared_source(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        snap = catalog['snapshots']['agentic-vault']
+        self.assertEqual(snap['version'], 'v0.68.0')
+        self.assertEqual(snap['commit'], '6ee37746314e9b36f93d7cb5b319d1f2ef295b25')
+        sources = {source['id']: source for source in catalog['sources']}
+        fm = sources['github:anthropics/formal-math']
+        self.assertEqual({use['plugin'] for use in fm['uses']}, {'semantic-crosscheck', 'agentic-vault'})
+        av_use = next(use for use in fm['uses'] if use['plugin'] == 'agentic-vault')
+        self.assertEqual(av_use['role'], 'reference')
+        self.assertEqual(
+            {row['file'] for row in av_use['evidence']},
+            {'docs/releases/v0.68.0.md', 'docs/verification/v0.68.0.md', 'README.md'},
+        )
+        rel_ev = next(row for row in av_use['evidence'] if row['file'] == 'docs/releases/v0.68.0.md')
+        self.assertEqual(rel_ev['line'], 3)
+        self.assertIn('6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.68.0.md#L3', rel_ev['url'])
+        self.assertIn('6bb031d7ecd6f25331359cd20e5d4333f389da9b', rel_ev['excerpt'].lower())
+        art = json.loads((ROOT / 'docs/card-artwork-unique-prompts.json').read_text(encoding='utf8'))
+        card = next(a for a in art['assets'] if a['sourceId'] == 'github:anthropics/formal-math')
+        self.assertEqual(card['index'], 389)
+        self.assertEqual(card['output'], 'media/cards/card-389-anthropics-formal-math.webp')
+        self.assertEqual(len(card['generationEvidenceUrls']), 1)
+        self.assertEqual(len(card['currentEvidenceUrls']), 4)
 
     def test_v047_coverage_adds_the_release_cited_cards_without_rewriting_history(self):
         prior=EXPECTED_COVERAGE[('v0.46.0','v0.21.1')]
