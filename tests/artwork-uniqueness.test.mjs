@@ -1440,3 +1440,58 @@ test('the Semantic Crosscheck v0.43.0 formal-math cover retains dedicated artwor
   }
   assert.equal(newOriginals.size,commissioned.length);
 });
+
+test('the Node PG Defense v0.11.0 PQC covers retain dedicated artwork and provenance',()=>{
+  const commissioned=[
+    [390,'url:https://csrc.nist.gov/publications/detail/fips/203/final','format','fips-203-mlkem','LATTICE CAPSULE KEY'],
+    [391,'url:https://csrc.nist.gov/publications/detail/fips/204/final','format','fips-204-mldsa','LATTICE SIGNET SEAL'],
+    [392,'url:https://csrc.nist.gov/publications/detail/fips/205/final','format','fips-205-slhdsa','STATELESS HASH TREE'],
+    [393,'url:https://csrc.nist.gov/publications/detail/sp/800-227/final','format','sp-800-227-kem','HYBRID KEM COMBINER'],
+    [394,'url:https://csrc.nist.gov/publications/detail/sp/800-38d/final','format','sp-800-38d-gcm','GALOIS COUNTER TAG'],
+    [395,'url:https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf','article','nist-ir-8547','TRANSITION HORIZON'],
+    [396,'url:https://eprint.iacr.org/2024/039','paper','xwing-hybrid-kem','DUAL-WING ENCAPSULATION'],
+    [397,'url:https://eprint.iacr.org/2022/268','paper','ctx-committing-aead','COMMITTED TAG BINDING'],
+    [398,'url:https://eprint.iacr.org/2020/1456','paper','aead-key-commitment','MULTI-KEY COLLISION TRAP'],
+    [399,'github:usnistgov/acvp-server','project','nist-acvp-server','VECTOR BENCHMARK SUITE'],
+    [400,'github:c2sp/wycheproof','project','c2sp-wycheproof','EDGE-CASE PROBE DECK'],
+    [401,'github:c2sp/cctv','project','c2sp-cctv','EXPANDED KEY FOUNDRY'],
+    [402,'github:pq-code-package/mlkem-native','project','mlkem-native','NATIVE KEM CROSSCHECK'],
+    [403,'github:pq-code-package/mldsa-native','project','mldsa-native','NATIVE DSA CROSSCHECK'],
+    [404,'url:https://www.rfc-editor.org/info/rfc9180','format','rfc9180-hpke','HYBRID ENVELOPE CIPHER'],
+    [405,'url:https://datatracker.ietf.org/doc/draft-ietf-hpke-pq','article','draft-hpke-pq','POST-QUANTUM HPKE SUITE'],
+    [406,'url:https://www.rfc-editor.org/info/rfc9266','format','rfc9266-tls-exporter','EXPORTER CHANNEL BINDING'],
+    [407,'url:https://www.rfc-editor.org/info/rfc9881','format','rfc9881-mldsa-x509','LATTICE CERTIFICATE OID'],
+    [408,'url:https://www.rfc-editor.org/info/rfc9935','format','rfc9935-mlkem-key','SEED-ONLY KEY ENCODING'],
+    [409,'url:https://datatracker.ietf.org/doc/draft-ietf-uta-pqc-app','article','draft-uta-pqc-app','MTU FRAGMENTATION GAUGE'],
+    [410,'url:https://openssl-library.org/news/vulnerabilities-3.5','article','openssl-35-advisories','GROUP FLATTENING AUDIT'],
+    [411,'url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases','article','nodejs-2026-security','RUNTIME FLOOR MATRIX']
+  ];
+  const previousOriginals=new Set(manifest.assets.slice(0,389).map(asset=>asset.delivery?.sourceSha256));
+  const newOriginals=new Set();
+  for(const [index,id,kind,slug,label] of commissioned){
+    const source=catalog.sources.find(item=>item.id===id);
+    assert.ok(source,`Missing catalog source: ${id}`);
+    assert.equal(source.kind,kind);
+    const record=manifest.assets.find(asset=>asset.sourceId===id);
+    assert.ok(record,`Missing commissioned artwork: ${id}`);
+    assert.equal(record.index,index);
+    assert.equal(record.output,`media/cards/card-${index}-${slug}.webp`);
+    assert.equal(record.label,label);
+    assert.deepEqual(record.dimensions,[960,640]);
+    assert.deepEqual(record.delivery.sourceDimensions,[1264,848]);
+    assert.match(record.delivery.sourceSha256,/^[0-9a-f]{64}$/);
+    assert.ok(!previousOriginals.has(record.delivery.sourceSha256),`Reused original: ${id}`);
+    newOriginals.add(record.delivery.sourceSha256);
+    assert.ok(record.generationReferenceUrls.includes(source.url));
+    const expected=new URL(`../${record.output}`,import.meta.url).href;
+    assert.equal(sourceArtwork(source).src,expected);
+    assert.equal(sourceArtwork(source).label,label);
+    for(const detail of [false,true]){
+      const html=artworkCover(source,{detail});
+      assert.ok(!html.includes('is-art-fallback'));
+      assert.ok(html.includes('<img data-source-artwork'));
+      assert.ok(html.includes(`src="${expected}"`));
+    }
+  }
+  assert.equal(newOriginals.size,commissioned.length);
+});
