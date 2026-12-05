@@ -388,4 +388,5 @@ export const artworkIndex = Object.freeze({
   "doi:10.6028/nist.ir.7878": Object.freeze({key: "card-386-nistir7878", src: new URL("../../media/cards/card-386-nistir7878.webp", import.meta.url).href, label: "UNOBSERVED CONFIGURATION", word: "UNOBSERVED CONFIGURATION"}),
   "github:stripe/pg-schema-diff": Object.freeze({key: "card-387-pg-schema-diff", src: new URL("../../media/cards/card-387-pg-schema-diff.webp", import.meta.url).href, label: "VIEW RELATION EDGES", word: "VIEW RELATION EDGES"}),
   "doi:10.14778/3311880.3311882": Object.freeze({key: "card-388-temporal-multisets", src: new URL("../../media/cards/card-388-temporal-multisets.webp", import.meta.url).href, label: "SNAPSHOT MULTIPLICITY", word: "SNAPSHOT MULTIPLICITY"}),
+  "github:anthropics/formal-math": Object.freeze({key: "card-389-anthropics-formal-math", src: new URL("../../media/cards/card-389-anthropics-formal-math.webp", import.meta.url).href, label: "CALLER OVERRIDE SEAL", word: "CALLER OVERRIDE SEAL"}),
 });
