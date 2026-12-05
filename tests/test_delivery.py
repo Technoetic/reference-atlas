@@ -67,6 +67,7 @@ EXPECTED_COVERAGE={
     ('v0.67.0','v0.42.0','v0.8.0'):(94,76,52,388,820),
     ('v0.67.0','v0.43.0','v0.8.0'):(94,76,52,389,822),
     ('v0.68.0','v0.43.0','v0.8.0'):(94,77,52,389,825),
+    ('v0.68.0','v0.43.0','v0.11.0'):(94,77,52,411,856),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -135,7 +136,7 @@ class DeliveryTests(unittest.TestCase):
         if has_npd:
             npd=coverage('node-pg-defense')
             npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,31 if versions[1]=='v0.39.0' else 30),'v0.7.0':(15,28,45,88,89,31),
-                          'v0.8.0':(16,29,46,91,92,34)}
+                          'v0.8.0':(16,29,46,91,92,34),'v0.11.0':(19,43,51,113,123,34)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
@@ -262,6 +263,50 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(card['output'], 'media/cards/card-389-anthropics-formal-math.webp')
         self.assertEqual(len(card['generationEvidenceUrls']), 1)
         self.assertEqual(len(card['currentEvidenceUrls']), 4)
+
+    def test_npd011_registers_pqc_standards_kats_and_knvd_2026_matrix(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        snap = catalog['snapshots']['node-pg-defense']
+        self.assertEqual(snap['version'], 'v0.11.0')
+        self.assertEqual(snap['commit'], '6676b3850d970a9838b460025bb905e81472df47')
+        sources = {source['id']: source for source in catalog['sources']}
+        expected = [
+            ('url:https://csrc.nist.gov/publications/detail/fips/203/final', 'format', 'reference'),
+            ('url:https://csrc.nist.gov/publications/detail/fips/204/final', 'format', 'reference'),
+            ('url:https://csrc.nist.gov/publications/detail/fips/205/final', 'format', 'reference'),
+            ('url:https://csrc.nist.gov/publications/detail/sp/800-227/final', 'format', 'reference'),
+            ('url:https://csrc.nist.gov/publications/detail/sp/800-38d/final', 'format', 'reference'),
+            ('url:https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', 'article', 'reference'),
+            ('url:https://eprint.iacr.org/2024/039', 'paper', 'reference'),
+            ('url:https://eprint.iacr.org/2022/268', 'paper', 'reference'),
+            ('url:https://eprint.iacr.org/2020/1456', 'paper', 'background'),
+            ('github:usnistgov/acvp-server', 'project', 'reference'),
+            ('github:c2sp/wycheproof', 'project', 'reference'),
+            ('github:c2sp/cctv', 'project', 'reference'),
+            ('github:pq-code-package/mlkem-native', 'project', 'reference'),
+            ('github:pq-code-package/mldsa-native', 'project', 'reference'),
+            ('url:https://www.rfc-editor.org/info/rfc9180', 'format', 'reference'),
+            ('url:https://datatracker.ietf.org/doc/draft-ietf-hpke-pq', 'article', 'reference'),
+            ('url:https://www.rfc-editor.org/info/rfc9266', 'format', 'reference'),
+            ('url:https://www.rfc-editor.org/info/rfc9881', 'format', 'reference'),
+            ('url:https://www.rfc-editor.org/info/rfc9935', 'format', 'reference'),
+            ('url:https://datatracker.ietf.org/doc/draft-ietf-uta-pqc-app', 'article', 'reference'),
+            ('url:https://openssl-library.org/news/vulnerabilities-3.5', 'article', 'reference'),
+            ('url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases', 'article', 'reference'),
+        ]
+        for sid, kind, role in expected:
+            with self.subTest(source=sid):
+                entry = sources[sid]
+                self.assertEqual(entry['kind'], kind)
+                use = next(u for u in entry['uses'] if u['plugin'] == 'node-pg-defense')
+                self.assertEqual(use['role'], role)
+                self.assertTrue(all(ev['url'].startswith(f"https://github.com/Technoetic/node-pg-defense/blob/{snap['commit']}/docs/references.md#L") for ev in use['evidence']))
+        knvd = sources['url:https://knvd.krcert.or.kr/info/cve']
+        knvd_use = next(u for u in knvd['uses'] if u['plugin'] == 'node-pg-defense')
+        self.assertEqual(len(knvd_use['evidence']), 4)
+        self.assertIn('url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b0fcbadfb29608ce113ce04', knvd['keys'])
+        self.assertIn('doi:10.6028/nist.fips.204', sources['url:https://csrc.nist.gov/publications/detail/fips/204/final']['keys'])
+        self.assertIn('url:https://openssl-library.org/news/secadv/20261201.txt', sources['url:https://openssl-library.org/news/vulnerabilities-3.5']['keys'])
 
     def test_v047_coverage_adds_the_release_cited_cards_without_rewriting_history(self):
         prior=EXPECTED_COVERAGE[('v0.46.0','v0.21.1')]
