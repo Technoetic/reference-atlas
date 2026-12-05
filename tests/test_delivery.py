@@ -64,6 +64,7 @@ EXPECTED_COVERAGE={
     ('v0.66.0','v0.40.0','v0.7.0'):(92,76,42,369,755),
     ('v0.66.0','v0.41.0','v0.8.0'):(92,76,42,370,761),
     ('v0.67.0','v0.41.0','v0.8.0'):(94,76,52,382,810),
+    ('v0.67.0','v0.42.0','v0.8.0'):(94,76,52,388,820),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -122,7 +123,7 @@ class DeliveryTests(unittest.TestCase):
                       'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13),
                       'v0.38.0':(34,99,212,41),
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
-                      'v0.41.0':(39,120,235,45)}
+                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -189,6 +190,33 @@ class DeliveryTests(unittest.TestCase):
                     self.assertEqual(evidence['url'],expected)
                     self.assertGreater(evidence['line'],0)
                     self.assertLessEqual(len(evidence['excerpt']),220)
+
+    def test_sxc042_sources_keep_their_public_identities_and_cited_roles(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        sources = {source['id']: source for source in catalog['sources']}
+        release = 'docs/releases/v0.42.0.md'
+        expected = [
+            ('url:https://www.rfc-editor.org/rfc/rfc3339', 'format', 'reference', 'rfc3339#section-5.6'),
+            ('github:dateutil/dateutil', 'project', 'reference', 'a78cbd81d5d03b5f126eb36edb92bca78972c804'),
+            ('doi:10.1007/s11334-015-0266-2', 'paper', 'background', '10.1007/s11334-015-0266-2'),
+            ('doi:10.6028/nist.ir.7878', 'paper', 'reference', '10.6028/nist.ir.7878'),
+            ('github:stripe/pg-schema-diff', 'project', 'reference', '9ada4710c28718312557c84cca1be4b2557eed54'),
+            ('doi:10.14778/3311880.3311882', 'paper', 'background', '10.14778/3311880.3311882'),
+        ]
+        for identity, kind, role, token in expected:
+            with self.subTest(identity=identity):
+                entry = sources[identity]
+                self.assertEqual(entry['kind'], kind)
+                use = next(use for use in entry['uses'] if use['plugin'] == 'semantic-crosscheck')
+                if catalog['snapshots']['semantic-crosscheck']['version'] == 'v0.42.0':
+                    self.assertEqual(use['role'], role)
+                    evidence = next(row for row in use['evidence'] if row['file'] == release)
+                    self.assertIn(token, evidence['excerpt'].lower())
+        rfc_keys = sources['url:https://www.rfc-editor.org/rfc/rfc3339']['keys']
+        self.assertIn('doi:10.17487/rfc3339', rfc_keys)
+        self.assertIn('url:https://datatracker.ietf.org/doc/html/rfc3339', rfc_keys)
+        self.assertIn('url:https://nvlpubs.nist.gov/nistpubs/ir/2012/NIST.IR.7878.pdf',
+                      sources['doi:10.6028/nist.ir.7878']['keys'])
 
     def test_v047_coverage_adds_the_release_cited_cards_without_rewriting_history(self):
         prior=EXPECTED_COVERAGE[('v0.46.0','v0.21.1')]
