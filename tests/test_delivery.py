@@ -65,6 +65,7 @@ EXPECTED_COVERAGE={
     ('v0.66.0','v0.41.0','v0.8.0'):(92,76,42,370,761),
     ('v0.67.0','v0.41.0','v0.8.0'):(94,76,52,382,810),
     ('v0.67.0','v0.42.0','v0.8.0'):(94,76,52,388,820),
+    ('v0.67.0','v0.43.0','v0.8.0'):(94,76,52,389,822),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -123,7 +124,7 @@ class DeliveryTests(unittest.TestCase):
                       'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13),
                       'v0.38.0':(34,99,212,41),
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
-                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45)}
+                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,46)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -217,6 +218,24 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn('url:https://datatracker.ietf.org/doc/html/rfc3339', rfc_keys)
         self.assertIn('url:https://nvlpubs.nist.gov/nistpubs/ir/2012/NIST.IR.7878.pdf',
                       sources['doi:10.6028/nist.ir.7878']['keys'])
+
+    def test_sxc043_sources_keep_their_public_identities_and_cited_roles(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        sources = {source['id']: source for source in catalog['sources']}
+        release = 'docs/releases/v0.43.0.md'
+        fm = sources['github:anthropics/formal-math']
+        self.assertEqual(fm['kind'], 'project')
+        self.assertIn('url:https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces', fm['keys'])
+        fm_use = next(use for use in fm['uses'] if use['plugin'] == 'semantic-crosscheck')
+        self.assertEqual(fm_use['role'], 'reference')
+        fm_ev = next(row for row in fm_use['evidence'] if row['file'] == release)
+        self.assertIn('6bb031d7ecd6f25331359cd20e5d4333f389da9b', fm_ev['excerpt'].lower())
+        bp = sources['url:https://antigravity.google/docs/build-plugins']
+        bp_plugins = {use['plugin'] for use in bp['uses']}
+        self.assertEqual(bp_plugins, {'agentic-vault', 'semantic-crosscheck'})
+        bp_use = next(use for use in bp['uses'] if use['plugin'] == 'semantic-crosscheck')
+        self.assertEqual(bp_use['role'], 'reference')
+        self.assertTrue(any(row['file'] == release for row in bp_use['evidence']))
 
     def test_v047_coverage_adds_the_release_cited_cards_without_rewriting_history(self):
         prior=EXPECTED_COVERAGE[('v0.46.0','v0.21.1')]
