@@ -63,6 +63,7 @@ EXPECTED_COVERAGE={
     ('v0.65.0','v0.40.0','v0.7.0'):(91,75,42,367,747),
     ('v0.66.0','v0.40.0','v0.7.0'):(92,76,42,369,755),
     ('v0.66.0','v0.41.0','v0.8.0'):(92,76,42,370,761),
+    ('v0.66.0','v0.41.0','v0.12.1'):(92,76,42,374,765),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -131,7 +132,8 @@ class DeliveryTests(unittest.TestCase):
         if has_npd:
             npd=coverage('node-pg-defense')
             npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,31 if versions[1]=='v0.39.0' else 30),'v0.7.0':(15,28,45,88,89,31),
-                          'v0.8.0':(16,29,46,91,92,34)}
+                          'v0.8.0':(16,29,46,91,92,34),
+                          'v0.12.1':(16,29,50,95,96,34)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],

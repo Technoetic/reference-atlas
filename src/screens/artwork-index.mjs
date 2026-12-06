@@ -370,4 +370,8 @@ export const artworkIndex = Object.freeze({
   "github:sakanaai/plastic-rnns": Object.freeze({key: "card-368-sakana-plastic-rnns", src: new URL("../../media/cards/card-368-sakana-plastic-rnns.webp", import.meta.url).href, label: "PAIRED ABLATION STAGE", word: "PAIRED ABLATION STAGE"}),
   "arxiv:2610.07907": Object.freeze({key: "card-369-sakana-continuous-memory-machines", src: new URL("../../media/cards/card-369-sakana-continuous-memory-machines.webp", import.meta.url).href, label: "ANCHORED SCALE BENCH", word: "ANCHORED SCALE BENCH"}),
   "url:https://eon.systems/updates/embodied-brain-emulation": Object.freeze({key: "card-370-eon-embodied-fly", src: new URL("../../media/cards/card-370-eon-embodied-fly.webp", import.meta.url).href, label: "EMBODIED FEEDBACK", word: "EMBODIED FEEDBACK"}),
+  "url:https://datatracker.ietf.org/doc/rfc9881": Object.freeze({key: "card-371-rfc9881", src: new URL("../../media/cards/card-371-rfc9881.webp", import.meta.url).href, label: "SIGNED CERTIFICATE", word: "SIGNED CERTIFICATE"}),
+  "url:https://www.rfc-editor.org/rfc/rfc9266.html": Object.freeze({key: "card-372-rfc9266", src: new URL("../../media/cards/card-372-rfc9266.webp", import.meta.url).href, label: "BOTH ENDS AGREE", word: "BOTH ENDS AGREE"}),
+  "url:https://datatracker.ietf.org/doc/draft-ietf-hpke-pq": Object.freeze({key: "card-373-hpke-pq", src: new URL("../../media/cards/card-373-hpke-pq.webp", import.meta.url).href, label: "WRAP TWICE", word: "WRAP TWICE"}),
+  "url:https://www.rfc-editor.org/rfc/rfc8446": Object.freeze({key: "card-374-record-layer", src: new URL("../../media/cards/card-374-record-layer.webp", import.meta.url).href, label: "SEALED RECORD", word: "SEALED RECORD"}),
 });
