@@ -414,4 +414,6 @@ export const artworkIndex = Object.freeze({
   "url:https://datatracker.ietf.org/doc/rfc9881": Object.freeze({key: "card-412-rfc9881", src: new URL("../../media/cards/card-412-rfc9881.webp", import.meta.url).href, label: "SIGNED CERTIFICATE", word: "SIGNED CERTIFICATE"}),
   "url:https://www.rfc-editor.org/rfc/rfc9266.html": Object.freeze({key: "card-413-rfc9266", src: new URL("../../media/cards/card-413-rfc9266.webp", import.meta.url).href, label: "BOTH ENDS AGREE", word: "BOTH ENDS AGREE"}),
   "url:https://www.rfc-editor.org/rfc/rfc8446": Object.freeze({key: "card-414-record-layer", src: new URL("../../media/cards/card-414-record-layer.webp", import.meta.url).href, label: "SEALED RECORD", word: "SEALED RECORD"}),
+  "url:https://bioq.bio/docs": Object.freeze({key: "card-415-bioq-docs", src: new URL("../../media/cards/card-415-bioq-docs.webp", import.meta.url).href, label: "FOUR-SET WIRING MATRIX", word: "FOUR-SET WIRING MATRIX"}),
+  "url:https://astroq.ai3discovery.com/docs": Object.freeze({key: "card-416-astroq-docs", src: new URL("../../media/cards/card-416-astroq-docs.webp", import.meta.url).href, label: "TRI-STATE ANOMALY TRIAGE", word: "TRI-STATE ANOMALY TRIAGE"}),
 });

@@ -69,6 +69,7 @@ EXPECTED_COVERAGE={
     ('v0.68.0','v0.43.0','v0.8.0'):(94,77,52,389,825),
     ('v0.68.0','v0.43.0','v0.11.0'):(94,77,52,411,856),
     ('v0.68.0','v0.43.0','v0.12.1'):(94,77,52,414,859),
+    ('v0.68.0','v0.44.0','v0.12.1'):(94,77,52,416,861),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -127,7 +128,8 @@ class DeliveryTests(unittest.TestCase):
                       'v0.37.0':(34,98,208,40 if versions[0]=='v0.61.0' else 37 if versions[2:]==('v0.3.0',) else 17 if has_npd else 13),
                       'v0.38.0':(34,99,212,41),
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
-                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,47 if versions[0]=='v0.68.0' else 46)}
+                      'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,47 if versions[0]=='v0.68.0' else 46),
+                      'v0.44.0':(42,130,249,47)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -240,6 +242,31 @@ class DeliveryTests(unittest.TestCase):
         bp_use = next(use for use in bp['uses'] if use['plugin'] == 'semantic-crosscheck')
         self.assertEqual(bp_use['role'], 'reference')
         self.assertTrue(any(row['file'] == release for row in bp_use['evidence']))
+
+    def test_sxc044_sources_keep_their_public_identities_and_cited_roles(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        snap = catalog['snapshots']['semantic-crosscheck']
+        self.assertEqual(snap['version'], 'v0.44.0')
+        self.assertEqual(snap['commit'], '777a348e21bc9cb1007073318b8b7627f64b12d2')
+        sources = {source['id']: source for source in catalog['sources']}
+        release = 'docs/releases/v0.44.0.md'
+
+        bioq = sources['url:https://bioq.bio/docs']
+        self.assertEqual(bioq['kind'], 'article')
+        self.assertIn('url:https://bioq.bio/engine.md', bioq['keys'])
+        bioq_use = next(use for use in bioq['uses'] if use['plugin'] == 'semantic-crosscheck')
+        self.assertEqual(bioq_use['role'], 'reference')
+        bioq_ev = next(row for row in bioq_use['evidence'] if row['file'] == release)
+        self.assertEqual(bioq_ev['line'], 20)
+        self.assertIn('https://bioq.bio/docs', bioq_ev['excerpt'])
+
+        astroq = sources['url:https://astroq.ai3discovery.com/docs']
+        self.assertEqual(astroq['kind'], 'article')
+        astroq_use = next(use for use in astroq['uses'] if use['plugin'] == 'semantic-crosscheck')
+        self.assertEqual(astroq_use['role'], 'reference')
+        astroq_ev = next(row for row in astroq_use['evidence'] if row['file'] == release)
+        self.assertEqual(astroq_ev['line'], 21)
+        self.assertIn('https://astroq.ai3discovery.com/docs', astroq_ev['excerpt'])
 
     def test_av068_promotes_formal_math_to_two_axis_shared_source(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
