@@ -68,6 +68,7 @@ EXPECTED_COVERAGE={
     ('v0.67.0','v0.43.0','v0.8.0'):(94,76,52,389,822),
     ('v0.68.0','v0.43.0','v0.8.0'):(94,77,52,389,825),
     ('v0.68.0','v0.43.0','v0.11.0'):(94,77,52,411,856),
+    ('v0.68.0','v0.43.0','v0.12.1'):(94,77,52,414,859),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -136,7 +137,8 @@ class DeliveryTests(unittest.TestCase):
         if has_npd:
             npd=coverage('node-pg-defense')
             npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,31 if versions[1]=='v0.39.0' else 30),'v0.7.0':(15,28,45,88,89,31),
-                          'v0.8.0':(16,29,46,91,92,34),'v0.11.0':(19,43,51,113,123,34)}
+                          'v0.8.0':(16,29,46,91,92,34),'v0.11.0':(19,43,51,113,123,34),
+                          'v0.12.1':(19,43,54,116,126,34)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
@@ -267,8 +269,8 @@ class DeliveryTests(unittest.TestCase):
     def test_npd011_registers_pqc_standards_kats_and_knvd_2026_matrix(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['node-pg-defense']
-        self.assertEqual(snap['version'], 'v0.11.0')
-        self.assertEqual(snap['commit'], '6676b3850d970a9838b460025bb905e81472df47')
+        self.assertEqual(snap['version'], 'v0.12.1')
+        self.assertEqual(snap['commit'], '7a8cb75fd7d6b71ba40e20eeff6da2d15a8e28e5')
         sources = {source['id']: source for source in catalog['sources']}
         expected = [
             ('url:https://csrc.nist.gov/publications/detail/fips/203/final', 'format', 'reference'),
