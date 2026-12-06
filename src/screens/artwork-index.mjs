@@ -411,4 +411,7 @@ export const artworkIndex = Object.freeze({
   "url:https://datatracker.ietf.org/doc/draft-ietf-uta-pqc-app": Object.freeze({key: "card-409-draft-uta-pqc-app", src: new URL("../../media/cards/card-409-draft-uta-pqc-app.webp", import.meta.url).href, label: "MTU FRAGMENTATION GAUGE", word: "MTU FRAGMENTATION GAUGE"}),
   "url:https://openssl-library.org/news/vulnerabilities-3.5": Object.freeze({key: "card-410-openssl-35-advisories", src: new URL("../../media/cards/card-410-openssl-35-advisories.webp", import.meta.url).href, label: "GROUP FLATTENING AUDIT", word: "GROUP FLATTENING AUDIT"}),
   "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases": Object.freeze({key: "card-411-nodejs-2026-security", src: new URL("../../media/cards/card-411-nodejs-2026-security.webp", import.meta.url).href, label: "RUNTIME FLOOR MATRIX", word: "RUNTIME FLOOR MATRIX"}),
+  "url:https://datatracker.ietf.org/doc/rfc9881": Object.freeze({key: "card-412-rfc9881", src: new URL("../../media/cards/card-412-rfc9881.webp", import.meta.url).href, label: "SIGNED CERTIFICATE", word: "SIGNED CERTIFICATE"}),
+  "url:https://www.rfc-editor.org/rfc/rfc9266.html": Object.freeze({key: "card-413-rfc9266", src: new URL("../../media/cards/card-413-rfc9266.webp", import.meta.url).href, label: "BOTH ENDS AGREE", word: "BOTH ENDS AGREE"}),
+  "url:https://www.rfc-editor.org/rfc/rfc8446": Object.freeze({key: "card-414-record-layer", src: new URL("../../media/cards/card-414-record-layer.webp", import.meta.url).href, label: "SEALED RECORD", word: "SEALED RECORD"}),
 });
