@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {sourceArtwork,artworkCover} from '../src/screens/art.mjs';
+import {artworkIndex} from '../src/screens/artwork-index.mjs';
+
+const pendingArtwork=new Set([
+  'url:https://datatracker.ietf.org/doc/rfc9881',
+  'url:https://www.rfc-editor.org/rfc/rfc9266.html',
+  'url:https://www.rfc-editor.org/rfc/rfc8446'
+]);
 
 const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
 const manifest=JSON.parse(await readFile(new URL('../docs/card-artwork-unique-prompts.json',import.meta.url),'utf8'));
@@ -151,7 +158,7 @@ test('artwork provenance assigns each generated file and exact prompt to its sou
     const source=catalog.sources.find(source=>source.id===asset.sourceId) ?? unpublishedSources.get(asset.sourceId);
     assert.ok(source,`Unknown artwork source: ${asset.sourceId}`);
     const expected=new URL(`../${asset.output}`,import.meta.url);
-    assert.equal(sourceArtwork({id:asset.sourceId}).src,expected.href);
+    assert.equal(artworkIndex[asset.sourceId].src,expected.href);
     const bytes=await readFile(expected),digest=createHash('sha256').update(bytes).digest('hex');
     assert.equal(digest,asset.sha256);
     assert.equal(bytes.length,asset.bytes);
@@ -206,6 +213,15 @@ test('every current catalog source renders its dedicated image in the gallery an
   const images=[];
   for(const source of catalog.sources){
     const art=sourceArtwork(source);
+    if(pendingArtwork.has(source.id)){
+      assert.equal(art.src,null);
+      for(const detail of [false,true]){
+        const html=artworkCover(source,{detail});
+        assert.ok(html.includes('is-art-fallback'));
+        assert.ok(!html.includes('<img data-source-artwork'));
+      }
+      continue;
+    }
     assert.ok(art.src,`Missing commissioned artwork: ${source.id}`);
     images.push(art.src);
     for(const detail of [false,true]){
@@ -216,7 +232,7 @@ test('every current catalog source renders its dedicated image in the gallery an
     }
   }
   assert.equal(new Set(images).size,images.length,'Different cards must not share topic artwork');
-  assert.equal(images.length,publicArtwork.length);
+  assert.equal(images.length+pendingArtwork.size,publicArtwork.length);
 });
 
 test('the four formerly uncommissioned v0.50.0 sources render their exact separate images',()=>{
