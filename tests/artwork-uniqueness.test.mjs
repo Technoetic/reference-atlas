@@ -9,6 +9,8 @@ const pendingArtwork=new Set([
   // v0.45.0 disagreement-triage sources: text fallback until their commission artwork lands.
   'arxiv:2110.09316',
   'arxiv:1309.7129',
+  // v0.14.0 node-pg-defense RFC: text fallback until its commission artwork lands.
+  'url:https://www.rfc-editor.org/rfc/rfc9579',
   'url:https://datatracker.ietf.org/doc/rfc9881',
   'url:https://www.rfc-editor.org/rfc/rfc9266.html',
   'url:https://www.rfc-editor.org/rfc/rfc8446'
