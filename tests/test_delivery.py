@@ -70,6 +70,7 @@ EXPECTED_COVERAGE={
     ('v0.68.0','v0.43.0','v0.11.0'):(94,77,52,411,856),
     ('v0.68.0','v0.43.0','v0.12.1'):(94,77,52,414,859),
     ('v0.68.0','v0.44.0','v0.12.1'):(94,77,52,416,861),
+    ('v0.68.0','v0.45.0','v0.12.1'):(94,77,52,418,866),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -129,7 +130,8 @@ class DeliveryTests(unittest.TestCase):
                       'v0.38.0':(34,99,212,41),
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
                       'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,47 if versions[0]=='v0.68.0' else 46),
-                      'v0.44.0':(42,130,249,47)}
+                      'v0.44.0':(42,130,249,47),
+                      'v0.45.0':(44,132,254,47)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -246,8 +248,9 @@ class DeliveryTests(unittest.TestCase):
     def test_sxc044_sources_keep_their_public_identities_and_cited_roles(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['semantic-crosscheck']
-        self.assertEqual(snap['version'], 'v0.44.0')
-        self.assertEqual(snap['commit'], '777a348e21bc9cb1007073318b8b7627f64b12d2')
+        # The snapshot pin moves with each release; the v0.44.0 rows are still cited from the same lines.
+        self.assertEqual(snap['version'], 'v0.45.0')
+        self.assertEqual(snap['commit'], 'e26716e14ebb4661071dc3445e6d48dada9f844e')
         sources = {source['id']: source for source in catalog['sources']}
         release = 'docs/releases/v0.44.0.md'
 
@@ -267,6 +270,40 @@ class DeliveryTests(unittest.TestCase):
         astroq_ev = next(row for row in astroq_use['evidence'] if row['file'] == release)
         self.assertEqual(astroq_ev['line'], 21)
         self.assertIn('https://astroq.ai3discovery.com/docs', astroq_ev['excerpt'])
+
+    def test_sxc045_disagreement_sources_keep_their_public_identities_and_cited_roles(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        sources = {source['id']: source for source in catalog['sources']}
+
+        for sid, commit_needle in (
+            ('arxiv:2110.09316', 'https://arxiv.org/abs/2110.09316'),
+            ('arxiv:1309.7129', 'https://arxiv.org/abs/1309.7129'),
+        ):
+            source = sources[sid]
+            self.assertEqual(source['kind'], 'paper')
+            self.assertEqual(source['year'], 2021 if sid.endswith('09316') else 2013)
+            self.assertIn(commit_needle, source['url'])
+            use = next(use for use in source['uses'] if use['plugin'] == 'semantic-crosscheck')
+            self.assertEqual(use['role'], 'reference')
+            self.assertTrue(use['evidence'])
+            for row in use['evidence']:
+                self.assertIn('e26716e14ebb4661071dc3445e6d48dada9f844e', row['url'])
+        soi = sources['arxiv:2110.09316']
+        self.assertEqual(
+            {row['file'] for use in soi['uses'] if use['plugin'] == 'semantic-crosscheck'
+             for row in use['evidence']},
+            {'docs/disagreement-triage.md', 'docs/releases/v0.45.0.md'},
+        )
+        self.assertIn('three-cornered-hat', soi['note'])
+
+        # The v0.44.0 sources keep their identity and gain the v0.45.0 citation.
+        bioq = sources['url:https://bioq.bio/docs']
+        bioq_use = next(use for use in bioq['uses'] if use['plugin'] == 'semantic-crosscheck')
+        self.assertEqual(bioq_use['role'], 'reference')
+        self.assertTrue(any(row['file'] == 'docs/releases/v0.45.0.md' for row in bioq_use['evidence']))
+        astroq = sources['url:https://astroq.ai3discovery.com/docs']
+        astroq_use = next(use for use in astroq['uses'] if use['plugin'] == 'semantic-crosscheck')
+        self.assertTrue(any(row['file'] == 'docs/releases/v0.45.0.md' for row in astroq_use['evidence']))
 
     def test_av068_promotes_formal_math_to_two_axis_shared_source(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
