@@ -71,6 +71,7 @@ EXPECTED_COVERAGE={
     ('v0.68.0','v0.43.0','v0.12.1'):(94,77,52,414,859),
     ('v0.68.0','v0.44.0','v0.12.1'):(94,77,52,416,861),
     ('v0.68.0','v0.45.0','v0.12.1'):(94,77,52,418,866),
+    ('v0.68.0','v0.45.0','v0.14.0'):(94,77,52,419,867),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -142,12 +143,37 @@ class DeliveryTests(unittest.TestCase):
             npd=coverage('node-pg-defense')
             npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,31 if versions[1]=='v0.39.0' else 30),'v0.7.0':(15,28,45,88,89,31),
                           'v0.8.0':(16,29,46,91,92,34),'v0.11.0':(19,43,51,113,123,34),
-                          'v0.12.1':(19,43,54,116,126,34)}
+                          'v0.12.1':(19,43,54,116,126,34),
+                          'v0.14.0':(19,44,54,117,127,34)}  # project+format: RFC 9579 is a format
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
             )
         self.assertEqual(sum(x['citations'] for x in catalog['countsByPlugin'].values()),catalog['counts']['citations'])
+
+    def test_npd014_registers_the_pkcs12_mac_rfc_with_a_runtime_citation(self):
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
+        snap = catalog['snapshots']['node-pg-defense']
+        self.assertEqual(snap['version'], 'v0.14.0')
+        self.assertEqual(snap['commit'], 'a28b2bde7d9d339c9d1b5d581c5648a6b3febfa9')
+        sources = {source['id']: source for source in catalog['sources']}
+        rfc = sources['url:https://www.rfc-editor.org/rfc/rfc9579']
+        self.assertEqual(rfc['kind'], 'format')
+        use = next(u for u in rfc['uses'] if u['plugin'] == 'node-pg-defense')
+        self.assertEqual(use['role'], 'reference')
+        self.assertTrue(use['evidence'])
+        for row in use['evidence']:
+            self.assertEqual(row['file'], 'docs/releases/v0.14.0.md')
+            self.assertIn('a28b2bde7d9d339c9d1b5d581c5648a6b3febfa9', row['url'])
+            self.assertIn('PBMAC1', row['excerpt'])
+        self.assertIn('pkcs12MacFamily', rfc['note'])
+        # Every earlier node-pg-defense citation moved with the snapshot pin.
+        for source in catalog['sources']:
+            for use in source['uses']:
+                if use['plugin'] != 'node-pg-defense':
+                    continue
+                for row in use['evidence']:
+                    self.assertIn('a28b2bde7d9d339c9d1b5d581c5648a6b3febfa9', row['url'])
 
     def test_dead_link_exclusions_are_documented_and_absent_from_public_data(self):
         excluded = json.loads((ROOT / 'data/excluded-sources.json').read_text(encoding='utf8'))
@@ -333,8 +359,9 @@ class DeliveryTests(unittest.TestCase):
     def test_npd011_registers_pqc_standards_kats_and_knvd_2026_matrix(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['node-pg-defense']
-        self.assertEqual(snap['version'], 'v0.12.1')
-        self.assertEqual(snap['commit'], '7a8cb75fd7d6b71ba40e20eeff6da2d15a8e28e5')
+        # The snapshot pin moves with each release; the v0.11.0 rows are still cited from the same lines.
+        self.assertEqual(snap['version'], 'v0.14.0')
+        self.assertEqual(snap['commit'], 'a28b2bde7d9d339c9d1b5d581c5648a6b3febfa9')
         sources = {source['id']: source for source in catalog['sources']}
         expected = [
             ('url:https://csrc.nist.gov/publications/detail/fips/203/final', 'format', 'reference'),
