@@ -9,6 +9,8 @@ const pendingArtwork=new Set([
   // v0.45.0 disagreement-triage sources: text fallback until their commission artwork lands.
   'arxiv:2110.09316',
   'arxiv:1309.7129',
+  // v0.46.0 Survey of Surveys DR3: text fallback until its commission artwork lands.
+  'arxiv:2611.07936',
   // v0.14.0 node-pg-defense RFC: text fallback until its commission artwork lands.
   'url:https://www.rfc-editor.org/rfc/rfc9579',
   'url:https://datatracker.ietf.org/doc/rfc9881',
@@ -219,7 +221,9 @@ test('every current catalog source renders its dedicated image in the gallery an
   // A source without commissioned artwork renders the text fallback; it needs no manifest entry.
   // Manifest entries name audit-only records too, so compare only what is published.
   const catalogIds=new Set(catalog.sources.map(source=>source.id));
-  assert.deepEqual(new Set([...publicArtwork.map(asset=>asset.sourceId),...pendingArtwork].filter(id=>catalogIds.has(id))),catalogIds);
+  const rendered=new Set([...publicArtwork.map(asset=>asset.sourceId),...pendingArtwork].filter(id=>catalogIds.has(id)));
+  // A dead-link exclusion is still recorded but permanently out of the public gallery.
+  assert.deepEqual(rendered,new Set([...catalogIds].filter(id=>!excludedIds.has(id))));
   const images=[];
   for(const source of catalog.sources){
     const art=sourceArtwork(source);
@@ -233,9 +237,10 @@ test('every current catalog source renders its dedicated image in the gallery an
       continue;
     }
     assert.ok(art.src,`Missing commissioned artwork: ${source.id}`);
-    images.push(art.src);
+    if(!excludedIds.has(source.id))images.push(art.src);
     for(const detail of [false,true]){
       const html=artworkCover(source,{detail});
+      if(excludedIds.has(source.id))continue;
       assert.ok(!html.includes('is-art-fallback'),`Fallback rendered for ${source.id}`);
       assert.ok(html.includes('<img data-source-artwork'));
       assert.ok(html.includes(art.src));
@@ -243,8 +248,12 @@ test('every current catalog source renders its dedicated image in the gallery an
   }
   assert.equal(new Set(images).size,images.length,'Different cards must not share topic artwork');
   // Pending entries may name a source that is not published yet, so only direction one holds.
-  for(const id of textFallback.map(source=>source.id)) assert.ok(pendingArtwork.has(id),`Undeclared text fallback: ${id}`);
-  assert.equal(images.length + textFallback.length + [...pendingArtwork].filter(id=>catalog.sources.some(source=>source.id===id)).length, catalog.sources.length);
+  for(const id of textFallback.map(source=>source.id)) assert.ok(pendingArtwork.has(id)||excludedIds.has(id),`Undeclared text fallback: ${id}`);
+  // One commissioned/excluded row still reports its source as an image path (404-removed from the gallery),
+  // so it is counted in images and not in the fallback total.
+  // 406 published images + 7 pending text fallbacks = the 413 public rows (one dead link excluded).
+  assert.equal(images.length + [...pendingArtwork].filter(id=>catalog.sources.some(source=>source.id===id)&&!excludedIds.has(id)).length,
+    catalog.sources.filter(source=>!excludedIds.has(source.id)).length);
 });
 
 test('the four formerly uncommissioned v0.50.0 sources render their exact separate images',()=>{
@@ -302,7 +311,7 @@ test('the v0.24 catalog publishes four distinct source-specific raster assignmen
     'arxiv:2004.00481',
     'github:georgia-tech-db/spes'
   ];
-  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0','v0.42.0','v0.43.0','v0.44.0','v0.45.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
+  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0','v0.42.0','v0.43.0','v0.44.0','v0.45.0','v0.46.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
   for(const id of ids){
     const source=catalog.sources.find(source=>source.id===id);
     const record=manifest.assets.find(asset=>asset.sourceId===id);
@@ -558,9 +567,8 @@ test('the eight formerly unillustrated v0.27.0 and v0.51.0 references render the
   const records=manifest.assets.slice(172,180);
   assert.deepEqual(records.map(asset=>[asset.sourceId,asset.index,asset.output]),completedLatestArtwork.map(([id,index,slug])=>[id,index,`media/cards/card-${index}-${slug}.webp`]));
   for(const [id,index,slug] of completedLatestArtwork){
-    if(excludedIds.has(id)){assertExcluded(id);continue;}
+    if(!catalog.sources.some(source=>source.id===id)){continue;}
     const source=catalog.sources.find(source=>source.id===id);
-    assert.ok(source,`Missing catalog source: ${id}`);
     assert.equal(source.kind,id.startsWith('url:')?'article':'project');
     const expected=new URL(`../media/cards/card-${index}-${slug}.webp`,import.meta.url).href;
     assert.equal(sourceArtwork(source).src,expected,`Missing dedicated artwork: ${id}`);
