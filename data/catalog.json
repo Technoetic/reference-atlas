@@ -51,36 +51,6 @@
   },
   "sources": [
     {
-      "id": "url:https://artificialanalysis.ai/evaluations/decision-index",
-      "kind": "article",
-      "title": "Artificial Analysis Decision Index",
-      "url": "https://artificialanalysis.ai/evaluations/decision-index",
-      "year": null,
-      "keys": [
-        "url:https://artificialanalysis.ai/evaluations/decision-index"
-      ],
-      "aliases": [
-        "Google Gemini Decision 1 공개 벤치마크 색인",
-        "Decision Index v2.1"
-      ],
-      "tags": [],
-      "note": "No earlier agentic-vault or semantic-crosscheck use of this source is recorded in this catalog (a git grep of the v0.50.0 tree found none). Read 2026-11-16; the page may have changed since. Public benchmark index page (Decision Index v2.1) reporting structured-judgment metrics, calibration and invariance characteristics across models including google/gemini-decision-1. The v0.51.0 release note states that it was consulted only as background context and that external benchmark scores are not claimed as the plugin's own performance. This records a citation, not copied code, a default runtime dependency or reproduced results; external provider or benchmark numbers are not claimed for the plugin.",
-      "uses": [
-        {
-          "plugin": "agentic-vault",
-          "role": "background",
-          "evidence": [
-            {
-              "file": "docs/releases/v0.51.0.md",
-              "line": 44,
-              "url": "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L44",
-              "excerpt": "| [Google Gemini Decision 1 공개 벤치마크 색인](https://artificialanalysis.ai/evaluations/decision-index) | 정형 판단 지수(Decision Index v2.1)와 모델별 보정·불변성 특성 공개 지표 | 참고 맥락으로만 확인했으며 외부 벤치마크 수치를 이 플러그인의 자체 성능으로 주장하지 않는다 |"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "url:https://astroq.ai3discovery.com/docs",
       "kind": "article",
       "title": "AstroQ API Documentation",
@@ -220,7 +190,7 @@
               "file": "docs/references.md",
               "line": 9,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L9",
-              "excerpt": "| 49 · PQ 인증서 체인(공개 PKI) | [Chrome Quantum-resistant Root Program policy v1.0.0](https://googlechrome.github.io/chromerootprogram/cqrp/policy/) | 공개 PKI는 X.509 PQ 인증서 대신 Merkle Tree Certificate 경로를 계획하므로, 사설 PKI(Node↔PostgreSQL)는 ML-DSA X.509를, 공개 말단은 별도 경로를 전제로 판정한다 |"
+              "excerpt": "| 49 · PQ 인증서 체인(공개 PKI) | [Chrome Quantum-resistant Root Program policy v1.0.0](https://googlechrome.github.io/chromerootprogram/cqrp/policy/) | 공개 PKI는 X.509 PQ 인증서 대신 Merkle Tree Certificate 경로를 계획하므로, 사설 PKI(Node↔Po…"
             }
           ]
         }
@@ -2498,15 +2468,9 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 28,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L28",
-              "excerpt": "| 39, 40 · PQC X.509·채널 바인딩·MTU | [IETF RFC 9266 (Channel Bindings for TLS 1.3 `tls-exporter`)](https://www.rfc-editor.org/info/rfc9266) · [`draft-ietf-uta-pqc-app`](https://datatracker.ietf.org/doc/draft-ietf-uta-pqc-ap"
-            },
-            {
-              "file": "docs/references.md",
               "line": 10,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L10",
-              "excerpt": "| 49 · PQC 신뢰 앵커·혼합 체인 | [draft-ietf-uta-pqc-app §6.5–§6.6 (PQC Recommendations for TLS-based Applications)](https://datatracker.ietf.org/doc/draft-ietf-uta-pqc-app/) | PQC 인증서를 고전 CA 아래 두면 경로는 고전이고, 클라이언트는 복합·PQ 전용 체인을 고전 체인보다 높게 정렬해야 한다는 판정 기준(제어 39·40의 기존 인용은 MTU 단편화·채널 바인딩에만 "
+              "excerpt": "| 49 · PQC 신뢰 앵커·혼합 체인 | [draft-ietf-uta-pqc-app §6.5–§6.6 (PQC Recommendations for TLS-based Applications)](https://datatracker.ietf.org/doc/draft-ietf-uta-pqc-app/) | PQC 인증서를 고전 CA 아래 두면 경로는 고전이고, 클라이언트는 복합·PQ 전용 체인을…"
             }
           ]
         }
@@ -2793,7 +2757,13 @@
               "file": "docs/references.md",
               "line": 12,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L12",
-              "excerpt": "| 49 · 그룹 증명 | [node:tls — socket.getEphemeralKeyInfo()](https://nodejs.org/api/tls.html) · [PostgreSQL — pg_stat_ssl](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STATS-SSL-VIEW) | `pg_stat_ssl`에는 키 교환 그룹 칼럼이 없어 SQL 조회만으로 협상 그룹을 증명할 수 없다 |"
+              "excerpt": "| 49 · 그룹 증명 | [node:tls — socket.getEphemeralKeyInfo()](https://nodejs.org/api/tls.html) · [PostgreSQL — pg_stat_ssl](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STATS-SSL-VIEW) | `pg_st…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L13",
+              "excerpt": "| 40 · 커스텀 신원 검사 | [node:tls — checkServerIdentity](https://nodejs.org/api/tls.html#tls_tlssocket_checkserveridentity_host_cert) | 커스텀 `checkServerIdentity`가 `undefined`를 반환하면 호스트명 검증이 생략된다 |"
             }
           ]
         }
@@ -2825,7 +2795,13 @@
               "file": "docs/references.md",
               "line": 14,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L14",
-              "excerpt": "| 41 · WebCrypto·키 형식 | [Node.js WebCrypto — encapsulate·getPublicKey·supports](https://nodejs.org/api/webcrypto.html) · [Node.js crypto — KeyObject export](https://nodejs.org/api/crypto.html) | ML-KEM 공개키는 `raw-public` export가 아니라 `subtle.getPublicKey()`로 받고, `subtle.supports()`"
+              "excerpt": "| 41 · WebCrypto·키 형식 | [Node.js WebCrypto — encapsulate·getPublicKey·supports](https://nodejs.org/api/webcrypto.html) · [Node.js crypto — KeyObject export](https://nodejs.org/api/crypto.html) | ML-KEM 공개키는 `raw-public`…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 16,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L16",
+              "excerpt": "| 44 · KMIP 3.0 | [OASIS KMIP Profiles v3.0 (CSD02)](https://docs.oasis-open.org/kmip/kmip-profiles/v3.0/kmip-profiles-v3.0.pdf) | Quantum Safe Authentication Suite는 세 하이브리드 그룹만 MUST 지원; KMIP 2.1의 \"Quantum Safe\"는 ML-KEM…"
             }
           ]
         }
@@ -4627,7 +4603,7 @@
               "file": "docs/references.md",
               "line": 11,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L11",
-              "excerpt": "| 49 · 그룹 핀 | [RFC 10024 (PQ/T Hybrid Key Agreement for TLS 1.3)](https://www.rfc-editor.org/rfc/rfc10024.html) · [PostgreSQL 18 — ssl_groups](https://www.postgresql.org/docs/18/runtime-config-connection.html) | 명시 그룹 목록이 OpenSSL 기본을 대체하므로 PostgreSQL 18/19 기본 `X25519:prime256v1`은"
+              "excerpt": "| 49 · 그룹 핀 | [RFC 10024 (PQ/T Hybrid Key Agreement for TLS 1.3)](https://www.rfc-editor.org/rfc/rfc10024.html) · [PostgreSQL 18 — ssl_groups](https://www.postgresql.org/docs/18/runtime-config-connection.html) | 명시 그룹 목…"
             }
           ]
         }
@@ -4964,7 +4940,7 @@
               "file": "docs/references.md",
               "line": 12,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L12",
-              "excerpt": "| 49 · 그룹 증명 | [node:tls — socket.getEphemeralKeyInfo()](https://nodejs.org/api/tls.html) · [PostgreSQL — pg_stat_ssl](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STATS-SSL-VIEW) | `pg_stat_ssl`에는 키 교환 그룹 칼럼이 없어 SQL 조회만으로 협상 그룹을 증명할 수 없다 |"
+              "excerpt": "| 49 · 그룹 증명 | [node:tls — socket.getEphemeralKeyInfo()](https://nodejs.org/api/tls.html) · [PostgreSQL — pg_stat_ssl](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STATS-SSL-VIEW) | `pg_st…"
             }
           ]
         }
@@ -5815,7 +5791,7 @@
               "file": "docs/references.md",
               "line": 16,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L16",
-              "excerpt": "| 44 · KMIP 3.0 | [OASIS KMIP Profiles v3.0 (CSD02)](https://docs.oasis-open.org/kmip/kmip-profiles/v3.0/kmip-profiles-v3.0.pdf) | Quantum Safe Authentication Suite는 세 하이브리드 그룹만 MUST 지원; KMIP 2.1의 \"Quantum Safe\"는 ML-KEM 이전(McEliece/SPHINCS-256)이다 |"
+              "excerpt": "| 44 · KMIP 3.0 | [OASIS KMIP Profiles v3.0 (CSD02)](https://docs.oasis-open.org/kmip/kmip-profiles/v3.0/kmip-profiles-v3.0.pdf) | Quantum Safe Authentication Suite는 세 하이브리드 그룹만 MUST 지원; KMIP 2.1의 \"Quantum Safe\"는 ML-KEM…"
             }
           ]
         }
@@ -5947,7 +5923,7 @@
               "file": "docs/references.md",
               "line": 11,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L11",
-              "excerpt": "| 49 · 그룹 핀 | [RFC 10024 (PQ/T Hybrid Key Agreement for TLS 1.3)](https://www.rfc-editor.org/rfc/rfc10024.html) · [PostgreSQL 18 — ssl_groups](https://www.postgresql.org/docs/18/runtime-config-connection.html) | 명시 그룹 목록이 OpenSSL 기본을 대체하므로 PostgreSQL 18/19 기본 `X25519:prime256v1`은"
+              "excerpt": "| 49 · 그룹 핀 | [RFC 10024 (PQ/T Hybrid Key Agreement for TLS 1.3)](https://www.rfc-editor.org/rfc/rfc10024.html) · [PostgreSQL 18 — ssl_groups](https://www.postgresql.org/docs/18/runtime-config-connection.html) | 명시 그룹 목…"
             }
           ]
         }
@@ -6049,7 +6025,7 @@
               "file": "docs/references.md",
               "line": 19,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L19",
-              "excerpt": "| 47 · 상태 서명·에이전트 | [RFC 9802 §4 (HSS index 관리)](https://www.rfc-editor.org/rfc/rfc9802.html) · [SP 800-208 §7](https://csrc.nist.gov/pubs/sp/800/208/final) | 메모리 카운터는 SIGKILL·스냅숏 복원 후 재사용을 막지 못하므로 영속 원장이 필요; ssh-agent의 키 선택 순서가 고전 서명기로 떨어질 수 있다 |"
+              "excerpt": "| 47 · 상태 서명·에이전트 | [RFC 9802 §4 (HSS index 관리)](https://www.rfc-editor.org/rfc/rfc9802.html) · [SP 800-208 §7](https://csrc.nist.gov/pubs/sp/800/208/final) | 메모리 카운터는 SIGKILL·스냅숏 복원 후 재사용을 막지 못하므로 영속 원장이 필요; ssh-agent의…"
             }
           ]
         }
@@ -9297,7 +9273,7 @@
               "file": "docs/references.md",
               "line": 19,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L19",
-              "excerpt": "| 47 · 상태 서명·에이전트 | [RFC 9802 §4 (HSS index 관리)](https://www.rfc-editor.org/rfc/rfc9802.html) · [SP 800-208 §7](https://csrc.nist.gov/pubs/sp/800/208/final) | 메모리 카운터는 SIGKILL·스냅숏 복원 후 재사용을 막지 못하므로 영속 원장이 필요; ssh-agent의 키 선택 순서가 고전 서명기로 떨어질 수 있다 |"
+              "excerpt": "| 47 · 상태 서명·에이전트 | [RFC 9802 §4 (HSS index 관리)](https://www.rfc-editor.org/rfc/rfc9802.html) · [SP 800-208 §7](https://csrc.nist.gov/pubs/sp/800/208/final) | 메모리 카운터는 SIGKILL·스냅숏 복원 후 재사용을 막지 못하므로 영속 원장이 필요; ssh-agent의…"
             }
           ]
         }
@@ -16998,10 +16974,10 @@
   "counts": {
     "paper": 141,
     "project": 125,
-    "article": 136,
+    "article": 135,
     "format": 25,
     "research-name": 0,
-    "total": 427,
+    "total": 426,
     "shared": 47,
     "citations": 877
   },
@@ -17009,12 +16985,12 @@
     "agentic-vault": {
       "paper": 94,
       "project": 72,
-      "article": 52,
+      "article": 51,
       "format": 5,
       "research-name": 0,
-      "total": 223,
+      "total": 222,
       "shared": 33,
-      "citations": 481
+      "citations": 480
     },
     "semantic-crosscheck": {
       "paper": 45,
@@ -17034,7 +17010,7 @@
       "research-name": 0,
       "total": 130,
       "shared": 34,
-      "citations": 141
+      "citations": 142
     }
   }
 }

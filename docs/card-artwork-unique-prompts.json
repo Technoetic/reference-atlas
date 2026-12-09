@@ -15111,11 +15111,9 @@
         "commandTemplate": "ImageOps.fit(image.convert('RGB'), (960, 640), method=Image.Resampling.LANCZOS).save(output, 'WEBP', quality=90, method=6)"
       },
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L28",
         "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L10"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L28",
         "https://github.com/Technoetic/node-pg-defense/blob/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38/docs/references.md#L10"
       ],
       "sha256": "29b89cb9629d1c450962cc19043fcdaf284c2a88cfd857cb4204efaeb637014d",
