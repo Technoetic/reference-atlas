@@ -15,7 +15,21 @@ const pendingArtwork=new Set([
   'url:https://www.rfc-editor.org/rfc/rfc9579',
   'url:https://datatracker.ietf.org/doc/rfc9881',
   'url:https://www.rfc-editor.org/rfc/rfc9266.html',
-  'url:https://www.rfc-editor.org/rfc/rfc8446'
+  'url:https://www.rfc-editor.org/rfc/rfc8446',
+  // v0.15.1 node-pg-defense control 49 sources: text fallback until their commission artwork lands.
+  'url:https://www.rfc-editor.org/rfc/rfc10024.html',
+  'url:https://www.postgresql.org/docs/18/runtime-config-connection.html',
+  'url:https://nodejs.org/api/tls.html',
+  'url:https://www.postgresql.org/docs/current/monitoring-stats.html',
+  'url:https://nodejs.org/api/webcrypto.html',
+  'url:https://csrc.nist.gov/pubs/sp/800/38/d/final',
+  'url:https://docs.oasis-open.org/kmip/kmip-profiles/v3.0/kmip-profiles-v3.0.pdf',
+  'url:https://cyclonedx.org/docs/1.6/json',
+  'url:https://www.ncsc.go.kr/',
+  'url:https://www.kpqc.or.kr/',
+  'url:https://www.rfc-editor.org/rfc/rfc9802.html',
+  'url:https://csrc.nist.gov/pubs/sp/800/208/final',
+  'url:https://googlechrome.github.io/chromerootprogram/cqrp/policy',
 ]);
 
 const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
