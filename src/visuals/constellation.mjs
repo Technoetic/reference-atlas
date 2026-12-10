@@ -2,6 +2,7 @@ const HUB_STYLES = {
   'agentic-vault': { color: '#d3fc70', edge: 'rgba(211,252,112,.12)', glow: 'rgba(211,252,112,.17)' },
   'semantic-crosscheck': { color: '#c3b0f6', edge: 'rgba(195,176,246,.13)', glow: 'rgba(195,176,246,.17)' },
   'node-pg-defense': { color: '#ffbf83', edge: 'rgba(255,191,131,.2)', glow: 'rgba(255,191,131,.18)' },
+  'agentic-vault-prompt-router': { color: '#79d8e5', edge: 'rgba(121,216,229,.21)', glow: 'rgba(121,216,229,.18)' },
 };
 
 export class Constellation {
@@ -20,30 +21,34 @@ export class Constellation {
   selectSources(sources) {
     const cap = 300;
     if (sources.length <= cap) return sources;
-    return [...sources].sort((a, b) => {
+    const ranked = [...sources].sort((a, b) => {
       const aShared = new Set((a.uses || []).map(u => u.plugin)).size > 1 ? 0 : 1;
       const bShared = new Set((b.uses || []).map(u => u.plugin)).size > 1 ? 0 : 1;
       return aShared - bShared || this.hash(a.id) - this.hash(b.id);
-    }).slice(0, cap);
+    });
+    // A small plugin should still have an actual citation edge on a sampled map.
+    const selected = new Set();
+    for (const plugin of Object.keys(HUB_STYLES)) {
+      const representative = ranked.find(source => source.uses.some(use => use.plugin === plugin));
+      if (representative) selected.add(representative);
+    }
+    for (const source of ranked) {
+      if (selected.size >= cap) break;
+      selected.add(source);
+    }
+    return ranked.filter(source => selected.has(source));
   }
   measure() {
     this.width = this.element.clientWidth; this.height = this.element.clientHeight;
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
     this.canvas.width = Math.round(this.width * ratio); this.canvas.height = Math.round(this.height * ratio);
     this.context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const desktop = matchMedia('(min-width:721px)').matches;
     this.hubRadius = this.width < 520 ? 44 : 53;
-    this.hubs = desktop
-      ? [
-        { x: this.width * .34, y: this.height * .72, plugin: 'agentic-vault', ...HUB_STYLES['agentic-vault'] },
-        { x: this.width * .67, y: this.height * .29, plugin: 'semantic-crosscheck', ...HUB_STYLES['semantic-crosscheck'] },
-        { x: this.width * .72, y: this.height * .7, plugin: 'node-pg-defense', ...HUB_STYLES['node-pg-defense'] },
-      ]
-      : [
-        { x: this.width * .24, y: this.height * .56, plugin: 'agentic-vault', ...HUB_STYLES['agentic-vault'] },
-        { x: this.width * .52, y: this.height * .23, plugin: 'semantic-crosscheck', ...HUB_STYLES['semantic-crosscheck'] },
-        { x: this.width * .77, y: this.height * .56, plugin: 'node-pg-defense', ...HUB_STYLES['node-pg-defense'] },
-      ];
+    // Each label is centered on its CSS anchor, which also positions its canvas hub.
+    this.hubs = Array.from(this.element.querySelectorAll('.map-hub'), label => ({
+      plugin: label.dataset.plugin, x: label.offsetLeft, y: label.offsetTop,
+      ...HUB_STYLES[label.dataset.plugin],
+    }));
   }
   draw(time) {
     const ctx = this.context, w = this.width, h = this.height; if (!w || !h) return; ctx.clearRect(0, 0, w, h); const elapsed = this.reduced.matches ? 0 : (time - this.started) / 1000;

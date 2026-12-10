@@ -1,12 +1,11 @@
 import { artworkCover } from './art.mjs';
+import { PLUGINS } from '../core/plugins.mjs';
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 export const kindLabel = kind => ({ paper: 'PAPER', project: 'OPEN PROJECT', article: 'ARTICLE', format: 'OPEN FORMAT' }[kind] || 'SOURCE');
 export const kindKorean = kind => ({ paper: '논문', project: '프로젝트', article: '기사', format: '규격' }[kind] || '출처');
-const PLUGIN_LABELS = { 'agentic-vault': 'Agentic Vault', 'semantic-crosscheck': 'Semantic Crosscheck', 'node-pg-defense': 'Node PG Defense' };
-const PLUGIN_CLASSES = { 'agentic-vault': 'av', 'semantic-crosscheck': 'sc', 'node-pg-defense': 'npd' };
-export const pluginLabel = plugin => Object.hasOwn(PLUGIN_LABELS, plugin) ? PLUGIN_LABELS[plugin] : String(plugin ?? '');
-export const pluginClass = plugin => Object.hasOwn(PLUGIN_CLASSES, plugin) ? PLUGIN_CLASSES[plugin] : 'av';
+export const pluginLabel = plugin => Object.hasOwn(PLUGINS, plugin) ? PLUGINS[plugin].label : String(plugin ?? '');
+export const pluginClass = plugin => Object.hasOwn(PLUGINS, plugin) ? PLUGINS[plugin].css : 'av';
 export const isShared = source => new Set((source.uses || []).map(use => use.plugin)).size > 1;
 export function safeURL(value) { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; } }
 export function routeURL(patch = {}, base = globalThis.location?.href || 'https://example.com/') {

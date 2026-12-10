@@ -35,7 +35,7 @@ class SourceFilterMarkupTests(unittest.TestCase):
         parser = SelectOptions()
         parser.feed(match[1])
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))
-        plugin_ids = {use['plugin'] for source in catalog['sources'] for use in source['uses']}
+        plugin_ids = set(catalog['snapshots'])
         expected = plugin_ids | {'all', 'shared'}
         actual = parser.options['plugin-filter']
         self.assertEqual(set(actual), expected)

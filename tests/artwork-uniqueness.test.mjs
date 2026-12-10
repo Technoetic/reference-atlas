@@ -6,6 +6,12 @@ import {sourceArtwork,artworkCover} from '../src/screens/art.mjs';
 import {artworkIndex} from '../src/screens/artwork-index.mjs';
 
 const pendingArtwork=new Set([
+  // Prompt Router v0.2.1: newly identified sources use the text cover until commissioned.
+  'url:https://bizrouter.ai/docs/embeddings',
+  'url:https://bizrouter.ai/docs/systemone',
+  'url:https://learn.chatgpt.com/docs/hooks',
+  'url:https://docs.typesafe.ai/models',
+  'github:technoetic/agentic-vault',
   // v0.45.0 disagreement-triage sources: text fallback until their commission artwork lands.
   'arxiv:2110.09316',
   'arxiv:1309.7129',
@@ -597,7 +603,7 @@ test('the eight formerly unillustrated v0.27.0 and v0.51.0 references render the
     // and later cross-plugin uses (e.g. node-pg-defense) append to currentEvidenceUrls without rewriting generation history.
     if(avCatalogVersion==='v0.51.0') assert.deepEqual(record.generationEvidenceUrls,citations);
     else {
-      const priorCitations=source.uses.filter(use=>use.plugin!=='node-pg-defense').flatMap(use=>use.evidence.map(row=>row.url));
+      const priorCitations=source.uses.filter(use=>['agentic-vault','semantic-crosscheck'].includes(use.plugin)).flatMap(use=>use.evidence.map(row=>row.url));
       assert.deepEqual(record.generationEvidenceUrls.map(pinnedFile),priorCitations.map(pinnedFile));
     }
     for(const detail of [false,true]){

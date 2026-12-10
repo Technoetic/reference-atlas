@@ -3,16 +3,16 @@
 ## Intent
 
 A visually assertive, Korean-first public catalog of the papers, public
-projects and official articles referenced by three plugins (`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`). Publish to
+projects and official articles referenced by four plugins (`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Agentic Vault Prompt Router`). Publish to
 `https://technoetic.github.io/reference-atlas/`. Future improvement research must
 check the registry before describing a source as newly referenced.
 
 ## Experience
 
 An ink-dark, full-screen hero with oversized editorial typography and a living
-constellation drawn from the real catalog. Three central plugin nodes connect to
-their cited sources; shared references connect across two or more plugins. Lime, lavender, and warm amber accents,
-responsive typography, restrained lower sections, reduced-motion support.
+constellation drawn from the real catalog. Four plugin nodes connect to their cited
+sources, and a shared source connects to each plugin that cites it. Each axis has
+its own accent, a filterable source list and a link to its public repository.
 
 The application has query-addressed views `?view=atlas` and `?view=sources`.
 Search, plugin/type facets, title/year sort, source-detail evidence, and
@@ -29,7 +29,7 @@ Each source: `{id,kind,title,url,year,tags,keys,aliases,uses,note?}`.
 Published kinds: `paper`, `project`, `article`, `format`. Official articles
 have their own facet and counts; they do not inflate paper/project/format totals. A use has
 `{plugin,role,evidence:[{file,line,url,excerpt}]}`; plugin is `agentic-vault`,
-`semantic-crosscheck`, or `node-pg-defense`, role is `reference`, `background`, or `unresolved`.
+`semantic-crosscheck`, `node-pg-defense`, or `agentic-vault-prompt-router`, role is `reference`, `background`, or `unresolved`.
 Evidence URLs pin the source plugin commit. `year` may be null. An arXiv-derived
 year is a registration-year hint, not a journal publication claim.
 

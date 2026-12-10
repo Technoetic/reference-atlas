@@ -1,7 +1,7 @@
 # Reference Atlas
 
 Build and publish the public research/reference catalog for Technoetic/agentic-vault,
-Technoetic/semantic-crosscheck, and Technoetic/node-pg-defense. Public GitHub Pages only. No Sites hosting.
+Technoetic/semantic-crosscheck, Technoetic/node-pg-defense, and Technoetic/agentic-vault-prompt-router. Public GitHub Pages only. No Sites hosting.
 
 - Use only published repository citations. No company data, secrets, credentials or
   local source paths in generated public data. All citations point to pinned GitHub commits.

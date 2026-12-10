@@ -74,6 +74,7 @@ EXPECTED_COVERAGE={
     ('v0.68.0','v0.45.0','v0.14.0'):(94,77,52,419,867),
     ('v0.68.0','v0.46.0','v0.14.0'):(94,77,52,420,870),
     ('v0.68.0','v0.46.0','v0.15.1'):(94,77,52,433,885),
+    ('v0.68.0','v0.46.0','v0.15.1','v0.2.1'):(94,77,52,438,899),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -107,7 +108,9 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(counts['total'], source_count)
             self.assertEqual(counts['citations'], sum(len(use['evidence']) for use in uses))
         has_npd='node-pg-defense' in catalog['snapshots']
-        versions=tuple(catalog['snapshots'][plugin]['version'] for plugin in (('agentic-vault','semantic-crosscheck','node-pg-defense') if has_npd else ('agentic-vault','semantic-crosscheck')))
+        axes = ('agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-prompt-router')
+        versions = tuple(catalog['snapshots'][plugin]['version'] for plugin in axes if plugin in catalog['snapshots'])
+        self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
         expected=EXPECTED_COVERAGE[versions]
         av=coverage('agentic-vault')
         self.assertEqual(av['paper'],expected[0])
@@ -134,7 +137,7 @@ class DeliveryTests(unittest.TestCase):
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
                       'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,47 if versions[0]=='v0.68.0' else 46),
                       'v0.44.0':(42,130,249,47),
-                      'v0.45.0':(44,132,254,47),'v0.46.0':(45,133,257,47)}
+                      'v0.45.0':(44,132,254,47),'v0.46.0':(45,133,257,50 if len(versions) == 4 else 47)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -272,7 +275,10 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn('6bb031d7ecd6f25331359cd20e5d4333f389da9b', fm_ev['excerpt'].lower())
         bp = sources['url:https://antigravity.google/docs/build-plugins']
         bp_plugins = {use['plugin'] for use in bp['uses']}
-        self.assertEqual(bp_plugins, {'agentic-vault', 'semantic-crosscheck'})
+        expected_plugins = {'agentic-vault', 'semantic-crosscheck'}
+        if 'agentic-vault-prompt-router' in catalog['snapshots']:
+            expected_plugins.add('agentic-vault-prompt-router')
+        self.assertEqual(bp_plugins, expected_plugins)
         bp_use = next(use for use in bp['uses'] if use['plugin'] == 'semantic-crosscheck')
         self.assertEqual(bp_use['role'], 'reference')
         self.assertTrue(any(row['file'] == release for row in bp_use['evidence']))
