@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { ReferenceAtlasApp } from '../src/app.mjs';
 import { AtlasScreen } from '../src/screens/atlas.mjs';
+import { SourcesScreen } from '../src/screens/sources.mjs';
+import { Constellation } from '../src/visuals/constellation.mjs';
 import { routeURL } from '../src/screens/util.mjs';
 
 const base = 'https://technoetic.github.io/reference-atlas/';
@@ -89,13 +91,39 @@ test('public header and home expose research exploration without the removed che
   assert.match(header, /view=sources/);
   assert.match(header, /data\/catalog\.json/);
   assert.match(header, /data\/catalog\.csv/);
-  assert.match(element.innerHTML, /THREE PLUGINS\. ONE KNOWLEDGE GRAPH\./);
+  assert.match(element.innerHTML, /FOUR PLUGINS\. ONE KNOWLEDGE GRAPH\./);
   assert.match(element.innerHTML, /hero-map/);
   assert.match(element.innerHTML, /hub-npd/);
   assert.match(element.innerHTML, /system-npd/);
   assert.match(element.innerHTML, /view=sources&plugin=node-pg-defense/);
+  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/agentic-vault-prompt-router"/);
+  assert.match(element.innerHTML, /class="map-hub hub-avpr" data-plugin="agentic-vault-prompt-router"/);
+  assert.match(element.innerHTML, /class="system-panel system-avpr" href="\?view=sources&plugin=agentic-vault-prompt-router"/);
+  assert.equal((element.innerHTML.match(/class="map-hub /g) || []).length, 4);
+  assert.equal((element.innerHTML.match(/class="system-panel /g) || []).length, 4);
+  assert.match(element.innerHTML, /id="systems"/);
   assert.match(element.innerHTML, /id="three-systems"/);
   assert.match(element.innerHTML, /연구 탐색하기/);
   assert.match(element.innerHTML, /featured-section/);
   assert.doesNotMatch(element.innerHTML, /이름만 기록된 자료|kind=research-name/);
+});
+
+test('empty project snapshots and filtered-out sources show distinct library states', () => {
+  const plugin = 'agentic-vault-prompt-router';
+  const catalog = { snapshots: { [plugin]: { url: `https://github.com/Technoetic/${plugin}/tree/${'a'.repeat(40)}` } }, sources: [] };
+  const screen = new SourcesScreen({ catalog });
+  assert.match(screen.emptyState({ plugin }), /등록된 연구 출처는 0개/);
+  assert.ok(screen.emptyState({ plugin }).includes(catalog.snapshots[plugin].url));
+  catalog.sources.push({ uses: [{ plugin }] });
+  assert.match(screen.emptyState({ plugin }), /검색어나 필터/);
+});
+
+test('a sampled map retains an actual reference for every represented plugin', () => {
+  const common = Array.from({ length: 301 }, (_, i) => ({
+    id: `shared-${i}`, uses: [{ plugin: 'semantic-crosscheck' }, { plugin: 'agentic-vault' }],
+  }));
+  const rare = ['agentic-vault-prompt-router', 'node-pg-defense'].map(plugin => ({ id: plugin, uses: [{ plugin }] }));
+  const selected = Constellation.prototype.selectSources.call(Constellation.prototype, [...common, ...rare]);
+  assert.equal(selected.length, 300);
+  for (const source of rare) assert.ok(selected.includes(source));
 });

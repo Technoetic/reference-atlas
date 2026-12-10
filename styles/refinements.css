@@ -2,6 +2,7 @@
   font-size: 14px;
   line-height: 1.35;
   letter-spacing: .01em;
+  text-transform: uppercase;
 }
 
 .hero-map .hub-sc b {
@@ -15,18 +16,16 @@
 }
 
 @media (min-width: 721px) {
-  .hero-map .hub-av { left: 34%; top: 72%; }
-  .hero-map .hub-sc { left: 67%; top: 29%; }
-  .hero-map .hub-npd { left: 72%; top: 70%; }
-}
-
-@media (max-width: 1100px) and (min-width: 721px) {
+  .hero-map .hub-av { left: 36%; top: 64%; }
+  .hero-map .hub-sc { left: 68%; top: 28%; }
+  .hero-map .hub-npd { left: 68%; top: 64%; }
+  .hero-map .hub-avpr { left: 36%; top: 28%; }
   .map-legend {
-    left: 44%;
+    left: 51%;
     transform: translateX(-50%);
     flex-wrap: wrap;
     justify-content: center;
-    max-width: 68%;
+    width: 70%;
     white-space: normal;
     gap: 8px 14px;
   }
@@ -36,9 +35,10 @@
   .hero h1 { font-size: calc((100vw - 60px) / 5.8); }
   .hero-map { height: 430px; }
   .hero-map .map-hub { width: 88px; height: 88px; }
-  .hero-map .hub-av { left: 24%; top: 56%; }
-  .hero-map .hub-sc { left: 52%; top: 23%; }
-  .hero-map .hub-npd { left: 77%; top: 56%; }
+  .hero-map .hub-av { left: 26%; top: 64%; }
+  .hero-map .hub-sc { left: 74%; top: 28%; }
+  .hero-map .hub-npd { left: 74%; top: 64%; }
+  .hero-map .hub-avpr { left: 26%; top: 28%; }
   .hero-map .map-hub b { font-size: 11px; line-height: 1.25; }
   .hero-map .hub-sc b { font-size: 9.5px; letter-spacing: -.02em; }
   .hero-map .hub-npd b { font-size: 10.5px; }
@@ -50,10 +50,19 @@
 .plugin-badge.npd { color: var(--orange); }
 .evidence-dot.npd { background: var(--orange); }
 
-.system-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.system-panel h3 { font-size: clamp(32px, 3.4vw, 54px); }
-.system-bottom { gap: 16px; flex-wrap: wrap; }
-@media (max-width: 1024px) {
+.hub-avpr, .plugin-badge.avpr { color: var(--aqua); }
+.legend-avpr, .evidence-dot.avpr { background: var(--aqua); }
+.system-avpr { background: var(--aqua); color: var(--ink); }
+
+.system-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.system-panel { display: flex; flex-direction: column; }
+.system-panel h3 { font-size: clamp(36px, 3.4vw, 54px); }
+.system-bottom { gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 32px; }
+@media (min-width: 1280px) {
+  .system-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .system-panel { padding: clamp(22px, 2vw, 32px); }
+}
+@media (max-width: 620px) {
   .system-grid { grid-template-columns: 1fr; }
   .system-panel h3 { font-size: clamp(38px, 6vw, 56px); }
 }

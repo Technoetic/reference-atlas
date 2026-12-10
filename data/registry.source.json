@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T12:49:26.412190+00:00",
+  "updatedAt": "2026-12-10T14:22:34.442617+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -19,6 +19,12 @@
       "version": "v0.15.1",
       "commit": "7bb63f46bcefcaf5109be4b3b80c6113f8f53a38",
       "url": "https://github.com/Technoetic/node-pg-defense/tree/7bb63f46bcefcaf5109be4b3b80c6113f8f53a38"
+    },
+    "agentic-vault-prompt-router": {
+      "name": "Agentic Vault Prompt Router",
+      "version": "v0.2.1",
+      "commit": "fa2cb2fdcf076e1af636b442f416ae630f853665",
+      "url": "https://github.com/Technoetic/agentic-vault-prompt-router/tree/fa2cb2fdcf076e1af636b442f416ae630f853665"
     }
   },
   "method": {
@@ -4845,6 +4851,24 @@
               "excerpt": "- Claude Code hooks 문서(`code.claude.com/docs/en/hooks`): PreToolUse 입력(`tool_name`·`tool_input`·`cwd`), `hookSpecificOutput`의"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "[Codex](https://learn.chatgpt.com/ko-KR/docs/hooks#userpromptsubmit), [Claude Code](https://code.claude.com/docs/en/hooks#userpromptsubmit), [Antigravity](https://antigravity.google/docs/hooks/#preinvocation) 문서를 확인했다."
+            },
+            {
+              "file": "docs/installation.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/installation.md#L23",
+              "excerpt": "[Claude Code 훅](https://code.claude.com/docs/en/hooks#userpromptsubmit)"
+            }
+          ]
         }
       ]
     },
@@ -5846,6 +5870,18 @@
               "excerpt": "- Antigravity CLI plugin manifest schema and skill-splitting layout follow the [Antigravity Build Plugins guide](https://antigravity.google/docs/build-plugins) and match the deterministic packaging pattern used"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/installation.md",
+              "line": 64,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/installation.md#L64",
+              "excerpt": "[Antigravity 플러그인 구성](https://antigravity.google/docs/build-plugins/) · [Antigravity 훅](https://antigravity.google/docs/hooks/)"
+            }
+          ]
         }
       ]
     },
@@ -5877,6 +5913,24 @@
               "line": 203,
               "url": "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/antigravity.md#L203",
               "excerpt": "[Hooks](https://antigravity.google/docs/hooks),"
+            }
+          ]
+        },
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "[Codex](https://learn.chatgpt.com/ko-KR/docs/hooks#userpromptsubmit), [Claude Code](https://code.claude.com/docs/en/hooks#userpromptsubmit), [Antigravity](https://antigravity.google/docs/hooks/#preinvocation) 문서를 확인했다."
+            },
+            {
+              "file": "docs/installation.md",
+              "line": 64,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/installation.md#L64",
+              "excerpt": "[Antigravity 플러그인 구성](https://antigravity.google/docs/build-plugins/) · [Antigravity 훅](https://antigravity.google/docs/hooks/)"
             }
           ]
         }
@@ -6707,6 +6761,24 @@
               "line": 43,
               "url": "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L43",
               "excerpt": "| [BizRouter Decisions API 문서](https://bizrouter.ai/docs/decisions) | `POST https://api.bizrouter.ai/v1/decisions`에서 `noul`·`choice`·`score` 세 유형으로 `google/gemini-decision-1`·`typesafe/jev-1.13.0`을 호출하는 정형 판단 계약 | 기존 Typ"
+            }
+          ]
+        },
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다."
+            },
+            {
+              "file": "README.md",
+              "line": 59,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/README.md#L59",
+              "excerpt": "[모델별 검색 API](https://bizrouter.ai/docs/embeddings) · [BizRouter 판단 API](https://bizrouter.ai/docs/decisions) · [BizRouter Jev 모델 지정 안내](https://bizrouter.ai/docs/systemone)"
             }
           ]
         }
@@ -17229,6 +17301,181 @@
           ]
         }
       ]
+    },
+    {
+      "id": "url:https://bizrouter.ai/docs/embeddings",
+      "kind": "article",
+      "title": "BizRouter 임베딩·리랭킹 API",
+      "url": "https://bizrouter.ai/docs/embeddings",
+      "year": null,
+      "tags": [
+        "도구 검색",
+        "API 계약"
+      ],
+      "keys": [
+        "url:https://bizrouter.ai/docs/embeddings"
+      ],
+      "aliases": [
+        "BizRouter Embeddings and Reranking API"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다."
+            },
+            {
+              "file": "README.md",
+              "line": 59,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/README.md#L59",
+              "excerpt": "[모델별 검색 API](https://bizrouter.ai/docs/embeddings) · [BizRouter 판단 API](https://bizrouter.ai/docs/decisions) · [BizRouter Jev 모델 지정 안내](https://bizrouter.ai/docs/systemone)"
+            }
+          ]
+        }
+      ],
+      "note": "라우터의 설계 문서는 질의와 도구 설명의 벡터화, 후보 재정렬에 쓰는 모델의 입출력 근거로 이 문서를 인용합니다."
+    },
+    {
+      "id": "url:https://bizrouter.ai/docs/systemone",
+      "kind": "article",
+      "title": "BizRouter Jev 요청 분석 API",
+      "url": "https://bizrouter.ai/docs/systemone",
+      "year": null,
+      "tags": [
+        "판단 모델",
+        "API 계약"
+      ],
+      "keys": [
+        "url:https://bizrouter.ai/docs/systemone"
+      ],
+      "aliases": [
+        "BizRouter Jev API"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 59,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/README.md#L59",
+              "excerpt": "[모델별 검색 API](https://bizrouter.ai/docs/embeddings) · [BizRouter 판단 API](https://bizrouter.ai/docs/decisions) · [BizRouter Jev 모델 지정 안내](https://bizrouter.ai/docs/systemone)"
+            }
+          ]
+        }
+      ],
+      "note": "v0.2.1 README는 다섯 모델을 BizRouter 키 하나로 호출하는 라우터의 Jev 모델 지정 안내로 이 문서를 연결합니다."
+    },
+    {
+      "id": "url:https://learn.chatgpt.com/docs/hooks",
+      "kind": "article",
+      "title": "OpenAI Codex hooks",
+      "url": "https://learn.chatgpt.com/docs/hooks",
+      "year": null,
+      "tags": [
+        "호스트 통합",
+        "훅"
+      ],
+      "keys": [
+        "url:https://learn.chatgpt.com/docs/hooks",
+        "url:https://developers.openai.com/codex/hooks",
+        "url:https://learn.chatgpt.com/ko-KR/docs/hooks"
+      ],
+      "aliases": [
+        "Codex 훅"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "[Codex](https://learn.chatgpt.com/ko-KR/docs/hooks#userpromptsubmit), [Claude Code](https://code.claude.com/docs/en/hooks#userpromptsubmit), [Antigravity](https://antigravity.google/docs/hooks/#preinvocation) 문서를 확인했다."
+            },
+            {
+              "file": "docs/installation.md",
+              "line": 41,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/installation.md#L41",
+              "excerpt": "[Codex 훅](https://developers.openai.com/codex/hooks/)"
+            }
+          ]
+        }
+      ],
+      "note": "설계 문서는 Codex 제출 이벤트를 확인한 자료로 훅 문서를 인용합니다. 설치 안내는 UserPromptSubmit 명령을 검토하고 신뢰하는 절차를 이 문서에 연결합니다."
+    },
+    {
+      "id": "url:https://docs.typesafe.ai/models",
+      "kind": "article",
+      "title": "TypeSafe Models",
+      "url": "https://docs.typesafe.ai/models",
+      "year": null,
+      "tags": [
+        "모델 별칭",
+        "초기 설계"
+      ],
+      "keys": [
+        "url:https://docs.typesafe.ai/models"
+      ],
+      "aliases": [
+        "TypeSafe 모델과 별칭"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다."
+            }
+          ]
+        }
+      ],
+      "note": "초기 v0.1.0 설계는 Jev의 모델 별칭을 확인하기 위해 TypeSafe 문서를 인용했습니다. v0.2.1 라우터는 BizRouter Decisions를 통해 Jev를 호출합니다."
+    },
+    {
+      "id": "github:technoetic/agentic-vault",
+      "kind": "project",
+      "title": "Agentic Vault",
+      "url": "https://github.com/Technoetic/agentic-vault/blob/85610d59f136a49c8039452273f661d81a84da35/docs/skill-routing-evaluation.md",
+      "year": null,
+      "tags": [
+        "도구 검색",
+        "스킬 평가"
+      ],
+      "keys": [
+        "github:technoetic/agentic-vault"
+      ],
+      "aliases": [
+        "Technoetic/agentic-vault",
+        "Agentic Vault skill routing evaluation"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault-prompt-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-prompt-router/blob/fa2cb2fdcf076e1af636b442f416ae630f853665/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "excerpt": "본체에서 재사용을 검토할 대상은 [스킬 카탈로그와 평가 규약](https://github.com/Technoetic/agentic-vault/blob/v0.70.0/docs/skill-routing-evaluation.md)이다."
+            }
+          ]
+        }
+      ],
+      "note": "Prompt Router의 초기 설계는 Agentic Vault v0.70.0의 스킬 카탈로그와 평가 규약을 재사용 검토 대상으로 명시합니다."
     }
   ],
   "identityResolutions": {
