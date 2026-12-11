@@ -75,6 +75,7 @@ EXPECTED_COVERAGE={
     ('v0.68.0','v0.46.0','v0.14.0'):(94,77,52,420,870),
     ('v0.68.0','v0.46.0','v0.15.1'):(94,77,52,433,885),
     ('v0.68.0','v0.46.0','v0.15.1','v0.2.1'):(94,77,52,438,899),
+    ('v0.68.0','v0.49.0','v0.17.0','v0.2.1'):(94,77,52,461,928),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -137,7 +138,8 @@ class DeliveryTests(unittest.TestCase):
                       'v0.39.0':(36,112,227,42),'v0.40.0':(38,117,232,42),
                       'v0.41.0':(39,120,235,45),'v0.42.0':(42,126,245,45),'v0.43.0':(42,128,247,47 if versions[0]=='v0.68.0' else 46),
                       'v0.44.0':(42,130,249,47),
-                      'v0.45.0':(44,132,254,47),'v0.46.0':(45,133,257,50 if len(versions) == 4 else 47)}
+                      'v0.45.0':(44,132,254,47),'v0.46.0':(45,133,257,50 if len(versions) == 4 else 47),
+                      'v0.49.0':(51,144,271,52)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
@@ -150,7 +152,8 @@ class DeliveryTests(unittest.TestCase):
                           'v0.8.0':(16,29,46,91,92,34),'v0.11.0':(19,43,51,113,123,34),
                           'v0.12.1':(19,43,54,116,126,34),
                           'v0.14.0':(19,44,54,117,127,34),  # project+format: RFC 9579 is a format
-                          'v0.15.1':(21,49,60,130,142,34)}  # +13 control-49 sources (2 paper, 1 project, 6 article, 4 format)
+                          'v0.15.1':(21,49,60,130,142,34),  # +13 control-49 sources (2 paper, 1 project, 6 article, 4 format)
+                          'v0.17.0':(24,56,64,144,157,36)}  # +12 new (3 paper, 7 format, 2 article) + 2 shared BioQ/AstroQ + OpenSSL CVE-2026-84786
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage[versions[2]],
@@ -160,8 +163,8 @@ class DeliveryTests(unittest.TestCase):
     def test_npd014_registers_the_pkcs12_mac_rfc_with_a_runtime_citation(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['node-pg-defense']
-        self.assertEqual(snap['version'], 'v0.15.1')
-        self.assertEqual(snap['commit'], '7bb63f46bcefcaf5109be4b3b80c6113f8f53a38')
+        self.assertEqual(snap['version'], 'v0.17.0')
+        self.assertEqual(snap['commit'], '4f69721fd435945ff61b7a4c7485bff0682a2345')
         sources = {source['id']: source for source in catalog['sources']}
         rfc = sources['url:https://www.rfc-editor.org/rfc/rfc9579']
         self.assertEqual(rfc['kind'], 'format')
@@ -287,8 +290,8 @@ class DeliveryTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['semantic-crosscheck']
         # The snapshot pin moves with each release; the v0.44.0 rows are still cited from the same lines.
-        self.assertEqual(snap['version'], 'v0.46.0')
-        self.assertEqual(snap['commit'], '41e0327cbba3624b6ffad9791106b32e61cc4499')
+        self.assertEqual(snap['version'], 'v0.49.0')
+        self.assertEqual(snap['commit'], '7d275ab3bea558ffbc75c1465a1480e63de7c754')
         sources = {source['id']: source for source in catalog['sources']}
         release = 'docs/releases/v0.44.0.md'
 
@@ -325,7 +328,7 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(use['role'], 'reference')
             self.assertTrue(use['evidence'])
             for row in use['evidence']:
-                self.assertIn('41e0327cbba3624b6ffad9791106b32e61cc4499', row['url'])
+                self.assertIn('7d275ab3bea558ffbc75c1465a1480e63de7c754', row['url'])
         soi = sources['arxiv:2110.09316']
         self.assertEqual(
             {row['file'] for use in soi['uses'] if use['plugin'] == 'semantic-crosscheck'
@@ -372,8 +375,8 @@ class DeliveryTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['node-pg-defense']
         # The snapshot pin moves with each release; the v0.11.0 rows are still cited from the same lines.
-        self.assertEqual(snap['version'], 'v0.15.1')
-        self.assertEqual(snap['commit'], '7bb63f46bcefcaf5109be4b3b80c6113f8f53a38')
+        self.assertEqual(snap['version'], 'v0.17.0')
+        self.assertEqual(snap['commit'], '4f69721fd435945ff61b7a4c7485bff0682a2345')
         sources = {source['id']: source for source in catalog['sources']}
         expected = [
             ('url:https://csrc.nist.gov/publications/detail/fips/203/final', 'format', 'reference'),
