@@ -61,7 +61,7 @@ const pendingArtwork=new Set([
   'doi:10.4018/ijswis.2014040102',
   'github:sdm-tib/trav-shacl',
   'github:rdf-ext/shacl-engine',
-  // v0.3.0 agentic-vault-prompt-router sources: text fallback until their commission artwork lands.
+  // v0.3.0 / v0.4.0 agentic-vault-decision-router sources: text fallback until their commission artwork lands.
   'arxiv:2605.18796',
   'arxiv:2609.11446',
   'arxiv:2610.07354',
@@ -574,7 +574,7 @@ test('the ten formerly unillustrated v0.52.0 and v0.28.0 references render their
     assert.deepEqual(record.evidenceUrls,citations);
     assert.deepEqual(record.currentEvidenceUrls,citations);
     const baseCitations=source.uses
-      .filter(use=>!['node-pg-defense','agentic-vault-prompt-router'].includes(use.plugin)&&(!id.includes('about-rulesets')||use.plugin==='agentic-vault'))
+      .filter(use=>!['node-pg-defense','agentic-vault-decision-router'].includes(use.plugin)&&(!id.includes('about-rulesets')||use.plugin==='agentic-vault'))
       .flatMap(use=>use.evidence.map(row=>row.url));
     if(avCatalogVersion==='v0.52.0') assert.deepEqual(record.generationEvidenceUrls,baseCitations);
     else assert.deepEqual(record.generationEvidenceUrls.map(releasedFile),baseCitations.map(releasedFile));

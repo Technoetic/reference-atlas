@@ -96,9 +96,9 @@ test('public header and home expose research exploration without the removed che
   assert.match(element.innerHTML, /hub-npd/);
   assert.match(element.innerHTML, /system-npd/);
   assert.match(element.innerHTML, /view=sources&plugin=node-pg-defense/);
-  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/agentic-vault-prompt-router"/);
-  assert.match(element.innerHTML, /class="map-hub hub-avpr" data-plugin="agentic-vault-prompt-router"/);
-  assert.match(element.innerHTML, /class="system-panel system-avpr" href="\?view=sources&plugin=agentic-vault-prompt-router"/);
+  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/agentic-vault-decision-router"/);
+  assert.match(element.innerHTML, /class="map-hub hub-avdr" data-plugin="agentic-vault-decision-router"/);
+  assert.match(element.innerHTML, /class="system-panel system-avdr" href="\?view=sources&plugin=agentic-vault-decision-router"/);
   assert.equal((element.innerHTML.match(/class="map-hub /g) || []).length, 4);
   assert.equal((element.innerHTML.match(/class="system-panel /g) || []).length, 4);
   assert.match(element.innerHTML, /id="systems"/);
@@ -109,7 +109,7 @@ test('public header and home expose research exploration without the removed che
 });
 
 test('empty project snapshots and filtered-out sources show distinct library states', () => {
-  const plugin = 'agentic-vault-prompt-router';
+  const plugin = 'agentic-vault-decision-router';
   const catalog = { snapshots: { [plugin]: { url: `https://github.com/Technoetic/${plugin}/tree/${'a'.repeat(40)}` } }, sources: [] };
   const screen = new SourcesScreen({ catalog });
   assert.match(screen.emptyState({ plugin }), /등록된 연구 출처는 0개/);
@@ -118,11 +118,17 @@ test('empty project snapshots and filtered-out sources show distinct library sta
   assert.match(screen.emptyState({ plugin }), /검색어나 필터/);
 });
 
+test('legacy prompt-router plugin filter URLs canonicalize to agentic-vault-decision-router', () => {
+  const target = routeURL({}, `${base}?view=sources&plugin=agentic-vault-prompt-router&q=jev`);
+  assert.equal(target.searchParams.get('plugin'), 'agentic-vault-decision-router');
+  assert.equal(target.searchParams.get('q'), 'jev');
+});
+
 test('a sampled map retains an actual reference for every represented plugin', () => {
   const common = Array.from({ length: 301 }, (_, i) => ({
     id: `shared-${i}`, uses: [{ plugin: 'semantic-crosscheck' }, { plugin: 'agentic-vault' }],
   }));
-  const rare = ['agentic-vault-prompt-router', 'node-pg-defense'].map(plugin => ({ id: plugin, uses: [{ plugin }] }));
+  const rare = ['agentic-vault-decision-router', 'node-pg-defense'].map(plugin => ({ id: plugin, uses: [{ plugin }] }));
   const selected = Constellation.prototype.selectSources.call(Constellation.prototype, [...common, ...rare]);
   assert.equal(selected.length, 300);
   for (const source of rare) assert.ok(selected.includes(source));
