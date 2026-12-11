@@ -61,6 +61,31 @@ const pendingArtwork=new Set([
   'doi:10.4018/ijswis.2014040102',
   'github:sdm-tib/trav-shacl',
   'github:rdf-ext/shacl-engine',
+  // v0.3.0 agentic-vault-prompt-router sources: text fallback until their commission artwork lands.
+  'arxiv:2605.18796',
+  'arxiv:2609.11446',
+  'arxiv:2610.07354',
+  'arxiv:2410.10347',
+  'arxiv:2505.19970',
+  'doi:10.1145/1571941.1572114',
+  'arxiv:2402.12997',
+  'arxiv:2505.06416',
+  'arxiv:2612.00868',
+  'arxiv:2505.03275',
+  'arxiv:2503.01763',
+  'arxiv:2506.01056',
+  'arxiv:2502.03771',
+  'arxiv:2611.02498',
+  'arxiv:2606.13949',
+  'arxiv:2610.16778',
+  'arxiv:2406.18665',
+  'arxiv:2403.12031',
+  'github:vllm-project/semantic-router',
+  'github:ulab-uiuc/llmrouter',
+  'github:aurelio-labs/semantic-router',
+  'github:lm-sys/routellm',
+  'github:withmartian/routerbench',
+  'github:langchain-ai/langgraph-bigtool',
 ]);
 
 const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
@@ -549,7 +574,7 @@ test('the ten formerly unillustrated v0.52.0 and v0.28.0 references render their
     assert.deepEqual(record.evidenceUrls,citations);
     assert.deepEqual(record.currentEvidenceUrls,citations);
     const baseCitations=source.uses
-      .filter(use=>use.plugin!=='node-pg-defense'&&(!id.includes('about-rulesets')||use.plugin==='agentic-vault'))
+      .filter(use=>!['node-pg-defense','agentic-vault-prompt-router'].includes(use.plugin)&&(!id.includes('about-rulesets')||use.plugin==='agentic-vault'))
       .flatMap(use=>use.evidence.map(row=>row.url));
     if(avCatalogVersion==='v0.52.0') assert.deepEqual(record.generationEvidenceUrls,baseCitations);
     else assert.deepEqual(record.generationEvidenceUrls.map(releasedFile),baseCitations.map(releasedFile));
