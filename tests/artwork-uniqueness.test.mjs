@@ -36,6 +36,31 @@ const pendingArtwork=new Set([
   'url:https://www.rfc-editor.org/rfc/rfc9802.html',
   'url:https://csrc.nist.gov/pubs/sp/800/208/final',
   'url:https://googlechrome.github.io/chromerootprogram/cqrp/policy',
+  // v0.16.0/v0.17.0 node-pg-defense sources: text fallback until their commission artwork lands.
+  'url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases',
+  'url:https://eprint.iacr.org/2023/1933',
+  'url:https://eprint.iacr.org/2020/1525',
+  'url:https://www.rfc-editor.org/info/rfc10082',
+  'url:https://eprint.iacr.org/2026/2414',
+  'url:https://www.rfc-editor.org/info/rfc9846',
+  'url:https://www.rfc-editor.org/info/rfc9909',
+  'url:https://www.rfc-editor.org/info/rfc9814',
+  'url:https://www.rfc-editor.org/info/rfc9882',
+  'url:https://www.nsa.gov/Cybersecurity/Quantum',
+  'url:https://www.rfc-editor.org/info/rfc10073',
+  'url:https://www.rfc-editor.org/info/rfc10042',
+  // v0.48.0/v0.49.0 semantic-crosscheck sources: text fallback until their commission artwork lands.
+  'arxiv:1806.04649',
+  'arxiv:1910.07820',
+  'arxiv:2610.03447',
+  'arxiv:2602.19363',
+  'arxiv:2412.10544',
+  'github:ontop/ontop',
+  'github:rdflib/pyshacl',
+  'github:liveontologies/elk-reasoner',
+  'doi:10.4018/ijswis.2014040102',
+  'github:sdm-tib/trav-shacl',
+  'github:rdf-ext/shacl-engine',
 ]);
 
 const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
@@ -331,7 +356,7 @@ test('the v0.24 catalog publishes four distinct source-specific raster assignmen
     'arxiv:2004.00481',
     'github:georgia-tech-db/spes'
   ];
-  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0','v0.42.0','v0.43.0','v0.44.0','v0.45.0','v0.46.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
+  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0','v0.42.0','v0.43.0','v0.44.0','v0.45.0','v0.46.0','v0.47.0','v0.48.0','v0.49.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
   for(const id of ids){
     const source=catalog.sources.find(source=>source.id===id);
     const record=manifest.assets.find(asset=>asset.sourceId===id);
