@@ -1215,7 +1215,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/memory-evaluation.md#L513",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/memory-evaluation.md#L1094",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.32.0.md#L11",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L27"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L27"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/c485fe1f848c47e96bc3542ccc52b831670e1ed4/docs/memory-evaluation.md#L513",
@@ -1226,7 +1226,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/memory-evaluation.md#L513",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/memory-evaluation.md#L1094",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.32.0.md#L11",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L27"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L27"
       ]
     },
     {
@@ -3011,8 +3011,8 @@
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.43.0.md#L396",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/assets/adapters/lesson-cues/guide.md#L138",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/assets/adapters/deny-guard/guide.md#L326",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/installation.md#L23"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/installation.md#L23"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/89ce65a7c90e202c601ec50ef7cfa4ada0539c79/docs/releases/v0.43.0.md#L396",
@@ -3023,8 +3023,8 @@
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.43.0.md#L396",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/assets/adapters/lesson-cues/guide.md#L138",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/assets/adapters/deny-guard/guide.md#L326",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/installation.md#L23"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/installation.md#L23"
       ]
     },
     {
@@ -4328,7 +4328,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/antigravity.md#L202",
         "https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/docs/releases/v0.43.0.md#L18",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/installation.md#L64"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/installation.md#L64"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/1fc8269039c06ecadb2852e2addbadfb0a40e15b/docs/releases/v0.48.0.md#L129",
@@ -4338,7 +4338,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/antigravity.md#L202",
         "https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/docs/releases/v0.43.0.md#L18",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/installation.md#L64"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/installation.md#L64"
       ]
     },
     {
@@ -4443,8 +4443,8 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/antigravity.md#L203",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/installation.md#L64"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/installation.md#L64"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/1fc8269039c06ecadb2852e2addbadfb0a40e15b/docs/releases/v0.48.0.md#L129",
@@ -4453,8 +4453,8 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/antigravity.md#L203",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/installation.md#L64"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/installation.md#L64"
       ]
     },
     {
@@ -4926,16 +4926,16 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L43",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/README.md#L164"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/README.md#L164"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/22168b7ddd10796e8ad0a894fe2c79a704bd7da2/docs/releases/v0.51.0.md#L43"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.51.0.md#L43",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/README.md#L164"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/README.md#L164"
       ],
       "delivery": {
         "sourceSha256": "bb412f876ef4222992fd12ee10526aa92bca90fdecfb4a3ff49821343470bd66",
@@ -5426,14 +5426,14 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.52.1.md#L78",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L14"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L14"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L47"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.52.1.md#L78",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L14"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L14"
       ],
       "delivery": {
         "sourceSha256": "f99098512684270f10c68c7b9d04c9dfc375a3df6031cd281298f9644e8afa0b",
@@ -5466,7 +5466,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.52.1.md#L74",
         "https://github.com/Technoetic/node-pg-defense/blob/4f69721fd435945ff61b7a4c7485bff0682a2345/docs/references.md#L111",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L39"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L39"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L43"
@@ -5474,7 +5474,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.52.1.md#L74",
         "https://github.com/Technoetic/node-pg-defense/blob/4f69721fd435945ff61b7a4c7485bff0682a2345/docs/references.md#L111",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L39"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L39"
       ],
       "delivery": {
         "sourceSha256": "e22775fb1c08c6150afee7262ebe8b07cc3052e1573a10b1e2b5d7c44435e133",
@@ -6124,7 +6124,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/docs/releases/v0.31.1.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/THIRD_PARTY.md#L271",
         "https://github.com/Technoetic/node-pg-defense/blob/4f69721fd435945ff61b7a4c7485bff0682a2345/docs/references.md#L154",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L38"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L38"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/74a2776cec936cd2cce7274cc9f3cb29bacf0159/docs/releases/v0.54.1.md#L3",
@@ -6138,7 +6138,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/docs/releases/v0.31.1.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/7d275ab3bea558ffbc75c1465a1480e63de7c754/THIRD_PARTY.md#L271",
         "https://github.com/Technoetic/node-pg-defense/blob/4f69721fd435945ff61b7a4c7485bff0682a2345/docs/references.md#L154",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L38"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L38"
       ],
       "delivery": {
         "sourceSha256": "ef499de6b1947c2c25f27b64a0995c60f274a7b22849bb42289301a1dc0465cd",
@@ -7415,7 +7415,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.57.0.md#L3",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L203",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L28"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L28"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/a478283b71b455e37fe7fef222101abd386c8c37/docs/releases/v0.57.0.md#L3",
@@ -7424,7 +7424,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.57.0.md#L3",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L203",
-        "https://github.com/Technoetic/agentic-vault-prompt-router/blob/885cf987590d9672e7738dc0a5b92d3e84f822f3/docs/references.md#L28"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b/docs/references.md#L28"
       ],
       "delivery": {
         "sourceSha256": "47035c6bc7152d27f981bf4352f18cc3d3b2637d06b6c3458ce1d227e1ebc663",
@@ -15445,5 +15445,5 @@
     }
   ],
   "evidencePolicy": "generationEvidenceUrls preserve the public source URLs recorded when each image was generated. currentEvidenceUrls and the legacy evidenceUrls field follow the current citation snapshot. Repinning citations does not regenerate artwork or change original prompts.",
-  "updatedAt": "2026-12-11T03:18:34.171761+00:00"
+  "updatedAt": "2026-12-11T03:51:53.076062+00:00"
 }

@@ -12,8 +12,8 @@ class PromptRouterAxisTests(unittest.TestCase):
     def test_fourth_axis_publishes_its_own_pinned_uses_and_aliases(self):
         catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
         plugin = 'agentic-vault-prompt-router'
-        snapshot = catalog['snapshots'][plugin]
-        if snapshot['version'] != 'v0.2.1':
+        snapshot = catalog['snapshots'].get(plugin)
+        if not snapshot or snapshot['version'] != 'v0.2.1':
             self.skipTest('The enumerated source audit belongs to Prompt Router v0.2.1.')
 
         commit = 'fa2cb2fdcf076e1af636b442f416ae630f853665'

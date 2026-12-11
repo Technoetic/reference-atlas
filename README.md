@@ -4,7 +4,7 @@
 referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck),
 [Node PG Defense](https://github.com/Technoetic/node-pg-defense), and
-[Agentic Vault Prompt Router](https://github.com/Technoetic/agentic-vault-prompt-router).
+[Agentic Vault Decision Router](https://github.com/Technoetic/agentic-vault-decision-router).
 
 **Live:** https://technoetic.github.io/reference-atlas/
 
@@ -15,7 +15,7 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
   source-specific motifs and one-to-one source/image verification. A source
   without commissioned artwork shows a text fallback instead of another source's image.
 - Search, plugin/type facets, chronological/title ordering, and pinned citation details.
-- The [Prompt Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=agentic-vault-prompt-router) traces model routing, tool search and host hooks back to the plugin's published design and documentation.
+- The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=agentic-vault-decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.
 - A responsive, reduced-motion-aware interface; no framework, CDN or runtime dependency.
 

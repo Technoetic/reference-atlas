@@ -16,6 +16,7 @@ export function routeURL(patch = {}, base = globalThis.location?.href || 'https:
   }
   if (url.searchParams.get('view') === 'check') url.searchParams.set('view', 'sources');
   if (url.searchParams.get('kind') === 'research-name') url.searchParams.delete('kind');
+  if (url.searchParams.get('plugin') === 'agentic-vault-prompt-router') url.searchParams.set('plugin', 'agentic-vault-decision-router');
   return url;
 }
 export function uniqueUses(source) { return [...new Set((source.uses || []).map(use => use.plugin))]; }

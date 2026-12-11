@@ -269,7 +269,7 @@ class IdentityTests(unittest.TestCase):
             ('https://www.usenix.org/conference/usenixsecurity23/presentation/boucher','url:https://www.usenix.org/conference/usenixsecurity23/presentation/boucher',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://github.com/openai/math','github:openai/math',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://github.com/rhysd/actionlint','github:rhysd/actionlint',['agentic-vault','semantic-crosscheck','node-pg-defense']),
-            ('https://www.unicode.org/reports/tr39/','url:https://www.unicode.org/reports/tr39',['agentic-vault','semantic-crosscheck','node-pg-defense','agentic-vault-prompt-router']),
+            ('https://www.unicode.org/reports/tr39/','url:https://www.unicode.org/reports/tr39',['agentic-vault','semantic-crosscheck','node-pg-defense','agentic-vault-decision-router']),
             ('https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets','url:https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai','url:https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://doi.org/10.1145/3689031.3696064','doi:10.1145/3689031.3696064',['semantic-crosscheck','node-pg-defense']),

@@ -2,7 +2,7 @@ const HUB_STYLES = {
   'agentic-vault': { color: '#d3fc70', edge: 'rgba(211,252,112,.12)', glow: 'rgba(211,252,112,.17)' },
   'semantic-crosscheck': { color: '#c3b0f6', edge: 'rgba(195,176,246,.13)', glow: 'rgba(195,176,246,.17)' },
   'node-pg-defense': { color: '#ffbf83', edge: 'rgba(255,191,131,.2)', glow: 'rgba(255,191,131,.18)' },
-  'agentic-vault-prompt-router': { color: '#79d8e5', edge: 'rgba(121,216,229,.21)', glow: 'rgba(121,216,229,.18)' },
+  'agentic-vault-decision-router': { color: '#79d8e5', edge: 'rgba(121,216,229,.21)', glow: 'rgba(121,216,229,.18)' },
 };
 
 export class Constellation {

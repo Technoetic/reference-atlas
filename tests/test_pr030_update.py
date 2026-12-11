@@ -12,7 +12,9 @@ class PromptRouterV030Tests(unittest.TestCase):
     def test_v030_snapshot_pins_24_new_and_5_cross_axis_sources(self):
         catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
         plugin = 'agentic-vault-prompt-router'
-        snap = catalog['snapshots'][plugin]
+        snap = catalog['snapshots'].get(plugin)
+        if not snap or snap['version'] != 'v0.3.0':
+            self.skipTest('The v0.3.0 audit belongs to pre-rename Prompt Router v0.3.0.')
         commit = '885cf987590d9672e7738dc0a5b92d3e84f822f3'
         self.assertEqual(snap['version'], 'v0.3.0')
         self.assertEqual(snap['commit'], commit)
