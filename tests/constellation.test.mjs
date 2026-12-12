@@ -88,7 +88,6 @@ function setup(t, { canvas = true, reduced = false } = {}) {
   surface.getBoundingClientRect = stage.getBoundingClientRect;
   document.createElement = name => name === 'canvas' ? Object.assign(control(), { getContext: surface.getContext }) : control();
   element.querySelector('.map-fallback').hidden = true;
-  element.querySelector('.orbit-motion').hidden = true;
   const opened = [];
   graph = new Constellation(element, sources, source => opened.push(source.id));
   function frame() {
@@ -113,10 +112,7 @@ function setup(t, { canvas = true, reduced = false } = {}) {
 test('the map has four labeled hubs, keyboard guidance and a library fallback without the old control panels', () => {
   const markup = mapMarkup(sources);
   assert.doesNotMatch(markup, /\bmap-(toolbar|summary|reader|topic|zoom)\b|\bdata-map\b|<select\b/);
-  const buttons = markup.match(/<button\b[^>]*>/g) ?? [];
-  assert.equal(buttons.length, 1);
-  assert.match(buttons[0], /class="orbit-motion"/);
-  assert.match(buttons[0], /aria-label="[^"]+"/);
+  assert.doesNotMatch(markup, /<button\b|\brole=["']button["']|\borbit-motion\b/i);
   assert.match(markup, /<canvas\b/);
   assert.match(markup, /class="map-legend"/);
   assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 4);
@@ -241,24 +237,9 @@ test('visible animation changes canvas drawing over time with just one scheduled
   assert.equal(pending.size, 1);
 });
 
-test('the standalone motion control pauses drawing and resumes one animation loop', t => {
-  const { fields, frame, pending } = setup(t);
-  const motion = fields['.orbit-motion'];
-  frame();
-  assert.equal(motion.hidden, false);
-  assert.equal(pending.size, 1);
-  motion.send('click');
-  frame();
-  assert.equal(pending.size, 0);
-  motion.send('click');
-  frame();
-  assert.equal(pending.size, 1);
-});
-
 test('reduced motion renders on demand and preference changes toggle the animation loop', t => {
-  const { fields, frame, pending, reduce, stage } = setup(t, { reduced: true });
+  const { frame, pending, reduce, stage } = setup(t, { reduced: true });
   assert.ok(frame().length > 0);
-  assert.equal(fields['.orbit-motion'].hidden, true);
   assert.equal(pending.size, 0);
   stage.send('keydown', { key: 'End' });
   assert.ok(frame().length > 0);
@@ -266,10 +247,8 @@ test('reduced motion renders on demand and preference changes toggle the animati
   reduce(false);
   frame();
   assert.equal(pending.size, 1);
-  assert.equal(fields['.orbit-motion'].hidden, false);
   reduce(true);
   frame();
-  assert.equal(fields['.orbit-motion'].hidden, true);
   assert.equal(pending.size, 0);
 });
 

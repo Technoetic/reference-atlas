@@ -70,33 +70,6 @@
   z-index: 4;
 }
 .hero-map [hidden] { display: none; }
-.hero-map .orbit-motion {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: transparent;
-  color: var(--muted);
-  z-index: 2;
-}
-.orbit-motion::before {
-  content: "";
-  width: 9px;
-  height: 12px;
-  border-inline: 3px solid;
-  box-sizing: border-box;
-}
-.orbit-motion[data-still]::before {
-  width: 11px;
-  border: none;
-  background: currentColor;
-  clip-path: polygon(10% 0,100% 50%,10% 100%);
-}
-.orbit-motion:is(:hover, :focus-visible) { color: var(--paper); background: var(--line); }
 .hero-map .map-legend {
   position: static;
   width: 100%;
@@ -121,5 +94,5 @@
   .hero-map .map-stage { height: clamp(330px, 94vw, 462px); }
 }
 @media print {
-  .hero-map .orbit-motion, .hero-map .map-tooltip { display: none; }
+  .hero-map .map-tooltip { display: none; }
 }
