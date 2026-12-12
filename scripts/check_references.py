@@ -13,7 +13,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog',type=Path,default=Path(__file__).resolve().parents[1]/'data/catalog.json')
     parser.add_argument('--published',action='store_true',help='Fetch the current public registry only; candidate URLs are never requested')
-    parser.add_argument('--url',action='append',default=[],help='URL, DOI, arXiv ID or title; repeatable')
+    parser.add_argument('--url',action='append',default=[],help='URL, displayed source key, DOI, arXiv ID or title; repeatable')
     parser.add_argument('--input',type=Path,help='UTF-8 candidate list, one per line')
     parser.add_argument('--json',action='store_true')
     parser.add_argument('--fail-on-known',action='store_true',help='Exit 3 when an existing identifier is found')

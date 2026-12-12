@@ -19,7 +19,7 @@ def merge_sources(records):
     merged=[]
     for original in records:
         candidate=deepcopy(original)
-        validate_catalog({'schemaVersion':1,'sources':[candidate]})
+        validate_catalog({'schemaVersion':1,'sources':[candidate]},partial=True)
         # Explicit identities only: equal titles do not merge different papers.
         keys=set(candidate['keys'])
         matches=[source for source in merged if source['id']==candidate['id'] or
@@ -43,7 +43,7 @@ def merge_sources(records):
             if incoming is not candidate:merged.remove(incoming)
         target['aliases']=[alias for alias in target['aliases'] if alias!=target['title']]
     merged.sort(key=lambda source:(source['kind'],source['title'].lower(),source['id']))
-    validate_catalog({'schemaVersion':1,'sources':merged})
+    validate_catalog({'schemaVersion':1,'sources':merged},partial=True)
     return merged
 
 DEAD_LINK_REASONS={'http-404','http-410'}
@@ -64,6 +64,7 @@ def build(root=ROOT):
     data=json.loads((root/'data/registry.source.json').read_text(encoding='utf8'))
     # Name-only records remain in the audit registry until their source is identified.
     audited = merge_sources(data['sources'])
+    validate_catalog({**data, 'sources':audited})
     # Sources whose original link returns 404/410 also stay audited but leave every public export.
     excluded = excluded_ids(root)
     missing = excluded-{source['id'] for source in audited}

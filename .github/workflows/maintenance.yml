@@ -1,0 +1,82 @@
+name: Audit public references
+on:
+  schedule:
+    - cron: '17 21 * * *'
+    - cron: '43 20 * * 6'
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Public reference maintenance
+        type: choice
+        options: [verify, sync, links]
+        default: verify
+permissions:
+  contents: read
+concurrency:
+  group: atlas-maintenance
+  cancel-in-progress: false
+jobs:
+  releases:
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '43 20 * * 6' && inputs.task != 'links'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the four release pins and every quoted line
+        env:
+          SYNC: ${{ github.event_name == 'schedule' || inputs.task == 'sync' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mode=--check
+          if [[ "$SYNC" == "true" ]]; then mode=--apply; fi
+          python3 -B scripts/sync_releases.py "$mode" --report "$RUNNER_TEMP/atlas-report.json"
+      - name: Record the result even when curation is needed
+        if: always()
+        run: |
+          jq -r '"### Release audit · " + .status, "Verified evidence rows: " + ((.verifiedCitations // 0)|tostring), "Review items: " + ((.review // [])|length|tostring)' "$RUNNER_TEMP/atlas-report.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: release-review
+          path: ${{ runner.temp }}/atlas-report.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Submit a data-only update to the required build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! jq -e '.applied == true and .status == "update" and (.review|length == 0)' "$RUNNER_TEMP/atlas-report.json"; then exit 0; fi
+          python3 -B scripts/release_history.py
+          git add -- data/registry.source.json data/catalog.json data/catalog.csv src/core/release-index.mjs docs/card-artwork-unique-prompts.json
+          git diff --cached --check
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'build: refresh verified public citation pins'
+          branch="atlas-refresh/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh workflow run pages.yml --ref "$branch"
+  links:
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '43 20 * * 6' || inputs.task == 'links')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check registered public links without changing the catalog
+        run: |
+          python3 -B scripts/check_links.py --report "$RUNNER_TEMP/links.json"
+          jq -r '.counts | to_entries[] | .key + " " + (.value|tostring)' "$RUNNER_TEMP/links.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: link-health
+          path: ${{ runner.temp }}/links.json
+          retention-days: 30
+          if-no-files-found: error

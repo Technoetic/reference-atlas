@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('pages-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
@@ -25,19 +26,47 @@ jobs:
       - name: Rebuild the audited catalog
         run: |
           python3 scripts/build_catalog.py
-          git diff --exit-code -- data/catalog.json data/catalog.csv
+          python3 scripts/release_history.py
+          git diff --exit-code -- data/catalog.json data/catalog.csv src/core/release-index.mjs
       - name: Verify app logic
         run: node --test
       - name: Build and retain one previous asset graph
         env:
           RETAIN_BASE_URL: https://technoetic.github.io/reference-atlas/
         run: node scripts/build.mjs
-      - if: github.event_name != 'pull_request'
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+  promote:
+    if: github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]' && startsWith(github.ref, 'refs/heads/atlas-refresh/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Fast-forward only a verified, single, data-only child of current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^atlas-refresh/[0-9]+-[0-9]+$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          parent=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
+          gh api "$repo/commits/$GITHUB_SHA" | jq -e --arg base "$parent" '
+            .author.login == "github-actions[bot]" and [.parents[].sha] == [$base] and
+            (.files | length > 0 and length <= 5) and
+            all(.files[]; .status == "modified" and (.filename | IN(
+              "data/catalog.json", "data/catalog.csv", "data/registry.source.json",
+              "src/core/release-index.mjs", "docs/card-artwork-unique-prompts.json")))'
+          gh api --method PATCH "$repo/git/refs/heads/main" -f sha="$GITHUB_SHA" -F force=false
+          gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+          if [[ "$(gh api "$repo/git/ref/heads/$GITHUB_REF_NAME" --jq '.object.sha')" == "$GITHUB_SHA" ]]; then
+            gh api --method DELETE "$repo/git/refs/heads/$GITHUB_REF_NAME"
+          fi
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -28,6 +28,18 @@ def canonical_key(value):
     markdown=re.fullmatch(r'\[[^\]]*\]\((https?://[^)]+)\)',value)
     if markdown:value=markdown.group(1)
     if value.lower().startswith(('javascript:','data:','file:','vbscript:')):return None
+    # Accept the exact public identifiers shown in the detail view. Reuse
+    # normal validation below, including the rule that a name is tentative.
+    if value.lower().startswith('github:'):
+        slug=value[7:]
+        if not re.fullmatch(r'[\w.-]+/[\w.-]+',slug,flags=re.ASCII) or any(x in {'.','..'} for x in slug.split('/')):return None
+        value='https://github.com/'+slug
+    elif value.lower().startswith('url:'):
+        value=value[4:]
+        if not re.match(r'^https?://',value,re.I):return None
+    elif value.lower().startswith('name:'):
+        name=name_key(value[5:])
+        return _identity('name:'+name,'research-name') if name else None
     if value.lower().startswith('git@github.com:'):
         value='https://github.com/'+value.split(':',1)[1]
     if value.lower().startswith('arxiv:'):return _arxiv(value.split(':',1)[1].strip())
@@ -68,11 +80,29 @@ def canonical_key(value):
     key=name_key(value)
     return _identity('name:'+key,'research-name') if key else None
 
-def validate_catalog(catalog):
+def validate_catalog(catalog, *, partial=False):
     if not isinstance(catalog,dict) or type(catalog.get('schemaVersion')) is not int or catalog['schemaVersion']!=1 or not isinstance(catalog.get('sources'),list):
         raise ValueError('Invalid catalog schema')
     ids=set();strong_keys=set()
     if not isinstance(catalog.get('snapshots',{}),dict):raise ValueError('Invalid snapshot metadata')
+    history=catalog.get('historicalSnapshots',{})
+    if not isinstance(history,dict):raise ValueError('Invalid snapshot history')
+    pins={}
+    for plugin, entries in history.items():
+        if plugin not in PLUGINS or not isinstance(entries,list):raise ValueError('Invalid historical plugin')
+        for entry in entries:
+            if not isinstance(entry,dict):raise ValueError('Invalid historical snapshot')
+            commit,version=entry.get('commit'),entry.get('version')
+            active=catalog.get('snapshots',{}).get(plugin)
+            if not isinstance(active,dict) or not re.fullmatch(r'v\d+\.\d+\.\d+',str(active.get('version',''))):
+                raise ValueError('Missing current version for historical snapshot')
+            if (not isinstance(commit,str) or not re.fullmatch('[a-f0-9]{40}',commit)
+                    or not isinstance(version,str) or not re.fullmatch(r'v\d+\.\d+\.\d+',version)
+                    or entry.get('url')!=f'https://github.com/Technoetic/{plugin}/tree/{commit}'
+                    or commit==active.get('commit') or (plugin,version) in pins
+                    or tuple(map(int,version[1:].split('.'))) >= tuple(map(int,active['version'][1:].split('.')))):
+                raise ValueError('Invalid historical snapshot')
+            pins[plugin,version]=commit
     for source in catalog['sources']:
         if not isinstance(source,dict) or not isinstance(source.get('id'),str) or not source['id'].strip() or source['id'] in ids:
             raise ValueError('Missing or duplicate source identity')
@@ -107,13 +137,26 @@ def validate_catalog(catalog):
                 commit=url[len(prefix):-len(suffix)]
                 if not re.fullmatch('[0-9a-f]{40}',commit):raise ValueError('Citation must pin a commit')
                 snapshot=catalog.get('snapshots',{}).get(use['plugin'])
-                if snapshot and snapshot.get('commit')!=commit:raise ValueError('Citation differs from the declared snapshot')
+                if 'historical' in row:
+                    version=row.get('version')
+                    if row['historical'] is not True or not isinstance(version,str) or not re.fullmatch(r'v\d+\.\d+\.\d+',version):
+                        raise ValueError('Invalid historical citation label')
+                    if not partial and (not snapshot or snapshot.get('commit')==commit or pins.get((use['plugin'],version))!=commit):
+                        raise ValueError('Unverified historical snapshot')
+                elif snapshot and snapshot.get('commit')!=commit:raise ValueError('Citation differs from the declared snapshot')
     return catalog
 
 def find_matches(catalog,value):
     identity=canonical_key(value)
     if identity is None:return {'status':'invalid','key':None,'matches':[]}
     key=identity['key'];sources=catalog.get('sources',[])
+    direct=[s for s in sources if s.get('id')==value.strip()]
+    if direct and not value.strip().startswith('name:'):
+        return {'status':'known','key':direct[0]['id'],'matches':direct}
+    # A file link to a citation must never resolve to the hosting repository.
+    if key.startswith('github:') and '/blob/' in value:
+        cited=[s for s in sources if s.get('sourceLinkType')=='citation' and value.strip() in [s.get('url'),*s.get('aliases',[])]]
+        if cited:return {'status':'possible','key':cited[0]['id'],'matches':cited}
     if not key.startswith('name:'):
         matches=[source for source in sources if key in source.get('keys',[]) or key==source.get('id')]
         return {'status':'known' if matches else 'not_found','key':key,'matches':matches}
@@ -122,6 +165,6 @@ def find_matches(catalog,value):
     for source in sources:
         names=[source.get('title',''),*source.get('aliases',[])]
         normalized=[name_key(x) for x in names if isinstance(x,str)]
-        if needle in normalized or (len(needle)>=5 and any(needle in name for name in normalized)):
+        if key in source.get('keys',[]) or needle in normalized or (len(needle)>=5 and any(needle in name for name in normalized)):
             matches.append(source)
     return {'status':'possible' if matches else 'not_found','key':key,'matches':matches}
