@@ -54,7 +54,7 @@ export class ReferenceAtlasApp {
     if (this.view === state.view && this.screen) { this.screen.update(state); return; }
     this.screen?.destroy(); this.view = state.view;
     const common = { element: this.main, catalog: this.catalog, state, onSource: id => this.openSource(id) };
-    if (state.view === 'atlas') { const shouldAnimate = animateMetrics && !this.atlasMetricsAnimated; this.atlasMetricsAnimated = true; this.screen = new AtlasScreen({ ...common, animateMetrics: shouldAnimate, onState: (patch, options) => this.setFilters(patch, options) }); }
+    if (state.view === 'atlas') { const shouldAnimate = animateMetrics && !this.atlasMetricsAnimated; this.atlasMetricsAnimated = true; this.screen = new AtlasScreen({ ...common, animateMetrics: shouldAnimate }); }
     else if (state.view === 'sources') this.screen = new SourcesScreen({ ...common, onState: (patch, options) => this.setFilters(patch, options), onRefresh: () => this.refreshCatalog() });
     else { this.screen = null; this.main.innerHTML = '<section class="load-error"><p class="eyebrow">VIEW NOT FOUND</p><h1>지도를 벗어난<br><span>주소입니다.</span></h1><p>요청한 화면을 찾을 수 없습니다.</p><a class="button button-lime" href="?view=atlas" data-nav>연구 지도로 돌아가기 ↗</a></section>'; return; }
     this.screen.mount();

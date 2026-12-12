@@ -9,10 +9,17 @@ check the registry before describing a source as newly referenced.
 
 ## Experience
 
-An ink-dark, full-screen hero with oversized editorial typography and a living
-constellation drawn from the real catalog. Four plugin nodes connect to their cited
-sources, and a shared source connects to each plugin that cites it. Each axis has
-its own accent, a filterable source list and a link to its public repository.
+The home canvas connects four plugin hubs to up to 300 points drawn from the
+catalog. A shared source connects to every plugin that cites it. Light travels
+along the paths. Reduced motion keeps the scene static. Animation pauses when
+the page is hidden or the map leaves the viewport.
+
+Hover or keyboard focus reveals the source title and highlights its connections.
+Clicking or tapping a point opens its details immediately. With the map focused,
+arrow keys move between sources and Enter opens the active source. Use `+` and
+`-` to zoom, drag to pan after zooming in, and press `0` to reset. The source
+library provides topic filters for the full catalog. Shared URLs with a `tag`
+parameter retain their topic.
 
 The application has query-addressed views `?view=atlas` and `?view=sources`.
 Search, plugin/type facets, title/year sort, source-detail evidence, and

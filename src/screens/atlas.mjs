@@ -1,4 +1,4 @@
-import { escapeHTML, catalogStats, pluginLabel, pluginClass, sourceCard } from './util.mjs';
+import { catalogStats, pluginLabel, pluginClass, sourceCard } from './util.mjs';
 import { Constellation } from '../visuals/constellation.mjs';
 import { CountUp, countUpMarkup } from '../visuals/countup.mjs';
 import { ScrollReveal } from '../visuals/reveal.mjs';
@@ -31,43 +31,24 @@ function systemPanel(system, index, catalog) {
   </a>`;
 }
 
-export function mapMarkup(sources) {
-  const topics = new Set(sources.flatMap(source => source.tags || []));
-  const options = [...topics].sort((a, b) => a.localeCompare(b, 'ko'))
-    .map(tag => `<option value="${escapeHTML(tag)}">${escapeHTML(tag)}</option>`).join('');
+export function mapMarkup() {
   return `<section class="hero-map" aria-label="연구 출처 연결 지도">
-    <div class="map-toolbar">
-      <select class="map-topic" aria-label="지도 주제"><option value="">전체 주제</option>${options}</select>
-      <div class="map-zoom" role="group" aria-label="지도 배율">
-        <button type="button" data-map="out" aria-label="지도 축소">−</button>
-        <button type="button" data-map="reset" aria-label="지도 배율과 위치 초기화" title="지도 초기화">100%</button>
-        <button type="button" data-map="in" aria-label="지도 확대">+</button>
-      </div>
-    </div>
-    <div class="map-summary">
-      <span class="map-count" role="status" aria-atomic="true"></span>
-      <a class="map-list" href="?view=sources" data-nav>전체 출처 보기 ↗</a>
-    </div>
-    <p class="sr-only" id="map-help">방향키로 출처를 고르고 Enter로 상세 정보를 엽니다. 확대 후 Shift와 방향키로 지도를 움직이고 0으로 초기화합니다.</p>
+    <p class="sr-only" id="map-help">방향키로 출처를 고르고 Enter로 엽니다. +와 −로 확대하거나 축소하고, Shift와 방향키로 이동하고, 0으로 초기화합니다.</p>
     <div class="map-stage" tabindex="0" role="slider" aria-label="지도 출처 선택" aria-describedby="map-help"
       aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="선택 전">
       <canvas aria-hidden="true"></canvas>
       ${SYSTEMS.map(({ id, heading }) => `<div class="map-hub hub-${pluginClass(id)}" data-plugin="${id}" aria-hidden="true"><b>${heading}</b></div>`).join('')}
+      <span class="map-tooltip" aria-hidden="true" hidden></span>
     </div>
-    <p class="map-fallback" hidden>지도를 그릴 수 없습니다. 아래 화살표로 출처와 연결된 플러그인을 확인하세요.</p>
+    <button type="button" class="orbit-motion" aria-label="애니메이션 일시 정지" hidden></button>
+    <p class="map-fallback" hidden><a href="?view=sources" data-nav>출처 목록 열기 ↗</a></p>
     <div class="map-legend">${SYSTEMS.map(({ id, heading }) => `<span><i class="legend-${pluginClass(id)}"></i> ${heading.replace('<br>', ' ')}</span>`).join('')}<span><i class="legend-shared"></i> 공통 참조</span></div>
-    <div class="map-reader">
-      <button type="button" data-map="prev" aria-label="이전 출처">←</button>
-      <button type="button" data-map="open"><span class="map-title"></span><span class="map-connections"></span></button>
-      <button type="button" data-map="next" aria-label="다음 출처">→</button>
-      <span class="sr-only map-announcement" role="status" aria-atomic="true"></span>
-    </div>
   </section>`;
 }
 
 export class AtlasScreen {
-  constructor({ element, catalog, state = {}, onState, onSource, animateMetrics = true }) {
-    Object.assign(this, { element, catalog, state, onState, onSource, animateMetrics });
+  constructor({ element, catalog, state = {}, onSource, animateMetrics = true }) {
+    Object.assign(this, { element, catalog, state, onSource, animateMetrics });
   }
   mount() {
     const stats = catalogStats(this.catalog);
@@ -75,12 +56,11 @@ export class AtlasScreen {
     const preferred = preferredIDs.map(id => this.catalog.sources.find(source => source.id === id || source.keys?.includes(id))).filter(Boolean);
     const remaining = [...this.catalog.sources].filter(source => !preferred.some(item => item.id === source.id)).sort((a, b) => b.uses.length - a.uses.length || a.title.localeCompare(b.title));
     const featured = [...preferred, ...remaining].slice(0, 4);
-    this.element.innerHTML = `<section class="hero"><div class="hero-noise" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> FOUR PLUGINS. ONE KNOWLEDGE GRAPH.</p><h1>BUILT<br>ON<br><span>RESEARCH<span class="hero-period">.</span></span></h1><p class="hero-korean">읽은 연구가,<br><strong>다음 코드가 된다.</strong></p><p class="hero-description">네 플러그인이 참고한 논문·오픈소스·공식 기사.<br>그 연결을 펼치고, 다음 발견의 출발점을 확인하세요.</p><div class="hero-actions"><a class="button button-lime" href="?view=sources" data-nav>연구 탐색하기 <span aria-hidden="true">↗</span></a></div></div>${mapMarkup(this.catalog.sources)}<div class="hero-stats"><div><strong>${countUpMarkup(stats.papers)}<span aria-hidden="true">↗</span></strong><span>고유 논문</span></div><div><strong>${countUpMarkup(stats.projects)}<span aria-hidden="true">↗</span></strong><span>프로젝트·공개 규격</span></div><div><strong>${countUpMarkup(stats.articles)}<span aria-hidden="true">↗</span></strong><span>공식 기사</span></div><div><strong>${countUpMarkup(stats.shared)}<span aria-hidden="true">↗</span></strong><span>플러그인 공통 참조</span></div></div><a href="#systems" class="scroll-cue">SCROLL TO CONNECT <span aria-hidden="true">↓</span></a></section>
+    this.element.innerHTML = `<section class="hero"><div class="hero-noise" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> FOUR PLUGINS. ONE KNOWLEDGE GRAPH.</p><h1>BUILT<br>ON<br><span>RESEARCH<span class="hero-period">.</span></span></h1><p class="hero-korean">읽은 연구가,<br><strong>다음 코드가 된다.</strong></p><p class="hero-description">네 플러그인이 참고한 논문·오픈소스·공식 기사.<br>그 연결을 펼치고, 다음 발견의 출발점을 확인하세요.</p><div class="hero-actions"><a class="button button-lime" href="?view=sources" data-nav>연구 탐색하기 <span aria-hidden="true">↗</span></a></div></div>${mapMarkup()}<div class="hero-stats"><div><strong>${countUpMarkup(stats.papers)}<span aria-hidden="true">↗</span></strong><span>고유 논문</span></div><div><strong>${countUpMarkup(stats.projects)}<span aria-hidden="true">↗</span></strong><span>프로젝트·공개 규격</span></div><div><strong>${countUpMarkup(stats.articles)}<span aria-hidden="true">↗</span></strong><span>공식 기사</span></div><div><strong>${countUpMarkup(stats.shared)}<span aria-hidden="true">↗</span></strong><span>플러그인 공통 참조</span></div></div><a href="#systems" class="scroll-cue">SCROLL TO CONNECT <span aria-hidden="true">↓</span></a></section>
       <section class="story-section" id="systems"><div class="section-heading" id="three-systems" data-reveal><p class="eyebrow">01 / THE SYSTEMS</p><h2>서로 다른 질문.<br><span>연결되는 근거.</span></h2><p>기억 관리, 의미 검증, 쿼리 방어, 의사결정 라우팅.<br>각 플러그인이 참고한 출처를 살펴보세요.</p></div><div class="system-grid">${SYSTEMS.map((system, index) => systemPanel(system, index, this.catalog)).join('')}</div></section>
       <section class="featured-section"><div class="section-heading section-inline" data-reveal><div><p class="eyebrow">02 / FOLLOW THE REFERENCES</p><h2>아이디어의<br><span>출발점으로.</span></h2></div><a class="text-link" href="?view=sources" data-nav>전체 출처 보기 <span aria-hidden="true">↗</span></a></div><div class="source-grid featured-grid">${featured.map((source, index) => sourceCard(source, index, { reveal: true, stagger: index })).join('')}</div></section>`;
     this.graph = new Constellation(this.element.querySelector('.hero-map'), this.catalog.sources, source => this.onSource(source.id), {
       topic: this.state.tag,
-      onTopic: tag => this.onState?.({ tag: tag || null, source: null }),
     });
     this.countUp = new CountUp(this.element, { animate: this.animateMetrics });
     this.reveal = new ScrollReveal(this.element);

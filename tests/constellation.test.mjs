@@ -17,19 +17,26 @@ function hubs(width, height) {
 
 function control() {
   const node = new EventTarget();
-  node.style = { setProperty(name, value) { this[name] = value; } };
+  node.hidden = false;
+  node.style = {
+    setProperty(name, value) { this[name] = value; },
+    removeProperty(name) { delete this[name]; },
+  };
+  node.getAttribute = name => node[name] ?? null;
   node.setAttribute = (name, value) => { node[name] = String(value); };
   node.toggleAttribute = (name, value) => { node[name] = value; };
   node.send = (type, data = {}) => node.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), data));
   return node;
 }
 
-function setup(t, canvas = true) {
+function setup(t, { canvas = true, reduced = false } = {}) {
   const pending = new Map();
-  const document = control();
-  let sequence = 0, observer;
+  const document = Object.assign(control(), { hidden: false, visibilityState: 'visible' });
+  const preference = Object.assign(control(), { matches: reduced, media: '(prefers-reduced-motion: reduce)' });
+  const matchMedia = query => /prefers-reduced-motion/.test(query) ? preference : Object.assign(control(), { matches: false });
+  let sequence = 0, observer, now = performance.now();
   const globals = {
-    document, window: control(),
+    document, window: Object.assign(control(), { matchMedia }), matchMedia,
     requestAnimationFrame(fn) { pending.set(++sequence, fn); return sequence; },
     cancelAnimationFrame(id) { pending.delete(id); },
     IntersectionObserver: class {
@@ -39,41 +46,86 @@ function setup(t, canvas = true) {
     },
   };
   const restore = [];
+  let graph;
+  t.after(() => {
+    try { graph?.destroy(); }
+    finally { restore.forEach(reset => reset()); }
+  });
   for (const [key, value] of Object.entries(globals)) {
     const original = Object.getOwnPropertyDescriptor(globalThis, key);
     globalThis[key] = value;
     restore.push(() => original ? Object.defineProperty(globalThis, key, original) : delete globalThis[key]);
   }
-  const ctx = { createRadialGradient: () => ({ addColorStop() {} }) };
-  for (const name of ['setTransform', 'clearRect', 'ellipse', 'stroke', 'beginPath', 'moveTo', 'quadraticCurveTo', 'fillRect', 'arc', 'fill']) ctx[name] = () => {};
+  const drawing = [];
+  const context = new Proxy({}, {
+    get(target, key) {
+      if (key in target) return target[key];
+      if (String(key).endsWith('Gradient')) return () => ({ addColorStop() {} });
+      return (...args) => drawing.push([key, ...args.filter(arg => typeof arg === 'number')]);
+    },
+    set(target, key, value) {
+      if (typeof value === 'number' || typeof value === 'string') drawing.push([key, value]);
+      target[key] = value;
+      return true;
+    },
+  });
   const fields = {};
   const labels = hubs(720, 480).map(h => Object.assign(control(), {
     dataset: { plugin: h.plugin }, offsetLeft: h.x, offsetTop: h.y, offsetWidth: h.radius * 2,
   }));
-  const buttons = ['in', 'out', 'reset', 'prev', 'next', 'open'].map(map => Object.assign(control(), { dataset: { map } }));
   const element = {
-    querySelector(name) { return fields[name] ||= control(); },
-    querySelectorAll(name) { return name === '.map-hub' ? labels : buttons; },
+    querySelector(name) {
+      if (/map-(toolbar|summary|reader|zoom|topic|count|list|title|connections)|data-map/.test(name)) return null;
+      return fields[name] ||= control();
+    },
+    querySelectorAll(name) { return name === '.map-hub' ? labels : []; },
   };
   const stage = Object.assign(element.querySelector('.map-stage'), {
-    clientWidth: 720, clientHeight: 480, getBoundingClientRect: () => ({ left: 20, top: 10 }),
+    clientWidth: 720, clientHeight: 480, getBoundingClientRect: () => ({ left: 20, top: 10, width: 720, height: 480 }),
   });
-  element.querySelector('canvas').getContext = () => canvas ? ctx : null;
-  const opened = [], topics = [];
-  const graph = new Constellation(element, sources, source => opened.push(source.id), { onTopic: tag => topics.push(tag) });
-  t.after(() => { graph.destroy(); restore.forEach(reset => reset()); });
+  const surface = element.querySelector('canvas');
+  surface.getContext = () => canvas ? context : null;
+  surface.getBoundingClientRect = stage.getBoundingClientRect;
+  document.createElement = name => name === 'canvas' ? Object.assign(control(), { getContext: surface.getContext }) : control();
+  element.querySelector('.map-fallback').hidden = true;
+  element.querySelector('.orbit-motion').hidden = true;
+  const opened = [];
+  graph = new Constellation(element, sources, source => opened.push(source.id));
   function frame() {
-    for (const [id, draw] of [...pending]) { pending.delete(id); draw(); }
+    drawing.length = 0;
+    now += 250;
+    for (const [id, draw] of [...pending]) { pending.delete(id); draw(now); }
+    return drawing.slice();
   }
-  return { graph, fields, stage, pending, frame, labels, opened, topics, visible: yes => observer([{ isIntersecting: yes }]) };
+  function reduce(matches) {
+    preference.matches = matches;
+    preference.send('change', { matches });
+  }
+  function hidden(value) {
+    document.hidden = value;
+    document.visibilityState = value ? 'hidden' : 'visible';
+    document.send('visibilitychange');
+  }
+  return { graph, fields, stage, pending, frame, labels, opened, reduce, hidden,
+    visible: yes => observer([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }]) };
 }
 
-test('topic markup is escaped and the full library remains accessible without the canvas', () => {
-  const markup = mapMarkup([{ tags: ['<test>', '<test>'] }]);
-  assert.equal(markup.match(/value="&lt;test&gt;"/g).length, 1);
-  assert.doesNotMatch(markup, /<test>/);
-  assert.match(markup, /href="\?view=sources" data-nav/);
-  assert.match(markup, /aria-describedby="map-help"/);
+test('the map has four labeled hubs, keyboard guidance and a library fallback without the old control panels', () => {
+  const markup = mapMarkup(sources);
+  assert.doesNotMatch(markup, /\bmap-(toolbar|summary|reader|topic|zoom)\b|\bdata-map\b|<select\b/);
+  const buttons = markup.match(/<button\b[^>]*>/g) ?? [];
+  assert.equal(buttons.length, 1);
+  assert.match(buttons[0], /class="orbit-motion"/);
+  assert.match(buttons[0], /aria-label="[^"]+"/);
+  assert.match(markup, /<canvas\b/);
+  assert.match(markup, /class="map-legend"/);
+  assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 4);
+  for (const plugin of plugins) assert.ok(markup.includes(`data-plugin="${plugin}"`));
+  const stage = markup.match(/<[^>]*class="map-stage"[^>]*>/)?.[0] ?? '';
+  for (const attr of ['role="slider"', 'tabindex="0"', 'aria-describedby="map-help"']) assert.ok(stage.includes(attr), attr);
+  assert.match(markup, /id="map-help"/);
+  const fallback = markup.match(/<(\w+)\b[^>]*class="map-fallback"[^>]*>([\s\S]*?)<\/\1>/)?.[2] ?? '';
+  assert.match(fallback, /<a\b(?=[^>]*href="\?view=sources")(?=[^>]*data-nav)[^>]*>/);
 });
 
 test('phone and desktop slots exclude hub labels, edges and nearby nodes', () => {
@@ -90,96 +142,163 @@ test('phone and desktop slots exclude hub labels, edges and nearby nodes', () =>
   }
 });
 
-test('filter before sampling, share exact topic and restore prior route without emitting another change', t => {
-  const { graph, topics, stage, labels, frame, opened } = setup(t);
+test('shared topic URLs filter before sampling and history restores the unfiltered map', t => {
+  const { graph, stage, labels, frame, opened } = setup(t);
   assert.equal(graph.visibleList.length, 300);
-  assert.match(graph.count.textContent, /300 .*420/);
-  graph.filter.value = 'A & B';
-  graph.filter.send('change');
-  assert.deepEqual(topics, ['A & B']);
-  assert.equal(graph.list.href, '?view=sources&tag=A%20%26%20B');
-  assert.equal(graph.visibleList.length, 1);
-  assert.match(graph.count.textContent, /표시 1 .*주제 1 .*전체 420/);
+  AtlasScreen.prototype.update.call({ graph }, { tag: 'A & B' });
+  assert.deepEqual(graph.visibleList.map(source => source.id), ['id419']);
   stage.send('keydown', { key: 'ArrowRight' });
   frame();
   assert.equal(stage['aria-valuenow'], '1');
-  assert.match(stage['aria-valuetext'], /Source 419 .*Agentic Vault .*Semantic Crosscheck/);
-  assert.deepEqual(labels.map(label => label['data-connected']), [true, true, false, false]);
+  assert.match(stage['aria-valuetext'], /Source 419/);
+  assert.deepEqual(labels.map(label => Boolean(label['data-connected'])), [true, true, false, false]);
   stage.send('keydown', { key: 'Enter' });
   assert.deepEqual(opened, ['id419']);
   AtlasScreen.prototype.update.call({ graph }, { tag: '' });
   assert.equal(graph.selected, -1);
-  assert.equal(graph.list.href, '?view=sources');
-  assert.deepEqual(topics, ['A & B']);
+  assert.equal(graph.visibleList.length, 300);
+  graph.setTopic('retired');
+  stage.send('keydown', { key: 'ArrowRight' });
+  stage.send('keydown', { key: 'Enter' });
+  assert.equal(graph.visibleList.length, 0);
+  assert.deepEqual(opened, ['id419']);
 });
 
-test('zoom and pan change rendered positions and clipping count, reset restores exact layout', t => {
-  const { graph, stage, labels, frame } = setup(t);
-  const before = graph.points;
-  graph.buttons.in.send('click');
+test('keyboard selection, boundaries, activation and dismissal remain operable', t => {
+  const { graph, stage, opened } = setup(t);
+  const press = key => stage.send('keydown', { key });
+  press('End');
+  assert.equal(graph.selected, graph.visibleList.length - 1);
+  press('Home');
+  assert.equal(graph.selected, 0);
+  press('ArrowRight');
+  assert.equal(graph.selected, 1);
+  press('ArrowLeft');
+  assert.equal(graph.selected, 0);
+  press('Enter');
+  assert.deepEqual(opened, [graph.visibleList[0].id]);
+  press('Escape');
+  assert.equal(graph.selected, -1);
+});
+
+test('keyboard zoom, shift-pan and drag move the viewport without opening a source, zero resets it', t => {
+  const { graph, stage, opened, frame } = setup(t, { reduced: true });
   frame();
-  assert.equal(graph.buttons.reset.textContent, '150%');
-  assert.notEqual(labels[0].style['--dx'], '0px');
+  const before = structuredClone(graph.points);
+  stage.send('keydown', { key: '+' });
+  frame();
   assert.notDeepEqual(graph.points, before);
-  assert.doesNotMatch(graph.count.textContent, /표시 300 /);
+  stage.send('keydown', { key: '-' });
+  frame();
+  assert.deepEqual(graph.points, before);
+  stage.send('keydown', { key: '+' });
   stage.send('keydown', { key: 'ArrowRight', shiftKey: true });
   assert.ok(graph.dx < 0);
   const pointer = { pointerId: 1, pointerType: 'touch', clientX: 20, clientY: 100, button: 0 };
   stage.send('pointerdown', pointer);
   stage.send('pointermove', { ...pointer, clientX: 600 });
   stage.send('pointerup', { ...pointer, clientX: 600 });
-  assert.equal(graph.dx, 180);
+  assert.ok(graph.dx > 0);
   assert.equal(graph.selected, -1);
-  stage.send('keydown', { key: 'Home' });
-  assert.ok(graph.points[0].x <= graph.width - 13);
-  graph.buttons.reset.send('click');
+  assert.deepEqual(opened, []);
+  stage.send('keydown', { key: '0' });
+  frame();
   assert.deepEqual(graph.points, before);
 });
 
-test('hover previews, touch persists after leaving and opens the selected record', t => {
-  const { graph, stage, opened } = setup(t);
-  const { x, y } = graph.points[2];
-  const pointer = { pointerId: 11, clientX: x + 20, clientY: y + 10, button: 0 };
-  stage.send('pointermove', pointer);
-  assert.equal(graph.hovered, 2);
-  assert.equal(graph.selected, -1);
-  stage.send('pointerleave');
-  for (const type of ['pointerdown', 'pointerup', 'pointerleave']) stage.send(type, { ...pointer, pointerType: 'touch' });
-  assert.equal(graph.selected, 2);
-  assert.ok(graph.title.textContent.includes(graph.visibleList[2].title));
-  graph.buttons.open.send('click');
-  assert.deepEqual(opened, [graph.visibleList[2].id]);
+for (const pointerType of ['mouse', 'touch']) {
+  test(pointerType + ' opens the hit source once on release without a second control', t => {
+    const { graph, stage, opened, frame } = setup(t);
+    frame();
+    const { x, y } = graph.points[2];
+    const pointer = { pointerId: 11, pointerType, clientX: x + 20, clientY: y + 10, button: 0 };
+    if (pointerType === 'mouse') {
+      stage.send('pointermove', pointer);
+      assert.equal(graph.hovered, 2);
+      assert.equal(graph.selected, -1);
+      stage.send('pointerleave');
+      assert.equal(graph.hovered, -1);
+    }
+    stage.send('pointerdown', pointer);
+    assert.deepEqual(opened, []);
+    stage.send('pointerup', pointer);
+    assert.deepEqual(opened, [graph.visibleList[2].id]);
+    stage.send('pointerleave');
+    stage.send('click', pointer);
+    assert.equal(opened.length, 1);
+  });
+}
+
+test('visible animation changes canvas drawing over time with just one scheduled frame', t => {
+  const { frame, pending } = setup(t);
+  frame();
+  const first = frame();
+  assert.ok(first.some(([op]) => ['arc', 'stroke', 'fill', 'drawImage'].includes(op)));
+  assert.equal(pending.size, 1);
+  const next = frame();
+  assert.ok(next.length > 0);
+  assert.notDeepEqual(next, first);
+  assert.equal(pending.size, 1);
 });
 
-test('no idle redraw loop, offscreen and hidden tabs pause, destroying detaches events', t => {
-  const { graph, stage, pending, frame, visible } = setup(t);
+test('the standalone motion control pauses drawing and resumes one animation loop', t => {
+  const { fields, frame, pending } = setup(t);
+  const motion = fields['.orbit-motion'];
+  frame();
+  assert.equal(motion.hidden, false);
+  assert.equal(pending.size, 1);
+  motion.send('click');
   frame();
   assert.equal(pending.size, 0);
+  motion.send('click');
+  frame();
+  assert.equal(pending.size, 1);
+});
+
+test('reduced motion renders on demand and preference changes toggle the animation loop', t => {
+  const { fields, frame, pending, reduce, stage } = setup(t, { reduced: true });
+  assert.ok(frame().length > 0);
+  assert.equal(fields['.orbit-motion'].hidden, true);
+  assert.equal(pending.size, 0);
+  stage.send('keydown', { key: 'End' });
+  assert.ok(frame().length > 0);
+  assert.equal(pending.size, 0);
+  reduce(false);
+  frame();
+  assert.equal(pending.size, 1);
+  assert.equal(fields['.orbit-motion'].hidden, false);
+  reduce(true);
+  frame();
+  assert.equal(fields['.orbit-motion'].hidden, true);
+  assert.equal(pending.size, 0);
+});
+
+test('offscreen and hidden tabs pause independently, destroying prevents restarts', t => {
+  const { graph, stage, pending, frame, visible, hidden, reduce } = setup(t);
+  frame();
+  assert.equal(pending.size, 1);
   visible(false);
   stage.send('keydown', { key: 'End' });
   assert.equal(pending.size, 0);
+  hidden(true);
   visible(true);
-  assert.equal(pending.size, 1);
-  document.hidden = true;
-  document.send('visibilitychange');
   assert.equal(pending.size, 0);
-  document.hidden = false;
-  document.send('visibilitychange');
+  hidden(false);
+  assert.equal(pending.size, 1);
+  hidden(true);
+  assert.equal(pending.size, 0);
+  hidden(false);
   assert.equal(pending.size, 1);
   graph.destroy();
   stage.send('keydown', { key: '0' });
+  reduce(true);
+  hidden(false);
   assert.equal(pending.size, 0);
 });
 
-test('missing canvas retains topic filtering and an operable text reader including empty results', t => {
-  const { graph, fields, opened } = setup(t, false);
+test('missing canvas hides the interactive stage and exposes the fallback without scheduling animation', t => {
+  const { fields, stage, pending } = setup(t, { canvas: false });
+  assert.equal(stage.hidden, true);
   assert.equal(fields['.map-fallback'].hidden, false);
-  assert.equal(fields['.map-zoom'].hidden, true);
-  graph.setTopic('A & B');
-  graph.buttons.next.send('click');
-  graph.buttons.open.send('click');
-  assert.deepEqual(opened, ['id419']);
-  graph.setTopic('retired');
-  assert.ok(graph.buttons.open.disabled);
-  assert.equal(graph.visibleList.length, 0);
+  assert.equal(pending.size, 0);
 });
