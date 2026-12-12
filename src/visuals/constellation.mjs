@@ -1,13 +1,7 @@
 import { PLUGINS } from '../core/plugins.mjs';
+import { OrbitScene, arrangeNodes, TONES } from './orbits.mjs';
 
 const pluginLabel = plugin => PLUGINS[plugin]?.label || plugin;
-const HUB_STYLES = {
-  'agentic-vault': { color: '#d3fc70', edge: 'rgba(211,252,112,.12)', glow: 'rgba(211,252,112,.17)' },
-  'semantic-crosscheck': { color: '#c3b0f6', edge: 'rgba(195,176,246,.13)', glow: 'rgba(195,176,246,.17)' },
-  'node-pg-defense': { color: '#ffbf83', edge: 'rgba(255,191,131,.2)', glow: 'rgba(255,191,131,.18)' },
-  'agentic-vault-decision-router': { color: '#79d8e5', edge: 'rgba(121,216,229,.21)', glow: 'rgba(121,216,229,.18)' },
-};
-
 const TAU = 2 * Math.PI;
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 const pluginsFor = source => [...new Set((source.uses || []).map(use => use.plugin))];
@@ -26,23 +20,30 @@ export function orbitSlots(width, height, hubs) {
       }
     }
   }
+  // A short golden-angle spiral fills the centre for cross-project citations.
+  for (let i = 0; i < 15; i++) {
+    const angle = (i * Math.PI * (3 - Math.sqrt(5))) % TAU;
+    const radius = 14 * Math.sqrt(i);
+    const x = cx + radius * Math.cos(angle), y = cy + radius * Math.sin(angle);
+    if (x < 14 || y < 14 || x > width - 14 || y > height - 14) continue;
+    if (hubs.some(hub => Math.hypot(hub.x - x, hub.y - y) <= hub.radius + 16)) continue;
+    if (slots.every(p => Math.hypot(p.x - x, p.y - y) > 13)) slots.push({ x, y, angle });
+  }
   return slots.sort((a, b) => a.angle - b.angle);
 }
 
 export class Constellation {
-  constructor(element, sources, onSelect, { topic = '', onTopic } = {}) {
+  constructor(element, sources, onSelect, { topic = '' } = {}) {
     this.sources = sources;
     this.onSelect = onSelect;
     this.abort = new AbortController();
     const find = selector => element.querySelector(selector);
     this.canvas = find('canvas');
     this.stage = find('.map-stage');
-    this.filter = find('.map-topic');
-    this.count = find('.map-count');
-    this.list = find('.map-list');
-    this.title = find('.map-title');
-    this.connections = find('.map-connections');
-    this.announcement = find('.map-announcement');
+    this.tip = find('.map-tooltip');
+    this.motion = find('.orbit-motion');
+    this.elapsed = 0;
+    this.manualPause = false;
     this.selected = this.hovered = -1;
     this.zoom = 1;
     this.dx = this.dy = 0;
@@ -50,31 +51,24 @@ export class Constellation {
     this.visible = true;
     this.frame = null;
     if (!this.stage?.addEventListener) return;
-    this.buttons = Object.fromEntries(Array.from(element.querySelectorAll('[data-map]'), button => [button.dataset.map, button]));
     const options = { signal: this.abort.signal };
-    this.filter.addEventListener('change', () => {
-      this.setTopic(this.filter.value);
-      onTopic?.(this.topic);
-    }, options);
-    const actions = {
-      prev: () => this.step(-1), next: () => this.step(1),
-      open: () => this.selected < 0 ? this.step(1) : this.open(),
-      in: () => this.setZoom(this.zoom + .5), out: () => this.setZoom(this.zoom - .5),
-      reset: () => this.setZoom(1),
-    };
-    for (const [name, handler] of Object.entries(actions)) this.buttons[name].addEventListener('click', handler, options);
-
     try { this.context = this.canvas?.getContext('2d'); } catch { this.context = null; }
     if (!this.context) {
-      this.stage.hidden = find('.map-zoom').hidden = find('.map-legend').hidden = true;
+      this.stage.hidden = find('.map-legend').hidden = true;
       find('.map-fallback').hidden = false;
-      this.setTopic(topic);
       return;
     }
+    this.preference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+    this.preference?.addEventListener('change', () => this.syncMotion(), options);
+    this.motion.addEventListener('click', () => {
+      this.manualPause = !this.manualPause;
+      this.syncMotion();
+    }, options);
     this.labels = [...element.querySelectorAll('.map-hub')];
     this.stage.addEventListener('keydown', event => this.keydown(event), options);
     this.listenPointer(options);
     this.setTopic(topic);
+    this.syncMotion();
     if (globalThis.ResizeObserver) {
       this.resize = new ResizeObserver(() => this.measure());
       this.resize.observe(this.stage);
@@ -92,21 +86,15 @@ export class Constellation {
   }
 
   setTopic(topic = '') {
+    if (!this.context) return;
     if (topic === 'all') topic = '';
     if (topic === this.topic) return;
     this.topic = topic;
-    this.filter.value = topic;
-    if (this.filter.value !== topic) {
-      // A retired topic in a shared URL should show zero results and keep a way back.
-      this.filter.add(new Option(topic, topic, false, true));
-    }
-    this.list.href = topic ? `?view=sources&tag=${encodeURIComponent(topic)}` : '?view=sources';
-    this.list.textContent = topic ? '주제 출처 보기 ↗' : '전체 출처 보기 ↗';
     this.matches = topic ? this.sources.filter(source => source.tags?.includes(topic)) : this.sources;
     this.selected = this.hovered = -1;
     this.zoom = 1;
     this.dx = this.dy = 0;
-    this.measure();
+    this.measure(true);
   }
 
   hash(text) {
@@ -121,47 +109,59 @@ export class Constellation {
       .sort((a, b) => b.shared - a.shared || a.seed - b.seed).map(item => item.source);
     // A small plugin should still have an actual citation edge on a sampled map.
     const selected = new Set();
-    for (const plugin of Object.keys(HUB_STYLES)) {
+    for (const plugin of Object.keys(TONES)) {
       if (selected.size >= cap) break;
       const representative = ranked.find(source => source.uses.some(use => use.plugin === plugin));
       if (representative) selected.add(representative);
     }
+    // Keep shared references, then fill in rounds so the largest project
+    // cannot crowd out an entire colour on a narrow screen.
+    const groups = new Map();
     for (const source of ranked) {
       if (selected.size >= cap) break;
-      selected.add(source);
+      const owners = pluginsFor(source);
+      if (owners.length > 1) selected.add(source);
+      else {
+        if (!groups.has(owners[0])) groups.set(owners[0], []);
+        groups.get(owners[0]).push(source);
+      }
+    }
+    for (let i = 0; selected.size < cap && groups.size; i++) {
+      for (const [key, group] of groups) {
+        if (i === group.length) groups.delete(key);
+        else selected.add(group[i]);
+        if (selected.size === cap) break;
+      }
     }
     return ranked.filter(source => selected.has(source));
   }
 
-  measure() {
+  measure(force = false) {
+    const width = this.stage.clientWidth, height = this.stage.clientHeight;
+    const ratio = Math.min(globalThis.devicePixelRatio || 1, 2);
+    if (!force && width === this.width && height === this.height && ratio === this.ratio) return;
     const previous = this.visibleList?.[this.selected];
-    this.hovered = -1;
-    this.stage.toggleAttribute('data-hit', false);
-    if (this.context) {
-      this.width = this.stage.clientWidth;
-      this.height = this.stage.clientHeight;
-      const ratio = Math.min(globalThis.devicePixelRatio || 1, 1.5);
-      this.canvas.width = Math.round(this.width * ratio);
-      this.canvas.height = Math.round(this.height * ratio);
-      this.context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      this.hubs = this.labels.map(label => ({
-        plugin: label.dataset.plugin, label, x: label.offsetLeft, y: label.offsetTop,
-        radius: label.offsetWidth / 2, ...HUB_STYLES[label.dataset.plugin],
-      }));
-      const slots = orbitSlots(this.width, this.height, this.hubs);
-      this.visibleList = this.selectSources(this.matches, Math.min(300, slots.length));
-      this.nodes = this.visibleList.map((source, index) => ({
-        ...slots[Math.floor(index * slots.length / this.visibleList.length)],
-        plugins: pluginsFor(source), seed: this.hash(source.id),
-      }));
-    } else {
-      this.visibleList = this.matches;
-    }
+    this.width = width;
+    this.height = height;
+    this.ratio = ratio;
+    this.canvas.width = Math.round(this.width * ratio);
+    this.canvas.height = Math.round(this.height * ratio);
+    this.context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    this.hubs = this.labels.map(label => ({
+      plugin: label.dataset.plugin, label, x: label.offsetLeft, y: label.offsetTop,
+      radius: label.offsetWidth / 2, color: TONES[label.dataset.plugin],
+    }));
+    const slots = orbitSlots(this.width, this.height, this.hubs);
+    this.visibleList = this.selectSources(this.matches, Math.min(300, slots.length));
+    this.nodes = arrangeNodes(this.visibleList.map(source => ({
+      plugins: pluginsFor(source), seed: this.hash(source.id),
+    })), slots, this.hubs);
     this.selected = this.visibleList.indexOf(previous);
     this.stage.setAttribute('aria-valuemax', this.visibleList.length);
-    this.buttons.prev.disabled = this.buttons.next.disabled = this.buttons.open.disabled = !this.visibleList.length;
-    this.updateReader();
     this.move(this.dx, this.dy);
+    // Resizing clears the canvas. Paint in this layout pass even when the
+    // browser throttles the next frame (for example in a background window).
+    if (width && height && this.visible && !document.hidden) this.paint();
   }
 
   project(point) {
@@ -181,23 +181,22 @@ export class Constellation {
   }
 
   move(x, y) {
-    let shown = this.visibleList.length;
-    if (this.context) {
-      const limitX = this.width * (this.zoom - 1) / 2, limitY = this.height * (this.zoom - 1) / 2;
-      this.dx = clamp(x, -limitX, limitX);
-      this.dy = clamp(y, -limitY, limitY);
-      this.buttons.reset.textContent = `${Math.round(this.zoom * 100)}%`;
-      this.buttons.out.disabled = this.zoom === 1;
-      this.buttons.in.disabled = this.zoom === 4;
-      this.stage.toggleAttribute('data-zoomed', this.zoom > 1);
-      this.points = this.nodes.map(node => this.project(node));
-      shown = this.points.filter(p => p.x >= 0 && p.y >= 0 && p.x <= this.width && p.y <= this.height).length;
-      this.preview(-1);
-      this.schedule();
-    }
-    const scope = this.topic ? `주제 ${this.matches.length} · ` : '';
-    const text = `표시 ${shown} / ${scope}전체 ${this.sources.length}`;
-    if (text !== this.count.textContent) this.count.textContent = text;
+    const limitX = this.width * (this.zoom - 1) / 2, limitY = this.height * (this.zoom - 1) / 2;
+    this.dx = clamp(x, -limitX, limitX);
+    this.dy = clamp(y, -limitY, limitY);
+    this.stage.toggleAttribute('data-zoomed', this.zoom > 1);
+    this.stage.toggleAttribute('data-hit', false);
+    this.hovered = -1;
+    this.points = this.nodes.map(node => this.project(node));
+    const hubs = this.hubs.map(hub => {
+      const point = this.project(hub);
+      hub.label.style.setProperty('--dx', `${point.x - hub.x}px`);
+      hub.label.style.setProperty('--dy', `${point.y - hub.y}px`);
+      return { ...hub, ...point };
+    });
+    this.scene = new OrbitScene(this.nodes, this.points, hubs, this.width, this.height);
+    this.updateFocus();
+    this.schedule();
   }
 
   step(delta) {
@@ -211,11 +210,11 @@ export class Constellation {
     this.selected = index;
     this.hovered = -1;
     this.stage.toggleAttribute('data-hit', false);
-    this.updateReader();
+    this.updateFocus();
     const point = this.points?.[index];
     if (point && (point.x < 14 || point.x > this.width - 14 || point.y < 14 || point.y > this.height - 14)) {
       this.move(this.dx + this.width / 2 - point.x, this.dy + this.height / 2 - point.y);
-    } else if (this.context) {
+    } else {
       this.schedule();
     }
   }
@@ -224,23 +223,31 @@ export class Constellation {
     if (this.hovered === index) return;
     this.hovered = index;
     this.stage.toggleAttribute('data-hit', index >= 0);
-    this.updateReader();
+    this.updateFocus();
     this.schedule();
   }
 
-  updateReader() {
-    const hovering = this.hovered >= 0;
-    const source = this.visibleList[hovering ? this.hovered : this.selected];
-    const empty = !this.visibleList.length;
-    this.title.textContent = source ? `${source.title} ↗` : empty ? '이 주제의 출처가 없습니다' : '출처 탐색하기';
-    this.connections.textContent = source ? pluginsFor(source).map(pluginLabel).join(' · ')
-      : empty ? '다른 주제를 선택하세요' : this.context ? '점 선택 또는 방향키 탐색 · 확대 후 드래그' : '화살표로 이동';
-    this.buttons.open.title = source?.title || '';
-    if (hovering) return;
-    const description = source ? `${source.title} · ${this.connections.textContent}` : this.title.textContent;
+  updateFocus() {
+    const active = this.hovered >= 0 ? this.hovered : this.selected;
+    const source = this.visibleList[active];
+    for (const { plugin, label } of this.hubs) {
+      const connected = Boolean(this.nodes[active]?.plugins.includes(plugin));
+      label.toggleAttribute('data-connected', connected);
+      label.toggleAttribute('data-muted', active >= 0 && !connected);
+    }
+    this.tip.hidden = !source;
+    if (source) {
+      const { x, y } = this.points[active];
+      const margin = Math.min(this.width * .38, 127) + 2;
+      this.tip.textContent = `${source.title} ↗`;
+      this.tip.style.setProperty('--tip-x', `${clamp(x, margin, this.width - margin)}px`);
+      this.tip.style.setProperty('--tip-y', `${y < 55 ? y + 50 : y - 14}px`);
+    }
+    if (this.hovered >= 0) return;
     this.stage.setAttribute('aria-valuenow', this.selected + 1);
-    this.stage.setAttribute('aria-valuetext', description);
-    this.announcement.textContent = source && document.activeElement !== this.stage ? description : '';
+    this.stage.setAttribute('aria-valuetext', source
+      ? `${source.title} · ${this.nodes[active].plugins.map(pluginLabel).join(' · ')}`
+      : this.visibleList.length ? '선택 전' : '일치하는 출처 없음');
   }
 
   open() {
@@ -302,87 +309,56 @@ export class Constellation {
     }, options);
     const release = event => {
       if (!drag || event.pointerId !== drag.id) return;
-      if (event.type === 'pointerup' && !drag.moved) this.choose(this.hit(event));
+      const clicked = event.type === 'pointerup' && !drag.moved;
       drag = null;
       this.stage.toggleAttribute('data-dragging', false);
+      if (clicked) {
+        this.choose(this.hit(event));
+        this.open();
+      }
     };
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) this.stage.addEventListener(type, release, options);
     this.stage.addEventListener('pointerleave', () => this.preview(-1), options);
   }
 
-  // Static geometry. Only the decorative CSS pulse animates between interactions.
+  syncMotion() {
+    this.motion.hidden = Boolean(this.preference?.matches);
+    this.motion.toggleAttribute('data-still', this.manualPause);
+    const text = this.manualPause ? '애니메이션 재생' : '애니메이션 일시 정지';
+    this.motion.setAttribute('aria-label', text);
+    this.motion.title = text;
+    this.lastTime = null;
+    this.schedule();
+  }
+
   schedule() {
     if (this.abort.signal.aborted) return;
-    const paused = document.hidden || !this.visible;
-    this.stage.toggleAttribute('data-paused', paused);
-    if (paused) {
+    if (document.hidden || !this.visible || !this.width || !this.height) {
       if (this.frame != null) cancelAnimationFrame(this.frame);
-      this.frame = null;
+      this.frame = this.lastTime = null;
     } else if (this.frame == null) {
-      this.frame = requestAnimationFrame(() => { this.frame = null; this.draw(); });
+      this.frame = requestAnimationFrame(time => this.draw(time));
     }
   }
 
-  draw() {
-    const ctx = this.context, w = this.width, h = this.height;
-    if (!w || !h) return;
-    ctx.clearRect(0, 0, w, h);
-    const active = this.hovered >= 0 ? this.hovered : this.selected;
-    const hubs = this.hubs.map(hub => ({ ...hub, ...this.project(hub) }));
-    ctx.strokeStyle = 'rgba(212,225,205,.085)';
-    ctx.lineWidth = 1;
-    for (const scale of [.57, .82, .96]) {
-      ctx.beginPath();
-      ctx.ellipse(w / 2 + this.dx, h / 2 + this.dy, w * this.zoom * .5 * scale, h * this.zoom * .5 * scale, -.12, 0, TAU);
-      ctx.stroke();
-    }
-    const paint = index => {
-      const node = this.nodes[index], point = this.points[index], highlight = index === active;
-      for (const hub of hubs) {
-        if (!node.plugins.includes(hub.plugin)) continue;
-        ctx.beginPath();
-        ctx.moveTo(hub.x, hub.y);
-        ctx.quadraticCurveTo((hub.x + point.x) / 2, (hub.y + point.y) / 2 - (node.seed - .5) * 75, point.x, point.y);
-        ctx.strokeStyle = highlight ? hub.color : hub.edge;
-        ctx.lineWidth = highlight ? 2 : .7;
-        ctx.stroke();
-      }
-      const shared = node.plugins.length > 1;
-      ctx.fillStyle = shared ? '#f5f6ee' : HUB_STYLES[node.plugins[0]]?.color || '#d3fc70';
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, highlight ? 6 : shared ? 4.2 : 2.8, 0, TAU);
-      ctx.fill();
-      if (highlight) {
-        ctx.strokeStyle = '#f5f6ee';
-        ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.arc(point.x, point.y, 11, 0, TAU); ctx.stroke();
-      }
-    };
-    ctx.globalAlpha = active < 0 ? 1 : .4;
-    this.nodes.forEach((node, index) => { if (index !== active) paint(index); });
-    ctx.globalAlpha = 1;
-    if (active >= 0) paint(active);
-    hubs.forEach(({ x, y, label, radius, plugin, glow, color }, i) => {
-      const connected = Boolean(this.nodes[active]?.plugins.includes(plugin));
-      label.style.setProperty('--dx', `${x - this.hubs[i].x}px`);
-      label.style.setProperty('--dy', `${y - this.hubs[i].y}px`);
-      label.toggleAttribute('data-connected', connected);
-      label.toggleAttribute('data-muted', active >= 0 && !connected);
-      const extent = radius * 1.9;
-      const gradient = ctx.createRadialGradient(x, y, 4, x, y, extent);
-      gradient.addColorStop(0, glow); gradient.addColorStop(1, 'transparent');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(x - extent, y - extent, extent * 2, extent * 2);
-      ctx.beginPath(); ctx.arc(x, y, radius, 0, TAU);
-      ctx.fillStyle = '#141911'; ctx.fill();
-      ctx.strokeStyle = color; ctx.lineWidth = connected ? 3 : 1.2; ctx.stroke();
-    });
+  draw(time) {
+    this.frame = null;
+    const animate = !this.manualPause && !this.preference?.matches && this.nodes.length > 0;
+    if (animate && this.lastTime != null) this.elapsed += Math.min(64, time - this.lastTime) / 1000;
+    this.lastTime = time;
+    this.paint();
+    if (animate) this.schedule();
+  }
+
+  paint() {
+    this.scene.draw(this.context, this.elapsed, this.hovered >= 0 ? this.hovered : this.selected);
   }
 
   destroy() {
     this.abort.abort();
     this.resize?.disconnect();
     this.viewport?.disconnect();
+    this.scene = null;
     if (this.frame != null) cancelAnimationFrame(this.frame);
     this.frame = null;
   }

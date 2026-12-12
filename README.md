@@ -10,7 +10,9 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 
 ## Explore
 
-- The four-axis map shows up to 300 sources and reports the visible count. Filter by topic, zoom or pan, or use arrow keys and Enter to open a source. The library includes the full catalog.
+- The home map connects four plugin hubs to up to 300 sources. Light travels along the paths. Hover over a point or focus it with the arrow keys to see its title and highlight its connections. Click, tap or press Enter to open the source.
+- With the map focused, press `+` or `-` to zoom and `0` to reset. Drag to pan after zooming in. Use the pause icon to stop or resume the animation. The map stays still with reduced motion enabled and pauses offscreen or in a hidden tab.
+- Filter the [full source library](https://technoetic.github.io/reference-atlas/?view=sources) by topic. Existing links with a `tag` parameter still work.
 - Separately generated conceptual artwork on source cards and details, with
   source-specific motifs and one-to-one source/image verification. A source
   without commissioned artwork shows a text fallback instead of another source's image.
