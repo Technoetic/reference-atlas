@@ -64,6 +64,10 @@ test('an image-only update changes the build and preserves exactly the preceding
   assert.ok(second.retainedAssets.includes(firstPath));
   assert.deepEqual(await readFile(path.join(root,'dist',firstPath)),raster);
   assert.deepEqual(await readFile(path.join(root,'dist',secondPath)),secondRaster);
+  const repeated=await build(root);
+  assert.equal(repeated.buildId,second.buildId);
+  assert.deepEqual(repeated.retainedAssets,second.retainedAssets,'A CI-only republish must keep the last distinct bundle');
+  assert.deepEqual(await readFile(path.join(root,'dist',firstPath)),raster);
   await writeFile(path.join(root,'media/amem.webp'),Buffer.concat([secondRaster,Buffer.from([0x02])]));
   const third=await build(root);
   assert.ok(third.retainedAssets.includes(secondPath));

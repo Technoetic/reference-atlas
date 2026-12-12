@@ -39,6 +39,28 @@ def propose(lines, version="v1.1.0"):
 
 
 class SyncTests(unittest.TestCase):
+    def test_http_error_only_reports_public_status(self):
+        error = sync.HTTPError("https://api.github.com/private", 403, "sensitive detail",
+                               {"X-RateLimit-Remaining": "0"}, None)
+        with patch.object(sync, "plan", side_effect=error), redirect_stdout(io.StringIO()) as captured:
+            self.assertEqual(sync.main(["--check"]), 1)
+        self.assertEqual(json.loads(captured.getvalue()), {
+            "status": "error", "error": "HTTPError", "httpStatus": 403,
+            "service": "api", "rateLimited": True,
+        })
+
+    def test_retry_gateway_errors_and_scope_authorization_to_api(self):
+        with patch.dict(sync.os.environ, {"GH_TOKEN": "test-only"}), patch.object(sync, "build_opener") as opener, \
+                patch.object(sync.time, "sleep") as sleep:
+            request = opener.return_value.open
+            request.side_effect = [sync.HTTPError("https://api.github.com/", 503, "", {}, None),
+                                   io.BytesIO(b"api"), io.BytesIO(b"archive")]
+            self.assertEqual(sync.fetch("api.github.com", "repo", 10), b"api")
+            self.assertEqual(sync.fetch("codeload.github.com", "repo", 10), b"archive")
+            self.assertEqual([c.args[0].get_header("Authorization") for c in request.call_args_list],
+                             ["Bearer test-only", "Bearer test-only", None])
+            sleep.assert_called_once_with(1)
+
     def test_new_identifiers_and_aliases_are_distinguished(self):
         _, report = propose([TEXT, "arXiv:2601.00012v3 and https://doi.org/10.1000/ABC",
                              "[project](https://github.com/Example/New/tree/main)",

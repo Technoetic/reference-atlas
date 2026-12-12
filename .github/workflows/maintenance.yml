@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   releases:
-    if: github.ref == 'refs/heads/main' && github.event.schedule != '43 20 * * 6' && inputs.task != 'links'
+    if: inputs.task == 'verify' || (github.ref == 'refs/heads/main' && github.event.schedule != '43 20 * * 6' && inputs.task != 'links')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -30,6 +30,7 @@ jobs:
           persist-credentials: false
       - name: Check the four release pins and every quoted line
         env:
+          GH_TOKEN: ${{ github.token }}
           SYNC: ${{ github.event_name == 'schedule' || inputs.task == 'sync' }}
         shell: bash
         run: |
@@ -49,6 +50,7 @@ jobs:
           retention-days: 30
           if-no-files-found: error
       - name: Submit a data-only update to the required build
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.task == 'sync')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

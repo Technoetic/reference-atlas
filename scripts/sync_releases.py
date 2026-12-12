@@ -15,6 +15,8 @@ from pathlib import Path
 import re
 import tarfile
 import tempfile
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -39,8 +41,16 @@ def fetch(host, path, limit):
     if host == "api.github.com" and os.environ.get("GH_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
     request = Request(f"https://{host}/{path}", headers=headers)
-    with build_opener(NoRedirect()).open(request, timeout=40) as response:
-        data = response.read(limit + 1)
+    for attempt in range(3):
+        try:
+            with build_opener(NoRedirect()).open(request, timeout=40) as response:
+                data = response.read(limit + 1)
+            break
+        except HTTPError as error:
+            error.close()
+            if error.code not in (502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
     if len(data) > limit:
         raise ValueError("response too large")
     return data
@@ -279,6 +289,10 @@ def main(argv=None):
     except Exception as exc:
         # Never expose request headers, local paths or arbitrary response bodies.
         report = {"status": "error", "error": type(exc).__name__}
+        if isinstance(exc, HTTPError):
+            host = urlsplit(exc.url).hostname
+            report.update(httpStatus=exc.code, service="api" if host == "api.github.com" else "archive",
+                          rateLimited=exc.code == 429 or (exc.headers or {}).get("X-RateLimit-Remaining") == "0")
     output = json.dumps(report, ensure_ascii=True, indent=2)
     print(output)
     if args.report:
