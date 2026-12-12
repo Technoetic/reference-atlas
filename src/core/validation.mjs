@@ -1,10 +1,31 @@
 import {canonicalKey} from './identity.mjs';
 import {PLUGINS} from './plugins.mjs';
+function older(archived, current) {
+  if (typeof current !== 'string' || !/^v\d+\.\d+\.\d+$/.test(current)) return false;
+  const left=archived.slice(1).split('.').map(BigInt);
+  const right=current.slice(1).split('.').map(BigInt);
+  const change=left.findIndex((value,i)=>value!==right[i]);
+  return change!==-1 && left[change]<right[change];
+}
 export function validateCatalog(catalog){
   const fail=()=>{throw new Error('출처 목록의 형식 또는 인용 근거가 올바르지 않습니다.');};
   if(!catalog||catalog.schemaVersion!==1||!Array.isArray(catalog.sources))fail();
   const ids=new Set(),strong=new Set(),snapshots=catalog.snapshots??{};
   if(typeof snapshots!=='object'||Array.isArray(snapshots))fail();
+  const history=catalog.historicalSnapshots===undefined?{}:catalog.historicalSnapshots;
+  if(!history||typeof history!=='object'||Array.isArray(history))fail();
+  const pins=new Map();
+  for(const [plugin,entries] of Object.entries(history)){
+    if(!Object.hasOwn(PLUGINS,plugin)||!Array.isArray(entries))fail();
+    for(const entry of entries){
+      if(!entry||typeof entry.commit!=='string'||!/^[a-f0-9]{40}$/.test(entry.commit)
+          ||typeof entry.version!=='string'||!/^v\d+\.\d+\.\d+$/.test(entry.version)
+          ||!older(entry.version,snapshots[plugin]?.version)||snapshots[plugin].commit===entry.commit
+          ||entry.url!=='https://github.com/Technoetic/'+plugin+'/tree/'+entry.commit
+          ||pins.has(plugin+':'+entry.version))fail();
+      pins.set(plugin+':'+entry.version,entry.commit);
+    }
+  }
   for(const source of catalog.sources){
     if(!source||typeof source.id!=='string'||!source.id.trim()||ids.has(source.id))fail();ids.add(source.id);
     if(!['paper','project','article','format','research-name'].includes(source.kind)||typeof source.title!=='string'||!source.title.trim())fail();
@@ -21,7 +42,12 @@ export function validateCatalog(catalog){
         const prefix=`https://github.com/Technoetic/${use.plugin}/blob/`,suffix=`/${row.file}#L${row.line}`;
         if(!row.url.startsWith(prefix)||!row.url.endsWith(suffix))fail();
         const commit=row.url.slice(prefix.length,-suffix.length);
-        if(!/^[a-f0-9]{40}$/.test(commit)||(snapshots[use.plugin]&&snapshots[use.plugin].commit!==commit))fail();
+        if(!/^[a-f0-9]{40}$/.test(commit))fail();
+        const current=snapshots[use.plugin];
+        if(Object.hasOwn(row,'historical')){
+          if(row.historical!==true||typeof row.version!=='string'||!current||current.commit===commit
+              ||pins.get(use.plugin+':'+row.version)!==commit)fail();
+        }else if(current&&current.commit!==commit)fail();
       }
     }
   }return catalog;

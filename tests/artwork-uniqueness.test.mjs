@@ -5,89 +5,6 @@ import {createHash} from 'node:crypto';
 import {sourceArtwork,artworkCover} from '../src/screens/art.mjs';
 import {artworkIndex} from '../src/screens/artwork-index.mjs';
 
-const pendingArtwork=new Set([
-  // Prompt Router v0.2.1: newly identified sources use the text cover until commissioned.
-  'url:https://bizrouter.ai/docs/embeddings',
-  'url:https://bizrouter.ai/docs/systemone',
-  'url:https://learn.chatgpt.com/docs/hooks',
-  'url:https://docs.typesafe.ai/models',
-  'github:technoetic/agentic-vault',
-  // v0.45.0 disagreement-triage sources: text fallback until their commission artwork lands.
-  'arxiv:2110.09316',
-  'arxiv:1309.7129',
-  // v0.46.0 Survey of Surveys DR3: text fallback until its commission artwork lands.
-  'arxiv:2611.07936',
-  // v0.14.0 node-pg-defense RFC: text fallback until its commission artwork lands.
-  'url:https://www.rfc-editor.org/rfc/rfc9579',
-  'url:https://datatracker.ietf.org/doc/rfc9881',
-  'url:https://www.rfc-editor.org/rfc/rfc9266.html',
-  'url:https://www.rfc-editor.org/rfc/rfc8446',
-  // v0.15.1 node-pg-defense control 49 sources: text fallback until their commission artwork lands.
-  'url:https://www.rfc-editor.org/rfc/rfc10024.html',
-  'url:https://www.postgresql.org/docs/18/runtime-config-connection.html',
-  'url:https://nodejs.org/api/tls.html',
-  'url:https://www.postgresql.org/docs/current/monitoring-stats.html',
-  'url:https://nodejs.org/api/webcrypto.html',
-  'url:https://csrc.nist.gov/pubs/sp/800/38/d/final',
-  'url:https://docs.oasis-open.org/kmip/kmip-profiles/v3.0/kmip-profiles-v3.0.pdf',
-  'url:https://cyclonedx.org/docs/1.6/json',
-  'url:https://www.ncsc.go.kr/',
-  'url:https://www.kpqc.or.kr/',
-  'url:https://www.rfc-editor.org/rfc/rfc9802.html',
-  'url:https://csrc.nist.gov/pubs/sp/800/208/final',
-  'url:https://googlechrome.github.io/chromerootprogram/cqrp/policy',
-  // v0.16.0/v0.17.0 node-pg-defense sources: text fallback until their commission artwork lands.
-  'url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases',
-  'url:https://eprint.iacr.org/2023/1933',
-  'url:https://eprint.iacr.org/2020/1525',
-  'url:https://www.rfc-editor.org/info/rfc10082',
-  'url:https://eprint.iacr.org/2026/2414',
-  'url:https://www.rfc-editor.org/info/rfc9846',
-  'url:https://www.rfc-editor.org/info/rfc9909',
-  'url:https://www.rfc-editor.org/info/rfc9814',
-  'url:https://www.rfc-editor.org/info/rfc9882',
-  'url:https://www.nsa.gov/Cybersecurity/Quantum',
-  'url:https://www.rfc-editor.org/info/rfc10073',
-  'url:https://www.rfc-editor.org/info/rfc10042',
-  // v0.48.0/v0.49.0 semantic-crosscheck sources: text fallback until their commission artwork lands.
-  'arxiv:1806.04649',
-  'arxiv:1910.07820',
-  'arxiv:2610.03447',
-  'arxiv:2602.19363',
-  'arxiv:2412.10544',
-  'github:ontop/ontop',
-  'github:rdflib/pyshacl',
-  'github:liveontologies/elk-reasoner',
-  'doi:10.4018/ijswis.2014040102',
-  'github:sdm-tib/trav-shacl',
-  'github:rdf-ext/shacl-engine',
-  // v0.3.0 / v0.4.0 agentic-vault-decision-router sources: text fallback until their commission artwork lands.
-  'arxiv:2605.18796',
-  'arxiv:2609.11446',
-  'arxiv:2610.07354',
-  'arxiv:2410.10347',
-  'arxiv:2505.19970',
-  'doi:10.1145/1571941.1572114',
-  'arxiv:2402.12997',
-  'arxiv:2505.06416',
-  'arxiv:2612.00868',
-  'arxiv:2505.03275',
-  'arxiv:2503.01763',
-  'arxiv:2506.01056',
-  'arxiv:2502.03771',
-  'arxiv:2611.02498',
-  'arxiv:2606.13949',
-  'arxiv:2610.16778',
-  'arxiv:2406.18665',
-  'arxiv:2403.12031',
-  'github:vllm-project/semantic-router',
-  'github:ulab-uiuc/llmrouter',
-  'github:aurelio-labs/semantic-router',
-  'github:lm-sys/routellm',
-  'github:withmartian/routerbench',
-  'github:langchain-ai/langgraph-bigtool',
-]);
-
 const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
 const manifest=JSON.parse(await readFile(new URL('../docs/card-artwork-unique-prompts.json',import.meta.url),'utf8'));
 const registry=JSON.parse(await readFile(new URL('../data/registry.source.json',import.meta.url),'utf8'));
@@ -232,7 +149,12 @@ test('artwork provenance assigns each generated file and exact prompt to its sou
   assert.equal(new Set(manifest.assets.map(asset=>asset.factualConcept)).size,manifest.assets.length);
   const hashes=[];
   for(const asset of manifest.assets){
-    const source=catalog.sources.find(source=>source.id===asset.sourceId) ?? unpublishedSources.get(asset.sourceId);
+    const source=catalog.sources.find(source=>source.id===(asset.archivedAliasOf??asset.sourceId)) ?? unpublishedSources.get(asset.sourceId);
+    if(asset.archivedAliasOf){
+      assert.ok(source?.keys.includes(asset.sourceId),'Archived source must be an existing canonical alias');
+      assert.ok(!catalog.sources.some(row=>row.id===asset.sourceId));
+      assert.ok(artworkIndex[asset.archivedAliasOf]);
+    }
     assert.ok(source,`Unknown artwork source: ${asset.sourceId}`);
     const expected=new URL(`../${asset.output}`,import.meta.url);
     assert.equal(artworkIndex[asset.sourceId].src,expected.href);
@@ -285,45 +207,48 @@ test('the five Semantic Crosscheck v0.40.0 sources retain their original release
 });
 
 test('every current catalog source renders its dedicated image in the gallery and detail view',()=>{
-  const publicArtwork=manifest.assets.filter(asset=>!unpublishedSources.has(asset.sourceId));
-  // Published sources that render the text fallback: no commissioned image and no pending entry.
-  const textFallback=catalog.sources.filter(source=>!publicArtwork.some(asset=>asset.sourceId===source.id)&&!pendingArtwork.has(source.id));
-  // A source without commissioned artwork renders the text fallback; it needs no manifest entry.
-  // Manifest entries name audit-only records too, so compare only what is published.
-  const catalogIds=new Set(catalog.sources.map(source=>source.id));
-  const rendered=new Set([...publicArtwork.map(asset=>asset.sourceId),...pendingArtwork].filter(id=>catalogIds.has(id)));
-  // A dead-link exclusion is still recorded but permanently out of the public gallery.
-  assert.deepEqual(rendered,new Set([...catalogIds].filter(id=>!excludedIds.has(id))));
-  const images=[];
+  const released=manifest.assets.filter(asset=>!unpublishedSources.has(asset.sourceId)&&!asset.archivedAliasOf);
+  assert.deepEqual(new Set(released.map(asset=>asset.sourceId)),new Set(catalog.sources.map(s=>s.id)));
+  const images=new Set();
   for(const source of catalog.sources){
     const art=sourceArtwork(source);
-    if(pendingArtwork.has(source.id)){
-      assert.equal(art.src,null);
-      for(const detail of [false,true]){
-        const html=artworkCover(source,{detail});
-        assert.ok(html.includes('is-art-fallback'));
-        assert.ok(!html.includes('<img data-source-artwork'));
-      }
-      continue;
-    }
-    assert.ok(art.src,`Missing commissioned artwork: ${source.id}`);
-    if(!excludedIds.has(source.id))images.push(art.src);
+    assert.ok(art.src,'Missing dedicated artwork for '+source.id);
+    assert.ok(!images.has(art.src),'Repeated artwork for '+source.id);
+    images.add(art.src);
     for(const detail of [false,true]){
       const html=artworkCover(source,{detail});
-      if(excludedIds.has(source.id))continue;
-      assert.ok(!html.includes('is-art-fallback'),`Fallback rendered for ${source.id}`);
+      assert.ok(!html.includes('is-art-fallback'),'Fallback rendered for '+source.id);
       assert.ok(html.includes('<img data-source-artwork'));
       assert.ok(html.includes(art.src));
     }
   }
-  assert.equal(new Set(images).size,images.length,'Different cards must not share topic artwork');
-  // Pending entries may name a source that is not published yet, so only direction one holds.
-  for(const id of textFallback.map(source=>source.id)) assert.ok(pendingArtwork.has(id)||excludedIds.has(id),`Undeclared text fallback: ${id}`);
-  // One commissioned/excluded row still reports its source as an image path (404-removed from the gallery),
-  // so it is counted in images and not in the fallback total.
-  // 406 published images + 7 pending text fallbacks = the 413 public rows (one dead link excluded).
-  assert.equal(images.length + [...pendingArtwork].filter(id=>catalog.sources.some(source=>source.id===id)&&!excludedIds.has(id)).length,
-    catalog.sources.filter(source=>!excludedIds.has(source.id)).length);
+  assert.equal(images.size,catalog.sources.length);
+});
+
+test('procedural originals have distinct RGB masters and full-size delivery files',async()=>{
+  const originals=new Set(manifest.assets.filter(a=>a.generationMode!=='procedural 3D').map(a=>a.delivery?.sourceSha256));
+  const procedural=manifest.assets.filter(a=>a.generationMode==='procedural 3D');
+  const scenes=await readFile(new URL('../scripts/cover_scenes.py',import.meta.url),'utf8');
+  const sceneIds=[...scenes.matchAll(/^\s*(?:if|elif) index == (\d+):/gm)].map(match=>Number(match[1]));
+  assert.deepEqual(sceneIds,procedural.map(a=>a.index));
+  assert.ok(procedural.some(a=>a.index===414));
+  for(const asset of procedural){
+    const source=catalog.sources.find(row=>row.id===asset.sourceId);
+    assert.ok(source,asset.sourceId);
+    assert.ok(scenes.includes(asset.index+': ('+JSON.stringify(asset.sourceId)+', '+JSON.stringify(asset.label)+','));
+    assert.ok(scenes.includes(JSON.stringify(asset.factualConcept)));
+    assert.equal(artworkIndex[source.id].label,asset.label);
+    assert.ok(asset.generationReferenceUrls.length);
+    const {sourceSha256,sourceDimensions}=asset.delivery;
+    assert.match(sourceSha256,/^[a-f0-9]{64}$/);
+    assert.ok(!originals.has(sourceSha256),asset.sourceId);
+    originals.add(sourceSha256);
+    assert.deepEqual(sourceDimensions,[1440,960]);
+    const bytes=await readFile(new URL('../'+asset.output,import.meta.url));
+    assert.equal(bytes.toString('ascii',8,16),'WEBPVP8 ');
+    assert.deepEqual([bytes.readUInt16LE(26)&0x3fff,bytes.readUInt16LE(28)&0x3fff],[960,640]);
+    assert.deepEqual(asset.dimensions,[960,640]);
+  }
 });
 
 test('the four formerly uncommissioned v0.50.0 sources render their exact separate images',()=>{
@@ -381,7 +306,9 @@ test('the v0.24 catalog publishes four distinct source-specific raster assignmen
     'arxiv:2004.00481',
     'github:georgia-tech-db/spes'
   ];
-  const published=['v0.24.0','v0.27.0','v0.28.0','v0.29.0','v0.30.0','v0.31.0','v0.31.1','v0.32.0','v0.33.0','v0.34.0','v0.35.0','v0.36.0','v0.37.0','v0.38.0','v0.39.0','v0.40.0','v0.41.0','v0.42.0','v0.43.0','v0.44.0','v0.45.0','v0.46.0','v0.47.0','v0.48.0','v0.49.0'].includes(catalog.snapshots['semantic-crosscheck'].version);
+  const release=/^v(\d+)\.(\d+)\.\d+$/.exec(catalog.snapshots['semantic-crosscheck'].version);
+  assert.ok(release,'Expected a pinned Semantic Crosscheck version');
+  const published=Number(release[1])>0||Number(release[2])>=24;
   for(const id of ids){
     const source=catalog.sources.find(source=>source.id===id);
     const record=manifest.assets.find(asset=>asset.sourceId===id);

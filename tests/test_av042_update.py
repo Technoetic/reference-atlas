@@ -1,4 +1,5 @@
 import copy,json,sys,unittest
+from unittest.mock import patch
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from update_av042_references import prepare_update,REFERENCES,FILES,NEW_IDS
@@ -64,7 +65,7 @@ class AV042Tests(unittest.TestCase):
         # apply too. New-reference idempotence is checked separately above;
         # truncated stored excerpts cannot reconstruct full new URL lines.
         registry['sources']=[s for s in registry['sources'] if s['id'] not in NEW_IDS]
-        # This fixture reconstructs the pre-v0.42.0 snapshot. Later artwork
+        # This fixture removes the five v0.42.0 additions. Later artwork
         # commissions for these new sources belong to the current snapshot,
         # not to the historical citation remapping exercised here.
         art['assets']=[a for a in art['assets'] if a['sourceId'] not in NEW_IDS]
@@ -84,7 +85,19 @@ class AV042Tests(unittest.TestCase):
         for index,ref in enumerate(REFERENCES):
             for file in [FILES[0]]+([FILES[{1:1,2:2,4:3}[index]]] if index in (1,2,4) else []):
                 if not any(ref[3] in line for line in texts[file]):texts[file].append('[new]('+ref[3]+')')
-        revised,images,summary=self.prepare(registry,art,texts)
+        # Exercise the frozen updater against the current corpus as a future
+        # release. Rewinding the live snapshot to v0.42.0 would make its
+        # archived citations newer than the release they belong to.
+        major,minor,revision=map(int,registry['snapshots']['agentic-vault']['version'][1:].split('.'))
+        next_version=f'v{major}.{minor}.{revision+1}'
+        with patch('update_av042_references.TAG',next_version):
+            revised,images,summary=prepare_update(registry,art,texts.__getitem__,NEW,next_version,updated_at='fixed')
+        self.assertEqual(revised['historicalSnapshots'],registry['historicalSnapshots'])
+        self.assertEqual(revised['snapshots']['agentic-vault']['version'],next_version)
+        archived=[r for r in prior if r.get('historical')]
+        self.assertTrue(archived)
+        self.assertEqual(archived,[row for src in revised['sources'] for use in src['uses']
+                                   if use['plugin']=='agentic-vault' for row in use['evidence'] if row.get('historical')])
         self.assertEqual(summary['priorAgenticVaultCitations'],len(prior))
         self.assertEqual(len(images['assets']),len(art['assets']))
         for old,new in zip(art['assets'],images['assets']):

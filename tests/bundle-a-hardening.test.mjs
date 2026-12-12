@@ -34,8 +34,8 @@ test('pages.yml validates pull_request on main without deploying PRs and sets pe
   const yml = await readFile(path.join(project, '.github/workflows/pages.yml'), 'utf8');
   assert.match(yml, /pull_request:\s*\n\s*branches:\s*\[main\]/);
   assert.match(yml, /persist-credentials:\s*false/);
-  assert.match(yml, /if:\s*github\.event_name\s*!=\s*'pull_request'\s*\n\s*uses:\s*actions\/upload-pages-artifact@/m);
-  assert.match(yml, /deploy:\s*\n\s*if:\s*github\.event_name\s*!=\s*'pull_request'/m);
+  assert.match(yml, /if: github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'\s*\n\s*uses: actions\/upload-pages-artifact@/m);
+  assert.match(yml, /deploy:\s*\n\s*if: github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/m);
 });
 
 test('build.mjs retains >256 assets cleanly and outputs dark-styled 404.html with absolute /reference-atlas/ link', async t => {

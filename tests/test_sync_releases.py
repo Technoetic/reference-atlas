@@ -1,0 +1,138 @@
+"""Offline release checks, including cases that must never overwrite the published data."""
+import io
+import json
+from contextlib import redirect_stdout
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import sync_releases as sync
+
+PLUGIN = "agentic-vault"
+A, B = "a" * 40, "b" * 40
+TEXT = "A canonical source https://arxiv.org/abs/2601.00012"
+
+
+def snapshot(plugin, tag, sha):
+    return {"commit": sha, "version": tag, "url": f"https://github.com/Technoetic/{plugin}/tree/{sha}"}
+
+
+def fixture():
+    key = "arxiv:2601.00012"
+    evidence = {"line": 1, "file": "README.md", "url": sync.pin(PLUGIN, A, "README.md", 1), "excerpt": TEXT}
+    return {"schemaVersion": 1, "snapshots": {p: snapshot(p, "v1.0.0", A) for p in sync.PLUGINS},
+            "sources": [{"id": key, "kind": "paper", "title": "Canonical source", "url": TEXT.split()[-1],
+                         "keys": [key, "doi:10.1000/abc"], "aliases": [], "tags": [],
+                         "uses": [{"plugin": PLUGIN, "role": "reference", "evidence": [evidence]}]}]}
+
+
+def propose(lines, version="v1.1.0"):
+    return sync.plan(
+        fixture(), set(),
+        release=lambda p: snapshot(p, version, B) if p == PLUGIN else snapshot(p, "v1.0.0", A),
+        read=lambda p, sha, required: {"README.md": lines if sha == B else [TEXT]},
+    )
+
+
+class SyncTests(unittest.TestCase):
+    def test_new_identifiers_and_aliases_are_distinguished(self):
+        _, report = propose([TEXT, "arXiv:2601.00012v3 and https://doi.org/10.1000/ABC",
+                             "[project](https://github.com/Example/New/tree/main)",
+                             "https://arxiv.org/pdf/2305.05176v2.pdf"])
+        self.assertEqual(report["status"], "review")
+        self.assertEqual({x["key"] for x in report["review"]}, {"github:example/new", "arxiv:2305.05176"})
+        self.assertTrue(all(B in x["url"] for x in report["review"]))
+
+    def test_bad_baseline_and_ambiguous_moves_fail_closed(self):
+        for lines, reason in (([], "removed"), ([TEXT, TEXT], "ambiguous")):
+            with self.subTest(reason=reason):
+                _, report = propose(lines)
+                self.assertEqual(report["review"][0]["reason"], reason)
+        _, report = propose([TEXT], "v1.0.0")
+        self.assertEqual(report["review"][0]["reason"], "retag_or_rollback")
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            sync.plan(fixture(), set(), release=lambda p: snapshot(p, "v1.0.0", A),
+                      read=lambda *args: {"README.md": ["changed"]})
+
+    def test_lost_source_beyond_clipped_excerpt_requires_review(self):
+        registry = fixture()
+        prefix = "x" * 219
+        next(sync.rows(registry, PLUGIN))["excerpt"] = prefix + "…"
+        _, report = sync.plan(
+            registry, set(), release=lambda p: snapshot(p, "v1.1.0", B),
+            read=lambda p, sha, required: {"README.md": [prefix + (" " + TEXT if sha == A else "")]},
+        )
+        self.assertEqual(report["status"], "review")
+        self.assertEqual(report["review"][0]["reason"], "removed")
+
+    def test_review_exit_and_cli_error_do_not_apply(self):
+        with patch.object(sync, "publish") as publish, redirect_stdout(io.StringIO()) as captured:
+            with patch.object(sync, "plan", return_value=propose([])):
+                self.assertEqual(sync.main(["--apply"]), 3)
+            with patch.object(sync, "plan", side_effect=ValueError("sensitive diagnostic")):
+                self.assertEqual(sync.main(["--apply"]), 1)
+            self.assertNotIn("sensitive diagnostic", captured.getvalue())
+            publish.assert_not_called()
+
+    def test_unique_relocation_updates_exports_and_live_artwork_only(self):
+        revised, report = propose(["heading", TEXT])
+        self.assertEqual(report["status"], "update")
+        self.assertEqual(report["verifiedPublishedCitations"], 1)
+        expected = sync.pin(PLUGIN, B, "README.md", 2)
+        self.assertEqual(next(sync.rows(revised, PLUGIN))["url"], expected)
+        original = sync.encode(fixture())
+        art = {"assets": [{"sourceId": "arxiv:2601.00012", "generationEvidenceUrls": ["original"]}]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data").mkdir()
+            (root / "docs").mkdir()
+            registry = root / "data/registry.source.json"
+            artwork = root / "docs/card-artwork-unique-prompts.json"
+            registry.write_bytes(original)
+            artwork.write_bytes(sync.encode(art))
+            (root / "data/excluded-sources.json").write_bytes(b'{"sources":[]}')
+            sync.build(root)
+            old = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+            rename = Path.replace
+
+            def fail_last(src, dst):
+                if dst == artwork:
+                    raise PermissionError
+                return rename(src, dst)
+
+            with patch.object(Path, "replace", fail_last), self.assertRaises(PermissionError):
+                sync.publish(root, revised, original)
+            self.assertEqual(old, {p: p.read_bytes() for p in root.rglob("*") if p.is_file()})
+            sync.publish(root, revised, original)
+            for name in ("registry.source.json", "catalog.csv", "catalog.json"):
+                self.assertIn(expected, (root / "data" / name).read_text(encoding="utf8"))
+            asset, = json.loads(artwork.read_bytes())["assets"]
+            self.assertEqual(asset["generationEvidenceUrls"], ["original"])
+            self.assertEqual(asset["currentEvidenceUrls"], [expected])
+
+    def test_four_axis_milestones_and_rfc_aliases(self):
+        catalog = sync.validate_catalog(json.loads((ROOT / "data/catalog.json").read_bytes()))
+        pins = {
+            "agentic-vault": ("v0.74.0", "421a7b3e385e2e5f46f7d7305e3a9ca506bdacd6", "arxiv:2612.05657"),
+            "semantic-crosscheck": ("v0.51.0", "d10527bd775792431c97aba41bc150fd2ac6d22b", "github:ontodev/robot"),
+            "node-pg-defense": ("v0.19.0", "b21e98d6f77afd645034c6d1c9f1011f89598b5c", "url:https://www.rfc-editor.org/info/rfc9000"),
+            "agentic-vault-decision-router": ("v0.6.0", "53f1e3ca9382637cca061b759578cd87d23ae12d", "arxiv:2305.05176"),
+        }
+        sources = {s["id"]: s for s in catalog["sources"]}
+        for plugin, (tag, sha, reference) in pins.items():
+            meta = catalog["snapshots"][plugin]
+            version = lambda text: tuple(map(int, sync.VERSION.fullmatch(text).groups()))
+            self.assertGreaterEqual(version(meta["version"]), version(tag))
+            if meta["version"] == tag:
+                self.assertEqual(meta["commit"], sha)
+            self.assertIn(plugin, [u["plugin"] for u in sources[reference]["uses"]])
+        for url in ("https://datatracker.ietf.org/doc/rfc9881", "https://www.rfc-editor.org/rfc/rfc9266.html"):
+            canonical = "url:https://www.rfc-editor.org/info/" + url.split("/")[-1].split(".")[0]
+            self.assertIn("url:" + url, sources[canonical]["keys"])
+            self.assertNotIn("url:" + url, sources)
+        self.assertFalse(set(sources) & sync.excluded_ids(ROOT))
+        self.assertEqual(sum(bool(row.get("historical")) for row in sync.rows(catalog, PLUGIN)), 72)

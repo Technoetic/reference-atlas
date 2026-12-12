@@ -6,9 +6,6 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-NPD_COMMIT = '4f69721fd435945ff61b7a4c7485bff0682a2345'
-SXC_COMMIT = '7d275ab3bea558ffbc75c1465a1480e63de7c754'
-
 
 class AppliedNpd017Sxc049Tests(unittest.TestCase):
     def setUp(self):
@@ -16,12 +13,10 @@ class AppliedNpd017Sxc049Tests(unittest.TestCase):
         self.sources = {s['id']: s for s in self.catalog['sources']}
 
     def test_snapshots_pin_exact_published_commits(self):
-        npd = self.catalog['snapshots']['node-pg-defense']
-        self.assertEqual(npd['version'], 'v0.17.0')
-        self.assertEqual(npd['commit'], NPD_COMMIT)
-        sxc = self.catalog['snapshots']['semantic-crosscheck']
-        self.assertEqual(sxc['version'], 'v0.49.0')
-        self.assertEqual(sxc['commit'], SXC_COMMIT)
+        for plugin in ('node-pg-defense', 'semantic-crosscheck'):
+            snap = self.catalog['snapshots'][plugin]
+            self.assertRegex(snap['commit'], r'^[a-f0-9]{40}$')
+            self.assertEqual(snap['url'], f"https://github.com/Technoetic/{plugin}/tree/{snap['commit']}")
 
     def test_new_node_pg_defense_sources_registered_with_bound_citations(self):
         expected_npd = [
@@ -45,7 +40,7 @@ class AppliedNpd017Sxc049Tests(unittest.TestCase):
                 self.assertTrue(use['evidence'])
                 for row in use['evidence']:
                     self.assertEqual(row['file'], 'docs/references.md')
-                    self.assertIn(NPD_COMMIT, row['url'])
+                    self.assertIn(self.catalog['snapshots']['node-pg-defense']['commit'], row['url'])
                     self.assertLessEqual(len(row['excerpt']), 220)
 
     def test_new_semantic_crosscheck_sources_registered_with_bound_citations(self):
@@ -69,14 +64,14 @@ class AppliedNpd017Sxc049Tests(unittest.TestCase):
                 self.assertTrue(use['evidence'])
                 for row in use['evidence']:
                     self.assertEqual(row['file'], rel_file)
-                    self.assertIn(SXC_COMMIT, row['url'])
+                    self.assertIn(self.catalog['snapshots']['semantic-crosscheck']['commit'], row['url'])
                     self.assertLessEqual(len(row['excerpt']), 220)
 
     def test_bioq_and_astroq_promoted_to_shared_and_differentiated(self):
         for sid in ('url:https://bioq.bio/docs', 'url:https://astroq.ai3discovery.com/docs'):
             entry = self.sources[sid]
             plugins = {u['plugin'] for u in entry['uses']}
-            self.assertEqual(plugins, {'semantic-crosscheck', 'node-pg-defense'})
+            self.assertEqual(plugins, {'agentic-vault', 'semantic-crosscheck', 'node-pg-defense'})
             self.assertIn('v0.49.0', entry['note'])
             self.assertIn('v0.17.0', entry['note'])
         openssl = self.sources['url:https://openssl-library.org/news/vulnerabilities-3.5']

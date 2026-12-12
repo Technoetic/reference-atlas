@@ -9,24 +9,24 @@ from reference_identity import find_matches, validate_catalog
 
 
 class DecisionRouterV040RenameTests(unittest.TestCase):
-    def test_v040_renamed_axis_pins_all_38_sources_and_43_citations(self):
+    def test_renamed_axis_pins_all_registered_sources_and_citations(self):
         catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
         plugin = 'agentic-vault-decision-router'
         self.assertNotIn('agentic-vault-prompt-router', catalog['snapshots'])
         snap = catalog['snapshots'][plugin]
-        commit = '2e39f92fe50d9f9ca5dcb73d21a6c32f9220708b'
+        commit = snap['commit']
         self.assertEqual(snap['name'], 'Agentic Vault Decision Router')
-        self.assertEqual(snap['version'], 'v0.4.0')
-        self.assertEqual(snap['commit'], commit)
+        self.assertRegex(snap['version'], r'^v\d+\.\d+\.\d+$')
+        self.assertRegex(commit, r'^[0-9a-f]{40}$')
         self.assertEqual(snap['url'], f'https://github.com/Technoetic/{plugin}/tree/{commit}')
 
         counts = catalog['countsByPlugin'][plugin]
         self.assertEqual(
             (counts['paper'], counts['project'], counts['article'], counts['format'], counts['total'], counts['citations']),
-            (21, 8, 8, 1, 38, 43),
+            (25, 9, 8, 1, 43, 48),
         )
 
-        # Every citation for the 4th axis points to the renamed repository and v0.4.0 commit.
+        # Every citation for the 4th axis points to the renamed repository and its current commit.
         by_id = {s['id']: s for s in catalog['sources']}
         prefix = f'https://github.com/Technoetic/{plugin}/blob/{commit}/'
         for source in catalog['sources']:

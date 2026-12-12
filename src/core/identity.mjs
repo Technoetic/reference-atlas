@@ -10,6 +10,17 @@ export function canonicalKey(input){
   let value=input.trim().replace(/^<|>$/g,'');
   if(/[\u0000-\u001f]/.test(value)||/^(javascript|data|file|vbscript):/i.test(value))return null;
   const markdown=value.match(/^\[[^\]]*\]\((https?:\/\/[^)]+)\)$/);if(markdown)value=markdown[1];
+  if(/^github:/i.test(value)){
+    const slug=value.slice(7);
+    if(!/^[\w.-]+\/[\w.-]+$/.test(slug)||slug.split('/').some(s=>s==='.'||s==='..'))return null;
+    value='https://github.com/'+slug;
+  }else if(/^url:/i.test(value)){
+    value=value.slice(4);
+    if(!/^https?:\/\//i.test(value))return null;
+  }else if(/^name:/i.test(value)){
+    const name=nameKey(value.slice(5));
+    return name?identity('name:'+name,'research-name'):null;
+  }
   if(/^git@github.com:/i.test(value))value=`https://github.com/${value.split(':').slice(1).join(':')}`;
   if(/^arxiv:/i.test(value))return arxiv(value.slice(value.indexOf(':')+1).trim());
   if(/^\d{4}\.\d{4,5}(?:v\d+)?(?:\.pdf)?$/i.test(value))return arxiv(value);

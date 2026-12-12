@@ -53,6 +53,10 @@ def prepare_update(registry,artwork,read_lines,commit,tag,*,updated_at=None):
         for use in source['uses']:
             if use['plugin']!='agentic-vault':continue
             for row in use['evidence']:
+                if row.get('historical'):
+                    # An archived citation belongs to a different publication.
+                    remapped[row['url']]=row['url'];count+=1
+                    continue
                 lines=read_lines(row['file']);old_line=row['line'];old_url=row['url']
                 if old_line<=len(lines) and lines[old_line-1].strip()[:220]==row['excerpt']:line=old_line
                 else:

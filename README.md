@@ -10,11 +10,12 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 
 ## Explore
 
-- A four-axis map showing up to 300 sources and their citation links. The source library includes the full catalog.
+- The four-axis map shows up to 300 sources and reports the visible count. Filter by topic, zoom or pan, or use arrow keys and Enter to open a source. The library includes the full catalog.
 - Separately generated conceptual artwork on source cards and details, with
   source-specific motifs and one-to-one source/image verification. A source
   without commissioned artwork shows a text fallback instead of another source's image.
-- Search, plugin/type facets, chronological/title ordering, and pinned citation details.
+- [Recent additions](https://technoetic.github.io/reference-atlas/?view=sources&release=recent&sort=recent) and a ledger of the last 16 catalog updates. Registration order and publication year are separate sorts.
+- [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of plugins. Search, topic, type, page and open details survive reloads.
 - The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=agentic-vault-decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.
 - A responsive, reduced-motion-aware interface; no framework, CDN or runtime dependency.
@@ -33,6 +34,7 @@ an article never inflates paper or project counts.
 ```sh
 python scripts/check_references.py --url https://arxiv.org/pdf/2502.12110v7.pdf
 python scripts/check_references.py --url https://github.com/langchain-ai/openwiki/tree/main --json
+python scripts/check_references.py --url github:ontodev/robot --url url:https://www.rfc-editor.org/info/rfc9000 --json
 python scripts/check_references.py --input candidates.txt --json --fail-on-known
 python scripts/check_references.py --published --url https://github.com/langchain-ai/openwiki --json
 ```
@@ -51,6 +53,7 @@ Requires Python 3.10+ and Node.js 24+. There is no dependency installation step.
 python -m unittest discover -s tests -p 'test_*.py'
 node --test
 python scripts/build_catalog.py
+python scripts/release_history.py
 node scripts/build.mjs
 python -m http.server 8080 --directory dist
 ```
@@ -74,10 +77,34 @@ custom server headers or a service worker.
 
 ## Update the registry
 
+Use a full Git checkout to rebuild the release ledger. To compare stable release
+tags with the catalog and verify each quoted line against the pinned repository,
+run `python scripts/sync_releases.py --check --report audit.json`. Exit 0 means
+the pins are current, 3 identifies drift or review work, and 1 indicates a
+retrieval or validation failure. `--apply` stages an update only when every
+move is unambiguous. Regenerate the ledger after a successful change. A row
+marked `historical` carries its original release and must resolve to an earlier
+commit in the same plugin's `historicalSnapshots`. The site labels those rows.
+
+[Audit public references](https://github.com/Technoetic/reference-atlas/actions/workflows/maintenance.yml)
+runs daily at 06:17 Korea time. It checks the four stable releases for new
+identifiers or uses, missing lines and ambiguous moves. Such changes stop
+publication and produce a `release-review` report for curation. A clean update
+goes to a temporary branch. Only a data-only commit that passes the required
+build and still directly follows main can advance it. A separate main build
+publishes Pages. Manual runs default to a read-only check.
+
+Every Sunday at 05:43 Korea time, a separate link audit saves a `link-health`
+report. Redirects, temporary failures, unavailable pages and missing links are
+classified separately. Review them before changing a source. For a local sample
+run `python scripts/check_links.py --limit 3 --report links.json`.
+
+### Curating new or changed references
+
 1. Pin the new public plugin revisions and inspect their actual reference statements.
 2. Normalize identifiers, compare against existing keys/aliases, and review unresolved names.
 3. Update `data/registry.source.json`, preserving previous cited uses and explaining role changes.
-4. Rebuild, test and independently review the source/evidence differences.
+4. Prepare a [distinct cover](docs/art-studio.md), regenerate the catalog and release ledger, then test and independently review each difference.
 5. Push the reviewed change; GitHub Actions verifies and publishes GitHub Pages.
 
 For the NVIDIA-inspired v0.41.0 update, the offline helper

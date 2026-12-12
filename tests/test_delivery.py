@@ -78,6 +78,7 @@ EXPECTED_COVERAGE={
     ('v0.68.0','v0.49.0','v0.17.0','v0.2.1'):(94,77,52,461,928),
     ('v0.68.0','v0.49.0','v0.17.0','v0.3.0'):(94,77,52,485,957),
     ('v0.68.0','v0.49.0','v0.17.0','v0.4.0'):(94,77,52,485,957),
+    ('v0.74.0','v0.51.0','v0.19.0','v0.6.0'):(105,78,56,515,1010),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -114,7 +115,10 @@ class DeliveryTests(unittest.TestCase):
         axes = ('agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router')
         versions = tuple(catalog['snapshots'][plugin]['version'] for plugin in axes if plugin in catalog['snapshots'])
         self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
-        expected=EXPECTED_COVERAGE[versions]
+        # A pin-only refresh can advance any axis without adding a record.
+        # Require exact counts for curated milestones and the last baseline for pin-only updates.
+        baseline=('v0.74.0','v0.51.0','v0.19.0','v0.6.0')
+        expected=EXPECTED_COVERAGE.get(versions,EXPECTED_COVERAGE[baseline])
         av=coverage('agentic-vault')
         self.assertEqual(av['paper'],expected[0])
         self.assertEqual(av['project']+av['format'],expected[1])
@@ -147,7 +151,7 @@ class DeliveryTests(unittest.TestCase):
                                 if u['plugin'] == 'semantic-crosscheck')
         audit_shared = catalog['counts']['shared'] + metrics(withheld)['shared'] + metrics(retired)['shared']
         self.assertEqual((sxc['paper'], sxc['total'] + len(sxc_withheld),
-                          sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage[versions[1]])
+                          sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage.get(versions[1], (51,151,278,55)))
         if has_npd:
             npd=coverage('node-pg-defense')
             npd_coverage={'v0.2.0+docs':(2,5,14,21,21,4),'v0.3.0':(13,14,19,46,46,29),'v0.4.0':(13,24,44,81,81,29),'v0.5.0':(13,25,44,82,83,31 if versions[1]=='v0.39.0' else 30),'v0.7.0':(15,28,45,88,89,31),
@@ -158,15 +162,15 @@ class DeliveryTests(unittest.TestCase):
                           'v0.17.0':(24,56,64,144,157,36)}  # +12 new (3 paper, 7 format, 2 article) + 2 shared BioQ/AstroQ + OpenSSL CVE-2026-84786
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
-                npd_coverage[versions[2]],
+                npd_coverage.get(versions[2], (24,61,63,148,167,36)),
             )
         self.assertEqual(sum(x['citations'] for x in catalog['countsByPlugin'].values()),catalog['counts']['citations'])
 
     def test_npd014_registers_the_pkcs12_mac_rfc_with_a_runtime_citation(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['node-pg-defense']
-        self.assertEqual(snap['version'], 'v0.17.0')
-        self.assertEqual(snap['commit'], '4f69721fd435945ff61b7a4c7485bff0682a2345')
+        self.assertRegex(snap['commit'], r'^[a-f0-9]{40}$')
+        self.assertEqual(snap['url'], f"https://github.com/Technoetic/node-pg-defense/tree/{snap['commit']}")
         sources = {source['id']: source for source in catalog['sources']}
         rfc = sources['url:https://www.rfc-editor.org/rfc/rfc9579']
         self.assertEqual(rfc['kind'], 'format')
@@ -235,7 +239,13 @@ class DeliveryTests(unittest.TestCase):
             for use in source['uses']:
                 snapshot=catalog['snapshots'][use['plugin']]
                 for evidence in use['evidence']:
-                    expected=f"https://github.com/Technoetic/{use['plugin']}/blob/{snapshot['commit']}/{evidence['file']}#L{evidence['line']}"
+                    pin=snapshot['commit']
+                    if evidence.get('historical'):
+                        history=catalog['historicalSnapshots'][use['plugin']]
+                        previous,=[entry for entry in history if entry['version']==evidence['version']]
+                        pin=previous['commit']
+                        self.assertNotEqual(pin,snapshot['commit'])
+                    expected=f"https://github.com/Technoetic/{use['plugin']}/blob/{pin}/{evidence['file']}#L{evidence['line']}"
                     self.assertEqual(evidence['url'],expected)
                     self.assertGreater(evidence['line'],0)
                     self.assertLessEqual(len(evidence['excerpt']),220)
@@ -292,8 +302,8 @@ class DeliveryTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['semantic-crosscheck']
         # The snapshot pin moves with each release; the v0.44.0 rows are still cited from the same lines.
-        self.assertEqual(snap['version'], 'v0.49.0')
-        self.assertEqual(snap['commit'], '7d275ab3bea558ffbc75c1465a1480e63de7c754')
+        self.assertRegex(snap['commit'], r'^[a-f0-9]{40}$')
+        self.assertEqual(snap['url'], f"https://github.com/Technoetic/semantic-crosscheck/tree/{snap['commit']}")
         sources = {source['id']: source for source in catalog['sources']}
         release = 'docs/releases/v0.44.0.md'
 
@@ -330,7 +340,7 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(use['role'], 'reference')
             self.assertTrue(use['evidence'])
             for row in use['evidence']:
-                self.assertIn('7d275ab3bea558ffbc75c1465a1480e63de7c754', row['url'])
+                self.assertIn(catalog['snapshots']['semantic-crosscheck']['commit'], row['url'])
         soi = sources['arxiv:2110.09316']
         self.assertEqual(
             {row['file'] for use in soi['uses'] if use['plugin'] == 'semantic-crosscheck'
@@ -351,8 +361,8 @@ class DeliveryTests(unittest.TestCase):
     def test_av068_promotes_formal_math_to_two_axis_shared_source(self):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['agentic-vault']
-        self.assertEqual(snap['version'], 'v0.68.0')
-        self.assertEqual(snap['commit'], '6ee37746314e9b36f93d7cb5b319d1f2ef295b25')
+        self.assertRegex(snap['commit'], r'^[a-f0-9]{40}$')
+        self.assertEqual(snap['url'], f"https://github.com/Technoetic/agentic-vault/tree/{snap['commit']}")
         sources = {source['id']: source for source in catalog['sources']}
         fm = sources['github:anthropics/formal-math']
         self.assertEqual({use['plugin'] for use in fm['uses']}, {'semantic-crosscheck', 'agentic-vault'})
@@ -364,7 +374,7 @@ class DeliveryTests(unittest.TestCase):
         )
         rel_ev = next(row for row in av_use['evidence'] if row['file'] == 'docs/releases/v0.68.0.md')
         self.assertEqual(rel_ev['line'], 3)
-        self.assertIn('6ee37746314e9b36f93d7cb5b319d1f2ef295b25/docs/releases/v0.68.0.md#L3', rel_ev['url'])
+        self.assertIn(snap['commit'] + '/docs/releases/v0.68.0.md#L3', rel_ev['url'])
         self.assertIn('6bb031d7ecd6f25331359cd20e5d4333f389da9b', rel_ev['excerpt'].lower())
         art = json.loads((ROOT / 'docs/card-artwork-unique-prompts.json').read_text(encoding='utf8'))
         card = next(a for a in art['assets'] if a['sourceId'] == 'github:anthropics/formal-math')
@@ -377,8 +387,8 @@ class DeliveryTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8'))
         snap = catalog['snapshots']['node-pg-defense']
         # The snapshot pin moves with each release; the v0.11.0 rows are still cited from the same lines.
-        self.assertEqual(snap['version'], 'v0.17.0')
-        self.assertEqual(snap['commit'], '4f69721fd435945ff61b7a4c7485bff0682a2345')
+        self.assertRegex(snap['commit'], r'^[a-f0-9]{40}$')
+        self.assertEqual(snap['url'], f"https://github.com/Technoetic/node-pg-defense/tree/{snap['commit']}")
         sources = {source['id']: source for source in catalog['sources']}
         expected = [
             ('url:https://csrc.nist.gov/publications/detail/fips/203/final', 'format', 'reference'),
