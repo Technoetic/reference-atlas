@@ -87,7 +87,10 @@ if(process.env.RETAIN_BASE_URL){
 const retainedAssets=[];
 if(previous){
   if(!Array.isArray(previous.currentAssets)||previous.currentAssets.length>MAX_RETAINED_ASSETS||!previous.files)throw new Error('Invalid retention manifest');
-  for(const rel of previous.currentAssets){
+  // CI-only republishes must not evict the last distinct bundle from open tabs.
+  const prior=previous.buildId===buildId?previous.retainedAssets:previous.currentAssets;
+  if(!Array.isArray(prior)||prior.length>MAX_RETAINED_ASSETS)throw new Error('Invalid retention manifest');
+  for(const rel of prior){
     if(!/^assets\/[A-Za-z0-9_./-]+$/.test(rel)||rel.split('/').includes('..')||!previous.files[rel])throw new Error('Invalid retained path');
     if(currentAssets.includes(rel))continue;
     let bytes;
