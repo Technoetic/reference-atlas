@@ -41,9 +41,8 @@ export class Constellation {
     this.canvas = find('canvas');
     this.stage = find('.map-stage');
     this.tip = find('.map-tooltip');
-    this.motion = find('.orbit-motion');
     this.elapsed = 0;
-    this.manualPause = false;
+    this.lastTime = null;
     this.selected = this.hovered = -1;
     this.zoom = 1;
     this.dx = this.dy = 0;
@@ -59,16 +58,14 @@ export class Constellation {
       return;
     }
     this.preference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
-    this.preference?.addEventListener('change', () => this.syncMotion(), options);
-    this.motion.addEventListener('click', () => {
-      this.manualPause = !this.manualPause;
-      this.syncMotion();
+    this.preference?.addEventListener('change', () => {
+      this.lastTime = null;
+      this.schedule();
     }, options);
     this.labels = [...element.querySelectorAll('.map-hub')];
     this.stage.addEventListener('keydown', event => this.keydown(event), options);
     this.listenPointer(options);
     this.setTopic(topic);
-    this.syncMotion();
     if (globalThis.ResizeObserver) {
       this.resize = new ResizeObserver(() => this.measure());
       this.resize.observe(this.stage);
@@ -321,16 +318,6 @@ export class Constellation {
     this.stage.addEventListener('pointerleave', () => this.preview(-1), options);
   }
 
-  syncMotion() {
-    this.motion.hidden = Boolean(this.preference?.matches);
-    this.motion.toggleAttribute('data-still', this.manualPause);
-    const text = this.manualPause ? '애니메이션 재생' : '애니메이션 일시 정지';
-    this.motion.setAttribute('aria-label', text);
-    this.motion.title = text;
-    this.lastTime = null;
-    this.schedule();
-  }
-
   schedule() {
     if (this.abort.signal.aborted) return;
     if (document.hidden || !this.visible || !this.width || !this.height) {
@@ -343,7 +330,7 @@ export class Constellation {
 
   draw(time) {
     this.frame = null;
-    const animate = !this.manualPause && !this.preference?.matches && this.nodes.length > 0;
+    const animate = !this.preference?.matches && this.nodes.length > 0;
     if (animate && this.lastTime != null) this.elapsed += Math.min(64, time - this.lastTime) / 1000;
     this.lastTime = time;
     this.paint();

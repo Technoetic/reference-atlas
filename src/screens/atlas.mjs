@@ -40,7 +40,6 @@ export function mapMarkup() {
       ${SYSTEMS.map(({ id, heading }) => `<div class="map-hub hub-${pluginClass(id)}" data-plugin="${id}" aria-hidden="true"><b>${heading}</b></div>`).join('')}
       <span class="map-tooltip" aria-hidden="true" hidden></span>
     </div>
-    <button type="button" class="orbit-motion" aria-label="애니메이션 일시 정지" hidden></button>
     <p class="map-fallback" hidden><a href="?view=sources" data-nav>출처 목록 열기 ↗</a></p>
     <div class="map-legend">${SYSTEMS.map(({ id, heading }) => `<span><i class="legend-${pluginClass(id)}"></i> ${heading.replace('<br>', ' ')}</span>`).join('')}<span><i class="legend-shared"></i> 공통 참조</span></div>
   </section>`;
