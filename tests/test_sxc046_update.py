@@ -214,7 +214,7 @@ class AppliedCatalogTests(unittest.TestCase):
                      for row in u['evidence']}
         self.assertEqual(soi_files, {TRIAGE, 'docs/releases/v0.45.0.md', RELEASE, CHANGELOG})
         self.assertIn('v0.46.0', soi['note'])
-        self.assertEqual(catalog['countsByPlugin']['semantic-crosscheck']['citations'], 276)
+        self.assertEqual(catalog['countsByPlugin']['semantic-crosscheck']['citations'], 285)
 
 
 if __name__ == '__main__':

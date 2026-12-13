@@ -520,4 +520,5 @@ export const artworkIndex = Object.freeze({
   "url:https://deploymentsafety.openai.com/gpt-6-3-astra": Object.freeze({key: "card-518-warning-pairs", src: new URL("../../media/cards/card-518-warning-pairs.webp", import.meta.url).href, label: "WARNING PAIRS", word: "WARNING PAIRS"}),
   "arxiv:2612.11578": Object.freeze({key: "card-519-cube-symmetry", src: new URL("../../media/cards/card-519-cube-symmetry.webp", import.meta.url).href, label: "CUBE SYMMETRY", word: "CUBE SYMMETRY"}),
   "github:google-research/symmetric-q-stability-lean": Object.freeze({key: "card-520-proof-intervals", src: new URL("../../media/cards/card-520-proof-intervals.webp", import.meta.url).href, label: "PROOF INTERVALS", word: "PROOF INTERVALS"}),
+  "url:https://www.usenix.org/conference/osdi24/presentation/jiang": Object.freeze({key: "card-521-equivalent-forms", src: new URL("../../media/cards/card-521-equivalent-forms.webp", import.meta.url).href, label: "EQUIVALENT FORMS", word: "EQUIVALENT FORMS"}),
 });

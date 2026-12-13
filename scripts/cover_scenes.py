@@ -974,6 +974,26 @@ def sculpture(index):
             ball(p+(lift+.55)*Z,.084,'ember' if n == 4 else 'mint')
             if n == 4:
                 bar(p-.15*Z,p+.73*Z,.052,'silver')
+
+    elif index == 521:  # equivalent expression branches around a trivalent prism
+        box(-.74*Z, (4.0, 2.55, .26), 'ink', edge=.14)
+        disc(.05*Z, .66, 1.22, 'jade', segments=3)
+        ring(.05*Z, 1.02, .034, 'gold')
+        ball(.86*Z, .24, 'star')
+        disc(-1.58*X-.43*Z, .36, .34, 'brass')
+        ball(-1.58*X+.05*Z, .27, 'cream')
+        disc(1.58*X-.43*Z, .42, .34, 'gold')
+        ball(1.58*X+.05*Z, .31, 'mint')
+        p_in, p_out = -1.58*X+.05*Z, 1.58*X+.05*Z
+        top_a, top_b = -.72*X+.92*Y+.34*Z, .72*X+.92*Y+.34*Z
+        chain((p_in, top_a, top_b, p_out), .055, 'silver')
+        for node in (top_a, top_b):
+            ball(node, .17, 'ice')
+        bot_a, bot_m, bot_b = -.84*X-.88*Y-.06*Z, -1.06*Y+.44*Z, .84*X-.88*Y-.06*Z
+        chain((p_in, bot_a, bot_m, bot_b, p_out), .055, 'gold')
+        ball(bot_a, .16, 'coral')
+        ball(bot_m, .2, 'cream')
+        ball(bot_b, .16, 'coral')
     return scene
 
 
@@ -1294,4 +1314,7 @@ EDITIONS = {
     520: ("github:google-research/symmetric-q-stability-lean", "PROOF INTERVALS",
           "A single ivory proof segment hovers over its socket in an ordered sequence of jade interval certificates.",
           21, 27, "jade"),
+    521: ("url:https://www.usenix.org/conference/osdi24/presentation/jiang", "EQUIVALENT FORMS",
+          "Two expression arms split around a trivalent jade prism with distinct transform beads and reconverge on one balanced outcome.",
+          -26, 33, "ice"),
 }

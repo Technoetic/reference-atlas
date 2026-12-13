@@ -156,6 +156,23 @@ class SyncTests(unittest.TestCase):
         for path in ('/alignment', '/gpt-6-3-astra.pdf'):
             self.assertIn('url:' + card['url'] + path, card['keys'])
 
+    def test_sxc0520_new_evidence_and_shared_uses(self):
+        data = json.loads((ROOT / 'data/catalog.json').read_bytes())
+        src = {s['id']: s for s in data['sources']}
+        expected = {
+            'arxiv:2612.11578': {'docs/references.md', 'docs/releases/v0.52.0.md', 'THIRD_PARTY.md'},
+            'github:google-research/symmetric-q-stability-lean': {'docs/references.md', 'docs/releases/v0.52.0.md', 'THIRD_PARTY.md'},
+            'url:https://www.usenix.org/conference/osdi24/presentation/jiang': {'docs/references.md', 'docs/releases/v0.52.0.md', 'THIRD_PARTY.md'},
+        }
+        for key, docs in expected.items():
+            uses = [u for u in src[key]['uses'] if u['plugin'] == 'semantic-crosscheck']
+            self.assertEqual(len(uses), 1)
+            files = {row['file'] for row in uses[0]['evidence']}
+            self.assertTrue(docs.issubset(files), (key, files))
+        for shared_key in ('arxiv:2612.11578', 'github:google-research/symmetric-q-stability-lean'):
+            plugins = {u['plugin'] for u in src[shared_key]['uses']}
+            self.assertTrue({'agentic-vault', 'semantic-crosscheck'}.issubset(plugins))
+
     def test_four_axis_milestones_and_rfc_aliases(self):
         catalog = sync.validate_catalog(json.loads((ROOT / "data/catalog.json").read_bytes()))
         pins = {
