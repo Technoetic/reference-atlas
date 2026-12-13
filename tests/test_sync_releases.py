@@ -136,6 +136,26 @@ class SyncTests(unittest.TestCase):
             self.assertEqual(asset["generationEvidenceUrls"], ["original"])
             self.assertEqual(asset["currentEvidenceUrls"], [expected])
 
+    def test_av0750_new_evidence_and_prior_use(self):
+        data = json.loads((ROOT / 'data/catalog.json').read_bytes())
+        src = {s['id']: s for s in data['sources']}
+        expected = {
+            'url:https://deploymentsafety.openai.com/gpt-6-3-astra': 'docs/handoff-resume.md',
+            'github:modu-ai/moai-adk': 'docs/review-planning.md',
+            'arxiv:2612.11578': 'docs/staged-evaluation.md',
+            'github:google-research/symmetric-q-stability-lean': 'docs/staged-evaluation.md',
+        }
+        for key, doc in expected.items():
+            uses = [u for u in src[key]['uses'] if u['plugin'] == 'agentic-vault']
+            self.assertEqual(len(uses), 1)
+            files = {row['file'] for row in uses[0]['evidence']}
+            self.assertIn(doc, files)
+            if key == 'github:modu-ai/moai-adk':
+                self.assertIn('docs/moai-diagnostics.md', files)
+        card = src['url:https://deploymentsafety.openai.com/gpt-6-3-astra']
+        for path in ('/alignment', '/gpt-6-3-astra.pdf'):
+            self.assertIn('url:' + card['url'] + path, card['keys'])
+
     def test_four_axis_milestones_and_rfc_aliases(self):
         catalog = sync.validate_catalog(json.loads((ROOT / "data/catalog.json").read_bytes()))
         pins = {
