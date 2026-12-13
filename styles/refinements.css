@@ -59,6 +59,12 @@
 .system-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .system-panel { display: flex; flex-direction: column; container-type: inline-size; }
 .system-panel h3 { font-size: clamp(36px, 3.4vw, 54px); }
+/* Keep every system card's two-line description on two lines even inside the narrow four-column desktop grid. */
+.system-panel > p:not(.eyebrow) {
+  font-size: clamp(11.5px, 4.95cqi, 14px);
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+}
 /* The four-column grid can give a desktop card less room than a phone. */
 .system-bottom {
   flex-wrap: nowrap;
@@ -125,7 +131,6 @@
 
 .hero-description,
 .section-heading > p:not(.eyebrow),
-.system-panel > p:not(.eyebrow),
 .page-intro p,
 .page-heading > p:not(.eyebrow),
 .footer-notes > p:first-child,
@@ -384,7 +389,6 @@
 
   .hero-description,
   .section-heading > p:not(.eyebrow),
-  .system-panel > p:not(.eyebrow),
   .page-intro p,
   .page-heading > p:not(.eyebrow),
   .footer-notes > p:first-child,
