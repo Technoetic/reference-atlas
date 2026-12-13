@@ -3,6 +3,20 @@ export const releases = [
   {
     "date": "2026-12-13",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.51.0",
+        "v0.52.0"
+      ]
+    },
+    "added": [
+      "url:https://www.usenix.org/conference/osdi24/presentation/jiang"
+    ],
+    "removed": 0,
+    "total": 512
+  },
+  {
+    "date": "2026-12-13",
+    "versions": {
       "agentic-vault": [
         "v0.74.0",
         "v0.75.0"
@@ -340,24 +354,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 382
-  },
-  {
-    "date": "2026-12-05",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.41.0",
-        "v0.42.0"
-      ]
-    },
-    "added": [
-      "doi:10.1007/s11334-015-0266-2",
-      "doi:10.14778/3311880.3311882",
-      "doi:10.6028/nist.ir.7878",
-      "github:dateutil/dateutil",
-      "github:stripe/pg-schema-diff",
-      "url:https://www.rfc-editor.org/rfc/rfc3339"
-    ],
-    "removed": 0,
-    "total": 381
   }
 ];
