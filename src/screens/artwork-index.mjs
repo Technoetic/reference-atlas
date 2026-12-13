@@ -517,4 +517,7 @@ export const artworkIndex = Object.freeze({
   "github:ontodev/robot": Object.freeze({key: "card-515-ontology-assembly", src: new URL("../../media/cards/card-515-ontology-assembly.webp", import.meta.url).href, label: "ONTOLOGY ASSEMBLY", word: "ONTOLOGY ASSEMBLY"}),
   "github:rdflib/owl-rl": Object.freeze({key: "card-516-rule-closure", src: new URL("../../media/cards/card-516-rule-closure.webp", import.meta.url).href, label: "RULE CLOSURE", word: "RULE CLOSURE"}),
   "github:topquadrant/shacl": Object.freeze({key: "card-517-constraint-quadrants", src: new URL("../../media/cards/card-517-constraint-quadrants.webp", import.meta.url).href, label: "CONSTRAINT QUADRANTS", word: "CONSTRAINT QUADRANTS"}),
+  "url:https://deploymentsafety.openai.com/gpt-6-3-astra": Object.freeze({key: "card-518-warning-pairs", src: new URL("../../media/cards/card-518-warning-pairs.webp", import.meta.url).href, label: "WARNING PAIRS", word: "WARNING PAIRS"}),
+  "arxiv:2612.11578": Object.freeze({key: "card-519-cube-symmetry", src: new URL("../../media/cards/card-519-cube-symmetry.webp", import.meta.url).href, label: "CUBE SYMMETRY", word: "CUBE SYMMETRY"}),
+  "github:google-research/symmetric-q-stability-lean": Object.freeze({key: "card-520-proof-intervals", src: new URL("../../media/cards/card-520-proof-intervals.webp", import.meta.url).href, label: "PROOF INTERVALS", word: "PROOF INTERVALS"}),
 });

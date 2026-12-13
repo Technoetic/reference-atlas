@@ -935,6 +935,45 @@ def sculpture(index):
             box(p,(1.79,1.79,.29),'ink')
             disc(p+.22*Z,.77,.16,'gold',hole=.47,segments=i+3)
             disc(p+(.93 if i==2 else .42)*Z,.37,.61,'coral' if i==2 else 'jade',segments=3 if i==2 else i+3)
+
+    elif index == 518:  # paired decisions after a warning
+        box(-.42*Z, (3.65, 2.95, .34), 'ink', edge=.18)
+        for side in symmetric:
+            p = 1.02*side*X
+            box(p-.2*Z, (1.35, 2.68, .17), 'carbon', edge=.11)
+            for rail in symmetric:
+                bar(p+.37*rail*X-1.19*Y, p+.37*rail*X+1.19*Y, .055, 'gold')
+            ball(p-.94*side*Y+.23*Z, .32, 'cream')
+            bar(p-.66*X, p-.66*X+.55*Z, .09, 'silver')
+            pivot = p-.66*X+.49*Z
+            tip = pivot+(1.3*X if side < 0 else .42*X+1.23*Z)
+            bar(pivot,tip,.115,'coral' if side < 0 else 'jade')
+            ball(pivot,.14,'brass')
+            ball(tip,.14,'ember' if side < 0 else 'mint')
+
+    elif index == 519:  # symmetry on the Boolean cube
+        for i in symmetric:
+            for j in symmetric:
+                for a,b,c in ((X,Y,Z),(Y,Z,X),(Z,X,Y)):
+                    bar(i*a+j*b-c,i*a+j*b+c,.045,'brass')
+                for k in symmetric:
+                    ball(i*X+j*Y+k*Z,.22,'coral' if i*j*k < 0 else 'ice')
+        for a in np.linspace(0, pi, 7, endpoint=False):
+            ring(O,.87,.023,'gold',X*cos(a)+Y*sin(a))
+        ball(O,.46,'star')
+
+    elif index == 520:  # proof obligations in adjacent intervals
+        box(-.78*Z, (4.3, 1.54, .29), 'ink')
+        for n in range(7):
+            p = (n-3)*.57*X
+            box(p-.48*Z, (.51, 1.29, .32), 'brass')
+            disc(p-.24*Z,.165,.24,'gold')
+            lift = 1.13 if n == 4 else .18
+            box(p+lift*Z, (.53, 1.25, .94), 'cream' if n == 4 else 'jade')
+            disc(p+(lift+.49)*Z,.14,.06,'ink')
+            ball(p+(lift+.55)*Z,.084,'ember' if n == 4 else 'mint')
+            if n == 4:
+                bar(p-.15*Z,p+.73*Z,.052,'silver')
     return scene
 
 
@@ -1246,4 +1285,13 @@ EDITIONS = {
     517: ("github:topquadrant/shacl", "CONSTRAINT QUADRANTS",
           "Four conformance fixtures share a single validation plane with an elevated mismatch.",
           -23, 39, "jade"),
+    518: ("url:https://deploymentsafety.openai.com/gpt-6-3-astra", "WARNING PAIRS",
+          "Two brass tracks meet matched checkpoints. One barrier stays lowered while the other opens for an approved continuation.",
+          -19, 36, "coral"),
+    519: ("arxiv:2612.11578", "CUBE SYMMETRY",
+          "Two alternating classes of vertices surround the luminous center of a wire cube with mirrored longitude circles.",
+          35, 24, "lapis"),
+    520: ("github:google-research/symmetric-q-stability-lean", "PROOF INTERVALS",
+          "A single ivory proof segment hovers over its socket in an ordered sequence of jade interval certificates.",
+          21, 27, "jade"),
 }
