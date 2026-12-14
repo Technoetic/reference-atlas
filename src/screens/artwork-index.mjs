@@ -521,4 +521,12 @@ export const artworkIndex = Object.freeze({
   "arxiv:2612.11578": Object.freeze({key: "card-519-cube-symmetry", src: new URL("../../media/cards/card-519-cube-symmetry.webp", import.meta.url).href, label: "CUBE SYMMETRY", word: "CUBE SYMMETRY"}),
   "github:google-research/symmetric-q-stability-lean": Object.freeze({key: "card-520-proof-intervals", src: new URL("../../media/cards/card-520-proof-intervals.webp", import.meta.url).href, label: "PROOF INTERVALS", word: "PROOF INTERVALS"}),
   "url:https://www.usenix.org/conference/osdi24/presentation/jiang": Object.freeze({key: "card-521-equivalent-forms", src: new URL("../../media/cards/card-521-equivalent-forms.webp", import.meta.url).href, label: "EQUIVALENT FORMS", word: "EQUIVALENT FORMS"}),
+  "arxiv:2612.13980": Object.freeze({key: "card-522-handoff-identity", src: new URL("../../media/cards/card-522-handoff-identity.webp", import.meta.url).href, label: "HANDOFF IDENTITY", word: "HANDOFF IDENTITY"}),
+  "arxiv:2611.07483": Object.freeze({key: "card-523-signed-requirements", src: new URL("../../media/cards/card-523-signed-requirements.webp", import.meta.url).href, label: "SIGNED REQUIREMENTS", word: "SIGNED REQUIREMENTS"}),
+  "arxiv:2612.06851": Object.freeze({key: "card-524-delayed-drift", src: new URL("../../media/cards/card-524-delayed-drift.webp", import.meta.url).href, label: "DELAYED DRIFT", word: "DELAYED DRIFT"}),
+  "arxiv:2610.36523": Object.freeze({key: "card-525-two-track-takeover", src: new URL("../../media/cards/card-525-two-track-takeover.webp", import.meta.url).href, label: "TWO-TRACK TAKEOVER", word: "TWO-TRACK TAKEOVER"}),
+  "arxiv:2610.30656": Object.freeze({key: "card-526-novelty-triage", src: new URL("../../media/cards/card-526-novelty-triage.webp", import.meta.url).href, label: "NOVELTY TRIAGE", word: "NOVELTY TRIAGE"}),
+  "arxiv:2609.04322": Object.freeze({key: "card-527-multi-catalog-array", src: new URL("../../media/cards/card-527-multi-catalog-array.webp", import.meta.url).href, label: "MULTI-CATALOG ARRAY", word: "MULTI-CATALOG ARRAY"}),
+  "url:https://astroq.us/parallax": Object.freeze({key: "card-528-preregistered-lab", src: new URL("../../media/cards/card-528-preregistered-lab.webp", import.meta.url).href, label: "PREREGISTERED LAB", word: "PREREGISTERED LAB"}),
+  "github:eugeniughelbur/obsidian-second-brain": Object.freeze({key: "card-529-crew-logbook", src: new URL("../../media/cards/card-529-crew-logbook.webp", import.meta.url).href, label: "CREW LOGBOOK", word: "CREW LOGBOOK"}),
 });
