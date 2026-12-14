@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T04:49:09.594445+00:00",
+  "updatedAt": "2026-12-14T05:30:03.365781+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -9845,7 +9845,7 @@
       ],
       "aliases": [],
       "tags": [
-        "보안",
+        "보안·안전",
         "에이전트"
       ],
       "note": "Set of principled design patterns for building LLM agents with provable resistance to prompt injection (Beurer-Kellner et al., arXiv:2506.08837, 2025). Agentic Vault Decision Router v0.11.0 cites its action-selector pattern as design background in docs/references.md: a model reply can only select one label from the set the router sends, give a probability or rubric score, or score catalog records, and the host message is built from fixed templates, label keys, catalog records, numbers and error codes (`decision_router/providers.py` `_decode`, `_answer`, `Client.decide`; `decision_router/router.py` `_question`, `_render`, `_failure`, `_tool_result`). No new mechanism is implemented and the paper's other patterns are not adopted.",
@@ -10320,6 +10320,40 @@
               "line": 60,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.49.0.md#L60",
               "excerpt": "- Giertych et al., [arXiv:2412.10544](https://arxiv.org/abs/2412.10544) — finite-sample conformal interval diagnostics under distribution shift."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1103/physrevlett.93.211301",
+      "kind": "paper",
+      "title": "First Results from the Cryogenic Dark Matter Search in the Soudan Underground Laboratory",
+      "url": "https://doi.org/10.1103/PhysRevLett.93.211301",
+      "year": 2004,
+      "keys": [
+        "doi:10.1103/physrevlett.93.211301"
+      ],
+      "aliases": [
+        "First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab",
+        "arXiv:astro-ph/0405033",
+        "https://arxiv.org/abs/astro-ph/0405033"
+      ],
+      "tags": [
+        "검증",
+        "신뢰성"
+      ],
+      "note": "First results of the Cryogenic Dark Matter Search at the Soudan Underground Laboratory (CDMS Collaboration, Akerib et al., Phys. Rev. Lett. 93, 211301, 2004; preprint arXiv:astro-ph/0405033). Agentic Vault Decision Router v0.11.0 cites it as a caveat, an analogue from another field found through the AstroQ literature index: its references table describes a blind analysis that set its threshold and selection criteria from calibration data only, and the README decision criteria ask that records used to fit a calibration profile be kept apart from records used to certify a threshold. The experiment's analysis is not implemented, and its results are not claimed for the plugin. The Atlas keys it by DOI because its identity rules do not parse old-style arXiv identifiers.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25",
+              "excerpt": "| [First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab (CDMS Collaboration, arXiv:astro-ph/0405033)](https://arxiv.org/abs/astro-ph/0405033) | Caveat (analogue from another field, found thr…"
             }
           ]
         }
@@ -10865,7 +10899,7 @@
         "doi:10.21105/joss.01891"
       ],
       "aliases": [
-        "Hypothesis"
+        "Hypothesis paper"
       ],
       "tags": [
         "평가·테스트"
@@ -11819,8 +11853,7 @@
         "doi:10.1145/3143561"
       ],
       "aliases": [
-        "Metamorphic Testing",
-        "MT"
+        "Metamorphic Testing"
       ],
       "tags": [
         "평가·테스트",
@@ -12954,7 +12987,7 @@
         "ToolHijacker"
       ],
       "tags": [
-        "보안",
+        "보안·안전",
         "도구 검색",
         "에이전트"
       ],
@@ -13535,13 +13568,13 @@
         "arxiv:2510.00202"
       ],
       "aliases": [
-        "RouterArena"
+        "RouterArena paper"
       ],
       "tags": [
         "라우팅",
         "평가·테스트"
       ],
-      "note": "Open platform and benchmark for comparing LLM routers on accuracy, cost, optimality, latency and robustness (Lu et al., arXiv:2510.00202, 2025). Agentic Vault Decision Router v0.11.0 partially adopts its robustness notion, how often the routing choice flips after a prompt is perturbed without model calls, in decision_router/evaluate.py (_eval_perturbations, _rule_variants, _first_call; perturbation_robustness), applied report-only to Korean and English rewrites of its 13 fixed examples in eval/perturbations.json. No RouterArena code or data is used, no score or rank is computed, and RouterArena's other metrics and leaderboard results are not claimed for the plugin.",
+      "note": "Open platform and benchmark for comparing LLM routers on accuracy, cost, optimality, latency and robustness (Lu et al., arXiv:2510.00202, 2025). Agentic Vault Decision Router v0.11.0 partially adopts its robustness notion, how often the routing choice flips after a prompt is perturbed without model calls, in decision_router/evaluate.py (_eval_perturbations, _rule_variants, _first_call; perturbation_robustness), applied report-only to 103 Korean and English rewrites of the router's own 13 fixed runtime examples (44 made by rule in _rule_variants and 59 written by hand in eval/perturbations.json). No RouterArena code or data is used, no score or rank is computed, and RouterArena's other metrics and leaderboard results are not claimed for the plugin.",
       "uses": [
         {
           "plugin": "agentic-vault-decision-router",
@@ -21918,14 +21951,14 @@
     }
   ],
   "counts": {
-    "paper": 215,
+    "paper": 216,
     "project": 150,
     "article": 145,
     "format": 39,
     "research-name": 0,
-    "total": 549,
+    "total": 550,
     "shared": 58,
-    "citations": 1094
+    "citations": 1095
   },
   "countsByPlugin": {
     "agentic-vault": {
@@ -21959,14 +21992,14 @@
       "citations": 167
     },
     "agentic-vault-decision-router": {
-      "paper": 52,
+      "paper": 53,
       "project": 13,
       "article": 11,
       "format": 2,
       "research-name": 0,
-      "total": 78,
+      "total": 79,
       "shared": 15,
-      "citations": 112
+      "citations": 113
     }
   }
 }

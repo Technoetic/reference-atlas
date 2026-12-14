@@ -558,4 +558,5 @@ export const artworkIndex = Object.freeze({
   "arxiv:2608.09140": Object.freeze({key: "card-556-combined-clues", src: new URL("../../media/cards/card-556-combined-clues.webp", import.meta.url).href, label: "COMBINED CLUES", word: "COMBINED CLUES"}),
   "arxiv:2601.07206": Object.freeze({key: "card-557-level-baselines", src: new URL("../../media/cards/card-557-level-baselines.webp", import.meta.url).href, label: "LEVEL BASELINES", word: "LEVEL BASELINES"}),
   "arxiv:2611.34112": Object.freeze({key: "card-558-sparse-allocation", src: new URL("../../media/cards/card-558-sparse-allocation.webp", import.meta.url).href, label: "SPARSE ALLOCATION", word: "SPARSE ALLOCATION"}),
+  "doi:10.1103/physrevlett.93.211301": Object.freeze({key: "card-559-blind-analysis", src: new URL("../../media/cards/card-559-blind-analysis.webp", import.meta.url).href, label: "BLIND ANALYSIS", word: "BLIND ANALYSIS"}),
 });

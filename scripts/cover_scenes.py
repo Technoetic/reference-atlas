@@ -1553,6 +1553,27 @@ def sculpture(index):
                     disc(p - .51*Z, .11, .04, 'gold')
                 else:
                     disc(p + .42*Z, .075, .08, 'carbon')
+    elif index == 559:  # cut fixed on open calibration beads, carried over a wall to a sealed canister
+        box(-.62*Z, (4.4, 1.9, .24), 'ink', edge=.1)
+        c, d, cut = -1.2*X, 1.15*X, .12
+        disc(c - .47*Z, .72, .05, 'cream')
+        disc(c - .42*Z, .8, .14, 'silver', hole=.72)
+        rng = np.random.default_rng(559)
+        for k in range(13):
+            r, a = .58*np.sqrt((k+.5)/13), k*2.39996 + .3
+            p = c + r*(cos(a)*X + sin(a)*Y) + .025*rng.standard_normal()*Y - .365*Z
+            ball(p, .075, 'mint' if p[0] < c[0] + cut else 'ice')
+        bar(c + cut*X - .76*Y - .3*Z, c + cut*X + .76*Y - .3*Z, .035, 'gold')
+        box(-.1*X - .2*Z, (.06, 1.5, .6), 'ice', edge=.02)
+        disc(d - .1*Z, .62, .8, 'lapis')
+        disc(d + .33*Z, .66, .06, 'silver')
+        bar(d + cut*X - .64*Y + .37*Z, d + cut*X + .64*Y + .37*Z, .03, 'gold')
+        for side in symmetric:
+            bar(d + cut*X + side*.615*Y + .36*Z, d + cut*X + side*.615*Y - .45*Z, .03, 'gold')
+        p0, p1, p2 = c + cut*X - .3*Z, -.05*X + 1.25*Z, d + cut*X + .42*Z
+        tube(np.array([(1-t)**2*p0 + 2*(1-t)*t*p1 + t**2*p2 for t in np.linspace(0, 1, 48)]), .03, 'silver')
+        ball(p0, .06, 'gold')
+        ball(p2, .08, 'red')
     return scene
 
 
@@ -1910,7 +1931,7 @@ EDITIONS = {
           "A mint inspiral tightens around a luminous merging pair above concentric ice and lapis ripples, while a nearby detector post carries one enlarged gold collar as its calibrated threshold.",
           -18, 36, "ice"),
     533: ("arxiv:2602.10178", "LOOK-ELSEWHERE",
-          "Nineteen scattered ice probes rise from a hexagonal olive field, and the one tall coral fluke still stops below a raised gold hoop that accounts for every place searched.",
+          "Eighteen scattered ice probes and one tall coral fluke rise from a hexagonal olive field, and the fluke still stops below a raised gold hoop that accounts for every place searched.",
           27, 33, "coral"),
     534: ("arxiv:2611.24324", "TIMEOUT CASCADE",
           "A small ice attempt sits on a ticked dial whose coral arc marks its time slice, and a silver arc carries the task onward to a large gold sphere on a heavy bronze hexagonal block.",
@@ -1986,5 +2007,8 @@ EDITIONS = {
           22, 38, "jade"),
     558: ("arxiv:2611.34112", "SPARSE ALLOCATION",
           "A star lamp inspects the inlet of a silver manifold whose nine taps in three groups stay capped in carbon except four that release glowing drops into their trays.",
+          -22, 30, "gold"),
+    559: ("doi:10.1103/physrevlett.93.211301", "BLIND ANALYSIS",
+          "A gold cut laid across an open silver dish of mint and ice calibration beads is carried by a thin silver arch over a glass wall to the same line on a closed lapis canister, where a gold strap and a red seal keep the lid shut.",
           -22, 30, "gold"),
 }

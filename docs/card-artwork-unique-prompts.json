@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generationMode": "Individual image_gen commissions and procedural 3D sculptures",
   "policy": "Each public source has its own illustration. Historical aliases and excluded records keep their original artwork for audit only. Missing files use a text fallback.",
-  "count": 558,
+  "count": 559,
   "assets": [
     {
       "index": 1,
@@ -20362,8 +20362,8 @@
       "index": 533,
       "sourceId": "arxiv:2602.10178",
       "label": "LOOK-ELSEWHERE",
-      "factualConcept": "Nineteen scattered ice probes rise from a hexagonal olive field, and the one tall coral fluke still stops below a raised gold hoop that accounts for every place searched.",
-      "prompt": "Studio direction for the procedural sculpture. Nineteen scattered ice probes rise from a hexagonal olive field, and the one tall coral fluke still stops below a raised gold hoop that accounts for every place searched.",
+      "factualConcept": "Eighteen scattered ice probes and one tall coral fluke rise from a hexagonal olive field, and the fluke still stops below a raised gold hoop that accounts for every place searched.",
+      "prompt": "Studio direction for the procedural sculpture. Eighteen scattered ice probes and one tall coral fluke rise from a hexagonal olive field, and the fluke still stops below a raised gold hoop that accounts for every place searched.",
       "dimensions": [
         960,
         640
@@ -21474,8 +21474,49 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L91"
       ]
+    },
+    {
+      "index": 559,
+      "sourceId": "doi:10.1103/physrevlett.93.211301",
+      "label": "BLIND ANALYSIS",
+      "factualConcept": "A gold cut laid across an open silver dish of mint and ice calibration beads is carried by a thin silver arch over a glass wall to the same line on a closed lapis canister, where a gold strap and a red seal keep the lid shut.",
+      "prompt": "Studio direction for the procedural sculpture. A gold cut laid across an open silver dish of mint and ice calibration beads is carried by a thin silver arch over a glass wall to the same line on a closed lapis canister, where a gold strap and a red seal keep the lid shut.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 49060,
+      "sha256": "e6dff1ae943c507520558de242d33409b794d993e3c8de4dc4cb6489f9694d27",
+      "delivery": {
+        "sourceSha256": "f96b464d922624682f168a3add8f45de7014b134495d616143b814313f2fad51",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 559"
+      },
+      "output": "media/cards/card-559-blind-analysis.webp",
+      "kind": "paper",
+      "title": "First Results from the Cryogenic Dark Matter Search in the Soudan Underground Laboratory",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.1103/PhysRevLett.93.211301"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
+      ]
     }
   ],
   "evidencePolicy": "generationEvidenceUrls preserve the public source URLs recorded when each image was generated. currentEvidenceUrls and the legacy evidenceUrls field follow the current citation snapshot. Repinning citations does not regenerate artwork or change original prompts.",
-  "updatedAt": "2026-12-14T04:49:09.594445+00:00"
+  "updatedAt": "2026-12-14T05:30:03.365781+00:00"
 }

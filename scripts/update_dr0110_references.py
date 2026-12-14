@@ -6,7 +6,9 @@ releases is relocated by its identifier within the same file. Adds router uses t
 existing cross-axis sources without duplicating entries, records alias keys for
 other addresses of already registered works, and registers the sources first cited
 by v0.7.0 to v0.11.0 in docs/references.md, docs/deviations.md, README.md and
-THIRD_PARTY_NOTICES.md. Writes through sync_releases.publish, which stages the
+THIRD_PARTY_NOTICES.md. The CDMS paper, which the router cites as arXiv:astro-ph/0405033,
+is registered under its DOI because canonical_key does not parse old-style arXiv
+identifiers; the arXiv form is kept as an alias. Writes through sync_releases.publish, which stages the
 registry, refreshes artwork evidence links and rebuilds both exports atomically.
 """
 from __future__ import annotations
@@ -253,7 +255,7 @@ NEW_SOURCES = [{'kind': 'paper',
   'url': 'https://doi.org/10.1145/3143561',
   'other_urls': [],
   'year': 2018,
-  'aliases': ['Metamorphic Testing', 'MT'],
+  'aliases': ['Metamorphic Testing'],
   'tags': ['평가·테스트', '검증'],
   'cites': [('docs/references.md', 'doi.org/10.1145/3143561'),
             ('docs/deviations.md', '### [Metamorphic Testing')],
@@ -308,15 +310,16 @@ NEW_SOURCES = [{'kind': 'paper',
   'url': 'https://arxiv.org/abs/2510.00202',
   'other_urls': [],
   'year': 2025,
-  'aliases': ['RouterArena'],
+  'aliases': ['RouterArena paper'],
   'tags': ['라우팅', '평가·테스트'],
   'cites': [('docs/references.md', 'arxiv.org/abs/2510.00202'), ('docs/deviations.md', '### [RouterArena')],
   'note': 'Open platform and benchmark for comparing LLM routers on accuracy, cost, optimality, latency and '
           'robustness (Lu et al., arXiv:2510.00202, 2025). Agentic Vault Decision Router v0.11.0 partially '
           'adopts its robustness notion, how often the routing choice flips after a prompt is perturbed '
           'without model calls, in decision_router/evaluate.py (_eval_perturbations, _rule_variants, '
-          '_first_call; perturbation_robustness), applied report-only to Korean and English rewrites of its '
-          '13 fixed examples in eval/perturbations.json. No RouterArena code or data is used, no score or '
+          '_first_call; perturbation_robustness), applied report-only to 103 Korean and English rewrites of '
+          "the router's own 13 fixed runtime examples (44 made by rule in _rule_variants and 59 written by "
+          'hand in eval/perturbations.json). No RouterArena code or data is used, no score or '
           "rank is computed, and RouterArena's other metrics and leaderboard results are not claimed for the "
           'plugin.'},
  {'kind': 'project',
@@ -507,7 +510,7 @@ NEW_SOURCES = [{'kind': 'paper',
   'url': 'https://doi.org/10.21105/joss.01891',
   'other_urls': [],
   'year': 2019,
-  'aliases': ['Hypothesis'],
+  'aliases': ['Hypothesis paper'],
   'tags': ['평가·테스트'],
   'cites': [('docs/references.md', 'doi.org/10.21105/joss.01891'),
             ('docs/deviations.md', '### [Hypothesis:')],
@@ -524,7 +527,7 @@ NEW_SOURCES = [{'kind': 'paper',
   'other_urls': [],
   'year': 2025,
   'aliases': ['ToolHijacker'],
-  'tags': ['보안', '도구 검색', '에이전트'],
+  'tags': ['보안·안전', '도구 검색', '에이전트'],
   'cites': [('docs/references.md', 'arxiv.org/abs/2504.19793')],
   'note': 'Prompt injection attack (ToolHijacker) that inserts a crafted tool document into a tool library '
           "to steer an LLM agent's retrieval-and-selection of tools (Shi et al., arXiv:2504.19793, 2025). "
@@ -540,7 +543,7 @@ NEW_SOURCES = [{'kind': 'paper',
   'other_urls': [],
   'year': 2025,
   'aliases': [],
-  'tags': ['보안', '에이전트'],
+  'tags': ['보안·안전', '에이전트'],
   'cites': [('docs/references.md', 'arxiv.org/abs/2506.08837')],
   'note': 'Set of principled design patterns for building LLM agents with provable resistance to prompt '
           'injection (Beurer-Kellner et al., arXiv:2506.08837, 2025). Agentic Vault Decision Router v0.11.0 '
@@ -598,7 +601,26 @@ NEW_SOURCES = [{'kind': 'paper',
           'reference in docs/references.md for reporting variation across resamples and comparing against '
           'the same baselines, applied in `decision_router/evaluate.py` (`_eval_calibration_cascade` '
           "`bootstrap`, `_eval_certified_threshold` simulation). The review's findings are not claimed for "
-          'the plugin.'}]
+          'the plugin.'},
+ {'kind': 'paper',
+  'role': 'background',
+  'title': 'First Results from the Cryogenic Dark Matter Search in the Soudan Underground Laboratory',
+  'url': 'https://doi.org/10.1103/PhysRevLett.93.211301',
+  'other_urls': [],
+  'year': 2004,
+  'aliases': ['First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab',
+              'arXiv:astro-ph/0405033', 'https://arxiv.org/abs/astro-ph/0405033'],
+  'tags': ['검증', '신뢰성'],
+  'cites': [('docs/references.md', 'arxiv.org/abs/astro-ph/0405033')],
+  'note': 'First results of the Cryogenic Dark Matter Search at the Soudan Underground Laboratory (CDMS '
+          'Collaboration, Akerib et al., Phys. Rev. Lett. 93, 211301, 2004; preprint arXiv:astro-ph/0405033). '
+          'Agentic Vault Decision Router v0.11.0 cites it as a caveat, an analogue from another field found '
+          'through the AstroQ literature index: its references table describes a blind analysis that set its '
+          'threshold and selection criteria from calibration data only, and the README decision criteria ask '
+          'that records used to fit a calibration profile be kept apart from records used to certify a '
+          "threshold. The experiment's analysis is not implemented, and its results are not claimed for the "
+          'plugin. The Atlas keys it by DOI because its identity rules do not parse old-style arXiv '
+          'identifiers.'}]
 
 
 
@@ -754,7 +776,7 @@ def main():
 
     @cache
     def lines_at(commit: str, file: str) -> list[str]:
-        return git('show', f'{commit}:{file}').lstrip('﻿').split('\n')
+        return git('show', f'{commit}:{file}').lstrip('\ufeff').split('\n')
 
     original = (ROOT / REGISTRY).read_bytes()
     registry = json.loads(original)

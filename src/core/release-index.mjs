@@ -31,6 +31,7 @@ export const releases = [
       "arxiv:2611.34112",
       "doi:10.1002/sim.8086",
       "doi:10.1016/j.cosrev.2010.09.009",
+      "doi:10.1103/physrevlett.93.211301",
       "doi:10.1145/3143561",
       "doi:10.21105/joss.01891",
       "github:gitleaks/gitleaks",
@@ -40,7 +41,7 @@ export const releases = [
       "url:https://peps.python.org/pep-0578"
     ],
     "removed": 0,
-    "total": 549
+    "total": 550
   },
   {
     "date": "2026-12-14",

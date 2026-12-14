@@ -41,6 +41,8 @@ NEW = {
     'arxiv:2608.09140': 'docs/references.md',
     'arxiv:2601.07206': 'docs/references.md',
     'arxiv:2611.34112': 'docs/references.md',
+    # Cited as arXiv:astro-ph/0405033; keyed by DOI because old-style arXiv identifiers are not parsed.
+    'doi:10.1103/physrevlett.93.211301': 'docs/references.md',
 }
 # Existing cross-axis sources that gained a router use, with the number of router rows.
 EXISTING = {
@@ -51,7 +53,7 @@ EXISTING = {
     'url:https://bioq.bio/docs': 4,
     'url:https://astroq.ai3discovery.com/docs': 4,
 }
-# Other addresses of registered works that the router cites.
+# Other addresses of registered works (an address the router cites, an anchor on one, or a preprint).
 ALIASES = {
     'https://www.unicode.org/reports/tr39/tr39-34.html': 'url:https://www.unicode.org/reports/tr39',
     'https://bioq.bio/mcp.md#dependency': 'url:https://bioq.bio/docs',
@@ -118,7 +120,7 @@ class DecisionRouterV0110Tests(unittest.TestCase):
 
 
 COMMIT = 'f69cdcf21087f74dadaa9693620acb1fbf329185'
-COUNTS = (52, 13, 11, 2, 78, 112)
+COUNTS = (53, 13, 11, 2, 79, 113)
 
 if __name__ == '__main__':
     unittest.main()
