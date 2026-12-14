@@ -1072,6 +1072,487 @@ def sculpture(index):
             z = -.24 + k * .26
             box(z*Z, (2.68, 1.56 - k*.08, .12), 'cream' if k % 2 == 0 else 'ice', edge=.05)
             ball((k - 2)*.52*X + z*Z + .1*Z, .11, 'gold' if k == 2 else 'jade')
+    elif index == 530:  # full skill bodies indexed in a long catalog rack, one lifted whole
+        box(-.5*Z, (4.5, 1.5, .22), 'carbon', edge=.1)
+        for s in symmetric:
+            bar(-2.12*X+s*.6*Y-.33*Z, 2.12*X+s*.6*Y-.33*Z, .045, 'silver')
+        for i in range(15):
+            if i == 9:
+                continue
+            box((i-7)*.27*X-.08*Z, (.07, 1.02, .46), 'cream' if i % 3 else 'bone', edge=.03)
+        p = 2*.27*X + .78*Z
+        box(p, (.09, 1.1, 1.86), 'jade', edge=.04)
+        ring(p+.1*Z, .7, .045, 'gold')
+        ring(p-.5*Z, .7, .045, 'gold')
+        ball(p+1.06*Z, .13, 'star')
+    elif index == 531:  # wobbling empirical threshold rings below a compensated gold gate
+        disc(-.55*Z, 1.75, .3, 'ink')
+        bar(-.4*Z, 1.75*Z, .07, 'silver')
+        for k, h in enumerate((.12, .36, .02, .48, .25)):
+            tilt = unit(Z + .3*cos(2.1*k)*X + .3*sin(2.1*k)*Y)
+            ring((.0+h)*Z, .58+.08*k, .024, 'silver', tilt)
+        disc(1.0*Z, 1.05, .11, 'gold', hole=.1)
+        for p in orbit(5, .66, offset=.3):
+            ball(p+1.21*Z, .15, 'jade')
+        for p in orbit(7, 1.4, offset=.2):
+            ball(p-.24*Z, .13, 'coral')
+        ball(1.86*Z, .16, 'star')
+    elif index == 532:  # merging pair above spacetime ripples with a calibrated detector post
+        for k in range(6):
+            ring(-.6*Z, .55+.3*k, .028+.004*k, 'ice' if k % 2 == 0 else 'lapis')
+        swirl = np.array([(1.25-.95*t)*(cos(TAU*2.25*t)*X + sin(TAU*2.25*t)*Y) + .5*Z for t in time])
+        tube(swirl, .03, 'mint', normal=Z)
+        ball(-.27*X+.5*Z, .22, 'star')
+        ball(.27*X+.5*Z, .18, 'gold')
+        q = 1.95*X - 1.5*Y
+        bar(q-.6*Z, q+1.25*Z, .05, 'silver')
+        for k in range(5):
+            disc(q+(-.25+.32*k)*Z, .22 if k == 3 else .15, .07, 'gold' if k == 3 else 'carbon')
+        ball(q+1.32*Z, .1, 'ember')
+    elif index == 533:  # many scattered trials, one tall fluke still under the raised gold hoop
+        disc(-.6*Z, 1.95, .26, 'olive', segments=6)
+        rng = np.random.default_rng(533)
+        for k in range(19):
+            r, a = 1.5*np.sqrt((k+.5)/19), k*2.39996
+            p = r*(cos(a)*X + sin(a)*Y) - .47*Z
+            h = 1.05 if k == 3 else .2 + .45*rng.random()
+            bar(p, p+h*Z, .03, 'silver')
+            ball(p+h*Z, .17 if k == 3 else .1, 'coral' if k == 3 else 'ice')
+        for p in orbit(3, 1.72, offset=.5):
+            bar(p-.47*Z, p+2.05*Z, .05, 'brass')
+        ring(2.05*Z, 1.72, .055, 'gold')
+    elif index == 534:  # timed cheap attempt on a ticked dial handing off to a heavy hexagonal fallback
+        a = -1.3*X - .5*Y
+        disc(a-.55*Z, .95, .14, 'ink')
+        ticks(a-.48*Z, .74, 30, Z, .09, 'cream')
+        ring(a-.42*Z, .62, .06, 'coral', Z, (215, 290))
+        bar(a-.4*Z, a-.4*Z+.6*(cos(TAU*290/360)*X+sin(TAU*290/360)*Y), .03, 'coral')
+        disc(a-.2*Z, .3, .36, 'ice')
+        ball(a+.14*Z, .19, 'mint')
+        b = 1.2*X + .45*Y
+        disc(b-.1*Z, .82, 1.0, 'bronze', segments=6)
+        ring(b+.42*Z, .36, .05, 'gold')
+        ball(b+.8*Z, .5, 'gold')
+        end = b + .8*Z + .48*unit(a-b)
+        tube(np.array([a+.33*Z + (end-a-.33*Z)*t + Z*sin(pi*t)*.85 for t in time]), .045, 'silver')
+    elif index == 535:  # fixed bead budget in a hopper, jade prior sleeve steering spend among three cups
+        disc(-.86*Z, 2.05, .2, 'carbon', segments=7)
+        hub = -1.25*X+.35*Y
+        bar(hub-.76*Z, hub+.62*Z, .085, 'silver')
+        for k in range(9):
+            r = .24 + k*.07
+            disc(hub+(.9+k*.075)*Z, r, .09, 'gold' if k == 8 else 'lapis', hole=r-.05)
+        for k, d in enumerate(orbit(7, .3)):
+            ball(hub+1.24*Z+d, .13, 'gold')
+        ball(hub+1.44*Z, .13, 'gold')
+        disc(hub+.74*Z, .26, .16, 'coral')
+        cups = ((.55*X-1.35*Y, .3), (1.5*X-.25*Y, .44), (.95*X+1.25*Y, .6))
+        neck = hub+.62*Z
+        for i, (c, r) in enumerate(cups):
+            base = c-.6*Z
+            disc(base+.02*Z, r, .1, 'ink')
+            disc(base+.2*Z, r, .4, 'cream', hole=r-.06)
+            top = base+.48*Z
+            mid = (neck+top)*.5+.3*Z
+            pts = [(1-t)**2*neck+2*t*(1-t)*mid+t*t*top for t in time]
+            tube(pts, .055, 'silver')
+        top = cups[1][0]-.12*Z
+        mid = (neck+top)*.5+.3*Z
+        guide = [(1-t)**2*neck+2*t*(1-t)*mid+t*t*top for t in time[:52]]
+        tube(guide, .1, 'jade')
+        ring(neck+.04*Z, .3, .045, 'jade')
+        c, r = cups[1]
+        for j, d in enumerate(orbit(3, .16)):
+            ball(c-.26*Z+d, .11, 'gold')
+        ball(c-.1*Z, .11, 'gold')
+        ball(cups[0][0]-.26*Z, .11, 'gold')
+    elif index == 536:  # one global threshold gate, uneven escalation tubes per language lane
+        disc(-.74*Z, 2.05, .24, 'carbon')
+        for k, (y, mat, r) in enumerate(((-.82, 'jade', .028), (0., 'coral', .062), (.82, 'lapis', .11))):
+            bar(-1.72*X+y*Y-.42*Z, .2*X+y*Y-.42*Z, .055, 'silver')
+            ball(-1.72*X+y*Y-.3*Z, .21, mat)
+            start = .2*X+y*Y-.42*Z
+            end = 1.32*X+y*.18*Y+.52*Z
+            tube(np.array([start*(1-t)+end*t+Z*.55*sin(pi*t) for t in time]), r, mat)
+        for y in symmetric:
+            bar(-.62*X+1.18*y*Y-.62*Z, -.62*X+1.18*y*Y+.08*Z, .05, 'brass')
+        bar(-.62*X-1.18*Y+.08*Z, -.62*X+1.18*Y+.08*Z, .07, 'gold')
+        ball(1.38*X+.62*Z, .58, 'ice')
+        ring(1.38*X+.62*Z, .7, .03, 'gold')
+    elif index == 537:  # gilded lure plaque pulling a selector arm along a tool rack
+        for x in (-1.9, 1.9):
+            disc(x*X-.78*Z, .26, .12, 'carbon')
+            bar(x*X-.72*Z, x*X-.18*Z, .05, 'silver')
+        bar(-1.98*X-.18*Z, 1.98*X-.18*Z, .06, 'silver')
+        for i in range(5):
+            p = (i-2)*.78*X
+            if i == 3:
+                box(p+.42*Z, (.5, .14, 1.16), 'gold', edge=.05)
+                ring(p+1.08*Z, .3, .03, 'ember', Y)
+                ball(p+1.08*Z, .12, 'ember')
+            else:
+                box(p+.18*Z, (.46, .12, .7), 'cream', edge=.05)
+                disc(p+.38*Z-.07*Y, .07, .02, 'jade', Y)
+        disc(-2.05*X+.7*Y-.78*Z, .3, .1, 'carbon')
+        bar(-2.05*X+.7*Y-.74*Z, -2.05*X+.7*Y+2.0*Z, .07, 'brass')
+        bar(-2.05*X+.7*Y+2.0*Z, .2*X+.7*Y+2.0*Z, .06, 'brass')
+        ball(.2*X+.7*Y+2.0*Z, .1, 'brass')
+        bar(.2*X+.7*Y+2.0*Z, .74*X+.05*Y+1.42*Z, .05, 'lapis')
+        ring(.78*X+1.4*Z, .14, .028, 'lapis', X)
+    elif index == 538:  # same four beads threaded in two orders under one shared verdict arch
+        orders = (('violet', 'olive', 'rose', 'ember'), ('rose', 'ember', 'olive', 'violet'))
+        feet = []
+        for s, order in zip(symmetric, orders):
+            c = 1.12*s*X
+            ring(c, .82, .055, 'silver')
+            disc(c-.08*Z, .3, .16, 'carbon', segments=8)
+            for i, mat in enumerate(order):
+                ball(c+.82*(cos(pi/4+i*pi/2)*X+sin(pi/4+i*pi/2)*Y), .23, mat)
+            feet.append(c)
+        apex = 1.95*Z
+        for c in feet:
+            ctrl = c*.55+2.1*Z
+            tube([(1-t)**2*c+2*t*(1-t)*ctrl+t*t*apex for t in time], .06, 'gold')
+        disc(apex-.2*Z, .2, .08, 'gold')
+        ball(apex, .3, 'mint')
+    elif index == 539:  # conical helix of repetition beads tightening toward a narrow gold band
+        disc(-.74*Z, 1.95, .24, 'ink', segments=10)
+        bar(-.62*Z, 2.08*Z, .045, 'brass')
+        helix = np.array([(1.62*(1-t)+.3*t)*(cos(TAU*2.4*t)*X+sin(TAU*2.4*t)*Y)+(-.42+2.1*t)*Z for t in time])
+        tube(helix, .022, 'silver')
+        for i in range(0, 100, 3):
+            ball(helix[i], .13-.05*i/99, 'violet' if (i//3) % 4 else 'ice')
+        ring(1.82*Z, .4, .035, 'gold')
+        ring(-.55*Z, 1.72, .03, 'silver')
+    elif index == 540:  # paired fusion units with alternating sign-flip coins and an empty winner plinth
+        box(-.72*Z, (4.3, 1.7, .22), 'ink', edge=.1)
+        for i in range(5):
+            x = -1.72 + .7*i
+            box(x*X-.58*Z, (.42, 1.22, .06), 'brass', edge=.03)
+            box(x*X+.42*Y-.36*Z, (.38, .38, .38), 'cream', edge=.05)
+            ball(x*X-.42*Y-.36*Z, .19, 'jade')
+            bar(x*X-.23*Y-.36*Z, x*X+.23*Y-.36*Z, .036, 'gold')
+            if i < 4:
+                s = 1 if i % 2 == 0 else -1
+                bar((x+.35)*X-.61*Z, (x+.35)*X-.3*Z, .024, 'silver')
+                disc((x+.35)*X-.26*Z, .16, .035, 'gold', unit(.5*Z+s*.94*X+s*.34*Y))
+        disc(1.82*X-.41*Z, .27, .4, 'carbon')
+        ring(1.82*X-.2*Z, .22, .03, 'gold')
+    elif index == 541:  # stepped arena where perturbed copies keep the route except one flipped pointer
+        for k in range(3):
+            disc((-.72+k*.16)*Z, 2.0-k*.5, .2+k*.16, ('ink', 'lapis', 'ice')[k])
+        disc(-.04*Z, .34, .3, 'carbon')
+        bar(.12*Z, .12*Z+1.1*X+.3*Z, .07, 'gold')
+        ball(.12*Z+1.1*X+.3*Z, .12, 'gold')
+        for i, q in enumerate(orbit(8, 1.62, Z, pi/8)):
+            p = q-.62*Z
+            bar(p, p+.32*Z, .035, 'silver')
+            flipped = i == 5
+            ball(p+.38*Z, .13, 'coral' if flipped else 'cream')
+            d = -X if flipped else X
+            bar(p+.38*Z, p+.38*Z+.46*d, .034, 'coral' if flipped else 'gold')
+    elif index == 542:  # perturbed prompt beads converge on one fork; a single variant flips route
+        disc(-.62*Z, 2.05, .2, 'carbon', segments=72)
+        ticks(-.5*Z, 1.86, 40, Z, .1, 'silver')
+        hub = .1*X+.3*Z
+        disc(hub-.24*Z, .34, .4, 'brass', segments=8)
+        ball(hub+.12*Z, .22, 'gold')
+        for k, (dy, dz) in enumerate(((-.36, .02), (-.17, .21), (.03, -.04), (.21, .17), (.4, .0))):
+            p = -1.35*X+dy*Y+(.42+dz)*Z+(.06*(k % 2))*X
+            ball(p, .15, 'coral' if k == 3 else 'ice')
+            bar(p, hub, .03, 'silver')
+        keep, flip = 1.38*X+.78*Y+.62*Z, 1.38*X-.86*Y+.62*Z
+        disc(keep-.86*Z, .3, .5, 'ink')
+        disc(flip-.86*Z, .3, .5, 'ink')
+        bar(keep-.6*Z, keep-.2*Z, .07, 'silver')
+        bar(flip-.6*Z, flip-.2*Z, .07, 'silver')
+        bar(hub, keep, .09, 'jade')
+        bar(hub, flip, .04, 'coral')
+        ball(keep, .27, 'jade')
+        ball(flip, .2, 'coral')
+        ring(keep, .38, .03, 'gold')
+    elif index == 543:  # one seed block feeds two stacked identical jittered strands, rung-joined bead for bead
+        rng = np.random.default_rng(543)
+        amp, freq, phase = rng.uniform(.06, .17, 4), rng.uniform(1.2, 4.6, 4), rng.uniform(0, TAU, 4)
+        xs = np.linspace(-1.0, 2.0, 120)
+        wave = sum(a*np.sin(f*xs+p) for a, f, p in zip(amp, freq, phase))
+        lift = .06*np.sin(2.3*xs+phase[0])
+        path = np.stack((xs, wave-wave[0], lift-lift[0]), axis=1)
+        picks = (8, 19, 27, 49, 57, 78, 96, 104)
+        mats = ('cream', 'gold', 'cream', 'ice', 'gold', 'ice', 'cream', 'gold')
+        box(.12*X-.5*Z, (4.25, 1.5, .14), 'ink')
+        box(-1.7*X-.1*Z, (.5, .5, .6), 'carbon')
+        ball(-1.7*X+.35*Z, .15, 'ember')
+        low = path - path[0] + xs[0]*X - .02*Z
+        high = low + .6*Z
+        fork = -1.3*X+.2*Z  # one feed from the seed splits into both strands
+        bar(-1.7*X+.35*Z, fork, .05, 'silver')
+        bar(fork, low[0], .05, 'silver')
+        bar(fork, high[0], .05, 'silver')
+        ball(fork, .06, 'silver')
+        for strand in (low, high):
+            tube(strand, .045, 'silver')
+            for k, m in zip(picks, mats):
+                ball(strand[k], .14 if m != 'gold' else .17, m)
+            disc(strand[-1]+.05*X, .12, .1, 'brass', X)
+        for k in picks:
+            bar(low[k], high[k], .02, 'silver')
+        bar(low[-1]+.12*X-.43*Z, high[-1]+.12*X, .035, 'silver')
+    elif index == 544:  # twin spirals of counts whose beads shrink geometrically into the past
+        disc(-.66*Z, .5, .3, 'ink', segments=10)
+        bar(-.5*Z, .72*Z, .07, 'silver')
+        ball(.8*Z, .17, 'star')
+        for mat, phase in (('jade', 0.), ('coral', pi)):
+            pts = [.8*Z]
+            for k in range(10):
+                a = phase+.78*k
+                r = .48+.165*k
+                p = r*(cos(a)*X+sin(a)*Y)+(.8-.05*k)*Z
+                pts.append(p)
+                ball(p, .23*.82**k, mat)
+            chain(pts, .02, 'gold')
+    elif index == 545:  # two normalised score ladders balanced at the midpoint of a blending beam
+        box(-.78*Z, (4.4, 1.7, .26), 'ink', edge=.13)
+        for side, mat in ((-1, 'ice'), (1, 'gold')):
+            c = 1.5*side*X
+            for z in (-.48, 1.3):
+                bar(c-.42*X+z*Z, c+.42*X+z*Z, .04, 'silver')
+            for s in symmetric:
+                bar(c+.42*s*X-.62*Z, c+.42*s*X+1.3*Z, .035, 'silver')
+            bar(c-.62*Z, c+1.3*Z, .025, 'silver')
+            for h in (-.3, .22, .71, 1.12):
+                ball(c+h*Z, .12, mat)
+        disc(-.32*Z, .52, .5, 'brass', Y, segments=3)
+        beam = .38*Z
+        bar(beam-1.0*X, beam+1.0*X, .07, 'cream')
+        ball(beam-1.0*X, .15, 'ice')
+        ball(beam+1.0*X, .15, 'gold')
+        ball(beam+.08*Z, .28, 'jade')
+    elif index == 546:  # arched prefix comb nests one prong into the raised token's hex head
+        box(.2*Y-.72*Z, (4.1, 2.55, .2), 'carbon', edge=.1)
+        hub, reach, top = .9*Y, 1.75, 1.0
+        for i, a in enumerate(np.radians((-60, -30, 0, 30, 60))):
+            d = sin(a)*X - cos(a)*Y
+            z = .43 if i == 2 else -.52
+            bar(hub+.55*d+z*Z, hub+1.55*d+z*Z, .1, 'ice' if i == 2 else 'cream')
+            if i == 2:
+                disc(hub+reach*d+z*Z, .21, .24, 'coral', Z, hole=.085, segments=6)
+                for t in (.75, 1.45):
+                    bar(hub+t*d-.62*Z, hub+t*d+(z-.1)*Z, .045, 'silver')
+            else:
+                box(hub+reach*d-.49*Z, (.26, .26, .26), 'silver', (0, 0, np.degrees(a)), edge=.03)
+        arc = np.array([hub+reach*(sin(a)*X-cos(a)*Y)+top*Z for a in np.radians(np.linspace(-68, 68, 100))])
+        tube(arc, .055, 'silver')
+        for p in (arc[0], arc[-1]):
+            bar(p-1.62*Z, p, .06, 'silver')
+        for k in range(9):
+            a = np.radians(-60 + 15*k)
+            p = hub+reach*(sin(a)*X-cos(a)*Y)
+            bar(p+top*Z, p+.46*Z, .028, 'gold')
+            ball(p+.46*Z, .045, 'gold')
+    elif index == 547:  # an arched address tube hides a red credential bead between two bounding collars
+        for s in symmetric:
+            disc(s*1.82*X-.78*Z, .34, .22, 'ink', segments=8)
+        arc = np.array([X*(3.64*t-1.82)+Z*(-.6+2.0*sin(pi*t)) for t in time])
+        tube(arc[:36], .1, 'lapis')
+        tube(arc[64:], .1, 'lapis')
+        tube(arc[35:65], .1, 'ice')
+        for k, mat in ((34, 'gold'), (65, 'silver')):
+            d = unit(arc[k+1]-arc[k-1])
+            disc(arc[k], .19, .1, mat, d, hole=.09)
+        for k in (31, 37):
+            ring(arc[k], .17, .025, 'gold', unit(arc[k+1]-arc[k-1]))
+        ball(arc[50], .19, 'coral')
+        ring(arc[50], .32, .035, 'coral', X)
+        ring(arc[50], .32, .035, 'coral', Z)
+    elif index == 548:  # confidence-target high jump: jade cleared into a cup, wide coral tub, empty abstain dish
+        disc(-.72*Z, 2.05, .22, 'ink', segments=64)
+        for s in symmetric:
+            post = s*.72*X
+            disc(post-.56*Z, .17, .1, 'brass')
+            bar(post-.6*Z, post+1.12*Z, .045, 'silver')
+            for k in range(5):
+                ring(post+(-.24+.28*k)*Z, .07, .018, 'gold' if k == 4 else 'brass')
+        bar(-.78*X+.88*Z, .78*X+.88*Z, .052, 'gold')
+        disc(1.6*Y-.57*Z, .22, .08, 'brass')
+        for t in np.arange(.04, .9, .055):
+            ball((1.6-3.2*t)*Y+(-.42+7.6*t*(1-t))*Z, .04, 'silver')
+        ball((1.6-3.2*.91)*Y+(-.42+7.6*.91*.09)*Z, .14, 'jade')
+        disc(-1.55*Y-.51*Z, .27, .2, 'jade', hole=.19)
+        disc(1.05*X-1.05*Y-.31*Z, .5, .6, 'coral', hole=.4)
+        disc(-1.15*X+1.05*Y-.57*Z, .36, .08, 'carbon')
+        ring(-1.15*X+1.05*Y-.53*Z, .36, .025, 'silver')
+    elif index == 549:  # fixed-sequence walk down pre-set hoops on a sloping rail, stop and escalate
+        top, low = -1.95*X+.55*Y+2.05*Z, 1.95*X-.55*Y-.42*Z
+        d = unit(low - top)
+        disc(-1.95*X+.55*Y-.62*Z, .46, .16, 'carbon')
+        bar(-1.95*X+.55*Y-.56*Z, top+.12*Z, .075, 'brass')
+        ball(top+.14*Z, .13, 'brass')
+        box(low-.12*Z, (.5, .5, .24), 'carbon', edge=.06)
+        bar(top, low, .045, 'silver')
+        for k in range(7):
+            p = top + (low - top)*(.16 + k*.12)
+            if k == 3:
+                ring(p, .27, .055, 'coral', d)
+                side = unit(np.cross(d, Z))
+                bar(p + side*.27, p + side*.92, .045, 'silver')
+                ball(p + side*1.06, .17, 'star')
+                ball(p - d*.21, .19, 'gold')
+            else:
+                ring(p, .22, .032, 'silver', d)
+                if k < 3:
+                    disc(p, .15, .13, 'jade', d, hole=.05)
+    elif index == 550:  # one answer at the centre, three protocol channels hold the confidence at different reaches
+        disc(-.13*Z, 2.15, .26, 'ink', segments=3)
+        disc(.06*Z, .34, .14, 'silver')
+        ball(.46*Z, .34, 'ice')
+        corners = [2.15*.8*(cos(a)*X + sin(a)*Y) + .14*Z for a in (0, TAU/3, 2*TAU/3)]
+        reach = (.22, .52, .84)
+        for k, (c, f) in enumerate(zip(corners, reach)):
+            d = unit(c - .14*Z)
+            start = .34*d + .14*Z
+            s = start + (c - start)*f
+            if k == 0:
+                tube([start + (c - start)*t for t in time], .075, 'jade', 6)
+                disc(s, .17, .13, 'gold', d, hole=.085, segments=6)
+            elif k == 1:
+                deg = np.degrees(np.arctan2(d[1], d[0]))
+                box((start + c)/2, (np.linalg.norm(c - start), .15, .15), 'coral', (0, 0, deg), edge=.02)
+                box(s, (.13, .3, .3), 'gold', (0, 0, deg), edge=.03)
+            else:
+                bar(start, c, .07, 'lapis')
+                disc(s, .16, .13, 'gold', d, hole=.08)
+            disc(c, .14, .08, 'brass', d)
+    elif index == 551:  # events flowing freely through an open listening ring that records but never blocks
+        bar(-2.1*X + .34*Z, 2.1*X + .34*Z, .05, 'silver')
+        for x in (-1.9, 1.9):
+            bar(x*X - .5*Z, x*X + .34*Z, .05, 'brass')
+            disc(x*X - .55*Z, .3, .1, 'carbon')
+        for x, mat in zip((-1.55, -1.05, -.55, .62, 1.12, 1.6), ('ice', 'cream', 'lapis', 'ice', 'lapis', 'cream')):
+            ball(x*X + .34*Z, .17, mat)
+        ring(.34*Z, .44, .05, 'gold', X)
+        ball(.34*Z, .12, 'mint')
+        ball(-.1*Z, .09, 'ember')
+        chain((-.1*Z, -.55*Y - .14*Z, -1.0*Y - .1*Z), .028, 'gold')
+        for k in range(4):
+            disc(-1.0*Y + (-.62 + .14*k)*Z, .3, .1, 'cream' if k % 2 == 0 else 'bone')
+    elif index == 552:  # algorithm emits output and witness; a separate checker confirms the pair
+        box(-1.25*X - .2*Z, (1.3, 1.3, 1.2), 'violet', edge=.12)
+        disc(-1.25*X + .45*Z, .3, .12, 'brass')
+        out, wit = .05*X + .55*Y + .82*Z, .05*X - .55*Y + .34*Z
+        ball(out, .26, 'gold')
+        disc(wit, .24, .26, 'bronze', segments=6)
+        bar(-.6*X + .4*Y + .3*Z, out, .035, 'brass')
+        bar(-.6*X - .4*Y - .05*Z, wit, .035, 'brass')
+        disc(1.45*X - .66*Z, .62, .16, 'carbon')
+        bar(1.45*X - .58*Z, 1.45*X + .05*Z, .05, 'silver')
+        ring(1.45*X + .62*Z, .54, .05, 'silver', X)
+        ticks(1.45*X + .62*Z, .54, 20, X, .09, 'gold')
+        ball(1.45*X + .62*Z, .16, 'mint')
+        bar(out, 1.45*X + .2*Y + .82*Z, .022, 'gold')
+        bar(wit, 1.45*X - .2*Y + .42*Z, .022, 'gold')
+    elif index == 553:  # generated cases shrunk by chunk deletion down to one failing case
+        box(-.74*Z, (4.2, 1.5, .2), 'lapis', edge=.08)
+        prev = None
+        for k, n in enumerate((12, 6, 3, 1)):
+            z = -.47 + .52*k
+            xs = [(j - n//2)*.32 for j in range(n)]
+            for j, x in enumerate(xs):
+                box(x*X + z*Z, (.28, .28, .28), 'coral' if j == n//2 else 'cream', edge=.05)
+            if prev:
+                for lo, hi in ((prev[0], xs[0] - .32), (xs[-1] + .32, prev[-1])):
+                    if hi >= lo - 1e-6:
+                        box((lo + hi)/2*X + .18*Y + (z - .05)*Z, (hi - lo + .22, .16, .16), 'carbon', edge=.04)
+            prev = xs
+        ball(1.33*Z, .13, 'ember')
+    elif index == 554:  # crafted tool document planted among honest ones and plucked by the selector
+        def egg(p, r, mat):
+            ball(p, r, mat)
+            ball(p + .3*r*Z, .86*r, mat)
+            ball(p + .58*r*Z, .64*r, mat)
+        disc(-.42*Z, 1.05, .16, 'carbon')
+        for k in range(6):
+            tilt = unit(Z + .14*(cos(k*1.9)*X + sin(k*1.9)*Y))
+            ring((-.26 + k*.11)*Z, 1.02 + k*.075, .07, 'bronze' if k % 2 else 'brass', tilt)
+        for a in (.4, 1.45, 2.5, 3.4, 4.35):
+            egg(.58*(cos(a)*X + sin(a)*Y) - .1*Z, .25, 'ice')
+        planted = .52*(cos(5.4)*X + sin(5.4)*Y) - .05*Z
+        egg(planted, .36, 'coral')
+        grip = planted + .14*Z
+        side = cos(-22*pi/180)*X + sin(-22*pi/180)*Y
+        pivot = planted + 1.0*X + .55*Y + 1.5*Z
+        for s in symmetric:
+            tip = grip + s*.37*side
+            knee = pivot + (tip - pivot)*.55 + s*.12*side
+            chain((pivot, knee, tip), .045, 'gold')
+            ball(tip, .065, 'gold')
+        ball(pivot, .1, 'brass')
+        bar(pivot, pivot + .45*X + .3*Y + .45*Z, .055, 'gold')
+    elif index == 555:  # sealed model housing may only lift one token from a fixed tray of shapes
+        box(-1.62*X-.05*Z, (1.0, 1.3, 1.3), 'ink', edge=.1)
+        disc(-1.1*X+.12*Z, .2, .08, 'silver', X)
+        box(.72*X-.68*Z, (3.1, .95, .2), 'lapis', edge=.08)
+        for i, n in enumerate((3, 4, 5, 6, 8)):
+            p = (.72+(i-2)*.6)*X-.55*Z
+            disc(p, .24, .06, 'silver', hole=.18, segments=n)
+            if i == 3:
+                bar(p, p+.86*Z, .045, 'silver')
+                disc(p+.92*Z, .22, .14, 'gold', segments=n)
+                tube(np.array([(-1.1+2.42*t)*X+(.12+.8*sin(pi*t)+.42*t)*Z for t in time]), .04, 'brass')
+            else:
+                disc(p+.06*Z, .2, .14, 'cream', segments=n)
+    elif index == 556:  # three overlapping clue hoops single out one bead from an anonymous field
+        disc(-.62*Z, 2.05, .12, 'ink', segments=48)
+        rng = np.random.default_rng(556)
+        for k in range(160):
+            p = rng.uniform(-1.9, 1.9, 2)
+            if .3 < np.hypot(*p) < 1.9:
+                ball(p[0]*X+p[1]*Y-.47*Z, .085, 'cream', 16)
+        for k, (d, m) in enumerate(zip(orbit(3, .62, Z, pi/2), ('gold', 'jade', 'coral'))):
+            ring(d+(-.36+.1*k)*Z, .98, .042, m)
+        bar(-.56*Z, -.18*Z, .035, 'silver')
+        ball(-.08*Z, .17, 'ember')
+        box(1.72*X-1.35*Y-.44*Z, (.5, .3, .1), 'silver', (0, 0, 28), .04)
+    elif index == 557:  # router and two plain baselines carrying one level frame with a centred bubble vial
+        turn = pi*22/180
+        d = cos(turn)*X + sin(turn)*Y
+        disc(-.72*Z, 2.05, .24, 'ink')
+        corners = [p + .35*Z for p in orbit(3, 1.22, Z, turn-pi/2)]
+        base = [p - .505*Z for p in corners]
+        ball(base[0], .45, 'jade')
+        box(base[1], (.88, .88, .9), 'cream', angles=(0, 0, 22), edge=.07)
+        disc(base[2], .42, .9, 'silver')
+        chain(corners + corners[:1], .055, 'gold')
+        for p in corners:
+            ball(p, .085, 'gold')
+            bar(p, .35*Z, .026, 'gold')
+        disc(.43*Z, .1, .66, 'ice', d)
+        for s in symmetric:
+            ball(s*.33*d + .43*Z, .1, 'ice')
+            ring(s*.13*d + .43*Z, .106, .014, 'gold', d)
+        ball(.5*Z, .065, 'star')
+    elif index == 558:  # inspect-then-allocate manifold: lamp at the inlet, only a few of nine taps open
+        box(-.74*Z, (4.4, 1.6, .22), 'ink', edge=.1)
+        disc(.12*X + .95*Z, .14, 3.7, 'silver', X)
+        disc(1.99*X + .95*Z, .19, .1, 'brass', X)
+        disc(-1.75*X + .95*Z, .22, .14, 'brass', X)
+        ball(-2.02*X + .95*Z, .2, 'star')
+        ring(-2.02*X + .95*Z, .3, .035, 'gold', X)
+        for x in (-1.5, 1.9):
+            bar(x*X - .63*Z, x*X + .82*Z, .05, 'carbon')
+        open_taps = {1, 3, 5, 7}
+        for g, cx in enumerate((-.95, .2, 1.35)):
+            box(cx*X - .58*Z, (.98, .62, .1), 'carbon', edge=.04)
+            for j in range(3):
+                k = 3*g + j
+                p = (cx + (j-1)*.3)*X
+                bar(p + .85*Z, p + .45*Z, .045, 'silver')
+                if k in open_taps:
+                    ring(p + .45*Z, .065, .025, 'gold')
+                    ball(p + .16*Z, .085, 'ember')
+                    disc(p - .51*Z, .11, .04, 'gold')
+                else:
+                    disc(p + .42*Z, .075, .08, 'carbon')
     return scene
 
 
@@ -1419,4 +1900,91 @@ EDITIONS = {
     529: ("github:eugeniughelbur/obsidian-second-brain", "CREW LOGBOOK",
           "Five alternating ivory and ice ledger plates thread onto twin brass binding spines for shared multi-agent records.",
           23, 30, "jade"),
+    530: ("arxiv:2603.22455", "SKILL BODIES",
+          "A long rack of short ivory skill plates leaves one gap where a full-height jade plate rises through two gold indexing hoops, so the whole body serves as retrieval evidence.",
+          -24, 30, "lapis"),
+    531: ("arxiv:2611.21384", "COMPENSATED THRESHOLD",
+          "Five tilted silver rings wobble around a post below a gold gate set higher by a safety margin, with accepted jade beads above it and rejected coral beads on the drum below.",
+          22, 31, "gold"),
+    532: ("arxiv:2402.19313", "CHIRP CALIBRATION",
+          "A mint inspiral tightens around a luminous merging pair above concentric ice and lapis ripples, while a nearby detector post carries one enlarged gold collar as its calibrated threshold.",
+          -18, 36, "ice"),
+    533: ("arxiv:2602.10178", "LOOK-ELSEWHERE",
+          "Nineteen scattered ice probes rise from a hexagonal olive field, and the one tall coral fluke still stops below a raised gold hoop that accounts for every place searched.",
+          27, 33, "coral"),
+    534: ("arxiv:2611.24324", "TIMEOUT CASCADE",
+          "A small ice attempt sits on a ticked dial whose coral arc marks its time slice, and a silver arc carries the task onward to a large gold sphere on a heavy bronze hexagonal block.",
+          -24, 32, "ice"),
+    535: ("arxiv:2508.21141", "BUDGET HOPPER",
+          "A lapis hopper holds a fixed handful of gold beads above a coral gate whose three silver chutes feed cream cups of rising cost, while a curved jade sleeve on the middle chute pre-shapes where the spending flows.",
+          -24, 32, "gold"),
+    536: ("arxiv:2610.23249", "UNEVEN ESCALATION",
+          "Three coloured language lanes pass under one gold threshold gate and climb to a large ice sphere through tubes of very different thickness, so a single cutoff sends unequal traffic to the costly model.",
+          -24, 32, "ice"),
+    537: ("arxiv:2510.02554", "TOOL LURE",
+          "A rack of ivory tool plaques holds one taller gilded plaque crowned by an ember lure, and the brass selector arm overhead bends toward the embellished plaque instead of the plain ones.",
+          22, 30, "gold"),
+    538: ("doi:10.1145/3143561", "ORDER INVARIANCE",
+          "Two flat silver rings thread the same violet, olive, rose and ember beads in different orders, and one gold arch rises from both to a single shared mint verdict sphere.",
+          18, 34, "violet"),
+    539: ("doi:10.1002/sim.8086", "SIMULATION PRECISION",
+          "Violet repetition beads wind up a conical helix around a brass spindle and tighten into a narrow gold band, showing precision growing with the number of simulated runs.",
+          26, 34, "lapis"),
+    540: ("arxiv:2608.00183", "PAIRED FUSION",
+          "Five brass trays each pair an ivory block with a jade sphere on one level gold link, gold coins between the trays tilt alternately toward either side, and the row ends at an empty carbon plinth, so the two fusion methods are compared unit by unit with a sign-flip check and no winner is crowned.",
+          20, 33, "gold"),
+    541: ("arxiv:2510.00202", "FLIP ROBUSTNESS",
+          "A stepped blue arena rings a central gold route pointer with eight perturbed copies whose small pointers all agree except one coral pointer that flips away.",
+          18, 38, "violet"),
+    542: ("github:routeworks/routerarena", "ROUTE STABILITY",
+          "Five jittered prompt beads converge on one brass fork inside a ticked arena disc, and only one variant flips onto a thin coral route away from the jade choice.",
+          -24, 34, "ice"),
+    543: ("url:https://docs.python.org/3/library/random.html", "SEEDED REPLAY",
+          "A small ember seed on a carbon block feeds two stacked jittered silver strands through one silver fork, the upper an exact raised copy of the lower, with thin silver rungs joining each cream, gold and ice bead to its identical twin.",
+          -16, 30, "coral"),
+    544: ("arxiv:2604.00136", "FADING COUNTS",
+          "Jade and coral count beads wind out in twin gold-threaded spirals from a glowing hub on a silver post, each bead geometrically smaller than the last so older feedback fades.",
+          18, 38, "jade"),
+    545: ("arxiv:2210.11934", "CONVEX BLEND",
+          "Ice and gold score beads climb rods inside matching silver min-max frames while a cream beam balanced on a central brass prism blends them into one jade sphere.",
+          -20, 28, "gold"),
+    546: ("github:gitleaks/gitleaks", "PREFIX RULES",
+          "An arched silver comb hangs nine gold prongs over the heads of a fan of four cream tokens and one ice token, and only the raised ice token on silver posts lifts its coral hexagonal head around a prong while the square silver heads below miss, so a token matches only by its anchored prefix.",
+          -18, 38, "coral"),
+    547: ("github:yelp/detect-secrets", "URI CREDENTIAL",
+          "A lapis address tube arches between two dark piers, and between a gold separator collar and a silver one it hides a coral bead caught in crossed coral hoops.",
+          -14, 26, "lapis"),
+    548: ("arxiv:2509.04664", "CONFIDENCE BAR",
+          "A jade bead clears a gold high-jump bar set at the target height on two graduated silver posts and drops into a small jade cup, while a wider and taller coral tub waits for a wrong answer and an empty carbon dish beside the start stands for abstaining at zero.",
+          -12, 30, "jade"),
+    549: ("arxiv:2407.18370", "FIXED SEQUENCE",
+          "A silver rail slopes down from a brass mast through seven evenly spaced hoops set in advance; a gold bead has cleared the jade-collared hoops and halts at a coral hoop whose short side spur leads to a star for escalation.",
+          -14, 30, "jade"),
+    550: ("arxiv:2605.27752", "PROTOCOL SPREAD",
+          "One ice sphere sits at the centre of a dark triangular slab while a hexagonal, a square and a round channel run to the three corners, each holding a matching gold slider at a different distance from the same answer.",
+          -30, 40, "ice"),
+    551: ("url:https://peps.python.org/pep-0578", "AUDIT HOOK",
+          "Mixed event beads slide along a straight silver rail through an open gold listening ring whose tap feeds a stacked ivory log without stopping the flow.",
+          22, 30, "jade"),
+    552: ("doi:10.1016/j.cosrev.2010.09.009", "WITNESS CHECK",
+          "A violet algorithm block emits a gold output sphere and a bronze hexagonal witness token, both threaded into a separate ticked checker ring with a mint confirmation core.",
+          -28, 33, "coral"),
+    553: ("doi:10.21105/joss.01891", "CASE SHRINKING",
+          "Tiers of ivory cubes shrink from twelve to one while deleted dark chunks drift aside, keeping a single coral failing cube aligned through every tier.",
+          18, 30, "jade"),
+    554: ("arxiv:2504.19793", "PLANTED DECOY",
+          "A woven nest of tilted brass and bronze hoops holds five identical ice eggs and one larger planted coral egg, which a pair of gold tongs reaches in to pick.",
+          -22, 34, "coral"),
+    555: ("arxiv:2506.08837", "FIXED CHOICES",
+          "A sealed ink housing sends one brass arc to lift a single gold token from a lapis tray of fixed shaped sockets.",
+          22, 30, "lapis"),
+    556: ("arxiv:2608.09140", "COMBINED CLUES",
+          "Three overlapping gold, jade and coral hoops over a field of anonymous ivory beads isolate one ember bead while a silver name tag lies set aside.",
+          -16, 38, "ice"),
+    557: ("arxiv:2601.07206", "LEVEL BASELINES",
+          "A jade router sphere, a cream cube and a silver cylinder of equal height hold up one level triangular gold frame whose centred bubble vial shows no gain claimed over the plain baselines.",
+          22, 38, "jade"),
+    558: ("arxiv:2611.34112", "SPARSE ALLOCATION",
+          "A star lamp inspects the inlet of a silver manifold whose nine taps in three groups stay capped in carbon except four that release glowing drops into their trays.",
+          -22, 30, "gold"),
 }

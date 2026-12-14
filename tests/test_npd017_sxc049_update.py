@@ -71,7 +71,10 @@ class AppliedNpd017Sxc049Tests(unittest.TestCase):
         for sid in ('url:https://bioq.bio/docs', 'url:https://astroq.ai3discovery.com/docs'):
             entry = self.sources[sid]
             plugins = {u['plugin'] for u in entry['uses']}
-            self.assertEqual(plugins, {'agentic-vault', 'semantic-crosscheck', 'node-pg-defense'})
+            # The three original axes stay; Decision Router v0.11.0 also cites both pages.
+            self.assertLessEqual({'agentic-vault', 'semantic-crosscheck', 'node-pg-defense'}, plugins)
+            self.assertLessEqual(plugins, {'agentic-vault', 'semantic-crosscheck', 'node-pg-defense',
+                                           'agentic-vault-decision-router'})
             self.assertIn('v0.49.0', entry['note'])
             self.assertIn('v0.17.0', entry['note'])
         openssl = self.sources['url:https://openssl-library.org/news/vulnerabilities-3.5']

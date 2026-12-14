@@ -21,9 +21,12 @@ class DecisionRouterV040RenameTests(unittest.TestCase):
         self.assertEqual(snap['url'], f'https://github.com/Technoetic/{plugin}/tree/{commit}')
 
         counts = catalog['countsByPlugin'][plugin]
+        # v0.4.0 and the v0.6.0 pin-only refresh kept 43 sources; v0.11.0 registers the v0.7.0 to
+        # v0.11.0 citations (update_dr0110_references.py).
+        expected = {'v0.11.0': (52, 13, 11, 2, 78, 112)}.get(snap['version'], (25, 9, 8, 1, 43, 48))
         self.assertEqual(
             (counts['paper'], counts['project'], counts['article'], counts['format'], counts['total'], counts['citations']),
-            (25, 9, 8, 1, 43, 48),
+            expected,
         )
 
         # Every citation for the 4th axis points to the renamed repository and its current commit.
