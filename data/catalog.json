@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T01:13:35.214772+00:00",
+  "updatedAt": "2026-12-14T05:30:03.365781+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -22,9 +22,9 @@
     },
     "agentic-vault-decision-router": {
       "name": "Agentic Vault Decision Router",
-      "version": "v0.6.0",
-      "commit": "53f1e3ca9382637cca061b759578cd87d23ae12d",
-      "url": "https://github.com/Technoetic/agentic-vault-decision-router/tree/53f1e3ca9382637cca061b759578cd87d23ae12d"
+      "version": "v0.11.0",
+      "commit": "f69cdcf21087f74dadaa9693620acb1fbf329185",
+      "url": "https://github.com/Technoetic/agentic-vault-decision-router/tree/f69cdcf21087f74dadaa9693620acb1fbf329185"
     }
   },
   "method": {
@@ -72,12 +72,14 @@
       "url": "https://astroq.ai3discovery.com/docs",
       "year": 2026,
       "keys": [
-        "url:https://astroq.ai3discovery.com/docs"
+        "url:https://astroq.ai3discovery.com/docs",
+        "url:https://astroq.us/docs"
       ],
       "aliases": [
         "AstroQ",
         "AstroQ API Documentation",
-        "astroq.ai3discovery.com"
+        "astroq.ai3discovery.com",
+        "https://astroq.us/docs"
       ],
       "tags": [
         "검증",
@@ -156,9 +158,39 @@
               "excerpt": "v0.76.0에 추가한 순수 Python 도우미 `verify_index_flip(source_chunks, built_chunks, expected_universe)`(스키마 `agentic-vault/index-flip-proof/v1`)는 분할 인덱스 빌드 결과를 교체하기 전에 불변량(`chunk_counts_match`, `partitions_tile_universe`, `flip_o"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 93,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L93",
+              "excerpt": "| [AstroQ API documentation: object, new and lightcurve routes (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-object) | Partial adoption (per-part status and milliseconds so that a partial failure is visible, a co…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 94,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L94",
+              "excerpt": "| [AstroQ API documentation: periodogram route (AstroQ, astroq.us/docs#post-periodogram)](https://astroq.us/docs#post-periodogram) | Design background (a result labels the basis of its confidence and an over-limit reque…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 95,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L95",
+              "excerpt": "| [AstroQ API documentation: query route (AstroQ, astroq.us/docs#post-query)](https://astroq.us/docs#post-query) | Design background (a truncated answer names the cap that cut it; applied as the opt-in suggestion footno…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 324,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L324",
+              "excerpt": "### [AstroQ API documentation: object, new and lightcurve routes (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-object)"
+            }
+          ]
         }
       ],
-      "note": "No earlier agentic-vault, semantic-crosscheck, or node-pg-defense use of this source is recorded in this catalog (checked 2026-12-06). Live public API documentation (astroq.ai3discovery.com/docs) referenced in semantic-crosscheck v0.44.0 for partial-failure undetermined semantics (null instead of false agreement) and three-way anomaly triage. Design pattern reference only; zero external API or runtime dependencies were added. Semantic Crosscheck v0.45.0 was designed after querying AstroQ's local arXiv literature search (/api/v1/literature/search) for cross-calibration and cross-match references; AstroQ supplied the candidate papers, and every answer names the release it used. Node PG Defense v0.17.0 adopts AstroQ freshness/not-answered disclosure semantics for offline advisory baselines (advisoryVintage and ADVISORY_NOT_ANSWERED) with zero runtime calls or copied code. Semantic Crosscheck v0.47.0 used AstroQ /object/anomalies and /known for three-stage disagreement_triage() with explicit checked traces. v0.49.0 draws separately on AstroQ /freshness (serving_freshness_audit() build-vs-serving generation parity and pre-flip positive-control guard_checks); zero runtime calls or copied code."
+      "note": "No earlier agentic-vault, semantic-crosscheck, or node-pg-defense use of this source is recorded in this catalog (checked 2026-12-06). Live public API documentation (astroq.ai3discovery.com/docs) referenced in semantic-crosscheck v0.44.0 for partial-failure undetermined semantics (null instead of false agreement) and three-way anomaly triage. Design pattern reference only; zero external API or runtime dependencies were added. Semantic Crosscheck v0.45.0 was designed after querying AstroQ's local arXiv literature search (/api/v1/literature/search) for cross-calibration and cross-match references; AstroQ supplied the candidate papers, and every answer names the release it used. Node PG Defense v0.17.0 adopts AstroQ freshness/not-answered disclosure semantics for offline advisory baselines (advisoryVintage and ADVISORY_NOT_ANSWERED) with zero runtime calls or copied code. Semantic Crosscheck v0.47.0 used AstroQ /object/anomalies and /known for three-stage disagreement_triage() with explicit checked traces. v0.49.0 draws separately on AstroQ /freshness (serving_freshness_audit() build-vs-serving generation parity and pre-flip positive-control guard_checks); zero runtime calls or copied code. Agentic Vault Decision Router v0.11.0 cites the documentation at astroq.us/docs for partial adoption of per-part status and milliseconds, a constant format identifier and a self-imposed daily cap in opt-in local telemetry and an opt-in local spend guard (`decision_router/providers.py`, `decision_router/router.py`, `decision_router/cache.py`), and as design background for labelling the basis of a result's confidence, naming the bound in settings notices and naming the cap that truncated an answer (`_strength_note`, `_settings_warning`, `_tool_footnote`), with nothing called and no code copied."
     },
     {
       "id": "url:https://astroq.us/parallax",
@@ -201,13 +233,15 @@
       "year": 2026,
       "keys": [
         "url:https://bioq.bio/docs",
-        "url:https://bioq.bio/engine.md"
+        "url:https://bioq.bio/engine.md",
+        "url:https://bioq.bio/mcp.md"
       ],
       "aliases": [
         "BioQ",
         "BioQ API & Engine Documentation",
         "BioQ Engine Documentation",
-        "bioq.bio"
+        "bioq.bio",
+        "https://bioq.bio/mcp.md"
       ],
       "tags": [
         "검증",
@@ -304,9 +338,39 @@
               "excerpt": "- `recommend_eval_samples(pilot_scores, *, target_se=0.05, min_samples=5, max_samples=50)` (schema `agentic-vault/eval-sample-budget/v1`) computes the unbiased pilot standard deviation (`ddof=1`, `sample_sd_basis`) and b"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L96",
+              "excerpt": "| [BioQ documentation: structure layer and 404 bodies (BioQ, bioq.bio/docs#ep-structure)](https://bioq.bio/docs#ep-structure) | Design background (a miss says what was searched and is not proof of absence; applied to th…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 98,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L98",
+              "excerpt": "| [BioQ documentation: semantic_search ranking rule (BioQ, bioq.bio/docs#ep-semantic_search)](https://bioq.bio/docs#ep-semantic_search) | Design background (an answer carries the rule its ranking follows; applied as the…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 97,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L97",
+              "excerpt": "| [BioQ MCP notes: sequence privacy (BioQ, bioq.bio/mcp.md)](https://bioq.bio/mcp.md) | Design background (the paragraph on pasted sequences: summarise sensitive content by its size and never show it; applied as the opt…"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L99",
+              "excerpt": "| [BioQ MCP notes: dependency tool, lineage selectivity rule (BioQ, bioq.bio/mcp.md)](https://bioq.bio/mcp.md) | Design background (the description the connector serves for its `dependency` tool, read on 2026-12-14, say…"
+            }
+          ]
         }
       ],
-      "note": "No earlier agentic-vault, semantic-crosscheck, or node-pg-defense use of this source is recorded in this catalog (checked 2026-12-06). Live public API verification documentation (bioq.bio/docs and bioq.bio/engine.md) referenced in semantic-crosscheck v0.44.0 for four-set wiring completeness, non-collapsing composite verdict basis, and source-separated population-comparability guards. Design pattern reference only; zero external API or runtime dependencies were added. Semantic Crosscheck v0.45.0 borrows its six layer statuses (including not_applicable, where a layer that cannot address a check is neither hit nor miss) and the absence rule (absent_everywhere_is_proven) from the /whereis contract for the generator-free semantic_crosscheck/disagreement.py; only the vocabulary is reused, no BioQ data or code. Node PG Defense v0.17.0 adopts BioQ report-contract patterns without runtime calls or code reuse: explicit advisoryVintage/ADVISORY_NOT_ANSWERED offline baseline disclosure, buildReadinessGate() separating claimAllowed from descriptiveClaimAllowed, and AST 200k step-budget disclosure. Semantic Crosscheck v0.49.0 draws strictly on six BioQ contracts unused in v0.45.0: /overlay (shared-cohort collapsing), /structure (self_estimate vs measured refusal), /cooccur (claim_readiness separation), /cell_neighbour (+1 smoothed permutation null), /pubchem_preferred (supersession cycle and unmapped-terminal audit), and /variant (ordered_window truncation guard); zero runtime calls or copied code."
+      "note": "No earlier agentic-vault, semantic-crosscheck, or node-pg-defense use of this source is recorded in this catalog (checked 2026-12-06). Live public API verification documentation (bioq.bio/docs and bioq.bio/engine.md) referenced in semantic-crosscheck v0.44.0 for four-set wiring completeness, non-collapsing composite verdict basis, and source-separated population-comparability guards. Design pattern reference only; zero external API or runtime dependencies were added. Semantic Crosscheck v0.45.0 borrows its six layer statuses (including not_applicable, where a layer that cannot address a check is neither hit nor miss) and the absence rule (absent_everywhere_is_proven) from the /whereis contract for the generator-free semantic_crosscheck/disagreement.py; only the vocabulary is reused, no BioQ data or code. Node PG Defense v0.17.0 adopts BioQ report-contract patterns without runtime calls or code reuse: explicit advisoryVintage/ADVISORY_NOT_ANSWERED offline baseline disclosure, buildReadinessGate() separating claimAllowed from descriptiveClaimAllowed, and AST 200k step-budget disclosure. Semantic Crosscheck v0.49.0 draws strictly on six BioQ contracts unused in v0.45.0: /overlay (shared-cohort collapsing), /structure (self_estimate vs measured refusal), /cooccur (claim_readiness separation), /cell_neighbour (+1 smoothed permutation null), /pubchem_preferred (supersession cycle and unmapped-terminal audit), and /variant (ordered_window truncation guard); zero runtime calls or copied code. Agentic Vault Decision Router v0.11.0 cites it as design background in docs/references.md: its structure-layer 404 bodies, where a miss says what was searched and is not proof of absence, for the `rerank_min_score` abstention in `decision_router/router.py` (`_abstention`), and its `semantic_search` entry, which states the ranking rule in words, for a footnote that states its ranking rule (`_ranking_rule`, `_tool_footnote`). It also cites the BioQ MCP notes (bioq.bio/mcp.md): the paragraph on pasted sequences, for summarising sensitive content by its size in the opt-in egress line (`_SendLog`, `_egress_line` in `decision_router/router.py`), and, through a sentence that comes from the connector's `dependency` tool description rather than from mcp.md, for comparing each group with the rest in `evaluate --telemetry` `escalation_rate_vs_rest` (`_escalation_vs_rest`, `_fisher_two_sided` in `decision_router/evaluate.py`), with BioQ's own computation neither known nor implemented."
     },
     {
       "id": "url:https://bizrouter.ai/docs/decisions",
@@ -342,13 +406,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "README.md",
-              "line": 202,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/README.md#L202",
+              "line": 295,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone)"
             }
           ]
@@ -378,8 +442,8 @@
           "evidence": [
             {
               "file": "README.md",
-              "line": 202,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/README.md#L202",
+              "line": 295,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone)"
             }
           ]
@@ -411,13 +475,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "README.md",
-              "line": 202,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/README.md#L202",
+              "line": 295,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone)"
             }
           ]
@@ -502,13 +566,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "docs/installation.md",
-              "line": 25,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/installation.md#L25",
+              "line": 35,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L35",
               "excerpt": "마지막 명령의 `Hooks (1)`에 `UserPromptSubmit`이 보이면 새 세션을 열고 “회의 공지문을 써 줘”처럼 일반 문장을 제출하세요. 로컬 체크아웃을 쓰려면 첫 명령의 GitHub 저장소 이름을 체크아웃의 절대 경로로 바꾸세요. 제거하려면 `claude plugin uninstall agentic-vault-decision-router@agentic-vault-decisio…"
             }
           ]
@@ -2399,8 +2463,8 @@
           "evidence": [
             {
               "file": "docs/installation.md",
-              "line": 72,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/installation.md#L72",
+              "line": 82,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L82",
               "excerpt": "제거 명령은 `agy plugin uninstall agentic-vault-decision-router`입니다. [Antigravity 플러그인 구성](https://antigravity.google/docs/build-plugins/)"
             }
           ]
@@ -2546,13 +2610,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "docs/installation.md",
-              "line": 68,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/installation.md#L68",
+              "line": 78,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L78",
               "excerpt": "v0.6.0부터 턴이 닫힌 후 같은 대화에서 시작 단계 수가 재사용돼도 새 문장이면 처리합니다. [Antigravity 훅](https://antigravity.google/docs/hooks/)의 기본 입력에는 전용 제출 ID가 없어 대화 식별자, 시작 단계 수, 입력 문장의 조합을 구분합니다. 로컬 SQLite에 키와 HMAC 지문을 보관하며 중복 확인용 기록은 30일이 지나면 다음 처…"
             }
           ]
@@ -3456,13 +3520,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "docs/installation.md",
-              "line": 43,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/installation.md#L43",
+              "line": 53,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L53",
               "excerpt": "목록에서 `installed`와 `enabled`가 모두 `true`인지 확인하세요. 신뢰하는 작업 공간에서 새 세션을 시작하고 `/hooks`를 열어 이 플러그인의 `UserPromptSubmit` 명령을 검토하고 신뢰하세요. 명령은 설치 폴더의 `hook.py`를 `codex` 인자로 실행합니다. 플러그인 갱신 후 재검토를 요구하면 변경된 정의와 스크립트를 확인하세요. 로컬 체크아웃 설…"
             }
           ]
@@ -5647,6 +5711,39 @@
       ]
     },
     {
+      "id": "url:https://docs.python.org/3/library/random.html",
+      "kind": "article",
+      "title": "random — Generate pseudo-random numbers",
+      "url": "https://docs.python.org/3/library/random.html",
+      "year": null,
+      "keys": [
+        "url:https://docs.python.org/3/library/random.html"
+      ],
+      "aliases": [
+        "Notes on Reproducibility",
+        "Python random module"
+      ],
+      "tags": [
+        "신뢰성",
+        "평가·테스트"
+      ],
+      "note": "Official Python standard-library documentation for the random module, whose Notes on Reproducibility section guarantees that random() keeps producing the same sequence when the compatible seeder is given the same seed. Agentic Vault Decision Router v0.11.0 uses it as design background in decision_router/evaluate.py (_simulation_precision reproducibility, portable_counts_sha256, _sign_flip_test): the simulations, the bootstrap and the sign-flip test draw with random() only, the report prints the seed, Python version and platform, and machines are compared on integer outcomes and their digest.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 76,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L76",
+              "excerpt": "| [random — Generate pseudo-random numbers: Notes on Reproducibility (Python documentation)](https://docs.python.org/3/library/random.html#notes-on-reproducibility) | Design background (most of the module's algorithms a…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://www.anthropic.com/research/redesigning-source-control",
       "kind": "article",
       "title": "Redesigning source control at Anthropic",
@@ -5896,7 +5993,7 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             }
           ]
@@ -6511,6 +6608,45 @@
         }
       ],
       "note": "공개 프로젝트의 설계·평가·구현 참고 기록입니다. 모든 코드 도입이나 라이선스 전수 감사를 뜻하지 않습니다."
+    },
+    {
+      "id": "url:https://peps.python.org/pep-0578",
+      "kind": "format",
+      "title": "PEP 578 – Python Runtime Audit Hooks",
+      "url": "https://peps.python.org/pep-0578/",
+      "year": 2018,
+      "keys": [
+        "url:https://peps.python.org/pep-0578"
+      ],
+      "aliases": [
+        "PEP 578",
+        "Python Runtime Audit Hooks"
+      ],
+      "tags": [
+        "검증",
+        "표준"
+      ],
+      "note": "PEP 578 – Python Runtime Audit Hooks (Standards Track, Final, created 2018, Python 3.8), which adds `sys.addaudithook` and audited runtime events. Agentic Vault Decision Router v0.11.0 installs an audit hook only in the gate's clean child interpreter in `decision_router/gate.py` (`_PROBE`, `check_audit_events`) to record the modules imported with the specification and every audited event while the sample certificates run. It is a review aid, and as the PEP says it is not a sandbox: nothing is blocked.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 72,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L72",
+              "excerpt": "| [PEP 578 – Python Runtime Audit Hooks](https://peps.python.org/pep-0578/) | Partial adoption (an audit hook in the gate's clean child interpreter records the modules imported with the specification and every audited e…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 107,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L107",
+              "excerpt": "### [PEP 578 – Python Runtime Audit Hooks](https://peps.python.org/pep-0578/)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "url:https://www.rfc-editor.org/rfc/rfc10024.html",
@@ -7328,11 +7464,13 @@
       "url": "https://www.unicode.org/reports/tr39/",
       "year": 2026,
       "keys": [
-        "url:https://www.unicode.org/reports/tr39"
+        "url:https://www.unicode.org/reports/tr39",
+        "url:https://www.unicode.org/reports/tr39/tr39-34.html"
       ],
       "aliases": [
         "UTS #39",
-        "Unicode Security Mechanisms"
+        "Unicode Security Mechanisms",
+        "https://www.unicode.org/reports/tr39/tr39-34.html"
       ],
       "tags": [
         "보안·안전"
@@ -7393,9 +7531,9 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 42,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L42",
-              "excerpt": "| [Unicode Technical Standard #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) | Adopted security baseline (`NFKC`, invisible `Cf`/BiDi/Tag character detection before scanning) | `decision_router…"
+              "line": 58,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L58",
+              "excerpt": "| [Unicode Technical Standard #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) | Adopted security baseline (Revision 34, Version 18.0.0: the `Default_Ignorable_Code_Point` set that `internalSkele…"
             }
           ]
         }
@@ -7569,9 +7707,33 @@
               "excerpt": "[arXiv:2612.11578](https://arxiv.org/abs/2612.11578) and"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 70,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L70",
+              "excerpt": "| [google-research/symmetric-q-stability-lean (Apache-2.0)](https://github.com/google-research/symmetric-q-stability-lean) · [paper (Javanmard, Mirrokni & Woodruff, arXiv:2612.11578)](https://arxiv.org/abs/2612.11578) |…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L13",
+              "excerpt": "- Of arXiv:2612.11578, only the abstract was read. The verification practices were taken from the accompanying repository's own documents."
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L82",
+              "excerpt": "The repository accompanies [arXiv:2612.11578](https://arxiv.org/abs/2612.11578), a Lean 4 proof about Boolean functions. Its mathematics has no bearing on routing. Four working practices were taken from it."
+            }
+          ]
         }
       ],
-      "note": "부록 L.2에서 본체의 조건과 분할된 결과가 대응하는지 확인한 방식을 참고했다. agentic-vault는 검증 기록을 조합할 때 빠진 검사와 중복 검사를 구별한다. semantic-crosscheck v0.52.0은 명세 잠금·드리프트 감시, SQL 금지 토큰 스캐너, 단계 간 심볼 경계·기대 로그 검증, 오프라인 자기 반증·AST 위생, 명시적 TCB 공시 설계 원리만 Python 표준 라이브러리로 독자 구현했다(부울 함수 증명·Lean 4·C 가속기는 미도입)."
+      "note": "부록 L.2에서 본체의 조건과 분할된 결과가 대응하는지 확인한 방식을 참고했다. agentic-vault는 검증 기록을 조합할 때 빠진 검사와 중복 검사를 구별한다. semantic-crosscheck v0.52.0은 명세 잠금·드리프트 감시, SQL 금지 토큰 스캐너, 단계 간 심볼 경계·기대 로그 검증, 오프라인 자기 반증·AST 위생, 명시적 TCB 공시 설계 원리만 Python 표준 라이브러리로 독자 구현했다(부울 함수 증명·Lean 4·C 가속기는 미도입). Agentic Vault Decision Router v0.11.0 cites the paper together with its repository as an adopted pattern only (locked specification, exact checker apart from the search, deviations record and paired gates in `decision_router/spec.py`, `decision_router/gate.py`, `decision_router/certify.py` and `docs/deviations.md`); only the abstract was read, the practices were taken from the repository's own documents, and neither Lean nor the paper's mathematics is used."
     },
     {
       "id": "doi:10.2307/4615733",
@@ -7711,7 +7873,7 @@
             {
               "file": "docs/references.md",
               "line": 12,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L12",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L12",
               "excerpt": "| [A Unified Approach to Routing and Cascading for LLMs (Dekoninck et al., arXiv:2410.10347)](https://arxiv.org/abs/2410.10347) | Design background (unifying single-choice routing and sequential cascading) | `decision_r…"
             }
           ]
@@ -7754,6 +7916,36 @@
         }
       ],
       "note": "인용된 연구·평가 원리의 참고 기록입니다. 원 코드 도입이나 벤치마크 재현을 뜻하지 않습니다. arXiv 연도는 식별자의 등록 연도 기준입니다."
+    },
+    {
+      "id": "arxiv:2508.21141",
+      "kind": "paper",
+      "title": "Adaptive LLM Routing under Budget Constraints",
+      "url": "https://arxiv.org/abs/2508.21141",
+      "year": 2025,
+      "keys": [
+        "arxiv:2508.21141"
+      ],
+      "aliases": [],
+      "tags": [
+        "라우팅",
+        "판단 모델"
+      ],
+      "note": "Budget-constrained LLM routing framed as a contextual bandit initialized with an offline preference prior (Panda et al., Findings of EMNLP 2025, arXiv:2508.21141). Agentic Vault Decision Router v0.11.0 cites it as design background for decision_router/bandit.py; the method is not implemented because it needs query embeddings and preference data. Paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 28,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L28",
+              "excerpt": "| [Adaptive LLM Routing under Budget Constraints (Panda et al., EMNLP 2025 Findings, arXiv:2508.21141)](https://arxiv.org/abs/2508.21141) | Design background (contextual bandit routing with an offline prior; not impleme…"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "arxiv:2406.13352",
@@ -8001,7 +8193,7 @@
             {
               "file": "docs/references.md",
               "line": 14,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L14",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L14",
               "excerpt": "| [Agreement-Based Cascading for Efficient Inference (arXiv:2407.02348)](https://arxiv.org/abs/2407.02348) | Adopted pattern (explicit `[agreed]` / `[conflict]` cascade reporting) | `decision_router/calibration.py` (`an…"
             }
           ]
@@ -8097,6 +8289,44 @@
               "line": 348,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L348",
               "excerpt": "- [Pillai et al. (OSDI 2014), \"All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications\"](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai) and [A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2210.11934",
+      "kind": "paper",
+      "title": "An Analysis of Fusion Functions for Hybrid Retrieval",
+      "url": "https://arxiv.org/abs/2210.11934",
+      "year": 2022,
+      "keys": [
+        "arxiv:2210.11934"
+      ],
+      "aliases": [
+        "Fusion Functions for Hybrid Retrieval"
+      ],
+      "tags": [
+        "메모리·검색",
+        "도구 검색"
+      ],
+      "note": "Analysis of lexical-semantic fusion functions for hybrid retrieval, comparing convex combination with reciprocal rank fusion (Bruch et al., arXiv:2210.11934, 2022). Agentic Vault Decision Router v0.11.0 adopts an opt-in convex combination of min-max-scaled dense and BM25 scores in decision_router/catalog.py (convex_fusion, ranked_candidates), evaluated in decision_router/evaluate.py (_eval_tool_retrieval), with RRF kept as the default. Normalisation uses the candidate list's plain minimum and maximum and fusion_alpha defaults to 0.5 without tuning; paper results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 44,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L44",
+              "excerpt": "| [An Analysis of Fusion Functions for Hybrid Retrieval (Bruch, Gai & Ingber, arXiv:2210.11934)](https://arxiv.org/abs/2210.11934) | Adopted pattern (opt-in convex combination of min-max-scaled dense and BM25 scores; RR…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 216,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L216",
+              "excerpt": "### [An Analysis of Fusion Functions for Hybrid Retrieval (arXiv:2210.11934)](https://arxiv.org/abs/2210.11934)"
             }
           ]
         }
@@ -8592,7 +8822,7 @@
             {
               "file": "docs/references.md",
               "line": 17,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L17",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L17",
               "excerpt": "| [AutoMix: Automatically Mixing Language Models (Madaan et al., NeurIPS 2024, arXiv:2310.12963)](https://arxiv.org/abs/2310.12963) | Adopted pattern (meta-verification of noisy cascade signals: margin + entropy re-chec…"
             }
           ]
@@ -8714,6 +8944,35 @@
       ]
     },
     {
+      "id": "arxiv:2608.09140",
+      "kind": "paper",
+      "title": "Beyond Direct Identifiers: Probabilistic Privacy Risk Estimation for Privacy-Conscious LLM Query Delegation",
+      "url": "https://arxiv.org/abs/2608.09140",
+      "year": 2026,
+      "keys": [
+        "arxiv:2608.09140"
+      ],
+      "aliases": [],
+      "tags": [
+        "보안·안전"
+      ],
+      "note": "Study of privacy-conscious LLM query delegation that adds LLM-driven probabilistic k-anonymity estimation for quasi-identifying self-disclosures and introduces the PUPA-SD dataset (Li et al., arXiv:2608.09140, 2026). Agentic Vault Decision Router v0.11.0 cites it in docs/references.md as a documented limitation behind the README.md data-transfer caution: removing explicit identifiers leaves re-identification risk from combinations of indirect details. No risk estimator is implemented, and the paper's results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 64,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L64",
+              "excerpt": "| [Beyond Direct Identifiers: Probabilistic Privacy Risk Estimation for Privacy-Conscious LLM Query Delegation (Li, Yu & Hirschberg, arXiv:2608.09140)](https://arxiv.org/abs/2608.09140) | Documented limitation (removing…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2611.01976",
       "kind": "paper",
       "title": "Beyond Prompt Injection: The Tool Update Gap in LLM Agent Security",
@@ -8810,6 +9069,36 @@
       ]
     },
     {
+      "id": "arxiv:2402.19313",
+      "kind": "paper",
+      "title": "Calibrating gravitational-wave search algorithms with conformal prediction",
+      "url": "https://arxiv.org/abs/2402.19313",
+      "year": 2024,
+      "keys": [
+        "arxiv:2402.19313"
+      ],
+      "aliases": [],
+      "tags": [
+        "신뢰성",
+        "검증"
+      ],
+      "note": "Conformal prediction applied to gravitational-wave search algorithms so that detection thresholds are calibrated and the error rate can be validated (Ashton et al., arXiv:2402.19313, 2024; published in Phys. Rev. D 109, 123027). Agentic Vault Decision Router v0.11.0 cites it as design background, an analogue from another field for a detection threshold calibrated against a validated error rate, for decision_router/calibration.py (certify_threshold). Its method is not implemented, and paper results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 22,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L22",
+              "excerpt": "| [Calibrating gravitational-wave search algorithms with conformal prediction (Ashton et al., arXiv:2402.19313)](https://arxiv.org/abs/2402.19313) | Design background (analogue from another field, found through the Astr…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2609.11446",
       "kind": "paper",
       "title": "Calibration-Aware Uncertainty Cascades for Efficient Heterogeneous Model Collaboration",
@@ -8835,7 +9124,7 @@
             {
               "file": "docs/references.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L10",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L10",
               "excerpt": "| [Calibration-Aware Uncertainty Cascades for Efficient Heterogeneous Model Collaboration (Zhang et al., arXiv:2609.11446)](https://arxiv.org/abs/2609.11446) | Adopted pattern (post-hoc per-model reliability scale & cas…"
             }
           ]
@@ -8887,6 +9176,43 @@
               "line": 112,
               "excerpt": "(`permissionDecision`은 `deny` 또는 `ask`). 이유는 고정 문구에 구역 이름과 순수 ASCII `Next legal steps: ...` 복구 안내를 붙인다(v0.58.0부터). v0.63.0부터는 `ParseGap`(`arXiv:2611.29546`) 우회인 Bash ANSI-C 따옴표(`$'...'`), POSIX 역슬래시-개행 연속(`\\\\\\n`), 표적 난독화",
               "url": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/assets/adapters/deny-guard/guide.md#L112"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.cosrev.2010.09.009",
+      "kind": "paper",
+      "title": "Certifying algorithms",
+      "url": "https://doi.org/10.1016/j.cosrev.2010.09.009",
+      "year": 2011,
+      "keys": [
+        "doi:10.1016/j.cosrev.2010.09.009"
+      ],
+      "aliases": [
+        "McConnell et al. 2011"
+      ],
+      "tags": [
+        "검증"
+      ],
+      "note": "Certifying algorithms (McConnell et al., Computer Science Review 5(2), 2011), on algorithms that return a witness with their output so that a separate checker can confirm the pair. Agentic Vault Decision Router v0.11.0 adopts the pattern in `decision_router/certify.py` (`stop_claim`, `confirm_stop`, `--check` `fixed_sequence_result`): the certificate records where the fixed-sequence walk stopped, and that step is confirmed with the specification's exact primitives, a discrepancy being reported rather than corrected. The checker is tested, not formally verified.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L71",
+              "excerpt": "| [Certifying algorithms (McConnell, Mehlhorn, Näher & Schweitzer, doi:10.1016/j.cosrev.2010.09.009)](https://doi.org/10.1016/j.cosrev.2010.09.009) | Adopted pattern (a witness checked apart from the program that produc…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L99",
+              "excerpt": "### [Certifying algorithms (doi:10.1016/j.cosrev.2010.09.009)](https://doi.org/10.1016/j.cosrev.2010.09.009)"
             }
           ]
         }
@@ -9286,7 +9612,7 @@
             {
               "file": "docs/references.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L13",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L13",
               "excerpt": "| [CP-Router: An Uncertainty-Aware Router Between LLM and LRM (arXiv:2505.19970)](https://arxiv.org/abs/2505.19970) | Design background (entropy and training-free uncertainty routing) | `decision_router/calibration.py`…"
             }
           ]
@@ -9431,8 +9757,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 43,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L43",
+              "line": 61,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L61",
               "excerpt": "| [Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., arXiv:2403.14720)](https://arxiv.org/abs/2403.14720) | Adopted security baseline (delimiter spoof rejection & data-only prompt fram…"
             }
           ]
@@ -9503,6 +9829,36 @@
               "line": 57,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.49.0.md#L57",
               "excerpt": "- DES Collaboration (DES Y6), [arXiv:2610.03447](https://arxiv.org/abs/2610.03447) — cross-survey correlated tension accounting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2506.08837",
+      "kind": "paper",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "url": "https://arxiv.org/abs/2506.08837",
+      "year": 2025,
+      "keys": [
+        "arxiv:2506.08837"
+      ],
+      "aliases": [],
+      "tags": [
+        "보안·안전",
+        "에이전트"
+      ],
+      "note": "Set of principled design patterns for building LLM agents with provable resistance to prompt injection (Beurer-Kellner et al., arXiv:2506.08837, 2025). Agentic Vault Decision Router v0.11.0 cites its action-selector pattern as design background in docs/references.md: a model reply can only select one label from the set the router sends, give a probability or rubric score, or score catalog records, and the host message is built from fixed templates, label keys, catalog records, numbers and error codes (`decision_router/providers.py` `_decode`, `_answer`, `Client.decide`; `decision_router/router.py` `_question`, `_render`, `_failure`, `_tool_result`). No new mechanism is implemented and the paper's other patterns are not adopted.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 62,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L62",
+              "excerpt": "| [Design Patterns for Securing LLM Agents against Prompt Injections (Beurer-Kellner et al., arXiv:2506.08837)](https://arxiv.org/abs/2506.08837) | Design background (action-selector pattern: a model reply can only sele…"
             }
           ]
         }
@@ -9773,7 +10129,7 @@
             {
               "file": "docs/references.md",
               "line": 11,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L11",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L11",
               "excerpt": "| [Evaluating Escalation Signals for LLM Routing: Targets, Controls, and Five Ways to Fool Yourself (Pishehvar et al., arXiv:2610.07354)](https://arxiv.org/abs/2610.07354) | Evaluation control protocol (surface-difficul…"
             }
           ]
@@ -9820,6 +10176,44 @@
               "line": 35,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/paired-release.md#L35",
               "excerpt": "- **실험 위생:** 동일 시험 집합에서 두 검출기를 비교할 때 쌍체 검정(McNemar 계열)을 선택하는 근거([Dietterich 1998](https://doi.org/10.1162/089976698300017197)), 무작위 생성기·변이 비교 시 비모수 검정과 효과 크기 병기 원칙([Arcuri & Briand 2014](https://doi.org/10.1002/stvr.1486"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2608.00183",
+      "kind": "paper",
+      "title": "Evidence-Unit Fairness and the Limits of Query-Adaptive Sparse-Dense Fusion in Financial Document Retrieval",
+      "url": "https://arxiv.org/abs/2608.00183",
+      "year": 2026,
+      "keys": [
+        "arxiv:2608.00183"
+      ],
+      "aliases": [
+        "Evidence-Unit Fairness"
+      ],
+      "tags": [
+        "평가·테스트",
+        "메모리·검색"
+      ],
+      "note": "Study of sparse-dense fusion in financial document retrieval that tests fusion changes at the unit of independence (Wu and Lin, arXiv:2608.00183, 2026). Agentic Vault Decision Router v0.11.0 partially adopts its evaluation discipline in the opt-in evaluate --compare-fusion of decision_router/evaluate.py (compare_fusion, _sign_flip_test, _sign_test, _metric): RRF and convex fusion are compared with outbound query states as the unit, a sign-flip permutation test and a Bonferroni level, and no winner is named without evidence. The source's clustered bootstrap, grouped cross-validation and adaptive per-query weighting are not implemented, and paper results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 48,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L48",
+              "excerpt": "| [Evidence-Unit Fairness and the Limits of Query-Adaptive Sparse-Dense Fusion in Financial Document Retrieval (Wu & Lin, arXiv:2608.00183)](https://arxiv.org/abs/2608.00183) | Partial adoption (a fusion change is teste…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 226,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L226",
+              "excerpt": "### [Evidence-Unit Fairness and the Limits of Query-Adaptive Sparse-Dense Fusion in Financial Document Retrieval (arXiv:2608.00183)](https://arxiv.org/abs/2608.00183)"
             }
           ]
         }
@@ -9932,6 +10326,40 @@
       ]
     },
     {
+      "id": "doi:10.1103/physrevlett.93.211301",
+      "kind": "paper",
+      "title": "First Results from the Cryogenic Dark Matter Search in the Soudan Underground Laboratory",
+      "url": "https://doi.org/10.1103/PhysRevLett.93.211301",
+      "year": 2004,
+      "keys": [
+        "doi:10.1103/physrevlett.93.211301"
+      ],
+      "aliases": [
+        "First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab",
+        "arXiv:astro-ph/0405033",
+        "https://arxiv.org/abs/astro-ph/0405033"
+      ],
+      "tags": [
+        "검증",
+        "신뢰성"
+      ],
+      "note": "First results of the Cryogenic Dark Matter Search at the Soudan Underground Laboratory (CDMS Collaboration, Akerib et al., Phys. Rev. Lett. 93, 211301, 2004; preprint arXiv:astro-ph/0405033). Agentic Vault Decision Router v0.11.0 cites it as a caveat, an analogue from another field found through the AstroQ literature index: its references table describes a blind analysis that set its threshold and selection criteria from calibration data only, and the README decision criteria ask that records used to fit a calibration profile be kept apart from records used to certify a threshold. The experiment's analysis is not implemented, and its results are not claimed for the plugin. The Atlas keys it by DOI because its identity rules do not parse old-style arXiv identifiers.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25",
+              "excerpt": "| [First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab (CDMS Collaboration, arXiv:astro-ph/0405033)](https://arxiv.org/abs/astro-ph/0405033) | Caveat (analogue from another field, found thr…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2305.05176",
       "kind": "paper",
       "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
@@ -9956,7 +10384,7 @@
             {
               "file": "docs/references.md",
               "line": 15,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L15",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L15",
               "excerpt": "| [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen, Zaharia & Zou, arXiv:2305.05176)](https://arxiv.org/abs/2305.05176) | Adopted pattern (cheap-first model ladder, confid…"
             }
           ]
@@ -10454,8 +10882,45 @@
             {
               "file": "docs/references.md",
               "line": 18,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L18",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L18",
               "excerpt": "| [Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing (Ding et al., ICLR 2024, arXiv:2404.14618)](https://arxiv.org/abs/2404.14618) | Adopted pattern (quality dial: one runtime posture moving threshold and escal…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.21105/joss.01891",
+      "kind": "paper",
+      "title": "Hypothesis: A new approach to property-based testing",
+      "url": "https://doi.org/10.21105/joss.01891",
+      "year": 2019,
+      "keys": [
+        "doi:10.21105/joss.01891"
+      ],
+      "aliases": [
+        "Hypothesis paper"
+      ],
+      "tags": [
+        "평가·테스트"
+      ],
+      "note": "Hypothesis: A new approach to property-based testing (MacIver, Hatfield-Dodds et al., Journal of Open Source Software 4(43), 2019). Agentic Vault Decision Router v0.11.0 adopts the property-based testing pattern in `tests/test_v0110_properties.py`: properties are checked on record sets generated from 24 fixed `random.Random` seeds, and a failing set is shrunk by chunk deletion before it is reported. Hypothesis is not a dependency, and its strategies, example database, adaptive search and stateful testing are not implemented.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L73",
+              "excerpt": "| [Hypothesis: A new approach to property-based testing (MacIver, Hatfield-Dodds et al., doi:10.21105/joss.01891)](https://doi.org/10.21105/joss.01891) | Adopted pattern (properties checked on seeded random inputs, with…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 115,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L115",
+              "excerpt": "### [Hypothesis: A new approach to property-based testing (doi:10.21105/joss.01891)](https://doi.org/10.21105/joss.01891)"
             }
           ]
         }
@@ -10531,8 +10996,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 27,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L27",
+              "line": 38,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L38",
               "excerpt": "| [Instinct-Reranker: From Ranking to Decisions in Retrieval (arXiv:2612.00868)](https://arxiv.org/abs/2612.00868) | Design background (distinguishing candidate ordering from keep/abstain thresholds) | `decision_router/…"
             }
           ]
@@ -10790,6 +11255,38 @@
       "note": "인용된 연구·평가 원리의 참고 기록입니다. 원 코드 도입이나 벤치마크 재현을 뜻하지 않습니다. arXiv 연도는 식별자의 등록 연도 기준입니다."
     },
     {
+      "id": "arxiv:2601.07206",
+      "kind": "paper",
+      "title": "LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing",
+      "url": "https://arxiv.org/abs/2601.07206",
+      "year": 2026,
+      "keys": [
+        "arxiv:2601.07206"
+      ],
+      "aliases": [
+        "LLMRouterBench"
+      ],
+      "tags": [
+        "라우팅",
+        "평가·테스트"
+      ],
+      "note": "Large-scale benchmark and unified framework for LLM routing covering over 400K instances from 21 datasets and 33 models with 10 routing baselines (Li et al., arXiv:2601.07206, 2026). Agentic Vault Decision Router v0.11.0 cites it as an evaluation reference in docs/references.md for comparing a router against simple baselines before reporting a gain, applied in `decision_router/evaluate.py` (`_eval_calibration_cascade`: surface and random controls with bootstrap intervals). The benchmark itself is not run, and its metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 89,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L89",
+              "excerpt": "| [LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing (Li et al., arXiv:2601.07206)](https://arxiv.org/abs/2601.07206) | Evaluation reference (compare a router against simple baselines before repo…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2607.10139",
       "kind": "paper",
       "title": "LLMs as a Jury: Cross-Model Consensus Can Outperform Process Reward Models for LLM Reasoning",
@@ -11039,8 +11536,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 30,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L30",
+              "line": 41,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L41",
               "excerpt": "| [MCP-Zero: Active Tool Discovery for Autonomous LLM Agents (arXiv:2506.01056)](https://arxiv.org/abs/2506.01056) | Design background (bounded on-demand tool discovery architecture) | `decision_router/router.py` (`_too…"
             }
           ]
@@ -11339,8 +11836,46 @@
             {
               "file": "docs/references.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L16",
-              "excerpt": "| [MetaLLM: Let the Language Models (Meta-LLM) Choose (Nguyen et al., arXiv:2407.10834)](https://arxiv.org/abs/2407.10834) | Adopted pattern (multi-armed bandit online model selection; cascade agreement as proxy reward)…"
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L16",
+              "excerpt": "| [MetaLLM: Let the Language Models (Meta-LLM) Choose (Nguyen et al., arXiv:2407.10834)](https://arxiv.org/abs/2407.10834) | Adopted pattern (multi-armed bandit online model selection; rewards come from user-confirmed f…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1145/3143561",
+      "kind": "paper",
+      "title": "Metamorphic Testing: A Review of Challenges and Opportunities",
+      "url": "https://doi.org/10.1145/3143561",
+      "year": 2018,
+      "keys": [
+        "doi:10.1145/3143561"
+      ],
+      "aliases": [
+        "Metamorphic Testing"
+      ],
+      "tags": [
+        "평가·테스트",
+        "검증"
+      ],
+      "note": "Survey of metamorphic testing, which checks relations between the outputs of related inputs when the correct output is not known in advance (Chen et al., ACM Computing Surveys 51(1), 2018). Agentic Vault Decision Router v0.11.0 adopts two metamorphic relations as unit tests in tests/test_v0110_properties.py (InvarianceTests): reordering the records leaves the pipeline result and checker verdicts unchanged, and one order-preserving map (squaring) applied to scores and grid maps the threshold and leaves counts and verdicts unchanged. The router's deviations entry says only Crossref metadata was read and the survey's methods for identifying and prioritising relations are not implemented.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 74,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L74",
+              "excerpt": "| [Metamorphic Testing: A Review of Challenges and Opportunities (Chen et al., doi:10.1145/3143561)](https://doi.org/10.1145/3143561) | Adopted pattern (two metamorphic relations: reordering the records, and one order-p…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 123,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L123",
+              "excerpt": "### [Metamorphic Testing: A Review of Challenges and Opportunities (doi:10.1145/3143561)](https://doi.org/10.1145/3143561)"
             }
           ]
         }
@@ -11371,8 +11906,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 40,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L40",
+              "line": 56,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L56",
               "excerpt": "| [Minim: Privacy-Aware Minimal View for Agents via Trusted Local Sanitization (Zhang et al., arXiv:2606.13949)](https://arxiv.org/abs/2606.13949) | Adopted pattern (opt-in 3-tier local sanitization: keep / abstract PII…"
             }
           ]
@@ -11713,6 +12248,38 @@
       "note": "설계·평가 원리를 참고한 기록이며 원 코드 도입이나 논문 성능 재현을 뜻하지 않습니다. 연도는 arXiv 식별자의 등록 연도이며 정식 출판 연도와 다를 수 있습니다."
     },
     {
+      "id": "arxiv:2611.34112",
+      "kind": "paper",
+      "title": "Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration",
+      "url": "https://arxiv.org/abs/2611.34112",
+      "year": 2026,
+      "keys": [
+        "arxiv:2611.34112"
+      ],
+      "aliases": [
+        "Not Every Input Needs Everything"
+      ],
+      "tags": [
+        "라우팅",
+        "평가·테스트"
+      ],
+      "note": "Systematic review of 2,289 studies that unifies token-level expert gating, query-level model cascades and task-level agent orchestration under an inspect-then-allocate framework (Mai et al., arXiv:2611.34112, 2026). Agentic Vault Decision Router v0.11.0 cites it as an evaluation reference in docs/references.md for reporting variation across resamples and comparing against the same baselines, applied in `decision_router/evaluate.py` (`_eval_calibration_cascade` `bootstrap`, `_eval_certified_threshold` simulation). The review's findings are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 91,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L91",
+              "excerpt": "| [Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration (Mai et al., arXiv:2611.34112)](https://arxiv.org/abs/2611.34112) | Evaluation reference (report variation across resa…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2604.01131",
       "kind": "paper",
       "title": "Obfuscating Code Vulnerabilities against Static Analysis in JavaScript Code",
@@ -11810,6 +12377,43 @@
               "line": 162,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.48.0.md#L162",
               "excerpt": "2014, DOI 10.4018/ijswis.2014040102."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2604.00136",
+      "kind": "paper",
+      "title": "ParetoBandit: Budget-Paced Adaptive Routing for Non-Stationary LLM Serving",
+      "url": "https://arxiv.org/abs/2604.00136",
+      "year": 2026,
+      "keys": [
+        "arxiv:2604.00136"
+      ],
+      "aliases": [
+        "ParetoBandit"
+      ],
+      "tags": [
+        "라우팅"
+      ],
+      "note": "Budget-paced contextual bandit for adaptive LLM routing under non-stationary serving conditions (Taberner-Miller, arXiv:2604.00136, 2026). Agentic Vault Decision Router v0.11.0 adopts geometric forgetting of older feedback in decision_router/bandit.py (BanditConfig.discount, Bandit._apply), multiplying every arm's Beta counts by discount (0.5 to 1, 1 keeps the earlier behaviour) each time a reward is applied. The budget pacer and the contextual linear model are not implemented, and paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 27,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L27",
+              "excerpt": "| [ParetoBandit: Budget-Paced Adaptive Routing for Non-Stationary LLM Serving (Taberner-Miller, arXiv:2604.00136)](https://arxiv.org/abs/2604.00136) | Adopted pattern (geometric forgetting on per-arm sufficient statisti…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 183,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L183",
+              "excerpt": "### [ParetoBandit: Budget-Paced Adaptive Routing for Non-Stationary LLM Serving (arXiv:2604.00136)](https://arxiv.org/abs/2604.00136)"
             }
           ]
         }
@@ -12040,9 +12644,21 @@
               "excerpt": "- [Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints](https://arxiv.org/abs/2503.01747) (Bowyer·Aitchison·Ivanova, ICML 2025 Spotlight Position, arXiv v3 2025-05-28): 작은 N에서 CLT 구간이 불확실성을 "
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 77,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L77",
+              "excerpt": "| [Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints (Bowyer, Aitchison & Ivanova, ICML 2025, arXiv:2503.01747)](https://arxiv.org/abs/2503.01747) | Evaluation reference (with few datapoi…"
+            }
+          ]
         }
       ],
-      "note": "인용된 연구·평가 원리의 참고 기록입니다. 원 코드 도입이나 벤치마크 재현을 뜻하지 않습니다. arXiv 연도는 식별자의 등록 연도 기준입니다."
+      "note": "인용된 연구·평가 원리의 참고 기록입니다. 원 코드 도입이나 벤치마크 재현을 뜻하지 않습니다. arXiv 연도는 식별자의 등록 연도 기준입니다. Agentic Vault Decision Router v0.11.0 cites it as an evaluation reference in docs/references.md: because intervals based on the central limit theorem understate uncertainty with few datapoints, the 24-row accuracy in `decision_router/evaluate.py` also gets a report-only exact Clopper-Pearson interval (`_eval_calibration_cascade` `exact_interval`, `_clopper_pearson_lower`, `_clopper_pearson_upper`), a choice the router documents as its own, with only the abstract read."
     },
     {
       "id": "arxiv:2311.01453",
@@ -12308,8 +12924,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 41,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L41",
+              "line": 57,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L57",
               "excerpt": "| [PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (arXiv:2610.16778)](https://arxiv.org/abs/2610.16778) | Design background (device-side PII redaction before remote calls) | `decision_router/…"
             }
           ]
@@ -12353,6 +12969,39 @@
               "excerpt": "공개 v0.60.0을 바탕으로 Python 표준 라이브러리만으로 네 가지 보안·회상 동등성·지침 위생·통계 평가 개선을 구현했다. `vault_policy_drift.py`([안내](docs/policy-drift.md), `vault_doctor --policy-drift`)를 확장해 [CVE-2025-59536](https://nvd.nist.gov/vuln/detail/CVE-2025-",
               "historical": true,
               "version": "v0.68.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2504.19793",
+      "kind": "paper",
+      "title": "Prompt Injection Attack to Tool Selection in LLM Agents",
+      "url": "https://arxiv.org/abs/2504.19793",
+      "year": 2025,
+      "keys": [
+        "arxiv:2504.19793"
+      ],
+      "aliases": [
+        "ToolHijacker"
+      ],
+      "tags": [
+        "보안·안전",
+        "도구 검색",
+        "에이전트"
+      ],
+      "note": "Prompt injection attack (ToolHijacker) that inserts a crafted tool document into a tool library to steer an LLM agent's retrieval-and-selection of tools (Shi et al., arXiv:2504.19793, 2025). Agentic Vault Decision Router v0.11.0 cites it in docs/references.md as the threat model for the heuristic catalog lint (`_LINT_RULES` in `decision_router/catalog.py`, `description_lint` cases in `eval/dataset.json`), which flags plainly written wording that addresses the selector and can be passed by optimized or paraphrased text. The paper's attack and defense results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L47",
+              "excerpt": "| [Prompt Injection Attack to Tool Selection in LLM Agents (ToolHijacker; Shi et al., arXiv:2504.19793)](https://arxiv.org/abs/2504.19793) | Threat model (injected tool documents steer selection; the paper reports that…"
             }
           ]
         }
@@ -12594,8 +13243,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 28,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L28",
+              "line": 39,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L39",
               "excerpt": "| [RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation (arXiv:2505.03275)](https://arxiv.org/abs/2505.03275) | Design background (external retrieval and top-k tool injection) | `dec…"
             }
           ]
@@ -12658,8 +13307,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 24,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L24",
+              "line": 35,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L35",
               "excerpt": "| [Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods (Cormack et al., SIGIR 2009, doi:10.1145/1571941.1572114)](https://doi.org/10.1145/1571941.1572114) | Adopted algorithm (BM25 + dense…"
             }
           ]
@@ -12699,6 +13348,39 @@
               "line": 9,
               "url": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.69.0.md#L9",
               "excerpt": "- `vault_task_contracts.py inspect`·`check`에 선택형 `--underspec-audit`(`inspect(..., underspec_audit=True)`)을 추가해 런타임 드리프트(`execution_failure`)와 출처 미명세(`source_underspecification`·`complete_with_advisories`·`none`), 그리고 승…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.24324",
+      "kind": "paper",
+      "title": "Reducing Inference Cost of Coding Agents with Timeout Cascades",
+      "url": "https://arxiv.org/abs/2611.24324",
+      "year": 2026,
+      "keys": [
+        "arxiv:2611.24324"
+      ],
+      "aliases": [
+        "Timeout Cascades"
+      ],
+      "tags": [
+        "에이전트",
+        "라우팅",
+        "시간"
+      ],
+      "note": "Timeout cascades that give a cheaper coding agent a time-limited first attempt before falling back to a stronger one (Zhou et al., arXiv:2611.24324, 2026). Agentic Vault Decision Router v0.11.0 cites it as design background for a time-limited first attempt before a fallback in decision_router/providers.py (Client.time_slice) and decision_router/router.py (_decide_with_fallback), noting that the paper studies coding agents with far longer limits than the hook's six seconds. Paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 26,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L26",
+              "excerpt": "| [Reducing Inference Cost of Coding Agents with Timeout Cascades (Zhou et al., arXiv:2611.24324)](https://arxiv.org/abs/2611.24324) | Design background (a time-limited first attempt before a fallback; the paper studies…"
             }
           ]
         }
@@ -12803,8 +13485,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 29,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L29",
+              "line": 40,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L40",
               "excerpt": "| [Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models (ToolRet, arXiv:2503.01763)](https://arxiv.org/abs/2503.01763) | Evaluation background (hybrid exact-slug and Korean/English t…"
             }
           ]
@@ -12868,9 +13550,47 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 52,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L52",
+              "line": 86,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L86",
               "excerpt": "| [lm-sys/RouteLLM (arXiv:2406.18665)](https://github.com/lm-sys/RouteLLM) · [paper](https://arxiv.org/abs/2406.18665) | Evaluation reference (strong/weak routing accuracy vs strong-model call rate) | `decision_router/e…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2510.00202",
+      "kind": "paper",
+      "title": "RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers",
+      "url": "https://arxiv.org/abs/2510.00202",
+      "year": 2025,
+      "keys": [
+        "arxiv:2510.00202"
+      ],
+      "aliases": [
+        "RouterArena paper"
+      ],
+      "tags": [
+        "라우팅",
+        "평가·테스트"
+      ],
+      "note": "Open platform and benchmark for comparing LLM routers on accuracy, cost, optimality, latency and robustness (Lu et al., arXiv:2510.00202, 2025). Agentic Vault Decision Router v0.11.0 partially adopts its robustness notion, how often the routing choice flips after a prompt is perturbed without model calls, in decision_router/evaluate.py (_eval_perturbations, _rule_variants, _first_call; perturbation_robustness), applied report-only to 103 Korean and English rewrites of the router's own 13 fixed runtime examples (44 made by rule in _rule_variants and 59 written by hand in eval/perturbations.json). No RouterArena code or data is used, no score or rank is computed, and RouterArena's other metrics and leaderboard results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 90,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L90",
+              "excerpt": "| [RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers (Lu et al., arXiv:2510.00202)](https://arxiv.org/abs/2510.00202) · [RouteWorks/RouterArena (Apache-2.0)](https://github.com/RouteWorks/RouterA…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 314,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L314",
+              "excerpt": "### [RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers (arXiv:2510.00202)](https://arxiv.org/abs/2510.00202)"
             }
           ]
         }
@@ -12900,8 +13620,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 53,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L53",
+              "line": 87,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L87",
               "excerpt": "| [withmartian/routerbench (arXiv:2403.12031)](https://github.com/withmartian/routerbench) · [paper](https://arxiv.org/abs/2403.12031) | Evaluation reference (multi-model cost-quality evaluation framing) | `decision_rou…"
             }
           ]
@@ -13009,6 +13729,44 @@
       ]
     },
     {
+      "id": "arxiv:2605.27752",
+      "kind": "paper",
+      "title": "Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration",
+      "url": "https://arxiv.org/abs/2605.27752",
+      "year": 2026,
+      "keys": [
+        "arxiv:2605.27752"
+      ],
+      "aliases": [
+        "Same Answer, Different Confidence"
+      ],
+      "tags": [
+        "판단 모델",
+        "신뢰성"
+      ],
+      "note": "Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration (Kim and Kang, arXiv:2605.27752, 2026), on how LLM confidence moves with the elicitation protocol. Agentic Vault Decision Router v0.11.0 partially adopts it in `decision_router/certify.py` (`question_templates`, `protocol_for`, `protocol_differences`, `--check --model`): a certificate records the model given with `--model`, a SHA-256 of the router's questions and a SHA-256 of the calibration profile, and `--check --model` compares them. The decision API's protocol sensitivity is not measured, a mismatched threshold is not refused at run time, and paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 20,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L20",
+              "excerpt": "| [Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration (Kim & Kang, arXiv:2605.27752)](https://arxiv.org/abs/2605.27752) | Partial adoption (a certificate names the protocol its strengt…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 66,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L66",
+              "excerpt": "### [Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration (arXiv:2605.27752)](https://arxiv.org/abs/2605.27752)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2505.06416",
       "kind": "paper",
       "title": "ScaleMCP: Dynamic and Auto-Synchronizing Model Context Protocol Tools for LLM Agents",
@@ -13034,8 +13792,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 26,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L26",
+              "line": 37,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L37",
               "excerpt": "| [ScaleMCP: Dynamic and Auto-Synchronizing Model Context Protocol Tools for LLM Agents (arXiv:2505.06416)](https://arxiv.org/abs/2505.06416) | Adopted pattern (Tool Document Weighted Average multi-view tool embedding)…"
             }
           ]
@@ -13091,8 +13849,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 31,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L31",
+              "line": 42,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L42",
               "excerpt": "| [Search Engines Never Say No: How Frozen Agents React When the Retrieval Tool Refuses (arXiv:2610.05348)](https://arxiv.org/abs/2610.05348) | Adopted pattern (explicit abstention guidance to prevent hallucinated tool…"
             }
           ]
@@ -13124,8 +13882,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 39,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L39",
+              "line": 55,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L55",
               "excerpt": "| [Semantic Caches for LLM Web Services Leave Their Error Budget Unspent (Surplus, Cui et al., arXiv:2611.02498)](https://arxiv.org/abs/2611.02498) | Adopted pattern (realized error ledger & automatic eviction on error-…"
             }
           ]
@@ -13317,6 +14075,45 @@
       ]
     },
     {
+      "id": "arxiv:2603.22455",
+      "kind": "paper",
+      "title": "SkillRouter: Skill Routing for LLM Agents at Scale",
+      "url": "https://arxiv.org/abs/2603.22455",
+      "year": 2026,
+      "keys": [
+        "arxiv:2603.22455"
+      ],
+      "aliases": [
+        "SkillRouter"
+      ],
+      "tags": [
+        "라우팅",
+        "도구 검색",
+        "메모리·검색"
+      ],
+      "note": "Skill routing for LLM agents over large skill catalogs that uses each skill's full body in fine-tuned retrieval and reranking (Zheng et al., arXiv:2603.22455, 2026). Agentic Vault Decision Router v0.11.0 partially adopts the idea that an entry's full body is useful retrieval evidence: an optional per-entry body feeds only the local BM25 index in decision_router/catalog.py (entry_bodies, bm25_scores) and is never embedded, reranked or shown. The fine-tuned retriever and reranker are not implemented, and paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 45,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L45",
+              "excerpt": "| [SkillRouter: Skill Routing for LLM Agents at Scale (Zheng et al., arXiv:2603.22455)](https://arxiv.org/abs/2603.22455) | Partial adoption (an entry's body feeds the local BM25 index only; it is not embedded, reranked…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 221,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L221",
+              "excerpt": "### [SkillRouter: Skill Routing for LLM Agents at Scale (arXiv:2603.22455)](https://arxiv.org/abs/2603.22455)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "doi:10.14778/3311880.3311882",
       "kind": "paper",
       "title": "Snapshot Semantics for Temporal Multiset Relations",
@@ -13392,6 +14189,39 @@
       ]
     },
     {
+      "id": "arxiv:2611.21384",
+      "kind": "paper",
+      "title": "Stability-Compensated Threshold Calibration for Selection-Conditioned Risk Control in Large Language Models",
+      "url": "https://arxiv.org/abs/2611.21384",
+      "year": 2026,
+      "keys": [
+        "arxiv:2611.21384"
+      ],
+      "aliases": [
+        "Stability-Compensated Threshold Calibration"
+      ],
+      "tags": [
+        "신뢰성",
+        "판단 모델",
+        "검증"
+      ],
+      "note": "Threshold calibration for selection-conditioned risk control in LLMs that compensates for the instability of empirically selected thresholds (Wang et al., arXiv:2611.21384, 2026). Agentic Vault Decision Router v0.11.0 cites it as a caveat that heuristic confidence thresholds do not by themselves control the error among accepted answers and that an empirical selection rule can miss its population target: the decision_router/calibration.py certify_threshold docstring and docs/releases/v0.7.0.md cite it, and docs/references.md maps the caveat to the decision_router/certify.py output note. Its own method is not implemented, and paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 21,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L21",
+              "excerpt": "| [Stability-Compensated Threshold Calibration for Selection-Conditioned Risk Control in Large Language Models (Wang et al., arXiv:2611.21384)](https://arxiv.org/abs/2611.21384) | Caveat (heuristic confidence thresholds…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2610.30571",
       "kind": "paper",
       "title": "Stale Instruction Files Override the Code in Coding Agents: A One-Sentence Fix",
@@ -13421,6 +14251,38 @@
               "line": 956,
               "url": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/hardening.md#L956",
               "excerpt": "Source: [Stale Instruction Files Override the Code](https://arxiv.org/abs/2610.30571) (v1, 2026-10-22) and its data repository"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2602.10178",
+      "kind": "paper",
+      "title": "Statistical isotropy of the universe and the look-elsewhere effect",
+      "url": "https://arxiv.org/abs/2602.10178",
+      "year": 2026,
+      "keys": [
+        "arxiv:2602.10178"
+      ],
+      "aliases": [
+        "look-elsewhere effect"
+      ],
+      "tags": [
+        "검증",
+        "신뢰성"
+      ],
+      "note": "A cosmology study of statistical isotropy tests and how the look-elsewhere effect inflates apparent significance (Guth and Namjoo, arXiv:2602.10178, 2026). Agentic Vault Decision Router v0.11.0 cites it as a caveat, an analogue from another field: the README decision criteria ask for one certification run with the sample size fixed before labelling, or delta divided by the planned number of runs or models, and since v0.11.0 decision_router/certify.py (planned_delta, --planned-runs) does that division. The paper's own analysis is not implemented, and its results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L24",
+              "excerpt": "| [Statistical isotropy of the universe and the look-elsewhere effect (Guth & Namjoo, arXiv:2602.10178)](https://arxiv.org/abs/2602.10178) | Caveat (analogue from another field, found through the AstroQ literature index…"
             }
           ]
         }
@@ -13746,7 +14608,7 @@
         "The Attacker Moves Second"
       ],
       "tags": [],
-      "note": "No earlier agentic-vault or semantic-crosscheck use of this source is recorded in this catalog; the v0.52.0 release note says earlier repository documents did not cite it (a git grep of the v0.51.0 tree found none). Paper on adaptive attacks against LLM jailbreak and prompt injection defences (arXiv, 2025). The release note cites it for the finding that adaptive attacks, which change their method to fit a defence, bypassed most of the recent defences tested, most of which had originally reported attack success rates near zero. It is the basis for the limit stated for release item 2 and for the SECURITY.md sentence that the boundary sentence, credential redaction and header-line defusing are hygiene, not a guarantee against adaptive prompt injection; the defence stays with deterministic controls (note text grants no authority, and deny zones and the path checks do not depend on what a note says). This records a citation, not copied code, a runtime dependency or reproduced results; the effects and numbers the source reports are not claimed for the plugin. Node PG Defense v0.3.0 cites adaptive prompt-injection limits in SECURITY.md and docs/references.md, and documents in skills/node-pg-defense/SKILL.md that write safety relies on deterministic engine checks rather than prompt wording alone.",
+      "note": "No earlier agentic-vault or semantic-crosscheck use of this source is recorded in this catalog; the v0.52.0 release note says earlier repository documents did not cite it (a git grep of the v0.51.0 tree found none). Paper on adaptive attacks against LLM jailbreak and prompt injection defences (arXiv, 2025). The release note cites it for the finding that adaptive attacks, which change their method to fit a defence, bypassed most of the recent defences tested, most of which had originally reported attack success rates near zero. It is the basis for the limit stated for release item 2 and for the SECURITY.md sentence that the boundary sentence, credential redaction and header-line defusing are hygiene, not a guarantee against adaptive prompt injection; the defence stays with deterministic controls (note text grants no authority, and deny zones and the path checks do not depend on what a note says). This records a citation, not copied code, a runtime dependency or reproduced results; the effects and numbers the source reports are not claimed for the plugin. Node PG Defense v0.3.0 cites adaptive prompt-injection limits in SECURITY.md and docs/references.md, and documents in skills/node-pg-defense/SKILL.md that write safety relies on deterministic engine checks rather than prompt wording alone. Agentic Vault Decision Router v0.11.0 cites it as a caveat in docs/references.md, docs/deviations.md and README.md: its catalog lint, `<route-input>` delimiter-spoof rejection, secret and PII patterns and invisible-Unicode checks (`decision_router/catalog.py` `_LINT_RULES`, `decision_router/inputs.py`) are fixed pattern checks not claimed robust to adaptive attackers, and its data-only framing is not claimed robust given the adaptive attack results against Spotlighting that the paper reports (section 5.1, Table 7).",
       "uses": [
         {
           "plugin": "agentic-vault",
@@ -13775,6 +14637,30 @@
               "line": 122,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L122",
               "excerpt": "| 스킬·보안 | [The Attacker Moves Second (Nasr et al., arXiv:2510.09023)](https://arxiv.org/abs/2510.09023) | 프롬프트 지침은 위생 보조 수단이며 최종 쓰기 안전은 결정적 엔진 경계에 둔다는 한계 명시(`SECURITY.md`, `SKILL.md`) |"
+            }
+          ]
+        },
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 63,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L63",
+              "excerpt": "| [The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections (Nasr et al., arXiv:2510.09023)](https://arxiv.org/abs/2510.09023) | Caveat (adaptive attacks bypassed…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 301,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L301",
+              "excerpt": "- **Differs**: of the source's three variants, only delimiting has a counterpart, and the source calls it the weakest because an attacker who knows the delimiter can include it. The router adds a step the source does no…"
+            },
+            {
+              "file": "README.md",
+              "line": 118,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L118",
+              "excerpt": "> 이 성질은 응답 구조에서 나옵니다. 모델은 정해진 선택지 안에서 틀린 답을 고르거나 후보 순서와 점수를 잘못 매길 수 있습니다. `catalog_lint`, `<route-input>` 구분자 위조 검사, 비밀키·민감 정보 패턴, 숨은 유니코드 검사는 알려진 형태를 찾는 검사이며 적응형 공격에 견고하다고 주장하지 않습니다. 공개된 방어 12가지를 적응형 공격이 대부분 90%를 넘는 성공…"
             }
           ]
         }
@@ -13958,6 +14844,39 @@
       ]
     },
     {
+      "id": "arxiv:2510.02554",
+      "kind": "paper",
+      "title": "ToolTweak: An Attack on Tool Selection in LLM-based Agents",
+      "url": "https://arxiv.org/abs/2510.02554",
+      "year": 2025,
+      "keys": [
+        "arxiv:2510.02554"
+      ],
+      "aliases": [
+        "ToolTweak"
+      ],
+      "tags": [
+        "보안·안전",
+        "도구 검색",
+        "에이전트"
+      ],
+      "note": "An attack that edits a tool's name and description to bias tool selection in LLM-based agents (Sneh et al., arXiv:2510.02554, 2025). Agentic Vault Decision Router v0.11.0 cites it as a threat model for a wording-heuristic description lint in decision_router/catalog.py (_LINT_RULES, lint_description, lint_catalog), decision_router/router.py (_tools) and eval/dataset.json (description_lint). The lint does not stop optimized or paraphrased text, and paper results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 46,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L46",
+              "excerpt": "| [ToolTweak: An Attack on Tool Selection in LLM-based Agents (Sneh et al., arXiv:2510.02554)](https://arxiv.org/abs/2510.02554) | Threat model (edits to a tool's name and description shift selection; the lint here is a…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2402.12997",
       "kind": "paper",
       "title": "Towards Trustworthy Reranking: A Simple yet Effective Abstention Mechanism",
@@ -13981,8 +14900,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 25,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L25",
+              "line": 36,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L36",
               "excerpt": "| [Towards Trustworthy Reranking: A Simple yet Effective Abstention Mechanism (arXiv:2402.12997)](https://arxiv.org/abs/2402.12997) | Adopted pattern (black-box API reranker score cutoff & abstention) | `decision_router…"
             }
           ]
@@ -14107,6 +15026,45 @@
       ]
     },
     {
+      "id": "arxiv:2407.18370",
+      "kind": "paper",
+      "title": "Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement",
+      "url": "https://arxiv.org/abs/2407.18370",
+      "year": 2024,
+      "keys": [
+        "arxiv:2407.18370"
+      ],
+      "aliases": [
+        "Trust or Escalate"
+      ],
+      "tags": [
+        "판단 모델",
+        "신뢰성",
+        "검증"
+      ],
+      "note": "Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement (Jung et al., arXiv:2407.18370, 2024). Agentic Vault Decision Router v0.11.0 adopts its fixed-sequence testing down a threshold grid fixed in advance, with an exact binomial upper bound on the error among accepted answers, in `decision_router/calibration.py` (`binomial_upper_bound`, `certify_threshold`), `decision_router/spec.py` (`check_certificate`) and `decision_router/certify.py` (`confirm_stop`, `planned_delta`), evaluated in `decision_router/evaluate.py`. Paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L19",
+              "excerpt": "| [Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement (Jung, Brahman & Choi, arXiv:2407.18370)](https://arxiv.org/abs/2407.18370) | Adopted pattern (fixed-sequence testing down a threshold grid f…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L23",
+              "excerpt": "### [Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement (arXiv:2407.18370)](https://arxiv.org/abs/2407.18370)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2605.18796",
       "kind": "paper",
       "title": "UCCI: Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing",
@@ -14133,7 +15091,7 @@
             {
               "file": "docs/references.md",
               "line": 9,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L9",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L9",
               "excerpt": "| [UCCI: Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing (Kotte, arXiv:2605.18796)](https://arxiv.org/abs/2605.18796) | Adopted pattern (stdlib PAVA isotonic calibration & margin uncertainty) | `decision_rou…"
             }
           ]
@@ -14276,6 +15234,46 @@
       "note": "설계·평가 원리를 참고한 기록이며 원 코드 도입이나 논문 성능 재현을 뜻하지 않습니다. 연도는 arXiv 식별자의 등록 연도이며 정식 출판 연도와 다를 수 있습니다."
     },
     {
+      "id": "doi:10.1002/sim.8086",
+      "kind": "paper",
+      "title": "Using simulation studies to evaluate statistical methods",
+      "url": "https://doi.org/10.1002/sim.8086",
+      "year": 2019,
+      "keys": [
+        "doi:10.1002/sim.8086",
+        "arxiv:1712.03198"
+      ],
+      "aliases": [
+        "Morris, White & Crowther simulation tutorial",
+        "simulation studies tutorial"
+      ],
+      "tags": [
+        "평가·테스트",
+        "검증"
+      ],
+      "note": "Tutorial on planning, running and reporting simulation studies (Morris, White and Crowther, Statistics in Medicine 38(11), 2019; preprint arXiv:1712.03198). Agentic Vault Decision Router v0.11.0 adopts its Monte Carlo standard error of a proportion and its formula for the number of repetitions needed for a target standard error in decision_router/evaluate.py (_simulation_precision, _runs_for_mcse), reported as certified_threshold.simulation.monte_carlo for the 300-run coverage simulation with the seed and platform printed. The figures are report-only, the pass rule violation_rate <= delta is unchanged, and the tutorial's other performance measures are not implemented.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 75,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L75",
+              "excerpt": "| [Using simulation studies to evaluate statistical methods (Morris, White & Crowther, doi:10.1002/sim.8086)](https://doi.org/10.1002/sim.8086) · [arXiv:1712.03198](https://arxiv.org/abs/1712.03198) | Adopted pattern (t…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 131,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L131",
+              "excerpt": "### [Using simulation studies to evaluate statistical methods (doi:10.1002/sim.8086)](https://doi.org/10.1002/sim.8086)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2502.03771",
       "kind": "paper",
       "title": "vCache: Verified Semantic Prompt Caching",
@@ -14299,8 +15297,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 38,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L38",
+              "line": 54,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L54",
               "excerpt": "| [vCache: Verified Semantic Prompt Caching (Schroeder et al., arXiv:2502.03771)](https://arxiv.org/abs/2502.03771) | Adopted pattern (opt-in local decision cache with per-entry error bound `delta`) | `decision_router/c…"
             }
           ]
@@ -14800,6 +15798,39 @@
       ]
     },
     {
+      "id": "arxiv:2610.23249",
+      "kind": "paper",
+      "title": "Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages",
+      "url": "https://arxiv.org/abs/2610.23249",
+      "year": 2026,
+      "keys": [
+        "arxiv:2610.23249"
+      ],
+      "aliases": [
+        "Who Pays for Efficient Inference?"
+      ],
+      "tags": [
+        "라우팅",
+        "신뢰성",
+        "평가·테스트"
+      ],
+      "note": "A study of confidence-based small-to-large LLM routing across tasks and languages that reports escalation rates differing by language under one global threshold (Hossen et al., arXiv:2610.23249, 2026). Agentic Vault Decision Router v0.11.0 cites it as measurement motivation: opt-in local telemetry is grouped by script class in decision_router/inputs.py (script_class), decision_router/cache.py (telemetry_summary) and decision_router/evaluate.py (--telemetry), which is not language identification. Paper metrics are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 29,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L29",
+              "excerpt": "| [Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages (Hossen et al., arXiv:2610.23249)](https://arxiv.org/abs/2610.23249) | Measurement motivation (escalation rates…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2612.13980",
       "kind": "paper",
       "title": "Who Said That? Identity and Intent in Coding-Agent Handoffs",
@@ -14827,6 +15858,44 @@
               "line": 106,
               "url": "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/task-contracts.md#L106",
               "excerpt": "- Conceptual references: [Who Said That? Identity and Intent in Coding-Agent Handoffs (arXiv:2612.13980)](https://arxiv.org/abs/2612.13980), [Signed but Not Safe: Requirement Integrity in Multi-Agent LLM Handoffs (arXiv:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2509.04664",
+      "kind": "paper",
+      "title": "Why Language Models Hallucinate",
+      "url": "https://arxiv.org/abs/2509.04664",
+      "year": 2025,
+      "keys": [
+        "arxiv:2509.04664"
+      ],
+      "aliases": [
+        "Kalai et al. 2025"
+      ],
+      "tags": [
+        "판단 모델",
+        "신뢰성"
+      ],
+      "note": "Why Language Models Hallucinate (Kalai et al., arXiv:2509.04664, 2025), cited for its confidence-target scoring rule: with a target t, answering only above t maximizes the expected score when a wrong answer loses t/(1−t) and abstaining earns 0. Agentic Vault Decision Router v0.11.0 cites it as a caveat in the README decision criteria, reading the 0.8 default this way only when a calibration profile makes strength a probability and noting that a re-check is billed rather than free. The method is not implemented, and paper results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L23",
+              "excerpt": "| [Why Language Models Hallucinate (Kalai et al., arXiv:2509.04664)](https://arxiv.org/abs/2509.04664) | Caveat (with a confidence target t, answering only above t maximizes the expected score when a correct answer earn…"
+            },
+            {
+              "file": "README.md",
+              "line": 186,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L186",
+              "excerpt": "- 기준 0.8은 채점 규칙으로 읽을 수 있습니다. 판단 강도가 정답일 확률과 같다면, 강도가 기준 t 이상일 때만 첫 판단을 유지하는 규칙은 ‘맞으면 +1점, 틀리면 −t/(1−t)점, 재평가하면 0점’으로 채점할 때 기대 점수가 가장 높습니다([Kalai 외, arXiv:2509.04664](https://arxiv.org/abs/2509.04664)). t = 0.8이면 틀린 판단 하…"
             }
           ]
         }
@@ -14971,7 +16040,7 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             }
           ]
@@ -15126,8 +16195,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 32,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L32",
+              "line": 43,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L43",
               "excerpt": "| [ai3inc/opentoolsearch](https://github.com/ai3inc/opentoolsearch) | Model family & retrieval reference (0.6B embed/rerank ecosystem) | `decision_router/providers.py` (`EMBED`, `RERANK`), `decision_router/catalog.py` |"
             }
           ]
@@ -15528,8 +16597,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 51,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L51",
+              "line": 85,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L85",
               "excerpt": "| [aurelio-labs/semantic-router](https://github.com/aurelio-labs/semantic-router) | Design reference (lightweight local route matching & threshold calibration) | `decision_router/calibration.py`, `decision_router/inputs…"
             }
           ]
@@ -15596,8 +16665,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 55,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L55",
+              "line": 100,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L100",
               "excerpt": "| [BerriAI/litellm (MIT)](https://github.com/BerriAI/litellm) | Adopted pattern only (ordered model fallback, `allowed_fails` + cooldown circuit, per-model cost telemetry) — no runtime dependency; the router stays stdli…"
             }
           ]
@@ -16420,6 +17489,50 @@
       "note": "공개 프로젝트의 설계·평가·구현 참고 기록입니다. 모든 코드 도입이나 라이선스 전수 감사를 뜻하지 않습니다. The agentic-vault v0.43.0 application adds the git-commit --only, git-worktree and git-update-ref manual pages, as shipped with Git for Windows 2.55.0.windows.3, and git-config.adoc at fb25501. Commands are called; nothing is copied. The git-update-ref old-value check, earlier a design analogy, now guards the actual HEAD update in --own-lines, and git-config informs a report of each value with its scope."
     },
     {
+      "id": "github:gitleaks/gitleaks",
+      "kind": "project",
+      "title": "gitleaks/gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "year": 2018,
+      "keys": [
+        "github:gitleaks/gitleaks"
+      ],
+      "aliases": [
+        "gitleaks",
+        "Gitleaks"
+      ],
+      "tags": [
+        "보안·안전"
+      ],
+      "note": "gitleaks/gitleaks, an MIT-licensed secret scanner whose default rule file config/gitleaks.toml (minVersion v8.25.0) defines token rules. Agentic Vault Decision Router v0.11.0 adapts nine prefix-anchored GitLab and Square token rules of that default configuration in `decision_router/inputs.py` (`_GITLEAKS_RULES`, `_selected_secret`), applied to selected text only and without the source's entropy threshold, keyword pre-filter or allowlists. The MIT attribution is kept in THIRD_PARTY_NOTICES.md; scanning of files and commits and the other rules are not implemented.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 59,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L59",
+              "excerpt": "| [gitleaks/gitleaks (MIT)](https://github.com/gitleaks/gitleaks) | Partial adoption (nine prefix-anchored token rules of the default configuration, for GitLab and Square formats that can be shorter than the 30-characte…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 273,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L273",
+              "excerpt": "### [gitleaks/gitleaks (MIT)](https://github.com/gitleaks/gitleaks)"
+            },
+            {
+              "file": "THIRD_PARTY_NOTICES.md",
+              "line": 5,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L5",
+              "excerpt": "## gitleaks"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:google-antigravity/antigravity-cli",
       "kind": "project",
       "title": "google-antigravity/antigravity-cli",
@@ -16588,9 +17701,27 @@
               "excerpt": "[google-research/symmetric-q-stability-lean](https://github.com/google-research/symmetric-q-stability-lean)"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 70,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L70",
+              "excerpt": "| [google-research/symmetric-q-stability-lean (Apache-2.0)](https://github.com/google-research/symmetric-q-stability-lean) · [paper (Javanmard, Mirrokni & Woodruff, arXiv:2612.11578)](https://arxiv.org/abs/2612.11578) |…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L80",
+              "excerpt": "### [google-research/symmetric-q-stability-lean (Apache-2.0)](https://github.com/google-research/symmetric-q-stability-lean)"
+            }
+          ]
         }
       ],
-      "note": "Google Research의 check_assembly.py에서 명세, 개별 결과 및 기록 대조 방식을 참고했다. 분할 검사가 완전해도 별도 통합 실행 보고가 없으면 미제출로 남긴다. Lean을 설치하거나 호출하지 않는다. semantic-crosscheck v0.52.0은 contracts.py, scan_forbidden.py, check_assembly.py, check_gate_log.py, run_fast_adversarial_audit.py의 게이트 패턴을 Python 표준 라이브러리로 새로 구현했으며 외부 코드나 Lean 런타임은 포함하지 않는다."
+      "note": "Google Research의 check_assembly.py에서 명세, 개별 결과 및 기록 대조 방식을 참고했다. 분할 검사가 완전해도 별도 통합 실행 보고가 없으면 미제출로 남긴다. Lean을 설치하거나 호출하지 않는다. semantic-crosscheck v0.52.0은 contracts.py, scan_forbidden.py, check_assembly.py, check_gate_log.py, run_fast_adversarial_audit.py의 게이트 패턴을 Python 표준 라이브러리로 새로 구현했으며 외부 코드나 Lean 런타임은 포함하지 않는다. Agentic Vault Decision Router v0.11.0 adopts four working practices from it as a pattern only: a locked specification (`decision_router/spec.py` pinned by `SPEC_LOCK.sha256`), an exact checker kept apart from the floating-point search that produces its input (`decision_router/certify.py`), a deviations document (`docs/deviations.md`), and a syntax scan paired with a loaded-module check (`decision_router/gate.py`), while nothing is proved and Lean, Mathlib and the paper's mathematics are not used."
     },
     {
       "id": "github:google/skill-reach",
@@ -16902,8 +18033,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 54,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L54",
+              "line": 88,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L88",
               "excerpt": "| [langchain-ai/langgraph-bigtool](https://github.com/langchain-ai/langgraph-bigtool) | Architectural reference (persistent tool catalog indexing & dynamic retrieval) | `decision_router/catalog.py`, `decision_router/ind…"
             }
           ]
@@ -17094,8 +18225,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 52,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L52",
+              "line": 86,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L86",
               "excerpt": "| [lm-sys/RouteLLM (arXiv:2406.18665)](https://github.com/lm-sys/RouteLLM) · [paper](https://arxiv.org/abs/2406.18665) | Evaluation reference (strong/weak routing accuracy vs strong-model call rate) | `decision_router/e…"
             }
           ]
@@ -19239,6 +20370,44 @@
       ]
     },
     {
+      "id": "github:routeworks/routerarena",
+      "kind": "project",
+      "title": "RouteWorks/RouterArena",
+      "url": "https://github.com/RouteWorks/RouterArena",
+      "year": 2025,
+      "keys": [
+        "github:routeworks/routerarena"
+      ],
+      "aliases": [
+        "RouterArena"
+      ],
+      "tags": [
+        "라우팅",
+        "평가·테스트"
+      ],
+      "note": "RouteWorks/RouterArena (Apache-2.0), the open framework and live leaderboard for evaluating LLM routers that accompanies arXiv:2510.00202, 2025. Agentic Vault Decision Router v0.11.0 read its README for the robustness metric (routing-choice flips under prompt perturbation) and applies that idea report-only in decision_router/evaluate.py (_eval_perturbations; perturbation_robustness) with eval/perturbations.json. No RouterArena code or data is used, and its leaderboard results are not claimed for the plugin.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 90,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L90",
+              "excerpt": "| [RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers (Lu et al., arXiv:2510.00202)](https://arxiv.org/abs/2510.00202) · [RouteWorks/RouterArena (Apache-2.0)](https://github.com/RouteWorks/RouterA…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 316,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L316",
+              "excerpt": "Read through the page-fetch tool: the arXiv abstract page and the README of [RouteWorks/RouterArena (Apache-2.0)](https://github.com/RouteWorks/RouterArena). The abstract does not describe the robustness metric. The REA…"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:ryoppippi/ccusage",
       "kind": "project",
       "title": "ryoppippi/ccusage",
@@ -20417,8 +21586,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 50,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L50",
+              "line": 84,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L84",
               "excerpt": "| [ulab-uiuc/LLMRouter](https://github.com/ulab-uiuc/LLMRouter) | Evaluation reference (unified offline router benchmark structure) | `decision_router/evaluate.py` |"
             }
           ]
@@ -20450,8 +21619,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 49,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L49",
+              "line": 83,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L83",
               "excerpt": "| [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | Architectural reference (signal pipeline, circuit breaker, structured telemetry) | `decision_router/cache.py` (`circuit_*`, `record_tel…"
             }
           ]
@@ -20521,8 +21690,8 @@
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 53,
-              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L53",
+              "line": 87,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L87",
               "excerpt": "| [withmartian/routerbench (arXiv:2403.12031)](https://github.com/withmartian/routerbench) · [paper](https://arxiv.org/abs/2403.12031) | Evaluation reference (multi-model cost-quality evaluation framing) | `decision_rou…"
             }
           ]
@@ -20605,6 +21774,49 @@
         }
       ],
       "note": "공개 프로젝트의 설계·평가·구현 참고 기록입니다. 모든 코드 도입이나 라이선스 전수 감사를 뜻하지 않습니다."
+    },
+    {
+      "id": "github:yelp/detect-secrets",
+      "kind": "project",
+      "title": "Yelp/detect-secrets",
+      "url": "https://github.com/Yelp/detect-secrets",
+      "year": 2017,
+      "keys": [
+        "github:yelp/detect-secrets"
+      ],
+      "aliases": [
+        "detect-secrets"
+      ],
+      "tags": [
+        "보안·안전"
+      ],
+      "note": "Yelp/detect-secrets, an Apache-2.0 secret detection tool whose plugins include `BasicAuthDetector`. Agentic Vault Decision Router v0.11.0 follows the idea of that plugin in `decision_router/inputs.py` (`_URI_CREDENTIALS`, `_selected_secret`), a rule written anew that blocks selected text carrying credentials between `://` and `@` in any scheme except http and https. No code or text is copied, and the other plugins, entropy detectors and the baseline and audit workflow are not implemented.",
+      "uses": [
+        {
+          "plugin": "agentic-vault-decision-router",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 60,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L60",
+              "excerpt": "| [Yelp/detect-secrets (Apache-2.0)](https://github.com/Yelp/detect-secrets) | Partial adoption (the idea of the `BasicAuthDetector` plugin: credentials between `://` and `@` in any scheme; written anew without copying,…"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 287,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L287",
+              "excerpt": "### [Yelp/detect-secrets (Apache-2.0)](https://github.com/Yelp/detect-secrets)"
+            },
+            {
+              "file": "THIRD_PARTY_NOTICES.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L33",
+              "excerpt": "## detect-secrets"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "github:zexuehe/memoryarena",
@@ -20739,14 +21951,14 @@
     }
   ],
   "counts": {
-    "paper": 191,
-    "project": 147,
-    "article": 144,
-    "format": 38,
+    "paper": 216,
+    "project": 150,
+    "article": 145,
+    "format": 39,
     "research-name": 0,
-    "total": 520,
-    "shared": 57,
-    "citations": 1030
+    "total": 550,
+    "shared": 58,
+    "citations": 1095
   },
   "countsByPlugin": {
     "agentic-vault": {
@@ -20756,7 +21968,7 @@
       "format": 5,
       "research-name": 0,
       "total": 249,
-      "shared": 43,
+      "shared": 44,
       "citations": 530
     },
     "semantic-crosscheck": {
@@ -20780,14 +21992,14 @@
       "citations": 167
     },
     "agentic-vault-decision-router": {
-      "paper": 25,
-      "project": 9,
-      "article": 8,
-      "format": 1,
+      "paper": 53,
+      "project": 13,
+      "article": 11,
+      "format": 2,
       "research-name": 0,
-      "total": 43,
-      "shared": 9,
-      "citations": 48
+      "total": 79,
+      "shared": 15,
+      "citations": 113
     }
   }
 }

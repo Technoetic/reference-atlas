@@ -3,6 +3,49 @@ export const releases = [
   {
     "date": "2026-12-14",
     "versions": {
+      "agentic-vault-decision-router": [
+        "v0.6.0",
+        "v0.11.0"
+      ]
+    },
+    "added": [
+      "arxiv:2210.11934",
+      "arxiv:2402.19313",
+      "arxiv:2407.18370",
+      "arxiv:2504.19793",
+      "arxiv:2506.08837",
+      "arxiv:2508.21141",
+      "arxiv:2509.04664",
+      "arxiv:2510.00202",
+      "arxiv:2510.02554",
+      "arxiv:2601.07206",
+      "arxiv:2602.10178",
+      "arxiv:2603.22455",
+      "arxiv:2604.00136",
+      "arxiv:2605.27752",
+      "arxiv:2608.00183",
+      "arxiv:2608.09140",
+      "arxiv:2610.23249",
+      "arxiv:2611.21384",
+      "arxiv:2611.24324",
+      "arxiv:2611.34112",
+      "doi:10.1002/sim.8086",
+      "doi:10.1016/j.cosrev.2010.09.009",
+      "doi:10.1103/physrevlett.93.211301",
+      "doi:10.1145/3143561",
+      "doi:10.21105/joss.01891",
+      "github:gitleaks/gitleaks",
+      "github:routeworks/routerarena",
+      "github:yelp/detect-secrets",
+      "url:https://docs.python.org/3/library/random.html",
+      "url:https://peps.python.org/pep-0578"
+    ],
+    "removed": 0,
+    "total": 550
+  },
+  {
+    "date": "2026-12-14",
+    "versions": {
       "agentic-vault": [
         "v0.75.0",
         "v0.76.0"
@@ -349,17 +392,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 404
-  },
-  {
-    "date": "2026-12-05",
-    "versions": {
-      "agentic-vault": [
-        "v0.67.0",
-        "v0.68.0"
-      ]
-    },
-    "added": [],
-    "removed": 0,
-    "total": 382
   }
 ];
