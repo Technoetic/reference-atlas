@@ -173,6 +173,31 @@ class SyncTests(unittest.TestCase):
             plugins = {u['plugin'] for u in src[shared_key]['uses']}
             self.assertTrue({'agentic-vault', 'semantic-crosscheck'}.issubset(plugins))
 
+    def test_av0760_new_evidence_and_prior_use(self):
+        data = json.loads((ROOT / 'data/catalog.json').read_bytes())
+        src = {s['id']: s for s in data['sources']}
+        expected = {
+            'arxiv:2612.13980': 'docs/task-contracts.md',
+            'arxiv:2611.07483': 'docs/task-contracts.md',
+            'arxiv:2612.06851': 'docs/memory-trust.md',
+            'arxiv:2610.36523': 'docs/handoff-resume.md',
+            'arxiv:2610.30656': 'docs/staged-evaluation.md',
+            'arxiv:2609.04322': 'docs/evidence.md',
+            'url:https://astroq.us/parallax': 'docs/improvement-cycles.md',
+            'github:eugeniughelbur/obsidian-second-brain': 'docs/task-contracts.md',
+            'url:https://bioq.bio/docs': 'docs/recall-scope.md',
+            'url:https://astroq.ai3discovery.com/docs': 'docs/lesson-proposals.md',
+        }
+        for key, doc in expected.items():
+            uses = [u for u in src[key]['uses'] if u['plugin'] == 'agentic-vault']
+            self.assertEqual(len(uses), 1, key)
+            files = {row['file'] for row in uses[0]['evidence']}
+            self.assertIn(doc, files, (key, files))
+            if key == 'url:https://bioq.bio/docs':
+                self.assertTrue({'docs/link-proposals.md', 'docs/evidence.md', 'docs/staged-evaluation.md'}.issubset(files))
+            if key == 'url:https://astroq.ai3discovery.com/docs':
+                self.assertIn('docs/moai-diagnostics.md', files)
+
     def test_four_axis_milestones_and_rfc_aliases(self):
         catalog = sync.validate_catalog(json.loads((ROOT / "data/catalog.json").read_bytes()))
         pins = {

@@ -994,6 +994,84 @@ def sculpture(index):
         ball(bot_a, .16, 'coral')
         ball(bot_m, .2, 'cream')
         ball(bot_b, .16, 'coral')
+
+    elif index == 522:  # distinct agent identity badges across a shared handoff deck
+        box(-.66*Z, (4.1, 2.35, .28), 'ink', edge=.14)
+        for i, mat in enumerate(('jade', 'lapis', 'coral')):
+            x = (i - 1) * 1.28
+            disc(x*X-.34*Z, .52, .32, 'brass', segments=6)
+            bar(x*X-.18*Z, x*X+.74*Z, .068, 'silver')
+            ball(x*X+.88*Z, .29, mat)
+            ring(x*X+.32*Z, .46, .028, 'gold')
+        chain((-1.28*X+.32*Z, .32*Z, 1.28*X+.32*Z), .045, 'gold')
+
+    elif index == 523:  # pre-signing quote prism guarding a wax-sealed requirement bar
+        box(-.62*Z, (3.9, 2.2, .26), 'ink', edge=.12)
+        box(-1.12*X+.08*Z, (1.18, 1.48, 1.02), 'cream', edge=.08)
+        disc(.06*X+.08*Z, .72, .26, 'gold', X, hole=.42)
+        box(1.18*X+.08*Z, (1.12, 1.38, .92), 'jade', edge=.08)
+        bar(-.52*X+.08*Z, .62*X+.08*Z, .072, 'silver')
+        ball(.06*X+.92*Z, .24, 'ember')
+        bar(.06*X+.46*Z, .06*X+.74*Z, .048, 'brass')
+
+    elif index == 524:  # delayed drift: repeating dark pearls quarantined from a golden spine
+        box(-.72*Z, (4.2, 2.4, .24), 'ink', edge=.12)
+        bar(-1.7*X+.48*Z, 1.7*X+.48*Z, .062, 'gold')
+        for i in range(4):
+            x = (i - 1.5) * .96
+            ball(x*X+.48*Z, .21, 'mint')
+            disc(x*X-.36*Z, .34, .26, 'carbon')
+            ball(x*X-.08*Z, .19, 'coral')
+            ring(x*X-.08*Z, .36, .022, 'silver')
+
+    elif index == 525:  # two parallel tracks diverging in height after a shared handoff hub
+        box(-.72*Z, (4.25, 2.65, .26), 'ink', edge=.14)
+        ball(-1.55*X+.05*Z, .34, 'star')
+        upper = (-1.55*X+.05*Z, -.55*X+.72*Y+.45*Z, .55*X+.72*Y+.88*Z, 1.55*X+.72*Y+.96*Z)
+        lower = (-1.55*X+.05*Z, -.55*X-.72*Y+.12*Z, .55*X-.72*Y-.18*Z, 1.55*X-.72*Y+.44*Z)
+        chain(upper, .058, 'gold')
+        chain(lower, .058, 'silver')
+        for p in upper[1:]:
+            ball(p, .18, 'jade')
+        for p in lower[1:]:
+            ball(p, .18, 'coral')
+
+    elif index == 526:  # bounded novelty slice lifted above a dense regular stream
+        box(-.78*Z, (4.1, 2.5, .24), 'ink', edge=.12)
+        for ix in range(-2, 3):
+            for iy in (-1, 1):
+                p = ix*.72*X + iy*.58*Y - .38*Z
+                disc(p, .22, .34, 'carbon')
+        for j, x in enumerate((-.72, 0.0, .72)):
+            p = x*X + .74*Z
+            ring(p, .34, .03, 'gold')
+            ball(p, .22, 'ember' if j == 1 else 'ice')
+            bar(x*X-.2*Z, p-.22*Z, .042, 'silver')
+
+    elif index == 527:  # multi-catalog value bands stacked without collapsing conflict
+        box(-.78*Z, (3.85, 2.45, .26), 'ink', edge=.14)
+        for k, (z, mat) in enumerate(((-.32, 'jade'), (.14, 'cream'), (.6, 'coral'), (1.06, 'lapis'))):
+            disc(z*Z, 1.18 - k*.14, .22, mat, hole=.54 - k*.06)
+            ring(z*Z+.12*Z, 1.18 - k*.14, .022, 'gold')
+        bar(-.7*Z, 1.38*Z, .065, 'brass')
+        ball(1.48*Z, .19, 'star')
+
+    elif index == 528:  # preregistered nine-stage observatory ring with locked control gate
+        box(-.76*Z, (4.1, 3.1, .24), 'ink', edge=.14)
+        ring(.08*Z, 1.34, .045, 'brass')
+        for i, p in enumerate(orbit(9, 1.34, Z)):
+            ball(p+.08*Z, .19 if i % 3 == 0 else .14, 'gold' if i == 0 else ('coral' if i == 4 else 'jade'))
+        disc(.08*Z, .56, .64, 'carbon', hole=.28)
+        ball(.64*Z, .28, 'star')
+
+    elif index == 529:  # shared crew logbook leaves bound on twin brass spines
+        box(-.72*Z, (4.0, 2.5, .26), 'ink', edge=.14)
+        for x in (-1.05, 1.05):
+            bar(x*X-.45*Z, x*X+.92*Z, .068, 'brass')
+        for k in range(5):
+            z = -.24 + k * .26
+            box(z*Z, (2.68, 1.56 - k*.08, .12), 'cream' if k % 2 == 0 else 'ice', edge=.05)
+            ball((k - 2)*.52*X + z*Z + .1*Z, .11, 'gold' if k == 2 else 'jade')
     return scene
 
 
@@ -1317,4 +1395,28 @@ EDITIONS = {
     521: ("url:https://www.usenix.org/conference/osdi24/presentation/jiang", "EQUIVALENT FORMS",
           "Two expression arms split around a trivalent jade prism with distinct transform beads and reconverge on one balanced outcome.",
           -26, 33, "ice"),
+    522: ("arxiv:2612.13980", "HANDOFF IDENTITY",
+          "Three hex-pedestal agent markers stand on one dark deck, linked by a brass correlation rail with distinct identity spheres.",
+          -22, 34, "jade"),
+    523: ("arxiv:2611.07483", "SIGNED REQUIREMENTS",
+          "An ivory source prism passes through a perforated gold seal ring into a jade decision block guarded by a crimson sentinel.",
+          24, 29, "gold"),
+    524: ("arxiv:2612.06851", "DELAYED DRIFT",
+          "Four quarantined coral beads sit ringed below an elevated golden spine of verified mint pearls.",
+          -18, 35, "coral"),
+    525: ("arxiv:2610.36523", "TWO-TRACK TAKEOVER",
+          "Two luminous tracks fork from one handoff hub, separating jade evidence recovery from coral state continuation.",
+          28, 31, "jade"),
+    526: ("arxiv:2610.30656", "NOVELTY TRIAGE",
+          "Three ringed anomaly orbs rise on silver stems above an ordered grid of dark catalog tiles for bounded review.",
+          -31, 37, "ice"),
+    527: ("arxiv:2609.04322", "MULTI-CATALOG ARRAY",
+          "Four concentric color bands stack cleanly around one brass axis so conflicting measurements remain distinct.",
+          19, 32, "lapis"),
+    528: ("url:https://astroq.us/parallax", "PREREGISTERED LAB",
+          "Nine orbital stage beads circle a central locked observatory drum with a gold lock marker and coral circuit gate.",
+          -27, 36, "gold"),
+    529: ("github:eugeniughelbur/obsidian-second-brain", "CREW LOGBOOK",
+          "Five alternating ivory and ice ledger plates thread onto twin brass binding spines for shared multi-agent records.",
+          23, 30, "jade"),
 }
