@@ -3,14 +3,18 @@
 ## Intent
 
 A visually assertive, Korean-first public catalog of the papers, public
-projects and official articles referenced by four plugins (`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Agentic Vault Decision Router`). Publish to
+projects, specifications and official documents cited by five repositories
+(`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Agentic Vault Decision Router`
+and `PG Traceability`). Publish to
 `https://technoetic.github.io/reference-atlas/`. Future improvement research must
 check the registry before describing a source as newly referenced.
 
 ## Experience
 
-The home canvas connects four plugin hubs to up to 300 points drawn from the
-catalog. A shared source connects to every plugin that cites it. Light travels
+The home canvas connects five hubs in a pentagon to up to 300 sources. Reserve a
+coloured point for each repository with an exclusive source, then favour shared
+sources and fill the remaining space in rounds. Each shared point connects to
+every repository that cites it. Legend links open the matching collection. Light travels
 along the paths. Reduced motion keeps the scene static. Animation pauses when
 the page is hidden or the map leaves the viewport.
 
@@ -20,6 +24,11 @@ arrow keys move between sources and Enter opens the active source. Use `+` and
 `-` to zoom, drag to pan after zooming in, and press `0` to reset. The source
 library provides topic filters for the full catalog. Shared URLs with a `tag`
 parameter retain their topic.
+
+Use `?view=sources&plugin=pg-traceability` for manufacturing traceability.
+A full repository name, slug or GitHub URL selects its citations in library search.
+This leaves the duplicate checker's external source identity rules intact. All ten
+repository pairs remain selectable, including pairs with no shared references.
 
 The application has query-addressed views `?view=atlas` and `?view=sources`.
 Search, plugin/type facets, title/year sort, source-detail evidence, and
@@ -78,8 +87,7 @@ An existing paper may be reviewed again for a new version or question if its del
 The research map, source library, JSON/CSV downloads and Python duplicate-check
 CLI share one registry. Removing the browser check feature does not remove
 canonical identities, aliases, registry data, or the research duplicate-check policy.
-NS workspace instructions and handoff will link this public registry for future
-research; source plugin code and release versions remain unchanged.
+A catalog update leaves each cited repository and its release tags unchanged.
 
 ## Delivery and verification
 

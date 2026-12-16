@@ -1574,6 +1574,423 @@ def sculpture(index):
         tube(np.array([(1-t)**2*p0 + 2*(1-t)*t*p1 + t**2*p2 for t in np.linspace(0, 1, 48)]), .03, 'silver')
         ball(p0, .06, 'gold')
         ball(p2, .08, 'red')
+    elif index == 560:  # physical lineage from raw spool to tagged assemblies
+        spool = -1.68*X + .1*Z
+        disc(spool, .49, 1.25, 'brass')
+        for z in symmetric:
+            disc(spool + z*.64*Z, .63, .12, 'ink', hole=.14)
+        for z in np.linspace(-.47, .47, 9):
+            ring(spool + z*Z, .49, .029, 'gold')
+        for side, mat, signal in [(-1, 'jade', 'mint'), (1, 'rust', 'ember')]:
+            fork = -.23*X + side*.78*Y
+            chain([spool, -.82*X, fork], .082, mat)
+            disc(fork, .3, .68, mat)
+            disc(fork + .36*Z, .26, .05, 'gold', hole=.11)
+            ball(fork + .36*Z, .106, signal)
+            for y in ([-1.22, 0] if side < 0 else [1.22]):
+                end = 1.53*X + y*Y
+                chain([fork, fork + .61*X, end], .061, mat)
+                box(end, (.92, .85, .72), 'cream', edge=.1)
+                box(end, (.23, .89, .76), mat)
+                disc(end + .39*Z, .13, .05, 'ink')
+                ball(end + .42*Z, .068, signal)
+    elif index == 561:  # retry with an atomic completion receipt
+        box(-1.16*X - .34*Z, (2.35, .97, .15), 'carbon')
+        for x in (-1.91, -1.02):
+            disc(x*X, .34, .17, 'cream', X, hole=.115)
+            ring((x+.09)*X, .23, .035, 'gold', X)
+        for side in symmetric:
+            box(-.33*X + side*.46*Y, (.18, .17, 1.6), 'brass')
+        box(-.33*X + .81*Z, (.23, 1.12, .16), 'gold')
+        p = 1.01*X
+        box(p - .31*Z, (1.88, 1.35, .36), 'jade', edge=.15)
+        box(p + .12*Z, (1.72, 1.17, .13), 'cream')
+        for y in (-.39, -.13, .13, .39):
+            box(p + .53*X + y*Y + .19*Z, (.45, .083, .04), 'bronze')
+        p -= .32*X
+        disc(p, .094, 1.68, 'gold')
+        disc(p+.61*Z, .3, .22, 'brass')
+        ball(p+.73*Z, .139, 'mint')
+        disc(p-.65*Z, .26, .09, 'bronze')
+    elif index == 562:  # one as-of timestamp across all three relationships
+        for j, split in enumerate([-.8, 1.29, -.54]):
+            p = (j - 1)*.83*Y
+            box(p - .17*Z, (4.66, .58, .19), 'ink')
+            for start, end, mat in [(-2.24, split, 'lapis'), (split, 2.24, 'ice')]:
+                box(p + (start+end)*.5*X, (end-start-.05, .45, .14), mat)
+            disc(p + .34*X + .1*Z, .155, .11, 'gold')
+        for side in symmetric:
+            p = .34*X + side*1.39*Y
+            disc(p - .2*Z, .2, .27, 'brass')
+            bar(p - .1*Z, p + .88*Z, .08, 'silver')
+            ball(p + .9*Z, .13, 'gold')
+        bar(.34*X - 1.39*Y + .9*Z, .34*X + 1.39*Y + .9*Z, .054, 'star')
+        for j in range(3):
+            p = .34*X + (j-1)*.83*Y
+            bar(p + .18*Z, p + .9*Z, .023, 'mint')
+    elif index == 563:  # a correction refers to a specific earlier event
+        disc(-.42*Z, .115, 4.18, 'silver', X)
+        for j in range(4):
+            p = (j-1.5)*1.07*X
+            disc(p-.22*Z, .4, .85, 'jade' if j != 1 else 'red')
+            disc(p+.23*Z, .4, .08, 'gold' if j == 1 else 'bone')
+            disc(p+.29*Z, .14, .07, 'ink')
+        ring(-.535*X-.26*Z, .485, .046, 'ember')
+        t = time[:, None]
+        tube((1.62-2.155*t)*X + (.85*(1-t)+.33+2.58*t*(1-t))*Z, .062, 'coral')
+        ball(-.535*X+.34*Z, .119, 'ember')
+        disc(1.62*X+.96*Z, .058, .58, 'silver')
+        ball(1.62*X+1.28*Z, .245, 'rose')
+    elif index == 564:  # distinct destinations reached by a single input batch
+        for i, p in enumerate(orbit(6, 1.48, offset=pi/6)):
+            disc(p-.43*Z, .51, .47, 'cream', hole=.4)
+            disc(p-.63*Z, .42, .09, 'bronze')
+            if i in (0, 4, 5):
+                bar(-.05*Z, p-.25*Z, .05, 'gold')
+                for d in orbit(3, .19):
+                    ball(p+d-.3*Z, .16, 'ember')
+        disc(-.05*Z, .45, .22, 'brass')
+        box(-.42*X+.24*Z, (1.09, .52, .1), 'gold', (0, 36, 0))
+        p = -.93*X+.94*Z
+        axis = unit(X-.6*Z)
+        disc(p, .53, 1.04, 'lapis', axis, hole=.39)
+        for side in symmetric:
+            ring(p+side*.47*axis, .53, .037, 'silver', axis)
+        for i in range(3):
+            ball(p+(.55+.22*i)*axis-.16*Z, .12, 'ember')
+    elif index == 565:  # stock split preserves parent identification
+        for i, p in enumerate([-.78*X-.4*Z, 1.13*X-.66*Y-.18*Z, 1.13*X+.66*Y+.41*Z]):
+            w = 1.69 if not i else 1.28
+            d = 1 if i else 1.95
+            for offset in (-.35, 0, .35):
+                box(p+offset*w*X-.09*Z, (.19, d, .2), 'bronze')
+            for j in range(4):
+                box(p+(j-1.5)*.246*d*Y+.06*Z, (w, .2*d, .12), 'brass')
+            for j in range(3 if not i else 2):
+                box(p+(.25+.26*j)*Z, (w*.9, d*.88, .234), 'jade' if i else 'lapis')
+            box(p-.46*d*Y+.36*Z, (.48, .09, .35), 'coral')
+            for dx in (-.12, 0, .1):
+                box(p+dx*X-(.46*d+.055)*Y+.36*Z, (.041, .042, .21), 'gold')
+    elif index == 566:  # equal keys require a second check on the input
+        ring(-1.58*X+.43*Z, .39, .127, 'brass', Y)
+        bar(-1.17*X+.43*Z, -.18*X+.43*Z, .117, 'gold')
+        for x in (-.55, -.24):
+            box(x*X+.27*Z, (.16, .18, .34), 'brass')
+        for side, mat in [(-1,'jade'), (1,'red')]:
+            p = 1.11*X+side*.82*Y
+            disc(p-.14*Z, .72, .36, mat)
+            disc(p+.07*Z, .65, .1, 'silver', hole=.51)
+            box(p+.056*Z, (.79, .17, .05), 'ink')
+            for x in (.05, .28):
+                box(p+x*X+(.15 if x<.1 or side<0 else -.15)*Y+.06*Z, (.115, .3, .056), 'ink')
+            ball(p-.49*X-.31*Y+.16*Z, .09, 'rose' if side>0 else 'mint')
+    elif index == 567:  # one cover versus a union of adjacent intervals
+        for y in symmetric:
+            p = y*.61*Y
+            box(p-.29*Z, (4.28, .86, .26), 'carbon', edge=.11)
+            if y < 0:
+                for x, mat in [(-1, 'violet'), (1, 'lapis')]:
+                    box(p+x*X-.036*Z, (1.95, .73, .24), mat)
+                box(p, (.032, .84, .24), 'rose')
+            else:
+                box(p-.036*Z, (3.95, .73, .24), 'jade')
+            for side in symmetric:
+                disc(p+side*1.6*X+.17*Z, .127, .16, 'cream')
+                bar(p+side*1.6*X+.18*Z, side*1.6*X+.78*Z, .055, 'brass')
+        box(.78*Z, (3.56, .31, .16), 'gold')
+        for i in range(-8, 9):
+            box(.2*i*X-.046*Y+.86*Z, (.027, .128 if i%4 else .22, .012), 'ink')
+    elif index == 568:  # field boundaries and length rules
+        p = .31*X
+        box(p, (3.78, 2, .15), 'cream', edge=.074)
+        disc(-1.32*X+.09*Z, .16, .08, 'brass', hole=.08)
+        ring(-1.72*X+.16*Z, .42, .051, 'gold', unit(Y+Z))
+        for j, mat in enumerate(('lapis', 'jade', 'coral', 'red', 'violet')):
+            for i, w in enumerate((.061, .104, .05, .12, .064)):
+                x = -.96+.63*j+.112*i
+                size = 1.13+.094*((i+3*j)%4)
+                box(x*X+.134*Y+.107*Z, (w, size, .066), 'ink', edge=.011)
+            box((-.735+.63*j)*X-.76*Y+.105*Z, (.55, .133, .06), mat)
+    elif index == 569:  # an array of encodable characters and a rejected glyph
+        disc(O, 1.25, .37, 'jade', hole=.28)
+        disc(.25*Z, .65, .23, 'gold', hole=.28)
+        for i,p in enumerate(orbit(21, 1.24)):
+            a = i*360/21
+            box(p+.16*Z, (.62, .26, .33), 'cream', (0,0,a))
+            box(p*1.08+.37*Z, (.12, .077, .095), 'ink', (0,0,a))
+        disc(.67*Z, .195, 1.14, 'silver')
+        p = 1.91*X+.64*Z
+        chain([1.14*Z, 1.24*X+1.14*Z, p], .089, 'brass')
+        box(p-.26*Z, (.52, .45, .53), 'coral', (0, 14, 0))
+        ring(p-.26*Z, .44, .046, 'rose', Y)
+    elif index == 570:  # a paired library of illustrative event records
+        for side in symmetric:
+            p = side*1.06*X
+            box(p-.2*Z, (2.02, 2.46, .31), 'carbon' if side < 0 else 'jade', edge=.15)
+            box(p-.035*Z, (1.73, 2.16, .085), 'bronze')
+            if side < 0:
+                for k, d in enumerate(orbit(5, .51, offset=pi/2)):
+                    ball(p+d+.23*Z, .23, 'bone' if k else 'coral')
+            else:
+                box(p+.32*Z, (1.02, 1.02, .61), 'cream')
+                for j in range(2):
+                    ring(p+(j-.5)*.38*X+.66*Z, .16, .049, 'coral' if j else 'gold')
+        for y in (-.87, 0, .87):
+            disc(y*Y, .101, .58, 'gold', Y)
+    elif index == 571:  # common validation precedes a narrower local profile
+        for side in symmetric:
+            bar(-2.16*X+side*.2*Y-.38*Z, 2.16*X+side*.2*Y-.38*Z, .063, 'silver')
+        for x, r, mat in [(-1.14, 1.04, 'lapis'), (.93, .67, 'brass')]:
+            p = x*X
+            ring(p, r, .155, mat, X, (90, 270))
+            for side in symmetric:
+                box(p+side*r*Y-.32*Z, (.31, .31, .76), mat)
+                box(p+side*r*Y-.7*Z, (.6, .53, .19), 'ink')
+            if x>0:
+                ball(p+r*Z, .16, 'mint')
+                bar(p+r*Z, p+.26*Z, .021, 'star')
+        for x in (-1.87, -.28, 1.84):
+            disc(x*X-.05*Z, .33, .19, 'gold', X, hole=.116)
+            disc(x*X-.05*Z, .093, .24, 'ice', X)
+    elif index == 572:  # match each required field to its typed opening
+        box(-.42*Z, (4.01, 1.45, .24), 'lapis', edge=.111)
+        for side in symmetric:
+            box(side*.56*Y+.74*Z, (3.98, .13, .14), 'gold')
+        for i in range(4):
+            box((i-1.5)*1.28*X+.74*Z, (.117, 1.12, .14), 'brass')
+        for i, mat in enumerate(('jade', 'cream', 'violet')):
+            p = (i-1)*1.28*X
+            if i==1:
+                box(p-.07*Z, (.61, .61, .46), mat)
+                for s in symmetric:
+                    for axis, size in [(X, (.09, .81, .1)), (Y, (.81, .09, .1))]:
+                        box(p+.37*s*axis+.74*Z, size, 'silver')
+            else:
+                n = 64 if not i else 3
+                disc(p-.07*Z, .32 if not i else .401, .46, mat, segments=n)
+                disc(p+.74*Z, .486 if not i else .573, .129, 'silver', hole=.394 if not i else .465, segments=n)
+    elif index == 573:  # input substances and output items keep their lineage
+        box(-1.39*X-.35*Y, (1.87, .39, .105), 'coral')
+        bar(-2.32*X+.35*Y, O+.35*Y, .11, 'gold')
+        box(O, (1.18, 1.49, 1.16), 'jade', edge=.21)
+        for z in (-.37, .37):
+            box(z*Z, (1.22, 1.53, .059), 'brass')
+        ring(.59*Z, .39, .05, 'gold')
+        ball(.6*Z, .19, 'mint')
+        for i in range(2):
+            p = (1.17+.96*i)*X
+            disc(p, .28, 1.01, 'brass', hole=.14)
+            for z in np.linspace(-.29, .29, 6):
+                ring(p+z*Z, .31, .068, 'coral')
+            for side in symmetric:
+                disc(p+side*.411*Z, .43, .085, 'gold', hole=.14)
+    elif index == 574:  # five GS1 application identifiers on one shipment
+        box(O, (3.35, 1.84, 1.63), 'cream', edge=.15)
+        for x in (-1.31, 1.31):
+            box(x*X, (.26, 1.88, 1.672), 'jade')
+            box(x*X+.85*Z, (.37, .53, .085), 'brass')
+        bar(-1.54*X-Y+.56*Z, 1.54*X-Y+.56*Z, .046, 'bronze')
+        for j, mat in enumerate(('lapis', 'jade', 'red', 'violet', 'brass')):
+            p = (j-2)*.591*X - 1.03*Y
+            ring(p+.48*Z, .17, .041, 'gold', X)
+            box(p-.096*Z, (.53, .102, 1), mat)
+            for i in range(j+1):
+                ball(p-.065*Y+(.234-.165*i)*Z, .044, 'bone')
+    elif index == 575:  # time prefix followed by the version field
+        p = -1.42*X+.51*Y
+        disc(p, .89, .34, 'bronze')
+        disc(p+.19*Z, .81, .088, 'cream')
+        ticks(p+.248*Z, .55, 12, mat='ink')
+        for d in [X*.377+Y*.38, -.36*X+.12*Y]:
+            bar(p+.263*Z, p+.263*Z+d, .044, 'carbon')
+        ball(p+.29*Z, .085, 'red')
+        box(-.71*Y, (4.65, .82, .23), 'ink')
+        for i in range(16):
+            q = (i-7.5)*.275*X-.71*Y+.22*Z
+            box(q, (.234, .618, .24), 'brass' if i<6 else 'lapis')
+            if i==6:
+                box(q+.155*Y+.134*Z, (.23, .29, .04), 'ember')
+        bar(p-.41*Y, -1.42*X-.32*Y, .096, 'brass')
+    elif index == 576:  # recursive traversal with a cycle guard
+        for side in symmetric:
+            prev = -1.73*X-.66*Z
+            for i in range(3):
+                p = (i-1)*1.26*X+side*.73*Y+(.17+.43*i-.62)*Z
+                bar(prev, p, .081, 'silver')
+                disc(p, .39, .153, 'jade' if side<0 else 'lapis')
+                disc(p+.1*Z, .23, .048, 'gold')
+                prev = p
+        disc(-1.73*X-.66*Z, .48, .23, 'cream')
+        ball(1.26*X-.73*Y+.58*Z, .17, 'mint')
+        t = time[:,None]
+        tube((1.26-1.26*t)*X + .73*Y + (.48-.49*t+3.76*t*(1-t))*Z, .06, 'coral')
+        ball(.73*Y+.172*Z, .182, 'red')
+    elif index == 577:  # an overlap in the same equality group
+        root = .99*Z+.52*Y
+        box(root, (1.12, .62, .3), 'brass')
+        for side in symmetric:
+            split = 1.13*side*X+.28*Z
+            bar(root, split, .072, 'gold')
+            box(split, (.86, .41, .22), 'gold')
+            for j in symmetric:
+                p = split+j*.515*X-.86*Z-.51*Y
+                bar(split, p, .05, 'brass')
+                box(p, (.99, .96, .25), 'ink')
+                for a in symmetric:
+                    box(p+.184*Z+a*.17*Y, (.73, .21, .131), 'jade' if a>0 else 'ice')
+        box(1.14*X-.94*Y+.02*Z, (1.4, .29, .24), 'coral', (0,-14,10))
+    elif index == 578:  # I/O versus checkpointer activity
+        for side in symmetric:
+            p = side*.91*X
+            disc(p, .847, .45, 'brass', Y)
+            disc(p-.242*Y, .75, .067, 'ink', Y)
+            ticks(p-.29*Y, .52, 20, Y, depth=.07, mat='cream')
+            q = .45*side*X+(.38 if side==1 else -.2)*Z
+            bar(p-.33*Y, p-.33*Y+q, .043, 'coral' if side>0 else 'mint')
+            ball(p-.33*Y, .088, 'silver')
+            for i in range(4):
+                p2 = 1.94*side*X+(.35*i-.48)*Z
+                if side<0:
+                    ball(p2-.063*(i%2)*X, .144, 'ice')
+                else:
+                    box(p2, (.46, .62, .14), 'cream')
+    elif index == 579:  # configuration controls introduced with PostgreSQL 17
+        disc(-.285*Z, 1.65, .4, 'lapis')
+        ring(-.056*Z, 1.51, .069, 'brass', Z, (-20,200))
+        for a in np.linspace(-pi/9, pi+pi/9, 17):
+            disc(1.5*(cos(a)*X+sin(a)*Y)+.055*Z, .081, .24, 'silver')
+        for i, mat in enumerate(('jade','coral','violet','ice')):
+            p = (i-1.5)*.59*X-.31*Y
+            box(p-.067*Z, (.33, 1.19, .08), 'ink')
+            q = p+(.46+.19*i)*Z+.145*(i-1)*Y
+            bar(p, q, .068, 'silver')
+            disc(q, .173, .37, mat, X)
+    elif index == 580:  # only one transaction can claim the resource
+        for side in symmetric:
+            bar(-2.07*X+side*.38*Y-.07*Z, 2.07*X+side*.38*Y-.07*Z, .091, 'silver')
+            p = side*1.99*X
+            box(p, (.22, 1.18, .51), 'carbon')
+            box(p+.46*Z, (.158, .129, .78), 'silver')
+            disc(p+.89*Z, .121, .88, 'brass', Y)
+        for x, mat in [(-.26, 'jade'), (1.08, 'coral')]:
+            box(x*X, (1, 1.18, .65), mat, edge=.12)
+            disc(x*X+.32*Z, .24, .068, 'ink', hole=.125)
+        box(-.26*X-.5*Z, (1.21, 1.61, .31), 'bronze')
+        chain([-.26*X+.16*Z, -.26*X+.81*Z, .36*X+.81*Z, .36*X-.38*Z], .109, 'gold')
+        ball(-.26*X+.806*Z, .139, 'mint')
+    elif index == 581:  # trip levers on both sides of the event
+        box(-.57*Z, (4.19, 1.24, .19), 'carbon')
+        for i in range(-6, 7):
+            box(i*.309*X-.382*Z, (.18, 1.01, .15), 'cream')
+        disc(.15*Z, .51, .82, 'jade', Y, hole=.17)
+        ring(.15*Z-.4*Y, .35, .046, 'gold', Y)
+        for side in symmetric:
+            p = 1.51*side*X+.345*Z
+            box(p+.34*Y-.38*Z, (.19, .22, 1.03), 'lapis')
+            disc(p, .165, .92, 'silver', Y)
+            d = unit(-side*X+side*.52*Z)
+            bar(p-.45*d, p+.81*d, .085, 'brass')
+            ball(p+.81*d, .14, 'coral' if side<0 else 'mint')
+    elif index == 582:  # adjoining records jointly cover the referenced interval
+        for i, mat in enumerate(('bronze','brass','gold')):
+            p = (i-1)*1.39*X
+            for j in range(4):
+                box(p+(j%2)*.22*X+(.31*j-.46)*Y-.18*Z, (1.375, .303, .31), mat)
+        for side in symmetric:
+            box(side*1.75*X+.28*Z, (.14, .84, .68), 'silver')
+            disc(side*1.75*X+.75*Z, .142, .12, 'jade')
+        box(.61*Z, (3.91, .8, .19), 'silver')
+        box(.71*Z, (3.26, .123, .06), 'mint')
+    elif index == 583:  # create the next range without disturbing the earlier ones
+        hinge = -.86*X+.01*Y
+        disc(hinge, .166, 2.32, 'gold')
+        for i, mat in enumerate(('violet', 'lapis', 'jade', 'brass', 'bone')):
+            a = -54+i*27
+            d = rotation(0,0,a)@X
+            p = hinge+(.36*i-.81+(.35 if i==4 else 0))*Z
+            box(p+.96*d, (2.57, 1.19, .252), mat, (0,0,a))
+            box(p+2.3*d, (.28, .49, .14), 'gold' if i<4 else 'mint', (0,0,a))
+            disc(p+.144*Z, .224, .074, 'silver', hole=.175)
+    elif index == 584:  # six clients share two database sessions
+        box(O, (.46, 2.29, .88), 'brass', edge=.12)
+        t = time[:,None]
+        for j in range(6):
+            y = (j-2.5)*.506
+            p = -2.01*X+y*Y+(.34 if j%2 else -.34)*Z
+            q = -.21*X+.68*y*Y
+            tube((1-t)*p+t*q+.4*np.sin(pi*t)*Z, .068, ('cream','coral','ice')[j%3])
+            disc(p, .148, .308, 'silver', X, hole=.052)
+        for side in symmetric:
+            p = .54*side*Y
+            disc(p+.83*X, .207, 1.32, 'lapis', X)
+            disc(p+1.54*X, .38, .42, 'silver', X, hole=.192)
+            ring(p+1.78*X, .28, .044, 'gold', X)
+    elif index == 585:  # one active primary per lease
+        ring(-.24*Z, 1.26, .086, 'brass')
+        for i,p in enumerate(orbit(3, 1.26, offset=pi/2)):
+            for j in range(3):
+                box(p+(.31*j-.48)*Z, (1, .925, .277), 'jade' if not i else 'ink')
+                ball(p-.47*Y-.32*X+(.31*j-.48)*Z, .049, 'mint' if not i else 'ice')
+            if not i:
+                disc(p+.57*Z, .51, .25, 'brass', hole=.395)
+                for d in orbit(3,.446,offset=pi/2):
+                    ball(p+d+.96*Z, .105, 'ember')
+                    bar(p+d+.67*Z,p+d+.95*Z, .081, 'gold')
+                ring(p+.52*Z, .515, .037, 'gold')
+    elif index == 586:  # retention and compression
+        box(-.47*X-.62*Z, (3.16, 1.68, .23), 'ink')
+        for x in (-1.86, .91):
+            box(x*X+.26*Z, (.155, 1.57, 1.76), 'brass')
+        bar(-2.05*X+.27*Z, 1.18*X+.27*Z, .119, 'silver')
+        tube(spiral(16,.142,3.31,X)-.443*X+.27*Z, .032, 'gold')
+        for i in range(4):
+            p = (-1.31+i*.821)*X+.27*Z
+            if i==3:
+                p = 1.83*X+.106*Z
+                box(1.83*X-.61*Z, (1.26, 1.57, .19), 'bronze')
+            for j in range(-2,3):
+                disc(p+j*.121*X, .631, .105, 'cream' if i<3 else 'rust', X, hole=.184)
+            ring(p, .624, .053, 'jade' if i<3 else 'coral', X)
+    elif index == 587:  # distance from the primary commit position
+        for side, n in [(-1, 6), (1, 4)]:
+            p = side*1.07*X
+            for i in range(n):
+                q = p+(.308*i-.84)*Z
+                disc(q, .75, .246, 'jade' if side<0 else 'lapis')
+                ball(q-.75*Y, .044, 'mint')
+            for i in range(n,6):
+                ring(p+(.308*i-.84)*Z, .75, .039, 'gold')
+        q = .08*Z
+        bar(q, q+.62*Z, .043, 'silver')
+        for z in (0, .62):
+            bar(q+z*Z-.33*X, q+z*Z+.33*X, .038, 'silver')
+        ball(q+.31*Z, .143, 'ember')
+    elif index == 588:  # rows in a bulk transfer
+        for side in symmetric:
+            p = side*1.69*X
+            disc(p, .727, .48, 'gold', X, hole=.436)
+            disc(p+side*.44*X, .57, .49, 'ink', X)
+            for d in orbit(6, .578, X):
+                disc(p+d-side*.239*X, .06, .06, 'silver', X)
+        for d in orbit(3, .42, X, pi/3):
+            bar(-1.72*X+d, 1.72*X+d, .041, 'silver')
+        for j in range(8):
+            box((j-3.5)*.353*X, (.197, .54, .49), 'jade' if j%3 else 'bone')
+    elif index == 589:  # checkpoint a side log into the main file
+        for i in range(5):
+            box(-1.22*X+(.195*i-.42)*Z, (1.76, 1.68, .17), 'ink', edge=.079)
+        for j in range(3):
+            box(-1.59*X+(.41*j-.41)*Y+.469*Z, (.55, .21, .065), 'cream')
+        for i in range(7):
+            p = (.012+.331*i)*X-.123*Z
+            angle = 41 if i%2 else -41
+            box(p, (.44, 1.31, .079), 'coral' if i%2 else 'brass', (0, angle, 0))
+        for side in symmetric:
+            bar(.694*X+side*.76*Y-.44*Z, .694*X+side*.76*Y+.54*Z, .071, 'silver')
+        bar(.694*X-.76*Y+.54*Z, .694*X+.76*Y+.54*Z, .084, 'silver')
+        bar(.694*X+.54*Z, -.81*X+.54*Z, .073, 'gold')
+        disc(-.81*X+.544*Z, .185, .183, 'jade')
+        ball(-.81*X+.687*Z, .1, 'mint')
     return scene
 
 
@@ -2011,4 +2428,94 @@ EDITIONS = {
     559: ("doi:10.1103/physrevlett.93.211301", "BLIND ANALYSIS",
           "A gold cut laid across an open silver dish of mint and ice calibration beads is carried by a thin silver arch over a glass wall to the same line on a closed lapis canister, where a gold strap and a red seal keep the lid shut.",
           -22, 30, "gold"),
+    560: ("doi:10.1016/s0268-4012(03)00066-5", "LOT GENEALOGY",
+          "One brass bobbin feeds two smaller spools and three finished, banded assemblies. Jade and orange wires identify which child batches share a physical parent.",
+          -18, 34, "jade"),
+    561: ("doi:10.1145/2815400.2815416", "COMPLETION RECEIPT",
+          "Two equal ivory request discs approach a single brass gate which fastens one notched receipt to a single jade record, with a glowing pin passing through both layers.",
+          19, 27, "coral"),
+    562: ("doi:10.4230/lipics.time.2018.2", "SHIPMENT INSTANT",
+          "A luminous crosspiece on a silver gantry marks one instant across three parallel timelines, each of whose divided intervals has a gold rivet at the intersection.",
+          -23, 47, "lapis"),
+    563: ("doi:10.3390/fi18100549", "CORRECTION TARGET",
+          "A rose correction pin above four identical event cylinders trails a red lead back past the latest cylinder to its intended, ringed predecessor.",
+          20, 30, "jade"),
+    564: ("doi:10.1016/j.jfoodeng.2004.05.074", "BATCH DISPERSION",
+          "A tipped drum on an inclined chute delivers glowing orange portions to only three of six porcelain cups, revealing the extent of a dispersed lot.",
+          -18, 40, "coral"),
+    565: ("github:inventree/inventree", "STOCK DIVISION",
+          "An exploded inventory pallet with two offset stacks carries matching orange tags on a parent bundle and its separated child trays.",
+          23, 31, "coral"),
+    566: ("github:aws-powertools/powertools-lambda-python", "REPLAY CHECK",
+          "A two-pronged brass key pairs up with a pair of payload gauges. The same key can turn the mint disc but stalls at a differently notched red disc.",
+          -26, 39, "jade"),
+    567: ("github:xocolatl/periods", "PERIOD BOUNDARIES",
+          "A gold measure bridges adjoining violet and blue plates in the front row while a single continuous green plate spans the full measure behind them.",
+          16, 39, "lapis"),
+    568: ("github:gs1/gs1-syntax-dictionary", "BARCODE FIELDS",
+          "Five bands of alternating ink bars of different lengths sit on an ivory stock tag with a gold eyelet, a trailing loop and coloured field stops.",
+          -26, 54, "coral"),
+    569: ("github:gs1/gs1-syntax-engine", "CHARACTER SET",
+          "A jade rotary type wheel spreads its ivory keys around a central axle as a single red element is set aside by a sprung brass arm.",
+          25, 42, "jade"),
+    570: ("github:openepcis/openepcis-test-resources", "TRANSFORMATION EXAMPLES",
+          "A hinged specimen case opens on a set of pale input balls opposite a matching finished product. The second lid holds small rings for corrected records.",
+          -24, 39, "coral"),
+    571: ("github:openepcis/openepcis-event-sentry", "PROFILE SCREEN",
+          "Three tracking tokens pass under a broad plain arch toward a second smaller bronze arch with a precisely sized opening and its own light sensor.",
+          19, 29, "lapis"),
+    572: ("github:gs1/epcis", "SCHEMA SLOTS",
+          "A brass rectangular stencil suspended above an indigo tray has three different open bays corresponding to a disc, a box and a matching violet triangle below.",
+          -20, 40, "jade"),
+    573: ("url:https://ref.gs1.org/standards/epcis/2.0.1", "PRODUCT TRANSFORMATION",
+          "A coral strip and a brass rod feed a jade conversion chamber, emerging on the other side as two spools with orange winding and brass cores.",
+          -23, 29, "gold"),
+    574: ("url:https://ref.gs1.org/standards/genspecs", "ITEM IDENTIFIERS",
+          "A single strapped freight box carries five colour coded hanging plaques along its near face. Individually placed pins identify fields on each plaque.",
+          24, 28, "ice"),
+    575: ("url:https://www.rfc-editor.org/rfc/rfc9562", "TIME ORDERED UUID",
+          "An ivory clock head with two dark hands feeds a straight row of sixteen brass and blue byte tiles, with six time tiles and a highlighted version nibble.",
+          -16, 42, "lapis"),
+    576: ("url:https://www.postgresql.org/docs/17/queries-with.html", "RECURSIVE WALK",
+          "A branching silver staircase joins six landing pads. One path reaches a bright upper step while a red cable curls back to an earlier landing beside a stop bead.",
+          -24, 33, "lapis"),
+    577: ("url:https://www.postgresql.org/docs/17/btree-gist.html", "EXCLUSION INDEX",
+          "A three-level brass index forks into leaf trays of disjoint jade intervals, with a tilted scarlet bar held above a conflicting range.",
+          18, 34, "coral"),
+    578: ("url:https://www.postgresql.org/docs/17/monitoring-stats.html", "CHECKPOINT METERS",
+          "Two different-sized needles sit on twin counter dials, with a spill of blue input beads on one side and a stack of checkpoint plates on the other.",
+          -17, 30, "ice"),
+    579: ("url:https://www.postgresql.org/docs/17/release-17.html", "SEVENTEEN SETTINGS",
+          "Seventeen silver detents on a curved brass scale surround four vertical adjustment levers of different heights in a blue console.",
+          23, 40, "jade"),
+    580: ("url:https://www.postgresql.org/docs/17/explicit-locking.html", "ADVISORY LOCK",
+          "Two opposed handles slide on a silver guide. One jade carriage occupies a shared notch, holding back a coral carriage with a lowered brass latch.",
+          -25, 30, "coral"),
+    581: ("url:https://www.postgresql.org/docs/17/sql-createtrigger.html", "TRIGGER TIMING",
+          "Before and after a central turquoise event roller, two copper trip levers hover at different heights over a toothed conveyor strip.",
+          18, 33, "lapis"),
+    582: ("url:https://www.postgresql.org/docs/18/sql-createtable.html", "TEMPORAL COVERAGE",
+          "The teeth of three interlocking brass period segments fill a continuous interval beneath one long silver referencing bridge.",
+          -19, 38, "gold"),
+    583: ("github:pgpartman/pg_partman", "PARTITION RANGES",
+          "A stack of four tabbed range drawers fans out from a common hinge. One pale new tray waits above the next allocation slot.",
+          23, 31, "ice"),
+    584: ("url:https://www.pgbouncer.org/config.html", "CONNECTION POOL",
+          "A knot of six bent client leads meets a common gold manifold, with just two stout blue database couplers on the far side.",
+          -20, 36, "lapis"),
+    585: ("url:https://patroni.readthedocs.io/", "LEADER LEASE",
+          "Three small server towers stand around a raised connecting ring. A single three-pointed gold crown identifies the current lease holder.",
+          21, 28, "jade"),
+    586: ("url:https://pgbackrest.org/configuration.html", "BACKUP RETENTION",
+          "A threaded archive spindle carries three compressed ivory bundles inside a brass frame. An older bundle sits outside the frame on its own tray.",
+          -17, 34, "gold"),
+    587: ("github:prometheus-community/postgres_exporter", "REPLICA LAG",
+          "A small gauge taps the vertical difference between a leading column of jade commits and a shorter indigo replica stack, with the missing pair outlined in brass.",
+          24, 26, "ice"),
+    588: ("url:https://www.psycopg.org/psycopg3/docs", "COPY STREAM",
+          "Two gold connector halves face each other along a rigid transparent path of silver guide rails carrying a batch of turquoise and white row blocks.",
+          -17, 32, "coral"),
+    589: ("url:https://www.sqlite.org/wal.html", "WRITE AHEAD LOG",
+          "A long fanfold of orange log plates joins the nearest edge of a dark file block. A silver transfer bar crosses the fold at the checkpoint.",
+          21, 38, "coral"),
 }

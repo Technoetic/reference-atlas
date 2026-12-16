@@ -1,0 +1,92 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { filterSources, findMatches, releaseId, sourcePage } from '../src/core/catalog.mjs';
+import { PLUGINS } from '../src/core/plugins.mjs';
+import { releases } from '../src/core/release-index.mjs';
+import { validateCatalog } from '../src/core/validation.mjs';
+import { comparisonOptions, evidenceGroups } from '../src/screens/library.mjs';
+import { mapMarkup } from '../src/screens/atlas.mjs';
+import { catalogStats, routeURL } from '../src/screens/util.mjs';
+import { Constellation } from '../src/visuals/constellation.mjs';
+import { TONES } from '../src/visuals/orbits.mjs';
+
+const catalog = validateCatalog(JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url))));
+const plugin = 'pg-traceability';
+const repository = 'https://github.com/Technoetic/pg-traceability';
+const paper = 'doi:10.1016/s0268-4012(03)00066-5';
+const items = filterSources(catalog, { plugin });
+const original = catalog.snapshots[plugin].version === 'v0.2.0';
+
+test('the five map hubs, colours, legend links and registry agree', () => {
+  const axes = Object.keys(PLUGINS);
+  assert.equal(axes.length, 5);
+  assert.deepEqual(Object.keys(catalog.snapshots), axes);
+  assert.deepEqual(Object.keys(TONES), axes);
+  assert.equal(new Set(Object.values(TONES)).size, axes.length);
+  const html = mapMarkup();
+  for (const id of axes) {
+    assert.ok(html.includes(`data-plugin="${id}"`));
+    assert.ok(html.includes(`href="?view=sources&plugin=${id}"`));
+  }
+  assert.ok(html.includes('href="?view=sources&plugin=shared"'));
+  // Even when more shared sources exist than there are slots on a phone,
+  // each axis with non-shared sources keeps its own colour in the sample.
+  const select = cap => Constellation.prototype.selectSources.call(Constellation.prototype, catalog.sources, cap);
+  for (const cap of [5, 30, 300]) {
+    const sample = select(cap);
+    assert.equal(new Set(sample.map(s => s.id)).size, cap);
+    for (const id of axes) assert.ok(sample.some(s => s.uses.length === 1 && s.uses[0].plugin === id));
+  }
+});
+
+test('repository name or URL browses both pages without inventing an external reference', () => {
+  for (const query of [plugin, 'PG Traceability', repository, repository + '/tree/v0.2.0']) {
+    assert.deepEqual(filterSources(catalog, { query }), items);
+  }
+  assert.equal(findMatches(catalog, repository).status, 'not_found');
+  const paperList = filterSources(catalog, { query: repository, kind: 'paper' });
+  assert.ok(paperList.every(item => item.kind === 'paper'));
+  assert.ok(paperList.some(item => item.id === paper));
+  if (original) {
+    assert.deepEqual(catalogStats(catalog, plugin), { total: 35, papers: 5, projects: 14, articles: 16, shared: 5 });
+    const a = sourcePage(items, 1), b = sourcePage(items, 2);
+    assert.equal(a.pages, 2);
+    assert.equal(b.rows.length, 17);
+    assert.deepEqual([...a.rows, ...b.rows], items);
+  }
+});
+
+test('pinned projects, encoded DOI and dated additions retain their actual identities', () => {
+  const url = 'https://doi.org/10.1016/S0268-4012%2803%2900066-5';
+  assert.deepEqual(filterSources(catalog, { plugin, query: url }).map(s => s.id), [paper]);
+  const link = routeURL({ view: 'sources', plugin, source: paper }, 'https://example.org/atlas/');
+  assert.equal(new URL(link.href).searchParams.get('source'), paper);
+  const schema = 'https://github.com/gs1/EPCIS/blob/6f71468231838e424bb5dfa836e006e8dc69615c/EPCIS-JSON-Schema.json';
+  assert.equal(findMatches(catalog, schema).matches[0].id, 'github:gs1/epcis');
+  assert.equal(findMatches(catalog, 'https://ref.gs1.org/standards/epcis/2.0.1/').matches[0].kind, 'format');
+  const launch = releases.find(r => r.versions[plugin]?.[0] === null);
+  if (launch) {
+    const additions = filterSources(catalog, { plugin, release: releaseId(launch) });
+    assert.equal(additions.length, 30);
+    assert.ok(additions.some(item => item.id === paper));
+    assert.ok(!additions.some(item => item.id === 'github:hypothesisworks/hypothesis'));
+  }
+});
+
+test('all ten comparisons exist, including a zero intersection and a three-way comparison', () => {
+  const html = comparisonOptions(catalog.sources);
+  assert.equal(new Set([...html.matchAll(/data-pair="([^"]+)"/g)].map(match => match[1])).size, 10);
+  const counts = { 'agentic-vault': 1, 'semantic-crosscheck': 4, 'node-pg-defense': 4, 'agentic-vault-decision-router': 0 };
+  for (const [compare, count] of Object.entries(counts)) {
+    assert.ok(html.includes(`data-pair="${compare},${plugin}"`));
+    const references = filterSources(catalog, { plugin, compare });
+    assert.deepEqual(filterSources(catalog, { plugin: compare, compare: plugin }), references);
+    if (original) assert.equal(references.length, count);
+  }
+  const source = items.find(s => s.id === 'github:hypothesisworks/hypothesis');
+  const groups = evidenceGroups(source, { plugin, compare: 'semantic-crosscheck' });
+  assert.ok(groups.indexOf('PG Traceability') < groups.indexOf('Semantic Crosscheck'));
+  assert.ok(groups.indexOf('Semantic Crosscheck') < groups.indexOf('Agentic Vault'));
+  assert.ok(groups.includes(`${repository}/blob/${catalog.snapshots[plugin].commit}/`));
+});

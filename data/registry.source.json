@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T05:30:03.365781+00:00",
+  "updatedAt": "2026-12-16T01:36:24+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -25,6 +25,12 @@
       "version": "v0.11.0",
       "commit": "f69cdcf21087f74dadaa9693620acb1fbf329185",
       "url": "https://github.com/Technoetic/agentic-vault-decision-router/tree/f69cdcf21087f74dadaa9693620acb1fbf329185"
+    },
+    "pg-traceability": {
+      "name": "PG Traceability",
+      "version": "v0.2.0",
+      "commit": "942f41ef799ef5c28a5a1d514477d9197398b28c",
+      "url": "https://github.com/Technoetic/pg-traceability/tree/942f41ef799ef5c28a5a1d514477d9197398b28c"
     }
   },
   "method": {
@@ -3804,7 +3810,7 @@
         "보안·안전",
         "신뢰성"
       ],
-      "note": "Official PostgreSQL 17 reference for pg_hba.conf record types, CIDR rules, and authentication methods. Referenced by Node PG Defense v0.4.0 (Controls 36 and 37) for static pg_hba.conf auditing in lib/config-scan.cjs.",
+      "note": "Official PostgreSQL 17 reference for pg_hba.conf record types, CIDR rules, and authentication methods. Referenced by Node PG Defense v0.4.0 (Controls 36 and 37) for static pg_hba.conf auditing in lib/config-scan.cjs. PG Traceability v0.2.0에서는 서버 접속 설정에서 hostssl 규칙과 SCRAM 인증을 검토했습니다.",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -3815,6 +3821,18 @@
               "line": 175,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L175",
               "excerpt": "| 36–37 | [PostgreSQL 17 Documentation — 20.1. The pg_hba.conf File](https://www.postgresql.org/docs/17/auth-pg-hba-conf.html) | `pg_hba.conf` `hostssl` 강제, `trust`/`password`/`md5` 배제 및 CIDR 제한 기준 |"
+            }
+          ]
+        },
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L13",
+              "excerpt": "- PostgreSQL 17 Documentation — `initdb --data-checksums` & `pg_hba.conf` (`hostssl`, `scram-sha-256`): <https://www.postgresql.org/docs/17/auth-pg-hba-conf.html>"
             }
           ]
         }
@@ -4252,9 +4270,10 @@
       "tags": [
         "SQL",
         "보안·안전",
-        "신뢰성"
+        "신뢰성",
+        "제조 이력 추적"
       ],
-      "note": "PostgreSQL 17 official documentation covering declarative table partitioning and pg_inherits partition hierarchies. Semantic Crosscheck v0.34.0 adds a recursive pg_inherits check inside doctor._privileges_sql() and grain.evaluate() (zero extra SQL round trips, preserving grain's five-statement budget) to record child_partition_row_security and disclose asymmetric child partition RLS policies when the parent relation has relrowsecurity=false. Node PG Defense v0.3.0 extends Control 19 (lib/controls.cjs and docs/controls.md) to surface declarative partition definitions (PARTITION OF, ATTACH PARTITION, CREATE/ALTER TABLE ... PARTITION BY) for child RLS review.",
+      "note": "PostgreSQL 17 official documentation covering declarative table partitioning and pg_inherits partition hierarchies. Semantic Crosscheck v0.34.0 adds a recursive pg_inherits check inside doctor._privileges_sql() and grain.evaluate() (zero extra SQL round trips, preserving grain's five-statement budget) to record child_partition_row_security and disclose asymmetric child partition RLS policies when the parent relation has relrowsecurity=false. Node PG Defense v0.3.0 extends Control 19 (lib/controls.cjs and docs/controls.md) to surface declarative partition definitions (PARTITION OF, ATTACH PARTITION, CREATE/ALTER TABLE ... PARTITION BY) for child RLS review. PG Traceability v0.2.0에서는 파티션을 넘나드는 재전송을 판별하기 위해 이벤트 파티션과 별도로 수신 키를 보존합니다.",
       "uses": [
         {
           "plugin": "semantic-crosscheck",
@@ -4283,6 +4302,24 @@
               "line": 170,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L170",
               "excerpt": "| 19 | [PostgreSQL 17 Documentation — 5.12. Table Partitioning](https://www.postgresql.org/docs/17/ddl-partitioning.html) | 선언적 파티션 자식 테이블(`PARTITION OF`) 직접 조회 시 부모 RLS 비대칭 검토 기준 |"
+            }
+          ]
+        },
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 6,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L6",
+              "excerpt": "- PostgreSQL 17 Documentation — Partitioning, `pg_partition_tree()`, Autovacuum on partitioned tables: <https://www.postgresql.org/docs/17/ddl-partitioning.html>"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 57,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57",
+              "excerpt": "- [PostgreSQL 17 파티션 제약](https://www.postgresql.org/docs/17/ddl-partitioning.html)과 [트리거 실행 시점](https://www.postgresql.org/docs/17/sql-createtrigger.html)을 바탕으로 시각에 걸친 키를 별도 수신 테이블에서 보존합니다."
             }
           ]
         }
@@ -4341,7 +4378,7 @@
         "보안·안전",
         "신뢰성"
       ],
-      "note": "PostgreSQL 17 official documentation covering row-level security policies, pg_class.relrowsecurity, relforcerowsecurity and pg_roles.rolbypassrls. Semantic Crosscheck v0.32.0 inspects these catalog flags in doctor (recording not_proven visibility-skew disclosures with zero extra round trips) and fails closed (not_run, reason=row_level_security) in grain when RLS filters the check role without BYPASSRLS. This records a citation, not copied code or a runtime dependency.",
+      "note": "PostgreSQL 17 official documentation covering row-level security policies, pg_class.relrowsecurity, relforcerowsecurity and pg_roles.rolbypassrls. Semantic Crosscheck v0.32.0 inspects these catalog flags in doctor (recording not_proven visibility-skew disclosures with zero extra round trips) and fails closed (not_run, reason=row_level_security) in grain when RLS filters the check role without BYPASSRLS. This records a citation, not copied code or a runtime dependency. PG Traceability v0.2.0에서는 공장 단위의 행 접근 정책을 설정할 때 RLS의 활성화와 강제 적용 조건을 검토했습니다.",
       "uses": [
         {
           "plugin": "semantic-crosscheck",
@@ -4370,6 +4407,18 @@
               "line": 169,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L169",
               "excerpt": "| 19–20 | [PostgreSQL 17 Documentation — 5.9. Row Security Policies](https://www.postgresql.org/docs/17/ddl-rowsecurity.html) | RLS `USING`·`WITH CHECK` 정책, 소유자 대상 `FORCE ROW LEVEL SECURITY` 및 `BYPASSRLS` |"
+            }
+          ]
+        },
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L7",
+              "excerpt": "- PostgreSQL 17 Documentation — Row Security Policies (`ENABLE`/`FORCE ROW LEVEL SECURITY`, `current_setting`): <https://www.postgresql.org/docs/17/ddl-rowsecurity.html>"
             }
           ]
         }
@@ -5004,7 +5053,7 @@
         "보안·안전",
         "신뢰성"
       ],
-      "note": "PostgreSQL 17 SQL reference documenting how to write SECURITY DEFINER functions safely by pinning SET search_path to trusted schemas (with pg_temp last) and revoking PUBLIC EXECUTE privileges. Referenced by Node PG Defense (control 16).",
+      "note": "PostgreSQL 17 SQL reference documenting how to write SECURITY DEFINER functions safely by pinning SET search_path to trusted schemas (with pg_temp last) and revoking PUBLIC EXECUTE privileges. Referenced by Node PG Defense (control 16). PG Traceability v0.2.0에서는 권한을 위임한 함수의 검색 경로와 기본 실행 권한을 점검하는 데 참고했습니다.",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -5027,6 +5076,18 @@
               "line": 62,
               "excerpt": "- PostgreSQL 17/18 primary documentation: [`libpq-connect.html`](https://www.postgresql.org/docs/17/libpq-connect.html), [`libpq-envars.html`](https://www.postgresql.org/docs/17/libpq-envars.html), [`catalog-pg-trigger.h",
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.39.0.md#L62"
+            }
+          ]
+        },
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 10,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L10",
+              "excerpt": "- PostgreSQL 17 Documentation — `SECURITY DEFINER` Function Hardening (`search_path`, `REVOKE EXECUTE FROM PUBLIC`): <https://www.postgresql.org/docs/17/sql-createfunction.html>"
             }
           ]
         }
@@ -16782,7 +16843,8 @@
       "year": null,
       "tags": [
         "신뢰성",
-        "평가·테스트"
+        "평가·테스트",
+        "제조 이력 추적"
       ],
       "keys": [
         "github:hypothesisworks/hypothesis"
@@ -16833,9 +16895,21 @@
               "excerpt": "[Hypothesis](https://github.com/HypothesisWorks/hypothesis); Hypothesis is not installed or bundled."
             }
           ]
+        },
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 52,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L52",
+              "excerpt": "분할 이후 조립·탈거·교체 동작을 생성하고 독립 상태 모형과 질의가 각 시점에 같은 결과를 내는지 검증합니다. 확장 검증에만 사용합니다."
+            }
+          ]
         }
       ],
-      "note": "공개 프로젝트의 설계·평가·구현 참고 기록입니다. 모든 코드 도입이나 라이선스 전수 감사를 뜻하지 않습니다. AV v0.44.0 reuses the existing development-only hypothesis==6.168.5 dependency for authored-record mutation and revoke/declared-derivative/rebuild/fresh-retrieve/prepare/simulated-send invariants. This extends shipped proposal/operation lifecycle machines; it is not a new stateful framework or production dependency. Earlier AV and SXC uses remain recorded. Upstream LICENSE.txt at 9ab0be61aaaa27396fc1bbf4b34e7925cc68d1e2 states MPL-2.0 with noted exceptions. No upstream implementation source is copied into runtime. SXC v0.28.0 reuses the existing generated-input and failure-shrinking reference for numerical regression/permutation/boundary tests. No new runtime dependency or upstream source is copied; the earlier agentic-vault and semantic-crosscheck uses remain recorded."
+      "note": "공개 프로젝트의 설계·평가·구현 참고 기록입니다. 모든 코드 도입이나 라이선스 전수 감사를 뜻하지 않습니다. AV v0.44.0 reuses the existing development-only hypothesis==6.168.5 dependency for authored-record mutation and revoke/declared-derivative/rebuild/fresh-retrieve/prepare/simulated-send invariants. This extends shipped proposal/operation lifecycle machines; it is not a new stateful framework or production dependency. Earlier AV and SXC uses remain recorded. Upstream LICENSE.txt at 9ab0be61aaaa27396fc1bbf4b34e7925cc68d1e2 states MPL-2.0 with noted exceptions. No upstream implementation source is copied into runtime. SXC v0.28.0 reuses the existing generated-input and failure-shrinking reference for numerical regression/permutation/boundary tests. No new runtime dependency or upstream source is copied; the earlier agentic-vault and semantic-crosscheck uses remain recorded. PG Traceability v0.2.0에서는 기존 반례 축소·수치 회귀 시험과 달리 로트 분할 이후 조립·탈거·교체 순서를 생성합니다. 각 시점의 계보 질의를 별도 상태 모형과 비교하는 확장 시험에만 사용합니다."
     },
     {
       "id": "github:ukgovernmentbeis/inspect_ai",
@@ -22150,6 +22224,1220 @@
           ]
         }
       ]
+    },
+    {
+      "id": "doi:10.1016/s0268-4012(03)00066-5",
+      "kind": "paper",
+      "title": "Managing traceability information in manufacture",
+      "url": "https://doi.org/10.1016/S0268-4012%2803%2900066-5",
+      "year": 2003,
+      "tags": [
+        "제조 이력 추적",
+        "지식 그래프"
+      ],
+      "keys": [
+        "doi:10.1016/s0268-4012(03)00066-5"
+      ],
+      "aliases": [
+        "Jansen-Vullers",
+        "로트 계보",
+        "BOM",
+        "MES"
+      ],
+      "note": "계획한 자재 명세와 실제로 투입한 자재를 구분합니다. 분할·배정·장착 기록을 연결해 완제품에서 원료로, 원료에서 출하 제품으로 추적합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 40,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L40",
+              "excerpt": "계획 BOM과 실제 사용 이력을 구분하는 관점을 적용했습니다. `trace.flow_edges`로 분할·배정·장착을 연결하고 q01과 q02에서 양방향을 확인합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1145/2815400.2815416",
+      "kind": "paper",
+      "title": "Implementing Linearizability at Large Scale and Low Latency",
+      "url": "https://doi.org/10.1145/2815400.2815416",
+      "year": 2015,
+      "tags": [
+        "신뢰성",
+        "제조 이력 추적"
+      ],
+      "keys": [
+        "doi:10.1145/2815400.2815416"
+      ],
+      "aliases": [
+        "RIFL",
+        "Lee et al.",
+        "멱등성"
+      ],
+      "note": "같은 스캔을 다시 보내도 처리를 중복하지 않도록, 요청 식별자와 처리 결과를 업무 변경과 같은 PostgreSQL 트랜잭션에 기록합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 41,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L41",
+              "excerpt": "요청의 ID와 처리 완료 기록을 업무 변경과 같은 트랜잭션에 묶는 원칙을 적용했습니다. 이번 구현은 PostgreSQL 한 저장소의 수신 기록과 원본 사실 행을 사용합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.4230/lipics.time.2018.2",
+      "kind": "paper",
+      "title": "Database Technology for Processing Temporal Data",
+      "url": "https://doi.org/10.4230/LIPIcs.TIME.2018.2",
+      "year": 2018,
+      "tags": [
+        "시간",
+        "SQL",
+        "제조 이력 추적"
+      ],
+      "keys": [
+        "doi:10.4230/lipics.time.2018.2"
+      ],
+      "aliases": [
+        "Böhlen",
+        "TIME 2018",
+        "시간 데이터베이스"
+      ],
+      "note": "출하 당시 장착된 부품을 찾는 q08은 계보의 모든 연결을 동일한 출하 시각에 평가합니다. 교체 전후의 이력이 섞이지 않도록 시점을 고정합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 42,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L42",
+              "excerpt": "관계를 시점에 따라 평가하는 방법을 참고했습니다. q08은 경로의 각 연결을 같은 출하 시각에 평가합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.3390/fi18100549",
+      "kind": "paper",
+      "title": "EPCIS-MutBench: A Controlled Benchmark for Security-Relevant Semantic and Lifecycle Integrity Validation in EPCIS 2.0.1 Supply-Chain Histories",
+      "url": "https://doi.org/10.3390/fi18100549",
+      "year": 2026,
+      "tags": [
+        "평가·테스트",
+        "제조 이력 추적",
+        "GS1"
+      ],
+      "keys": [
+        "doi:10.3390/fi18100549"
+      ],
+      "aliases": [
+        "EPCIS-MutBench",
+        "Alwash",
+        "이벤트 정정"
+      ],
+      "note": "스키마를 통과해도 정정 대상이나 사건 순서가 모순될 수 있습니다. 변환 이벤트 본문과 오류 선언의 관계를 따로 검사하는 회귀 사례에 이 관점을 적용했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 43,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L43",
+              "excerpt": "구조 검증을 통과한 입력도 정정 참조나 이벤트 순서가 모순될 수 있다는 점을 시험에 반영했습니다. 변환 본문과 정정 선언을 각각 검사합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.jfoodeng.2004.05.074",
+      "kind": "paper",
+      "title": "Batch dispersion model to optimise traceability in food industry",
+      "url": "https://doi.org/10.1016/j.jfoodeng.2004.05.074",
+      "year": 2005,
+      "tags": [
+        "제조 이력 추적",
+        "평가·테스트"
+      ],
+      "keys": [
+        "doi:10.1016/j.jfoodeng.2004.05.074"
+      ],
+      "aliases": [
+        "Dupuy",
+        "리콜",
+        "로트 분산"
+      ],
+      "note": "불량 원료가 얼마나 널리 퍼졌는지 보기 위해 리콜 질의 q02에서 제품·출하·고객·배송지 수를 각각 계산합니다. 식품 산업의 최적화 모델 자체는 적용하지 않았습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 44,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L44",
+              "excerpt": "불량 원료가 퍼지는 정도를 보는 관점을 참고했습니다. q02에서 제품·출하·고객·배송지를 구분해 셉니다. 식품 산업의 최적화 모형을 별도로 채택하지 않았습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:inventree/inventree",
+      "kind": "project",
+      "title": "InvenTree",
+      "url": "https://github.com/inventree/InvenTree",
+      "year": null,
+      "tags": [
+        "제조 이력 추적",
+        "평가·테스트"
+      ],
+      "keys": [
+        "github:inventree/inventree"
+      ],
+      "aliases": [
+        "재고 관리",
+        "로트 분할"
+      ],
+      "note": "재고를 분할한 뒤 상위 로트와 하위 로트의 식별자가 연결되는지 확인하는 시험을 참고했습니다. 모의 리콜에 상위 로트와 하위 로트 투입을 함께 포함합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 45,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L45",
+              "excerpt": "재고를 분할할 때 부모와 자식 식별자를 검사하는 시험을 참고했습니다. 모의 리콜에 상위 로트와 자식 투입을 함께 넣었습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:aws-powertools/powertools-lambda-python",
+      "kind": "project",
+      "title": "AWS Lambda Powertools for Python",
+      "url": "https://github.com/aws-powertools/powertools-lambda-python",
+      "year": null,
+      "tags": [
+        "신뢰성",
+        "데이터 계약"
+      ],
+      "keys": [
+        "github:aws-powertools/powertools-lambda-python"
+      ],
+      "aliases": [
+        "AWS Powertools for Python",
+        "멱등성",
+        "powertools-lambda-python"
+      ],
+      "note": "요청을 식별하는 키와 실제 내용을 나누어 확인합니다. 같은 키를 다시 받으면 원래 열과 JSONB를 비교해 내용이 달라진 요청을 격리합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 46,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L46",
+              "excerpt": "멱등 키와 요청 내용 검증을 분리했습니다. SQL에서 실제 열과 JSONB를 대조하고 충돌하는 재전송을 격리합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:xocolatl/periods",
+      "kind": "project",
+      "title": "xocolatl/periods",
+      "url": "https://github.com/xocolatl/periods",
+      "year": null,
+      "tags": [
+        "시간",
+        "SQL",
+        "평가·테스트"
+      ],
+      "keys": [
+        "github:xocolatl/periods"
+      ],
+      "aliases": [
+        "periods",
+        "기간 외래 키"
+      ],
+      "note": "기간 경계를 다루는 시험을 참고했습니다. 작업 전체가 한 교정 기록 안에 있는 경우와 맞닿은 두 기록에 걸치는 경우를 구별합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 47,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L47",
+              "excerpt": "기간 경계의 시험 방법을 참고해 인접 성적서 두 건과 한 건의 완전한 포함을 구분했습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:gs1/gs1-syntax-dictionary",
+      "kind": "project",
+      "title": "GS1 Barcode Syntax Dictionary",
+      "url": "https://github.com/gs1/gs1-syntax-dictionary",
+      "year": null,
+      "tags": [
+        "GS1",
+        "표준",
+        "제조 이력 추적"
+      ],
+      "keys": [
+        "github:gs1/gs1-syntax-dictionary"
+      ],
+      "aliases": [
+        "GS1 AI",
+        "GS1 바코드 구문 사전"
+      ],
+      "note": "식별 코드 01·10·11·17·21의 길이와 검증 조건을 확인합니다. 참조 사전의 버전을 고정하고 지원하는 규칙을 CI에서 대조합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 48,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L48",
+              "excerpt": "AI 01·10·11·17·21의 길이와 검증 조건을 확인했습니다. 고정한 사전과 지원 규칙을 CI에서 대조합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:gs1/gs1-syntax-engine",
+      "kind": "project",
+      "title": "GS1 Barcode Syntax Engine",
+      "url": "https://github.com/gs1/gs1-syntax-engine",
+      "year": null,
+      "tags": [
+        "GS1",
+        "검증",
+        "제조 이력 추적"
+      ],
+      "keys": [
+        "github:gs1/gs1-syntax-engine"
+      ],
+      "aliases": [
+        "GS1 바코드 구문 엔진",
+        "CSET 82"
+      ],
+      "note": "바코드 입력에 허용하는 CSET 82 문자를 참조 구현과 대조합니다. 전체 엔진의 모든 판정까지 동일하다고 가정하지 않습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L49",
+              "excerpt": "CSET 82 문자 집합을 대조합니다. 엔진 전체의 판정과 동등하다고 가정하지 않습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:openepcis/openepcis-test-resources",
+      "kind": "project",
+      "title": "OpenEPCIS Test Resources",
+      "url": "https://github.com/openepcis/openepcis-test-resources",
+      "year": null,
+      "tags": [
+        "GS1",
+        "평가·테스트"
+      ],
+      "keys": [
+        "github:openepcis/openepcis-test-resources"
+      ],
+      "aliases": [
+        "TransformationEvent",
+        "변환 이벤트"
+      ],
+      "note": "입출력 목록과 수량을 함께 담는 변환 이벤트와 정정 사례를 참고해 키트의 예시 식별자로 두 개의 독립 시험 문서를 작성했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 50,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L50",
+              "excerpt": "입력·출력 목록과 수량이 함께 있는 변환과 정정 사례를 참고했습니다. 키트의 데모 ID로 독립 예시 두 개를 만들었습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:openepcis/openepcis-event-sentry",
+      "kind": "project",
+      "title": "OpenEPCIS Event Sentry",
+      "url": "https://github.com/openepcis/openepcis-event-sentry",
+      "year": null,
+      "tags": [
+        "GS1",
+        "데이터 계약",
+        "검증"
+      ],
+      "keys": [
+        "github:openepcis/openepcis-event-sentry"
+      ],
+      "aliases": [
+        "TransformationEvent profile",
+        "현장 검증"
+      ],
+      "note": "공통 스키마와 현장별 검증 조건을 분리하는 데 참고했습니다. 예시 문서는 공식 스키마로, 현장 매핑과 정정 순서는 데이터베이스 함수로 확인합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 51,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L51",
+              "excerpt": "공통 스키마와 현장별 조건을 구분했습니다. 참조 스키마는 예시를 검증하고 DB 함수는 지역 매핑과 정정 수명주기를 검사합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:gs1/epcis",
+      "kind": "project",
+      "title": "GS1 EPCIS — JSON Schema",
+      "url": "https://github.com/gs1/EPCIS",
+      "year": null,
+      "tags": [
+        "GS1",
+        "데이터 계약",
+        "평가·테스트"
+      ],
+      "keys": [
+        "github:gs1/epcis"
+      ],
+      "aliases": [
+        "EPCIS-JSON-Schema.json",
+        "공식 JSON 스키마"
+      ],
+      "note": "변환 이벤트와 오류 선언 예시의 구조를 검증하는 공식 스키마의 저장소입니다. 검증 스크립트에 스키마의 커밋과 SHA-256을 고정했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 56,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56",
+              "excerpt": "[공식 JSON 스키마](https://github.com/gs1/EPCIS/blob/6f71468231838e424bb5dfa836e006e8dc69615c/EPCIS-JSON-Schema.json)와 GS1 구문 자료의 커밋과 SHA-256은 [참조 대조 스크립트](../scripts/verify-standards.py)에 고정했습니다."
+            },
+            {
+              "file": "docs/upgrade-0.2.md",
+              "line": 128,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L128",
+              "excerpt": "- 외부 문서는 신뢰된 상위 시스템에서 [GS1 공식 스키마](https://github.com/gs1/EPCIS/blob/6f71468231838e424bb5dfa836e006e8dc69615c/EPCIS-JSON-Schema.json)와 현장별 필수 속성으로 검증하고, 요청 크기와 공장 접근 권한을 제한하세요."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://ref.gs1.org/standards/epcis/2.0.1",
+      "kind": "format",
+      "title": "GS1 EPCIS 2.0.1",
+      "url": "https://ref.gs1.org/standards/epcis/2.0.1/",
+      "year": null,
+      "tags": [
+        "GS1",
+        "표준",
+        "제조 이력 추적"
+      ],
+      "keys": [
+        "url:https://ref.gs1.org/standards/epcis/2.0.1"
+      ],
+      "aliases": [
+        "EPCIS 2.0.1",
+        "Electronic Product Code Information Services"
+      ],
+      "note": "변환 이벤트에서 어떤 원료가 어떤 제품으로 바뀌었는지 표현하고, 기존 이벤트에 오류를 선언하는 방법을 참고했습니다. 지원 범위는 키트의 변환·정정 사례입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 56,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56",
+              "excerpt": "- [GS1 EPCIS 표준](https://ref.gs1.org/standards/epcis/2.0.1/)의 변환 이벤트와 오류 선언을 참고했습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://ref.gs1.org/standards/genspecs",
+      "kind": "format",
+      "title": "GS1 General Specifications",
+      "url": "https://ref.gs1.org/standards/genspecs/",
+      "year": null,
+      "tags": [
+        "GS1",
+        "표준",
+        "제조 이력 추적"
+      ],
+      "keys": [
+        "url:https://ref.gs1.org/standards/genspecs"
+      ],
+      "aliases": [
+        "응용 식별자",
+        "FNC1",
+        "Application Identifiers"
+      ],
+      "note": "GTIN·로트·제조일·유효기한·일련번호를 구분하고 가변 길이 필드의 구분자와 날짜를 해석하는 기준입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 28,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L28",
+              "excerpt": "- **GS1 General Specifications** — Application Identifiers (AI 01/10/11/17/21, FNC1/GS, `DD=00` month-end rule & 50-year pivot): <https://ref.gs1.org/standards/genspecs/>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.rfc-editor.org/rfc/rfc9562",
+      "kind": "format",
+      "title": "RFC 9562 — Universally Unique IDentifiers (UUIDs)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562",
+      "year": 2024,
+      "tags": [
+        "표준",
+        "데이터 계약",
+        "시간"
+      ],
+      "keys": [
+        "url:https://www.rfc-editor.org/rfc/rfc9562",
+        "doi:10.17487/rfc9562",
+        "url:https://www.rfc-editor.org/info/rfc9562",
+        "url:https://www.rfc-editor.org/rfc/rfc9562.html",
+        "url:https://datatracker.ietf.org/doc/rfc9562"
+      ],
+      "aliases": [
+        "UUIDv7",
+        "RFC 9562"
+      ],
+      "note": "제조 이벤트 식별자에 사용하는 UUIDv7의 시간 정보와 버전 비트 배치를 확인한 규격입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 27,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L27",
+              "excerpt": "- **RFC 9562** — Universally Unique IDentifiers (UUIDv7 bit layout): <https://www.rfc-editor.org/rfc/rfc9562>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/queries-with.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 — WITH Queries (Common Table Expressions)",
+      "url": "https://www.postgresql.org/docs/17/queries-with.html",
+      "year": null,
+      "tags": [
+        "SQL",
+        "제조 이력 추적",
+        "PostgreSQL"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/queries-with.html"
+      ],
+      "aliases": [
+        "재귀 쿼리",
+        "recursive CTE",
+        "CYCLE",
+        "SEARCH"
+      ],
+      "note": "재귀 쿼리로 로트 계보를 따라가는 순서와 순환 경로를 판별하는 방법을 확인했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L8",
+              "excerpt": "- PostgreSQL 17 Documentation — `WITH` Queries (`CYCLE`, `SEARCH`, recursive CTE rules): <https://www.postgresql.org/docs/17/queries-with.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/btree-gist.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 — btree_gist",
+      "url": "https://www.postgresql.org/docs/17/btree-gist.html",
+      "year": null,
+      "tags": [
+        "SQL",
+        "시간",
+        "PostgreSQL"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/btree-gist.html"
+      ],
+      "aliases": [
+        "GiST",
+        "배제 제약",
+        "EXCLUDE"
+      ],
+      "note": "설비처럼 값으로 구분하는 열과 기간 열을 함께 검사할 때 쓰는 GiST 연산자 클래스와 배제 제약의 근거입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L9",
+              "excerpt": "- PostgreSQL 17 Documentation — `btree_gist` & Exclusion Constraints (`EXCLUDE USING gist`): <https://www.postgresql.org/docs/17/btree-gist.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/monitoring-stats.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 — The Cumulative Statistics System",
+      "url": "https://www.postgresql.org/docs/17/monitoring-stats.html",
+      "year": null,
+      "tags": [
+        "PostgreSQL",
+        "신뢰성"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/monitoring-stats.html"
+      ],
+      "aliases": [
+        "pg_stat_io",
+        "pg_stat_checkpointer",
+        "모니터링"
+      ],
+      "note": "입출력과 체크포인트 활동을 구분해 관찰하도록 운영 지표를 고를 때 참고한 공식 문서입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 11,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L11",
+              "excerpt": "- PostgreSQL 17 Documentation — `pg_stat_io` & `pg_stat_checkpointer` views: <https://www.postgresql.org/docs/17/monitoring-stats.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/release-17.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 — Release 17",
+      "url": "https://www.postgresql.org/docs/17/release-17.html",
+      "year": 2024,
+      "tags": [
+        "PostgreSQL",
+        "신뢰성"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/release-17.html"
+      ],
+      "aliases": [
+        "transaction_timeout",
+        "summarize_wal",
+        "io_combine_limit",
+        "BUILTIN_LOCALE"
+      ],
+      "note": "트랜잭션 제한 시간, WAL 요약과 입출력 설정 등 PostgreSQL 17에 맞춘 운영 옵션의 근거입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 12,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L12",
+              "excerpt": "- PostgreSQL 17 Documentation — `transaction_timeout`, `summarize_wal`, `io_combine_limit`, `BUILTIN_LOCALE`: <https://www.postgresql.org/docs/17/release-17.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/explicit-locking.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 — Explicit Locking",
+      "url": "https://www.postgresql.org/docs/17/explicit-locking.html",
+      "year": null,
+      "tags": [
+        "SQL",
+        "PostgreSQL",
+        "신뢰성"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/explicit-locking.html"
+      ],
+      "aliases": [
+        "pg_advisory_xact_lock",
+        "권고 잠금"
+      ],
+      "note": "동시에 들어오는 작업을 조정하기 위해 트랜잭션 범위의 권고 잠금이 언제 해제되는지 확인했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 14,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L14",
+              "excerpt": "- PostgreSQL 17 Documentation — Advisory Locks (`pg_advisory_xact_lock`): <https://www.postgresql.org/docs/17/explicit-locking.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/sql-createtrigger.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 — CREATE TRIGGER",
+      "url": "https://www.postgresql.org/docs/17/sql-createtrigger.html",
+      "year": null,
+      "tags": [
+        "SQL",
+        "PostgreSQL",
+        "신뢰성"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/sql-createtrigger.html"
+      ],
+      "aliases": [
+        "트리거",
+        "멱등성"
+      ],
+      "note": "트리거 실행 시점과 파티션 제약을 함께 검토해 서로 다른 시각에 수신한 같은 요청 키를 별도 테이블에서 확인합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 57,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57",
+              "excerpt": "- [PostgreSQL 17 파티션 제약](https://www.postgresql.org/docs/17/ddl-partitioning.html)과 [트리거 실행 시점](https://www.postgresql.org/docs/17/sql-createtrigger.html)을 바탕으로 시각에 걸친 키를 별도 수신 테이블에서 보존합니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/18/sql-createtable.html",
+      "kind": "article",
+      "title": "PostgreSQL 18 — CREATE TABLE",
+      "url": "https://www.postgresql.org/docs/18/sql-createtable.html",
+      "year": null,
+      "tags": [
+        "SQL",
+        "시간",
+        "PostgreSQL"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/18/sql-createtable.html"
+      ],
+      "aliases": [
+        "PERIOD",
+        "기간 외래 키",
+        "교정 기록"
+      ],
+      "note": "PG 18의 기간 외래 키는 여러 기록을 합쳐 기간을 덮을 수 있습니다. PG 17 기반 Full 키트는 하나의 교정 기록이 작업 시간 전체를 포함하도록 요구합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 58,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L58",
+              "excerpt": "- [PostgreSQL 18 기간 외래 키](https://www.postgresql.org/docs/18/sql-createtable.html)의 여러 기록에 의한 기간 포함과 Full의 단일 기록 규칙을 구분합니다."
+            },
+            {
+              "file": "docs/pg17-adaptation.md",
+              "line": 11,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/pg17-adaptation.md#L11",
+              "excerpt": "하나의 교정 기록이 작업을 완전히 덮어야 합니다. 인접 기록 여러 건의 합집합으로도 참조가 가능한 [PG 18](https://www.postgresql.org/docs/18/sql-createtable.html)보다 엄격합니다."
+            },
+            {
+              "file": "docs/upgrade-0.2.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L96",
+              "excerpt": "1밀리초 미만인 작업도 실제 종료 시각을 유지합니다. 시작과 종료가 같으면 닫힌 한 시점으로 봅니다. 공장과 설비를 함께 확인하며 기간 축소나 삭제도 검사합니다. [PostgreSQL 18 기간 외래 키](https://www.postgresql.org/docs/18/sql-createtable.html)로 옮길 때 이 정책 차이를 검토하세요."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:pgpartman/pg_partman",
+      "kind": "project",
+      "title": "pg_partman",
+      "url": "https://github.com/pgpartman/pg_partman",
+      "year": null,
+      "tags": [
+        "SQL",
+        "PostgreSQL"
+      ],
+      "keys": [
+        "github:pgpartman/pg_partman"
+      ],
+      "aliases": [
+        "pgpartman",
+        "파티션 관리"
+      ],
+      "note": "범위 파티션을 만들고 권한 상속과 파티션 목록을 확인하는 5.x 설정과 함수를 참조합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 17,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L17",
+              "excerpt": "- `pg_partman` 5.x (`create_parent`, `p_type => 'range'`, `inherit_privileges`, `show_partitions`): <https://github.com/pgpartman/pg_partman>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.pgbouncer.org/config.html",
+      "kind": "article",
+      "title": "PgBouncer — Configuration",
+      "url": "https://www.pgbouncer.org/config.html",
+      "year": null,
+      "tags": [
+        "PostgreSQL",
+        "보안·안전"
+      ],
+      "keys": [
+        "url:https://www.pgbouncer.org/config.html"
+      ],
+      "aliases": [
+        "pgbouncer.ini",
+        "auth_query",
+        "연결 풀"
+      ],
+      "note": "인증 쿼리와 트랜잭션 단위의 연결 풀을 설정할 때 참고한 PgBouncer 구성 문서입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 18,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L18",
+              "excerpt": "- PgBouncer 1.26.1+ (CVE-2026-107350 security fix, `auth_query`, transaction pooling): <https://www.pgbouncer.org/config.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://patroni.readthedocs.io/",
+      "kind": "article",
+      "title": "Patroni Documentation",
+      "url": "https://patroni.readthedocs.io/",
+      "year": null,
+      "tags": [
+        "PostgreSQL",
+        "신뢰성"
+      ],
+      "keys": [
+        "url:https://patroni.readthedocs.io/"
+      ],
+      "aliases": [
+        "고가용성",
+        "DCS",
+        "basebackup"
+      ],
+      "note": "고가용성 구성에서 분산 설정 저장소, 접근 규칙, 기본 백업의 WAL 디렉터리 옵션을 확인했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L19",
+              "excerpt": "- Patroni 4.x (DCS parameters, `postgresql.pg_hba`, `basebackup` `waldir`): <https://patroni.readthedocs.io/>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://pgbackrest.org/configuration.html",
+      "kind": "article",
+      "title": "pgBackRest — Configuration Reference",
+      "url": "https://pgbackrest.org/configuration.html",
+      "year": null,
+      "tags": [
+        "PostgreSQL",
+        "신뢰성"
+      ],
+      "keys": [
+        "url:https://pgbackrest.org/configuration.html"
+      ],
+      "aliases": [
+        "백업",
+        "복구",
+        "zst"
+      ],
+      "note": "압축 방식과 전체 백업 보존 수, 아카이브 모드 옵션을 검토하는 데 사용한 설정 문서입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 20,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L20",
+              "excerpt": "- pgBackRest (`compress-type=zst`, `repo1-retention-full`, `--archive-mode=off`): <https://pgbackrest.org/configuration.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.keepalived.org/manpage.html",
+      "kind": "article",
+      "title": "Keepalived — Configuration Manual",
+      "url": "https://www.keepalived.org/manpage.html",
+      "year": null,
+      "tags": [
+        "신뢰성",
+        "프로토콜"
+      ],
+      "keys": [
+        "url:https://www.keepalived.org/manpage.html"
+      ],
+      "aliases": [
+        "VRRP",
+        "고가용성",
+        "keepalived.conf"
+      ],
+      "note": "가상 주소를 관리하는 VRRP 인스턴스의 구성 항목과 인증 설정의 제약을 확인합니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 21,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L21",
+              "excerpt": "- Keepalived (`vrrp_instance`, `auth_pass` 8-char limit): <https://www.keepalived.org/manpage.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:prometheus-community/postgres_exporter",
+      "kind": "project",
+      "title": "Prometheus PostgreSQL Exporter",
+      "url": "https://github.com/prometheus-community/postgres_exporter",
+      "year": null,
+      "tags": [
+        "신뢰성",
+        "PostgreSQL"
+      ],
+      "keys": [
+        "github:prometheus-community/postgres_exporter"
+      ],
+      "aliases": [
+        "postgres_exporter",
+        "모니터링",
+        "pg_replication_lag_seconds"
+      ],
+      "note": "모니터링 구성에서 데이터 원본을 지정하는 옵션과 복제 지연 지표를 검토하는 데 참조했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 22,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L22",
+              "excerpt": "- Prometheus `postgres_exporter` (`--datasource.uri` CLI flags, `pg_replication_lag_seconds`): <https://github.com/prometheus-community/postgres_exporter>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.psycopg.org/psycopg3/docs",
+      "kind": "article",
+      "title": "Psycopg 3 Documentation",
+      "url": "https://www.psycopg.org/psycopg3/docs/",
+      "year": null,
+      "tags": [
+        "SQL",
+        "PostgreSQL"
+      ],
+      "keys": [
+        "url:https://www.psycopg.org/psycopg3/docs"
+      ],
+      "aliases": [
+        "psycopg3",
+        "COPY",
+        "set_config",
+        "connect_timeout"
+      ],
+      "note": "연결 제한 시간과 세션 설정, 대량 전송을 위한 COPY 사용 방법을 확인한 Python 드라이버 문서입니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L23",
+              "excerpt": "- `psycopg` 3 (`set_config`, `COPY`, `connect_timeout`): <https://www.psycopg.org/psycopg3/docs/>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.sqlite.org/wal.html",
+      "kind": "article",
+      "title": "SQLite — Write-Ahead Logging",
+      "url": "https://www.sqlite.org/wal.html",
+      "year": null,
+      "tags": [
+        "신뢰성",
+        "SQL"
+      ],
+      "keys": [
+        "url:https://www.sqlite.org/wal.html"
+      ],
+      "aliases": [
+        "SQLite WAL",
+        "busy_timeout",
+        "BEGIN IMMEDIATE"
+      ],
+      "note": "로컬 기록을 저장할 때 WAL 모드와 쓰기 경합을 처리하는 방법을 검토했습니다.",
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "reference",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L24",
+              "excerpt": "- SQLite WAL Mode (`journal_mode=WAL`, `busy_timeout`, `BEGIN IMMEDIATE`): <https://www.sqlite.org/wal.html>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name:isa 95 iec 62264",
+      "kind": "research-name",
+      "title": "ISA-95 / IEC 62264",
+      "url": null,
+      "year": null,
+      "tags": [
+        "제조 이력 추적",
+        "표준"
+      ],
+      "keys": [
+        "name:isa 95 iec 62264"
+      ],
+      "aliases": [
+        "ISA-95",
+        "IEC 62264"
+      ],
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "unresolved",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 29,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L29",
+              "excerpt": "- **ISA-95 / IEC 62264** — Enterprise-Control System Integration (Equipment Hierarchy & Production Operations)"
+            }
+          ]
+        }
+      ],
+      "note": "인용 문서에는 명칭만 있고 원문 링크가 없습니다. 판본과 참조 범위를 확인할 때까지 공개 집계에서 제외합니다."
+    },
+    {
+      "id": "name:iatf 16949 aiag cqi 28",
+      "kind": "research-name",
+      "title": "IATF 16949 / AIAG CQI-28",
+      "url": null,
+      "year": null,
+      "tags": [
+        "제조 이력 추적",
+        "표준"
+      ],
+      "keys": [
+        "name:iatf 16949 aiag cqi 28"
+      ],
+      "aliases": [
+        "IATF 16949",
+        "AIAG CQI-28"
+      ],
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "unresolved",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 30,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L30",
+              "excerpt": "- **IATF 16949 / AIAG CQI-28** — Automotive Traceability & Containment Requirements"
+            }
+          ]
+        }
+      ],
+      "note": "인용 문서에는 명칭만 있고 원문 링크가 없습니다. 판본과 참조 범위를 확인할 때까지 공개 집계에서 제외합니다."
+    },
+    {
+      "id": "name:iso 13485 fda 21 cfr part 11",
+      "kind": "research-name",
+      "title": "ISO 13485 & FDA 21 CFR Part 11",
+      "url": null,
+      "year": null,
+      "tags": [
+        "제조 이력 추적",
+        "표준"
+      ],
+      "keys": [
+        "name:iso 13485 fda 21 cfr part 11"
+      ],
+      "aliases": [
+        "ISO 13485",
+        "FDA 21 CFR Part 11"
+      ],
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "unresolved",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L31",
+              "excerpt": "- **ISO 13485 & FDA 21 CFR Part 11** — Medical Device Traceability, ALCOA+ Data Integrity, Electronic Signatures (§11.50)"
+            }
+          ]
+        }
+      ],
+      "note": "인용 문서에는 명칭만 있고 원문 링크가 없습니다. 판본과 참조 범위를 확인할 때까지 공개 집계에서 제외합니다."
+    },
+    {
+      "id": "name:eu battery regulation eu 2023 1542",
+      "kind": "research-name",
+      "title": "EU Battery Regulation (EU) 2023/1542",
+      "url": null,
+      "year": null,
+      "tags": [
+        "제조 이력 추적",
+        "표준"
+      ],
+      "keys": [
+        "name:eu battery regulation eu 2023 1542"
+      ],
+      "aliases": [
+        "EU Battery Regulation (EU) 2023/1542"
+      ],
+      "uses": [
+        {
+          "plugin": "pg-traceability",
+          "role": "unresolved",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 32,
+              "url": "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L32",
+              "excerpt": "- **EU Battery Regulation (EU) 2023/1542** — Digital Battery Passport & Long-term Retention Context"
+            }
+          ]
+        }
+      ],
+      "note": "인용 문서에는 명칭만 있고 원문 링크가 없습니다. 판본과 참조 범위를 확인할 때까지 공개 집계에서 제외합니다."
     }
   ],
   "identityResolutions": {

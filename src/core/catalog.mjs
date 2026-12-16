@@ -1,5 +1,6 @@
 import { canonicalKey, nameKey } from './identity.mjs';
 import { releases } from './release-index.mjs';
+import { PLUGINS } from './plugins.mjs';
 
 export function findMatches(catalog, input) {
   const identity = canonicalKey(input);
@@ -31,6 +32,10 @@ export function filterSources(catalog, {plugin='all', compare='', kind='all', qu
   const q = query.trim().toLocaleLowerCase();
   const identity = q ? canonicalKey(query) : null;
   const exact = identity && !identity.key.startsWith('name:') ? new Set(findMatches(catalog, query).matches) : null;
+  // A repository URL browses its references. Never treat the citing repository
+  // itself as a known external work in the identity registry.
+  const repository = q && !exact?.size && Object.keys(PLUGINS).find(id =>
+    q === id || q === PLUGINS[id].label.toLowerCase() || identity?.key === `github:technoetic/${id}`);
   const batch = release && release !== 'recent' ? new Set(releases.find(row => releaseId(row) === release)?.added ?? []) : null;
   const result = (catalog.sources ?? []).filter(source => {
     const plugins = new Set(source.uses.map(use => use.plugin));
@@ -43,6 +48,7 @@ export function filterSources(catalog, {plugin='all', compare='', kind='all', qu
     if (release === 'recent' && !added.has(source.id)) return false;
     if (!q) return true;
     if (exact?.size) return exact.has(source);
+    if (repository) return plugins.has(repository);
     const text = [source.id, source.title, ...(source.aliases ?? []), ...(source.tags ?? []), ...(source.keys ?? [])].join(' ').toLocaleLowerCase();
     return text.includes(q) || (identity?.key.startsWith('name:') && source.keys?.includes(identity.key));
   });

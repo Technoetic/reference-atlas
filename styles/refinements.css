@@ -5,7 +5,8 @@
   text-transform: uppercase;
 }
 
-.hero-map .hub-sc b {
+.hero-map .hub-sc b,
+.hero-map .hub-pgt b {
   font-size: 12px;
   letter-spacing: 0;
 }
@@ -16,34 +17,8 @@
   letter-spacing: 0;
 }
 
-@media (min-width: 721px) {
-  .hero-map .hub-av { left: 36%; top: 64%; }
-  .hero-map .hub-sc { left: 68%; top: 28%; }
-  .hero-map .hub-npd { left: 68%; top: 64%; }
-  .hero-map .hub-avdr { left: 36%; top: 28%; }
-  .map-legend {
-    left: 51%;
-    transform: translateX(-50%);
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 70%;
-    white-space: normal;
-    gap: 8px 14px;
-  }
-}
-
 @media (max-width: 720px) {
-  .hero h1 { font-size: calc((100vw - 60px) / 5.8); }
-  .hero-map { height: 430px; }
-  .hero-map .map-hub { width: 88px; height: 88px; }
-  .hero-map .hub-av { left: 26%; top: 64%; }
-  .hero-map .hub-sc { left: 74%; top: 28%; }
-  .hero-map .hub-npd { left: 74%; top: 64%; }
-  .hero-map .hub-avdr { left: 26%; top: 28%; }
-  .hero-map .map-hub b { font-size: 11px; line-height: 1.25; }
-  .hero-map .hub-sc b { font-size: 9.5px; letter-spacing: -.02em; }
-  .hero-map .hub-npd b,
-  .hero-map .hub-avdr b { font-size: 10.5px; }
+  .hero h1 { font-size: calc((100vw - 65px) / 5.85); }
 }
 
 .hub-npd { color: var(--orange); }
@@ -56,16 +31,27 @@
 .legend-avdr, .evidence-dot.avdr { background: var(--aqua); }
 .system-avdr { background: var(--aqua); color: var(--ink); }
 
-.system-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.system-panel { display: flex; flex-direction: column; container-type: inline-size; }
-.system-panel h3 { font-size: clamp(36px, 3.4vw, 54px); }
-/* Keep every system card's two-line description on two lines even inside the narrow four-column desktop grid. */
+.hub-pgt, .plugin-badge.pgt { color: var(--rose); }
+.legend-pgt, .evidence-dot.pgt { background: var(--rose); }
+.system-pgt { background: var(--rose); color: var(--ink); }
+
+/* Give the five systems and their featured references the same footprint. */
+.system-grid, .featured-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1vw, 16px);
+}
+.system-panel {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  padding: clamp(17px, 1.5vw, 26px);
+}
+.system-panel h3 { font-size: clamp(32px, 18cqi, 54px); }
 .system-panel > p:not(.eyebrow) {
-  font-size: clamp(11.5px, 4.95cqi, 14px);
+  font-size: clamp(12px, 5.6cqi, 14px);
   line-height: 1.75;
   letter-spacing: -0.02em;
 }
-/* The four-column grid can give a desktop card less room than a phone. */
 .system-bottom {
   flex-wrap: nowrap;
   white-space: nowrap;
@@ -81,12 +67,27 @@
 }
 .system-bottom b { margin-right: 0; font-size: clamp(16px, 12cqi - 9px, 25px); }
 .system-bottom .system-arrow { font-size: clamp(13px, 5.5cqi, 18px); }
-@media (min-width: 1280px) {
-  .system-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .system-panel { padding: clamp(22px, 2vw, 32px); }
+@container (max-width: 246px) {
+  .system-panel .eyebrow { min-height: 2.8em; line-height: 1.4; }
+  .system-bottom { justify-content: space-between; }
+  .system-bottom > span:not(.system-arrow) { flex-direction: column; }
+  .system-bottom b { font-size: 23px; }
+  .system-bottom .system-arrow { display: none; }
+}
+@media (max-width: 1279px) {
+  .system-panel { padding: 24px; }
+  .system-grid, .featured-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is(.system-grid, .featured-grid) > * { grid-column: span 2; }
+  :is(.system-grid, .featured-grid) > :nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 925px) {
+  .system-grid, .featured-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :is(.system-grid, .featured-grid) > :nth-child(4) { grid-column: span 2; }
+  :is(.system-grid, .featured-grid) > :nth-child(5) { grid-column: 2 / span 2; }
 }
 @media (max-width: 620px) {
-  .system-grid { grid-template-columns: 1fr; }
+  .system-grid, .featured-grid { grid-template-columns: 1fr; }
+  :is(.system-grid, .featured-grid) > :nth-child(n) { grid-column: auto; }
   .system-panel h3 { font-size: clamp(38px, 6vw, 56px); }
 }
 @media (max-width: 340px) {
@@ -94,7 +95,8 @@
 }
 
 .plugin-badges { min-width: 0; }
-.plugin-badge { white-space: nowrap; }
+.plugin-badge { max-width: 100%; overflow-wrap: anywhere; line-height: 1.4; }
+.plugin-badge i { flex: none; }
 .card-bottom { gap: 10px; }
 
 /* Bundle A: Readability floor (>=11px labels, >=12-14px body/excerpts),
@@ -143,7 +145,6 @@
 }
 
 .map-tooltip { font-size: 12px; }
-.map-legend span { font-size: 11px; }
 .map-coordinate { font-size: 11px; line-height: 1.6; }
 
 .hero-stats {
@@ -401,14 +402,6 @@
   }
 
   .map-coordinate { font-size: 11px; right: 6%; top: 18px; }
-  .map-legend {
-    gap: 8px 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 92%;
-    bottom: 10px;
-  }
-  .map-legend span { font-size: 11px; }
 
   .hero-stats {
     display: grid;
