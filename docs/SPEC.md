@@ -26,9 +26,11 @@ library provides topic filters for the full catalog. Shared URLs with a `tag`
 parameter retain their topic.
 
 Use `?view=sources&plugin=pg-traceability` for manufacturing traceability.
-A full repository name, slug or GitHub URL selects its citations in library search.
-This leaves the duplicate checker's external source identity rules intact. All ten
-repository pairs remain selectable, including pairs with no shared references.
+A repository name or slug selects its citations in library search. A GitHub URL
+selects its collection only if there is no exact source match. This preserves
+existing links to Agentic Vault as a cited project. The duplicate checker's
+identity rules stay intact. All ten repository pairs remain selectable, including
+pairs with no shared references.
 
 The application has query-addressed views `?view=atlas` and `?view=sources`.
 Search, plugin/type facets, title/year sort, source-detail evidence, and

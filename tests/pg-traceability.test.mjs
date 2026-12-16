@@ -57,6 +57,18 @@ test('repository name or URL browses both pages without inventing an external re
   }
 });
 
+test('collection names cover all axes while exact GitHub sources retain priority', () => {
+  for (const [id, { label }] of Object.entries(PLUGINS)) {
+    const collection = filterSources(catalog, { plugin: id });
+    for (const query of [id, label]) assert.deepEqual(filterSources(catalog, { query }), collection);
+    const query = `https://github.com/Technoetic/${id}`;
+    const { matches } = findMatches(catalog, query);
+    assert.deepEqual(filterSources(catalog, { query }), matches.length ? matches : collection);
+  }
+  const query = 'https://github.com/Technoetic/agentic-vault';
+  assert.deepEqual(filterSources(catalog, { query }).map(s => s.id), ['github:technoetic/agentic-vault']);
+});
+
 test('pinned projects, encoded DOI and dated additions retain their actual identities', () => {
   const url = 'https://doi.org/10.1016/S0268-4012%2803%2900066-5';
   assert.deepEqual(filterSources(catalog, { plugin, query: url }).map(s => s.id), [paper]);
