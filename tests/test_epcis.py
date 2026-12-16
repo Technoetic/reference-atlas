@@ -41,7 +41,9 @@ class TraceabilityTests(unittest.TestCase):
         self.assertEqual(self.catalog["countsByPlugin"][PLUGIN], {
             "total": 35, "paper": 5, "project": 11, "format": 3, "article": 16,
             "research-name": 0,
-            "shared": 5 if self.catalog["snapshots"]["node-pg-defense"]["version"] == "v0.19.0" else 6,
+            "shared": (5
+                       + (0 if self.catalog["snapshots"]["node-pg-defense"]["version"] == "v0.19.0" else 1)
+                       + (0 if self.catalog["snapshots"]["semantic-crosscheck"]["version"] == "v0.52.0" else 1)),
             "citations": 39,
         })
         # Two PostgreSQL references share line 68. The GS1 standard and prior schema have separate anchors.

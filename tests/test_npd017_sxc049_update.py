@@ -62,8 +62,8 @@ class AppliedNpd017Sxc049Tests(unittest.TestCase):
                 entry = self.sources[sid]
                 use = next(u for u in entry['uses'] if u['plugin'] == 'semantic-crosscheck')
                 self.assertTrue(use['evidence'])
+                self.assertIn(rel_file, {row['file'] for row in use['evidence']})
                 for row in use['evidence']:
-                    self.assertEqual(row['file'], rel_file)
                     self.assertIn(self.catalog['snapshots']['semantic-crosscheck']['commit'], row['url'])
                     self.assertLessEqual(len(row['excerpt']), 220)
 

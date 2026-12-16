@@ -3,6 +3,37 @@ export const releases = [
   {
     "date": "2026-12-16",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.52.0",
+        "v0.55.0"
+      ]
+    },
+    "added": [
+      "arxiv:2406.08018",
+      "arxiv:2508.00137",
+      "arxiv:2608.15709",
+      "doi:10.1145/3802053",
+      "doi:10.14778/3659437.3659445",
+      "github:de-tu-dresden-inf-lat/evee",
+      "github:linli1724647576/valscope",
+      "github:oxigraph/oxigraph",
+      "github:paolo7/shacl2fol",
+      "github:pwin/semopssystem",
+      "github:rudof-project/rudof",
+      "url:https://www.postgresql.org/docs/18/functions-admin.html",
+      "url:https://www.postgresql.org/docs/18/sql-set-transaction.html",
+      "url:https://www.usenix.org/conference/osdi26/presentation/lin-li",
+      "url:https://www.w3.org/TR/shacl12-core",
+      "url:https://www.w3.org/TR/shacl12-inference-rules",
+      "url:https://www.w3.org/TR/shacl12-node-expr",
+      "url:https://www.w3.org/TR/shacl12-sparql"
+    ],
+    "removed": 0,
+    "total": 669
+  },
+  {
+    "date": "2026-12-16",
+    "versions": {
       "node-pg-defense": [
         "v0.19.0",
         "v0.23.0"
@@ -449,19 +480,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 413
-  },
-  {
-    "date": "2026-12-08",
-    "versions": {
-      "node-pg-defense": [
-        "v0.12.1",
-        "v0.14.0"
-      ]
-    },
-    "added": [
-      "url:https://www.rfc-editor.org/rfc/rfc9579"
-    ],
-    "removed": 0,
-    "total": 412
   }
 ];
