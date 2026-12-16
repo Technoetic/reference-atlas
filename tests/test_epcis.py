@@ -10,9 +10,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from reference_identity import PLUGINS, find_matches, validate_catalog
 from sync_releases import identifiers, rows
 
-PLUGIN = "pg-traceability"
-VERSION = "v0.2.0"
-COMMIT = "942f41ef799ef5c28a5a1d514477d9197398b28c"
+PLUGIN = "epcis"
+VERSION = "v0.4.0"
+COMMIT = "78070aad78dd1d92b3c6ab0bd6d876b484f49178"
 URL = f"https://github.com/Technoetic/{PLUGIN}"
 BROKEN = "https://www.keepalived.org/manpage.html"
 DOI = "doi:10.1016/s0268-4012(03)00066-5"
@@ -42,11 +42,11 @@ class TraceabilityTests(unittest.TestCase):
             "total": 35, "paper": 5, "project": 11, "format": 3, "article": 16,
             "research-name": 0, "shared": 5, "citations": 39,
         })
-        # Distinct sources share lines 56 (standard and schema) and 57 (two SQL pages).
+        # Two PostgreSQL references share line 68. The GS1 standard and prior schema have separate anchors.
         actual = [(r["file"], r["line"]) for r in rows(self.catalog, PLUGIN)]
-        lines = [*range(6, 15), 17, 18, 19, 20, 22, 23, 24, 27, 28, *range(40, 53), 56, 56, 57, 57, 58]
+        lines = [*range(6, 15), 17, 18, 19, 20, 22, 23, 24, 27, 28, 38, *range(51, 64), 67, 68, 68, 69]
         expected = [("docs/references.md", n) for n in lines]
-        expected.extend([("docs/pg17-adaptation.md", 11), ("docs/upgrade-0.2.md", 96), ("docs/upgrade-0.2.md", 128)])
+        expected.extend([("docs/pg17-adaptation.md", 11), ("docs/upgrade-0.2.md", 99), ("docs/upgrade-0.2.md", 131)])
         self.assertCountEqual(actual, expected)
         for source in self.sources.values():
             use, = [u for u in source["uses"] if u["plugin"] == PLUGIN]

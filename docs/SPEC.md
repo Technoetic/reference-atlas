@@ -5,7 +5,7 @@
 A visually assertive, Korean-first public catalog of the papers, public
 projects, specifications and official documents cited by five repositories
 (`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Agentic Vault Decision Router`
-and `PG Traceability`). Publish to
+and `EPCIS`). Publish to
 `https://technoetic.github.io/reference-atlas/`. Future improvement research must
 check the registry before describing a source as newly referenced.
 
@@ -25,7 +25,7 @@ arrow keys move between sources and Enter opens the active source. Use `+` and
 library provides topic filters for the full catalog. Shared URLs with a `tag`
 parameter retain their topic.
 
-Use `?view=sources&plugin=pg-traceability` for manufacturing traceability.
+Use `?view=sources&plugin=epcis` for manufacturing traceability. Legacy `plugin=pg-traceability` and `compare=pg-traceability` map to the same EPCIS axis.
 A repository name or slug selects its citations in library search. A GitHub URL
 selects its collection only if there is no exact source match. This preserves
 existing links to Agentic Vault as a cited project. The duplicate checker's

@@ -3,6 +3,18 @@ export const releases = [
   {
     "date": "2026-12-16",
     "versions": {
+      "epcis": [
+        "v0.2.0",
+        "v0.4.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 608
+  },
+  {
+    "date": "2026-12-16",
+    "versions": {
       "agentic-vault-decision-router": [
         "v0.11.0",
         "v0.13.0"
@@ -44,7 +56,7 @@ export const releases = [
   {
     "date": "2026-12-16",
     "versions": {
-      "pg-traceability": [
+      "epcis": [
         null,
         "v0.2.0"
       ]
@@ -410,20 +422,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 411
-  },
-  {
-    "date": "2026-12-07",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.43.0",
-        "v0.44.0"
-      ]
-    },
-    "added": [
-      "url:https://astroq.ai3discovery.com/docs",
-      "url:https://bioq.bio/docs"
-    ],
-    "removed": 0,
-    "total": 409
   }
 ];

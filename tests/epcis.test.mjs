@@ -12,11 +12,11 @@ import { Constellation } from '../src/visuals/constellation.mjs';
 import { TONES } from '../src/visuals/orbits.mjs';
 
 const catalog = validateCatalog(JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url))));
-const plugin = 'pg-traceability';
-const repository = 'https://github.com/Technoetic/pg-traceability';
+const plugin = 'epcis';
+const repository = 'https://github.com/Technoetic/epcis';
 const paper = 'doi:10.1016/s0268-4012(03)00066-5';
 const items = filterSources(catalog, { plugin });
-const original = catalog.snapshots[plugin].version === 'v0.2.0';
+const original = catalog.snapshots[plugin].version === 'v0.4.0';
 
 test('the five map hubs, colours, legend links and registry agree', () => {
   const axes = Object.keys(PLUGINS);
@@ -41,7 +41,8 @@ test('the five map hubs, colours, legend links and registry agree', () => {
 });
 
 test('repository name or URL browses both pages without inventing an external reference', () => {
-  for (const query of [plugin, 'PG Traceability', repository, repository + '/tree/v0.2.0']) {
+  for (const query of [plugin, 'EPCIS', 'PG Traceability', 'pg-traceability', repository,
+    repository + '/tree/v0.4.0', 'https://github.com/Technoetic/pg-traceability/tree/v0.2.0']) {
     assert.deepEqual(filterSources(catalog, { query }), items);
   }
   assert.equal(findMatches(catalog, repository).status, 'not_found');
@@ -98,7 +99,21 @@ test('all ten comparisons exist, including a zero intersection and a three-way c
   }
   const source = items.find(s => s.id === 'github:hypothesisworks/hypothesis');
   const groups = evidenceGroups(source, { plugin, compare: 'semantic-crosscheck' });
-  assert.ok(groups.indexOf('PG Traceability') < groups.indexOf('Semantic Crosscheck'));
+  assert.ok(groups.includes('EPCIS') && groups.indexOf('EPCIS') < groups.indexOf('Semantic Crosscheck'));
   assert.ok(groups.indexOf('Semantic Crosscheck') < groups.indexOf('Agentic Vault'));
   assert.ok(groups.includes(`${repository}/blob/${catalog.snapshots[plugin].commit}/`));
+});
+
+test('previous EPCIS links preserve filters, either side of comparisons, and exact GS1 references', () => {
+  for (const key of ['plugin', 'compare']) {
+    const url = routeURL({}, 'https://example.org/?view=sources&' + key + '=pg-traceability&kind=paper&page=2');
+    assert.equal(url.searchParams.get(key), plugin);
+    assert.equal(url.searchParams.get('page'), '2');
+    assert.equal(url.searchParams.get('kind'), 'paper');
+  }
+  assert.deepEqual(filterSources(catalog, { plugin: 'pg-traceability' }), items);
+  assert.deepEqual(filterSources(catalog, { plugin: 'node-pg-defense', compare: 'pg-traceability' }),
+    filterSources(catalog, { plugin, compare: 'node-pg-defense' }));
+  assert.deepEqual(filterSources(catalog, { query: 'https://github.com/gs1/EPCIS' }).map(s => s.id), ['github:gs1/epcis']);
+  assert.equal(findMatches(catalog, 'https://github.com/Technoetic/pg-traceability').status, 'not_found');
 });

@@ -26,7 +26,7 @@
         "2026-12-16 10:35 KST — the link audit retried via GET and received HTTP 404.",
         "2026-12-16 10:36 KST — a separate browser visit returned the 404 Not Found page. The host homepage loaded."
       ],
-      "note": "The pg-traceability v0.2.0 citation in docs/references.md line 21 remains in the audit registry."
+      "note": "The EPCIS v0.4.0 citation in docs/references.md line 21 remains in the audit registry."
     }
   ]
 }

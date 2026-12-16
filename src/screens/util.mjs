@@ -1,5 +1,5 @@
 import { artworkCover } from './art.mjs';
-import { PLUGINS } from '../core/plugins.mjs';
+import { PLUGINS, canonicalPlugin } from '../core/plugins.mjs';
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 export const kindLabel = kind => ({ paper: 'PAPER', project: 'OPEN PROJECT', article: 'ARTICLE', format: 'OPEN FORMAT' }[kind] || 'SOURCE');
@@ -16,7 +16,11 @@ export function routeURL(patch = {}, base = globalThis.location?.href || 'https:
   }
   if (url.searchParams.get('view') === 'check') url.searchParams.set('view', 'sources');
   if (url.searchParams.get('kind') === 'research-name') url.searchParams.delete('kind');
-  if (url.searchParams.get('plugin') === 'agentic-vault-prompt-router') url.searchParams.set('plugin', 'agentic-vault-decision-router');
+  for (const key of ['plugin', 'compare']) {
+    const value = url.searchParams.get(key);
+    const id = canonicalPlugin(value);
+    if (id !== value) url.searchParams.set(key, id);
+  }
   return url;
 }
 export function uniqueUses(source) { return [...new Set((source.uses || []).map(use => use.plugin))]; }
