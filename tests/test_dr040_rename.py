@@ -22,8 +22,11 @@ class DecisionRouterV040RenameTests(unittest.TestCase):
 
         counts = catalog['countsByPlugin'][plugin]
         # v0.4.0 and the v0.6.0 pin-only refresh kept 43 sources; v0.11.0 registers the v0.7.0 to
-        # v0.11.0 citations (update_dr0110_references.py).
-        expected = {'v0.11.0': (53, 13, 11, 2, 79, 113)}.get(snap['version'], (25, 9, 8, 1, 43, 48))
+        # v0.11.0 citations (update_dr0110_references.py); v0.13.0 adds v0.12.0 and v0.13.0 (update_dr0130_references.py).
+        expected = {
+            'v0.11.0': (53, 13, 11, 2, 79, 113),
+            'v0.13.0': (71, 24, 12, 2, 109, 171),
+        }.get(snap['version'], (25, 9, 8, 1, 43, 48))
         self.assertEqual(
             (counts['paper'], counts['project'], counts['article'], counts['format'], counts['total'], counts['citations']),
             expected,
