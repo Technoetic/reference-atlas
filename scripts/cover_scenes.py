@@ -2590,6 +2590,161 @@ def sculpture(index):
                 bar(x*X+.42*Z, x*X+.75*Z, .032, 'gold')
         bar(.42*X-.4*Z, .42*X+1.05*Z, .062, 'ember')
         ball(.42*X+1.14*Z, .18, 'coral')
+    elif index == 661:  # oxigraph RDFC-1.0 canonicalization and triple rings
+        disc(O-.56*Z, 1.38, .16, 'ink')
+        bar(O-.5*Z, O+.96*Z, .068, 'silver')
+        for k, (tilt, mat) in enumerate(((unit(Z+.45*X), 'carbon'), (unit(Z-.45*X+.25*Y), 'lapis'), (unit(Z-.25*Y+.35*X), 'jade'))):
+            ring(O+(.02+.12*k)*Z, 1.05-.12*k, .058, mat, tilt)
+        ring(O+.62*Z, .46, .045, 'gold')
+        ball(O+1.04*Z, .22, 'mint')
+    elif index == 662:  # semops positive-control SHACL gears
+        box(O-.48*Z, (4.0, 1.55, .18), 'ink', edge=.08)
+        for i in range(4):
+            x = -1.35 + .9*i
+            ok = i < 3
+            disc(x*X+.04*Z, .38, .38, 'brass' if ok else 'coral', segments=8)
+            ring(x*X+.32*Z, .32, .042, 'gold' if ok else 'silver')
+            ball(x*X+.58*Z, .15, 'mint' if ok else 'ember')
+        bar(-1.55*X+.04*Z, 1.55*X+.04*Z, .052, 'silver')
+    elif index == 663:  # W3C SHACL 1.2 Core stepped discs and radial target rods
+        disc(O-.42*Z, 1.55, .24, 'lapis', hole=.36)
+        disc(O+.18*Z, 1.12, .22, 'ice', hole=.36)
+        for p in orbit(6, 1.32):
+            bar(p*.38+.28*Z, p+.28*Z, .044, 'silver')
+            ball(p+.28*Z, .11, 'cream')
+        disc(O+.48*Z, .42, .26, 'gold')
+        ball(O+.72*Z, .16, 'mint')
+    elif index == 664:  # W3C SHACL 1.2 Node Expressions derivation tubes
+        disc(O-.56*Z, 1.48, .14, 'ink')
+        for y, m in ((-.85, 'lapis'), (0, 'ice'), (.85, 'lapis')):
+            p0 = -1.35*X + y*Y - .2*Z
+            ball(p0, .22, m)
+            pts = np.array([(-1.35 + 2.45*t)*X + y*(1-t)*Y + (-.2 + .95*t + .25*sin(pi*t))*Z for t in time])
+            tube(pts, .048, 'silver')
+        ring(.18*X+.46*Z, .52, .058, 'gold', X)
+        ball(1.18*X+.78*Z, .28, 'mint')
+    elif index == 665:  # W3C SHACL 1.2 Inference Rules bridge to entailed pillars
+        box(-1.25*X-.36*Z, (1.15, 1.55, .24), 'ink', edge=.06)
+        for y in (-.45, 0, .45):
+            box(-1.25*X+y*Y-.12*Z, (.72, .28, .22), 'cream')
+        pts = np.array([(-1.1 + 2.2*t)*X + (.05 + .92*sin(pi*t))*Z for t in time])
+        tube(pts, .068, 'brass')
+        ring(O+.96*Z, .38, .052, 'gold', X)
+        for i, h in enumerate((.52, .82, 1.12)):
+            box((.85+.38*i)*X+(h/2-.48)*Z, (.28, 1.05, h), 'jade')
+    elif index == 666:  # W3C SHACL 1.2 SPARQL octagonal query plinth and guard pin
+        disc(O-.44*Z, 1.52, .24, 'ink', segments=8)
+        for i in range(5):
+            x = -.92 + .46*i
+            box(x*X+.04*Z, (.24, 1.2, .38 + .08*(i%3)), 'ice' if i%2==0 else 'lapis')
+        ring(O+.48*Z, 1.08, .056, 'gold', Y)
+        bar(1.22*X-.32*Z, 1.22*X+.86*Z, .058, 'brass')
+        ball(1.22*X+.96*Z, .19, 'ember')
+    elif index == 667:  # ValScope OSDI 2026 twin balance beams and value drums
+        disc(O-.58*Z, 1.2, .16, 'ink')
+        bar(O-.5*Z, O+.68*Z, .072, 'gold')
+        for s in symmetric:
+            bar(-1.55*X+s*.42*Y+.52*Z, 1.55*X+s*.42*Y+.52*Z, .055, 'silver')
+        disc(-1.25*X+.16*Z, .52, .48, 'jade')
+        disc(1.25*X+.16*Z, .52, .48, 'lapis')
+        for x in (-1.25, 1.25):
+            ring(x*X+.42*Z, .54, .042, 'gold')
+        ball(O+.84*Z, .24, 'mint')
+    elif index == 668:  # ValScope repo metamorphic pipeline valves
+        bar(-1.95*X+.18*Z, 1.95*X+.18*Z, .085, 'silver')
+        for i, (x, m) in enumerate(((-1.2, 'brass'), (0, 'gold'), (1.2, 'brass'))):
+            disc(x*X+.18*Z, .48 if i==1 else .38, .44, m, X)
+            bar(x*X+.18*Z, x*X+.86*Z, .048, 'bronze')
+            ring(x*X+.92*Z, .26, .04, 'gold')
+        ball(-1.72*X+.18*Z, .22, 'ice')
+        ball(1.72*X+.18*Z, .22, 'jade')
+        box(O-.48*Z, (3.2, 1.1, .16), 'ink', edge=.06)
+    elif index == 669:  # EPSC SIGMOD 2026 prepared cache dual generic/custom drums
+        box(O-.42*Z, (3.4, 1.75, .28), 'brass', edge=.08)
+        for y, m in ((-.46, 'lapis'), (.46, 'jade')):
+            disc(y*Y+.22*Z, .46, 2.3, m, X, hole=.16)
+            ring(y*Y+.22*Z, .52, .045, 'gold', X)
+        bar(-1.55*X+.22*Z, 1.55*X+.22*Z, .062, 'gold')
+        for x in (-1.38, 1.38):
+            ball(x*X+.22*Z, .16, 'mint')
+    elif index == 670:  # Radar PVLDB 2024 indexed stack vs stripped raw block
+        for i in range(3):
+            box(-1.15*X+(-.34+.34*i)*Z, (1.15, 1.15, .24), 'lapis')
+            ring(-1.15*X+(-.22+.34*i)*Z, .78, .038, 'brass')
+        box(1.18*X+.02*Z, (1.15, 1.15, .94), 'cream', edge=.07)
+        bar(-.52*X+.42*Z, .56*X+.42*Z, .062, 'gold')
+        ring(.02*X+.42*Z, .36, .048, 'gold', X)
+        ball(.02*X+.86*Z, .16, 'ice')
+    elif index == 671:  # Logos tie-sensitive ORDER BY pillars with tiebreaker pin
+        box(O-.52*Z, (4.2, 1.4, .18), 'ink', edge=.07)
+        heights = (1.35, 1.12, .92, .72, .72, .48, .32)
+        for i, h in enumerate(heights):
+            x = -1.65 + .55*i
+            tied = i in (3, 4)
+            box(x*X+(h/2-.42)*Z, (.36, .82, h), 'coral' if tied else 'lapis')
+        bar(.275*X-.42*Z, .275*X+1.08*Z, .058, 'gold')
+        ball(.275*X+1.18*Z, .17, 'mint')
+    elif index == 672:  # SHACL2FOL caliper bounds over satisfiability window
+        bar(-1.85*X, 1.85*X, .072, 'silver')
+        box(-1.02*X+.16*Z, (.44, 1.25, 1.1), 'lapis', edge=.06)
+        box(1.02*X+.16*Z, (.44, 1.25, 1.1), 'coral', edge=.06)
+        ring(O+.16*Z, .62, .062, 'gold', X)
+        ball(O+.16*Z, .22, 'ember')
+        for x in (-1.55, 1.55):
+            disc(x*X, .24, .14, 'brass', X)
+    elif index == 673:  # paolo7/SHACL2FOL shape prism to FOL tower
+        disc(-1.18*X+.08*Z, .68, .92, 'jade', segments=6)
+        ring(-1.18*X+.62*Z, .56, .046, 'gold')
+        for z in (-.25, .08, .41):
+            bar(-.58*X+z*Z, .58*X+z*Z, .048, 'brass')
+        for i in range(4):
+            box(1.18*X+(-.38+.3*i)*Z, (1.05, 1.05, .22), 'cream' if i%2==0 else 'bone')
+        ring(1.18*X+.84*Z, .66, .052, 'gold')
+    elif index == 674:  # SHACL Graph Updates hexagonal honeycomb impact propagation
+        centers = [O] + orbit(6, 1.04)
+        for i, c in enumerate(centers):
+            mat = 'coral' if i == 0 else 'jade' if i in (1, 3, 5) else 'carbon'
+            h = .52 if i == 0 else .38 if i in (1, 3, 5) else .22
+            disc(c+(h/2-.32)*Z, .48, h, mat, segments=6)
+            if i in (1, 3, 5):
+                bar(O+.26*Z, c+.26*Z, .044, 'gold')
+                ball(c+.32*Z, .11, 'mint')
+        ball(O+.34*Z, .16, 'ember')
+    elif index == 675:  # Evee concentric ontology ring and extracted module ring
+        ring(O+.1*Z, 1.48, .12, 'lapis')
+        ring(O+.1*Z, .78, .11, 'jade')
+        for p in orbit(6, 1.48):
+            q = p * (.78 / 1.48)
+            bar(q+.1*Z, p+.1*Z, .044, 'gold')
+            ball(q+.1*Z, .11, 'mint')
+        disc(O-.42*Z, 1.15, .14, 'ink')
+        ball(O+.1*Z, .24, 'gold')
+    elif index == 676:  # rudof fifth Rust SHACL oracle pillar ring
+        disc(O-.48*Z, 1.62, .16, 'ink')
+        mats = ('brass', 'lapis', 'jade', 'cream', 'coral')
+        for i, (p, m) in enumerate(zip(orbit(5, 1.12), mats)):
+            h = .96 if i == 4 else .68
+            disc(p+(h/2-.4)*Z, .28, h, m)
+            bar(O+.12*Z, p+.12*Z, .042, 'silver')
+            if i == 4:
+                ring(p+.62*Z, .36, .048, 'gold')
+        disc(O+.18*Z, .36, .52, 'silver')
+        ball(O+.62*Z, .2, 'gold')
+    elif index == 677:  # PG 18 pg_export_snapshot export conduit
+        disc(-1.25*X-.05*Z, .66, .95, 'ink')
+        ring(-1.25*X+.46*Z, .68, .048, 'gold')
+        pts = np.array([(-1.25 + 2.5*t)*X + (.46 + .75*sin(pi*t))*Z for t in time])
+        tube(pts, .056, 'gold')
+        ball(O+1.21*Z, .24, 'ice')
+        disc(1.25*X-.18*Z, .58, .66, 'jade')
+        ball(1.25*X+.32*Z, .2, 'mint')
+    elif index == 678:  # PG 18 SET TRANSACTION SNAPSHOT three isolated session chambers
+        bar(-1.95*X+.74*Z, 1.95*X+.74*Z, .078, 'gold')
+        for x, m in ((-1.3, 'jade'), (0, 'lapis'), (1.3, 'cream')):
+            box(x*X-.08*Z, (.92, 1.15, .86), m, edge=.07)
+            bar(x*X+.35*Z, x*X+.74*Z, .052, 'silver')
+            ring(x*X+.74*Z, .22, .038, 'brass', X)
+        box(O-.58*Z, (3.8, 1.4, .14), 'ink', edge=.05)
     return scene
 
 
@@ -3330,4 +3485,58 @@ EDITIONS = {
     660: ("url:https://www.wolfssl.com/", "PARTIAL COMPARE",
           "Five matching jade byte blocks stand pinned in gold beside three shortened coral tail blocks separated by an ember oracle divider.",
           -20, 32, "coral"),
+    661: ("github:oxigraph/oxigraph", "CANONICAL DIGEST",
+          "Three tilted obsidian, blue and jade triple hoops orbit a vertical silver canonicalization shaft crowned by a glowing mint digest sphere.",
+          22, 33, "jade"),
+    662: ("github:pwin/semopssystem", "POSITIVE SHACL",
+          "Three geared brass validation drums carry mint positive-control beads along a silver rail while a fourth coral rule drum glows ember.",
+          -24, 30, "gold"),
+    663: ("url:https://www.w3.org/TR/shacl12-core", "CORE DRAFT",
+          "Stepped blue and ice specification discs radiate six silver constraint spokes toward a central gold targetWhere hub and mint beacon.",
+          20, 35, "lapis"),
+    664: ("url:https://www.w3.org/TR/shacl12-node-expr", "NODE EXPRESSIONS",
+          "Three blue input spheres channel along sweeping silver curves through a gold operator collar into one raised mint derived-value orb.",
+          -22, 31, "ice"),
+    665: ("url:https://www.w3.org/TR/shacl12-inference-rules", "INFERENCE RULES",
+          "A sweeping brass rule arch spans from a dark premise tray through a gold inference collar to three stepped jade entailed columns.",
+          24, 32, "jade"),
+    666: ("url:https://www.w3.org/TR/shacl12-sparql", "SPARQL SHAPES",
+          "Five alternating ice and blue query bars rest on an octagonal slate plinth inside a vertical gold hoop beside an ember guard post.",
+          -25, 34, "lapis"),
+    667: ("url:https://www.usenix.org/conference/osdi26/presentation/lin-li", "VALUE SEMANTICS",
+          "Twin silver balance rails pair jade original and blue rewritten value drums across a central gold pivot topped with a mint null bead.",
+          19, 30, "jade"),
+    668: ("github:linli1724647576/valscope", "METAMORPHIC VALVES",
+          "Three brass and gold valve drums straddle a silver pipeline linking an ice input sphere to a matching jade metamorphic output sphere.",
+          -21, 29, "gold"),
+    669: ("doi:10.1145/3802053", "PREPARED CACHE",
+          "Parallel blue generic-plan and jade custom-plan barrels sit inside a brass cache cradle pierced by a shared golden parameter shaft.",
+          23, 33, "lapis"),
+    670: ("doi:10.14778/3659437.3659445", "RAW METADATA",
+          "Three brass-collared blue indexed slabs face an unadorned cream raw-table block across a golden differential comparison bridge.",
+          -23, 31, "ice"),
+    671: ("arxiv:2608.15709", "ORDER TIEBREAKER",
+          "Descending blue rank columns meet two equal-height coral tied boundary pillars split by a tall gold primary-key tiebreaker pin.",
+          25, 32, "coral"),
+    672: ("arxiv:2406.08018", "FOL PREFLIGHT",
+          "Opposed blue lower-bound and coral upper-bound blocks grip a silver rail around a central gold satisfiability ring and ember core.",
+          -19, 34, "coral"),
+    673: ("github:paolo7/shacl2fol", "SHAPE PROVER",
+          "A hexagonal jade shape prism links via three brass struts to a four-tier ivory logic tower crowned by a golden proof halo.",
+          21, 31, "jade"),
+    674: ("arxiv:2508.00137", "UPDATE IMPACT",
+          "A coral mutated center hexagon sends three golden impact spokes across a seven-tile honeycomb to illuminate only affected jade tiles.",
+          -26, 38, "coral"),
+    675: ("github:de-tu-dresden-inf-lat/evee", "MODULE ENTAILMENT",
+          "A wide blue full-ontology ring encloses a concentric jade extracted module linked by six golden seed-signature entailment spokes.",
+          20, 36, "jade"),
+    676: ("github:rudof-project/rudof", "RUST VALIDATOR",
+          "Five brass, blue, jade, cream and tall gold-ringed coral pillars orbit a silver central hub representing the fifth SHACL engine.",
+          -22, 34, "gold"),
+    677: ("url:https://www.postgresql.org/docs/18/functions-admin.html", "SNAPSHOT EXPORT",
+          "A dark transaction drum arcs an ice snapshot orb along a golden export conduit into a sealed jade reader pedestal.",
+          24, 30, "ice"),
+    678: ("url:https://www.postgresql.org/docs/18/sql-set-transaction.html", "SNAPSHOT ISOLATION",
+          "Three separated jade, blue and cream session chambers suspend from one unbroken golden horizontal MVCC snapshot bar.",
+          -20, 31, "lapis"),
 }
