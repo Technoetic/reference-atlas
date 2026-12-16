@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generationMode": "Individual image_gen commissions and procedural 3D sculptures",
   "policy": "Each public source has its own illustration. Historical aliases and excluded records keep their original artwork for audit only. Missing files use a text fallback.",
-  "count": 589,
+  "count": 617,
   "assets": [
     {
       "index": 1,
@@ -577,7 +577,9 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L617",
-        "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1096"
+        "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1096",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L40",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L400"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/c485fe1f848c47e96bc3542ccc52b831670e1ed4/docs/memory-evaluation.md#L617",
@@ -585,7 +587,9 @@
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L617",
-        "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1096"
+        "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1096",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L40",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L400"
       ]
     },
     {
@@ -992,14 +996,14 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1090",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L77"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L95"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/c485fe1f848c47e96bc3542ccc52b831670e1ed4/docs/memory-evaluation.md#L1086"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1090",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L77"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L95"
       ]
     },
     {
@@ -1217,7 +1221,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L513",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1094",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.32.0.md#L11",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L42"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L55"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/c485fe1f848c47e96bc3542ccc52b831670e1ed4/docs/memory-evaluation.md#L513",
@@ -1228,7 +1232,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L513",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/memory-evaluation.md#L1094",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.32.0.md#L11",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L42"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L55"
       ]
     },
     {
@@ -3017,8 +3021,8 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.43.0.md#L396",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/assets/adapters/lesson-cues/guide.md#L138",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/assets/adapters/deny-guard/guide.md#L326",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L35"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L37"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/89ce65a7c90e202c601ec50ef7cfa4ada0539c79/docs/releases/v0.43.0.md#L396",
@@ -3029,8 +3033,8 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.43.0.md#L396",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/assets/adapters/lesson-cues/guide.md#L138",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/assets/adapters/deny-guard/guide.md#L326",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L35"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L37"
       ]
     },
     {
@@ -4334,7 +4338,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/antigravity.md#L224",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.43.0.md#L18",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L82"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L84"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/1fc8269039c06ecadb2852e2addbadfb0a40e15b/docs/releases/v0.48.0.md#L129",
@@ -4344,7 +4348,7 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/antigravity.md#L224",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.43.0.md#L18",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L82"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L84"
       ]
     },
     {
@@ -4449,8 +4453,8 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/antigravity.md#L225",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L78"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L80"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/1fc8269039c06ecadb2852e2addbadfb0a40e15b/docs/releases/v0.48.0.md#L129",
@@ -4459,8 +4463,8 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.48.0.md#L129",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/antigravity.md#L225",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L78"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L80"
       ]
     },
     {
@@ -4934,16 +4938,16 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.51.0.md#L43",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L319"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/22168b7ddd10796e8ad0a894fe2c79a704bd7da2/docs/releases/v0.51.0.md#L43"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.51.0.md#L43",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L319"
       ],
       "delivery": {
         "sourceSha256": "bb412f876ef4222992fd12ee10526aa92bca90fdecfb4a3ff49821343470bd66",
@@ -5434,14 +5438,14 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.52.1.md#L78",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L14"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L14"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L47"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.52.1.md#L78",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L14"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L14"
       ],
       "delivery": {
         "sourceSha256": "f99098512684270f10c68c7b9d04c9dfc375a3df6031cd281298f9644e8afa0b",
@@ -5474,7 +5478,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.52.1.md#L74",
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L121",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L61"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L77"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L43"
@@ -5482,7 +5486,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.52.1.md#L74",
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L121",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L61"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L77"
       ],
       "delivery": {
         "sourceSha256": "e22775fb1c08c6150afee7262ebe8b07cc3052e1573a10b1e2b5d7c44435e133",
@@ -5596,9 +5600,9 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.52.1.md#L75",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/SECURITY.md#L243",
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L122",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L63",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L301",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L118"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L79",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L331",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L118"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/3dbee6a159dd5f21417fa52c222805d5081c9db0/docs/releases/v0.52.0.md#L44",
@@ -5608,9 +5612,9 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.52.1.md#L75",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/SECURITY.md#L243",
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L122",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L63",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L301",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L118"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L79",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L331",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L118"
       ],
       "delivery": {
         "sourceSha256": "89e74f9183440bce54b4e621df8aba8c945346b4e2dc558523873869e8ed1207",
@@ -6138,7 +6142,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L271",
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L164",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L58"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/74a2776cec936cd2cce7274cc9f3cb29bacf0159/docs/releases/v0.54.1.md#L3",
@@ -6152,7 +6156,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.31.1.md#L59",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L271",
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L164",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L58"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L74"
       ],
       "delivery": {
         "sourceSha256": "ef499de6b1947c2c25f27b64a0995c60f274a7b22849bb42289301a1dc0465cd",
@@ -7143,7 +7147,9 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L294",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/paired-release.md#L39",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.61.0.md#L14",
-        "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L171"
+        "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L171",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L93",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L145"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/ad335c06b27abf8608a209a4f3b967805b7a8888/docs/releases/v0.32.0.md#L64",
@@ -7155,7 +7161,9 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L294",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/paired-release.md#L39",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.61.0.md#L14",
-        "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L171"
+        "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L171",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L93",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L145"
       ],
       "delivery": {
         "sourceSha256": "77956b35e0bb9dc2eebec86562d9b8aa73a087d4166af3ad405a5f74fdfb0331",
@@ -7431,7 +7439,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.57.0.md#L3",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L203",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L43"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L56"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/a478283b71b455e37fe7fef222101abd386c8c37/docs/releases/v0.57.0.md#L3",
@@ -7440,7 +7448,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.57.0.md#L3",
         "https://github.com/Technoetic/agentic-vault/blob/6ee37746314e9b36f93d7cb5b319d1f2ef295b25/README.md#L203",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L43"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L56"
       ],
       "delivery": {
         "sourceSha256": "47035c6bc7152d27f981bf4352f18cc3d3b2637d06b6c3458ce1d227e1ebc663",
@@ -15436,10 +15444,12 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/link-proposals.md#L71",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/evidence.md#L225",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/staged-evaluation.md#L190",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L96",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L98",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L97",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L99"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L124",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L126",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L125",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L127",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L134",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L472"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.44.0.md#L20",
@@ -15454,10 +15464,12 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/link-proposals.md#L71",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/evidence.md#L225",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/staged-evaluation.md#L190",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L96",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L98",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L97",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L99"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L124",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L126",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L125",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L127",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L134",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L472"
       ],
       "sha256": "dff5c616b372b0324d2954d3cf074a86b31b3dfd827a8f786397522f7d48c5ec",
       "bytes": 71118
@@ -15503,10 +15515,16 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/recall-scope.md#L148",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/lesson-proposals.md#L188",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/moai-diagnostics.md#L96",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L93",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L94",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L95",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L324"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L121",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L122",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L123",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L354",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L131",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L132",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L133",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L454",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L460",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L466"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.44.0.md#L21",
@@ -15518,10 +15536,16 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/recall-scope.md#L148",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/lesson-proposals.md#L188",
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/moai-diagnostics.md#L96",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L93",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L94",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L95",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L324"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L121",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L122",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L123",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L354",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L131",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L132",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L133",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L454",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L460",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L466"
       ],
       "sha256": "d298206228abceee1c5cfb94796f4b86fd98f1a45a58b8e31649749485de2a12",
       "bytes": 72322
@@ -15561,10 +15585,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/README.md#L202"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L319"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L319"
       ]
     },
     {
@@ -15603,12 +15627,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/README.md#L202"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L319"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L295"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L319"
       ]
     },
     {
@@ -15899,12 +15923,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/installation.md#L43"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L53"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L55"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/installation.md#L53"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/installation.md#L55"
       ]
     },
     {
@@ -16024,10 +16048,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
       ]
     },
     {
@@ -16601,10 +16625,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L12"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L12"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L12"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L12"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L12"
       ]
     },
     {
@@ -16724,10 +16748,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L10"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L10"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L10"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L10"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L10"
       ]
     },
     {
@@ -16806,10 +16830,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L13"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L13"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L13"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L13"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L13"
       ]
     },
     {
@@ -16929,10 +16953,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L11"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L11"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L11"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L11"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L11"
       ]
     },
     {
@@ -17011,10 +17035,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L27"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L38"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L51"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L38"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L51"
       ]
     },
     {
@@ -17093,10 +17117,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L30"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L41"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L54"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L41"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L54"
       ]
     },
     {
@@ -17134,10 +17158,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L40"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L56"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L72"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L56"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L72"
       ]
     },
     {
@@ -17298,10 +17322,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L41"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L57"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L73"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L57"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L73"
       ]
     },
     {
@@ -17339,10 +17363,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L28"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L39"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L52"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L39"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L52"
       ]
     },
     {
@@ -17380,10 +17404,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L24"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L35"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L48"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L35"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L48"
       ]
     },
     {
@@ -17421,10 +17445,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L29"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L40"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L53"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L40"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L53"
       ]
     },
     {
@@ -17503,10 +17527,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L52"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L86"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L114"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L86"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L114"
       ]
     },
     {
@@ -17544,10 +17568,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L53"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L87"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L115"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L87"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L115"
       ]
     },
     {
@@ -17585,10 +17609,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L26"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L37"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L50"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L37"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L50"
       ]
     },
     {
@@ -17626,10 +17650,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L39"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L55"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L71"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L55"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L71"
       ]
     },
     {
@@ -17758,10 +17782,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L25"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L36"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L49"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L36"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L49"
       ]
     },
     {
@@ -17799,10 +17823,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L9"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L9"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L9"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L9"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L9"
       ]
     },
     {
@@ -17840,10 +17864,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L38"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L54"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L70"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L54"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L70"
       ]
     },
     {
@@ -17881,10 +17905,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47"
       ]
     },
     {
@@ -17922,10 +17946,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L51"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L85"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L113"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L85"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L113"
       ]
     },
     {
@@ -18045,10 +18069,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L54"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L88"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L116"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L88"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L116"
       ]
     },
     {
@@ -18086,10 +18110,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L52"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L86"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L114"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L86"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L114"
       ]
     },
     {
@@ -18291,10 +18315,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L50"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L84"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L112"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L84"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L112"
       ]
     },
     {
@@ -18332,10 +18356,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L49"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L83"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L111"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L83"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L111"
       ]
     },
     {
@@ -18373,10 +18397,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L53"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L87"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L115"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L87"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L115"
       ]
     },
     {
@@ -18959,10 +18983,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L17"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L17"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L17"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L17"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L17"
       ]
     },
     {
@@ -19000,10 +19024,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L15"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L15"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L15"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L15"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L15"
       ]
     },
     {
@@ -19085,10 +19109,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L18"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L18"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L18"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L18"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L18"
       ]
     },
     {
@@ -19258,10 +19282,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L16"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L16"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L16"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L16"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L16"
       ]
     },
     {
@@ -19513,10 +19537,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/53f1e3ca9382637cca061b759578cd87d23ae12d/docs/references.md#L55"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L100"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L128"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L100"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L128"
       ]
     },
     {
@@ -19804,18 +19828,18 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/references.md#L72",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.52.0.md#L74",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L371",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L70",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L13",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L82"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L86",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L13",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L82"
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/staged-evaluation.md#L184",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/references.md#L72",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.52.0.md#L74",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L371",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L70",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L13",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L82"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L86",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L13",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L82"
       ]
     },
     {
@@ -19857,16 +19881,16 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/references.md#L72",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.52.0.md#L74",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L372",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L70",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L80"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L86",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L80"
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/staged-evaluation.md#L184",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/references.md#L72",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.52.0.md#L74",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L372",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L70",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L80"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L86",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L80"
       ]
     },
     {
@@ -20280,12 +20304,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L221"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L45",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L221"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L58",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L251"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L45",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L221"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L58",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L251"
       ]
     },
     {
@@ -20323,10 +20347,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L21"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L21"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L21"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L21"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L21"
       ]
     },
     {
@@ -20364,10 +20388,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L22"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L22"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L22"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L22"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L22"
       ]
     },
     {
@@ -20405,10 +20429,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L24"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L24"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L24"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L24"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L24"
       ]
     },
     {
@@ -20446,10 +20470,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L26"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L26"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L26"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L26"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L26"
       ]
     },
     {
@@ -20487,10 +20511,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L28"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L28"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L31"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L28"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L31"
       ]
     },
     {
@@ -20528,10 +20552,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L29"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L29"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L32"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L29"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L32"
       ]
     },
     {
@@ -20569,10 +20593,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L46"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L46"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L59"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L46"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L59"
       ]
     },
     {
@@ -20611,12 +20635,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L123"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L74",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L123"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L90",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L123"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L74",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L123"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L90",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L123"
       ]
     },
     {
@@ -20655,12 +20679,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L131"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L75",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L131"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L91",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L131"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L75",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L131"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L91",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L131"
       ]
     },
     {
@@ -20699,12 +20723,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L226"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L48",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L226"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L61",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L256"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L48",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L226"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L61",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L256"
       ]
     },
     {
@@ -20743,12 +20767,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L314"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L90",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L314"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L118",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L344"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L90",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L314"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L118",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L344"
       ]
     },
     {
@@ -20787,12 +20811,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L316"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L90",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L316"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L118",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L346"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L90",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L316"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L118",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L346"
       ]
     },
     {
@@ -20830,10 +20854,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L76"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L76"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L94"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L76"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L94"
       ]
     },
     {
@@ -20872,12 +20896,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L183"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L27",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L183"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L27",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L195"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L27",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L183"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L27",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L195"
       ]
     },
     {
@@ -20916,12 +20940,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L216"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L44",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L216"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L57",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L246"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L44",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L216"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L57",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L246"
       ]
     },
     {
@@ -20961,14 +20985,14 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L5"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L59",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L273",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L5"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L75",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L303",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/THIRD_PARTY_NOTICES.md#L5"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L59",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L273",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L5"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L75",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L303",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/THIRD_PARTY_NOTICES.md#L5"
       ]
     },
     {
@@ -21008,14 +21032,14 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L33"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L60",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L287",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L33"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L76",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L317",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/THIRD_PARTY_NOTICES.md#L33"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L60",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L287",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/THIRD_PARTY_NOTICES.md#L33"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L76",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L317",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/THIRD_PARTY_NOTICES.md#L33"
       ]
     },
     {
@@ -21054,12 +21078,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L186"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L23",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L186"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L23",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L190"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L23",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/README.md#L186"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L23",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/README.md#L190"
       ]
     },
     {
@@ -21098,12 +21122,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L23"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L19",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L23"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L19",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L23"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L19",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L23"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L19",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L23"
       ]
     },
     {
@@ -21142,12 +21166,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L66"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L20",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L66"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L20",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L66"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L20",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L66"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L20",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L66"
       ]
     },
     {
@@ -21186,12 +21210,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L107"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L72",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L107"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L88",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L107"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L72",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L107"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L88",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L107"
       ]
     },
     {
@@ -21230,12 +21254,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L99"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L71",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L99"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L87",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L99"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L71",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L99"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L87",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L99"
       ]
     },
     {
@@ -21274,12 +21298,12 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L115"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L73",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L115"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L89",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L115"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L73",
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/deviations.md#L115"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L89",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L115"
       ]
     },
     {
@@ -21317,10 +21341,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L47"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L47"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L60"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L47"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L60"
       ]
     },
     {
@@ -21358,10 +21382,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L62"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L62"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L78"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L62"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L78"
       ]
     },
     {
@@ -21399,10 +21423,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L64"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L64"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L80"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L64"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L80"
       ]
     },
     {
@@ -21440,10 +21464,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L89"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L89"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L117"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L89"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L117"
       ]
     },
     {
@@ -21481,10 +21505,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L91"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L91"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L119"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L91"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L119"
       ]
     },
     {
@@ -21522,10 +21546,10 @@
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L25"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L25"
       ]
     },
     {
@@ -22766,8 +22790,1210 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L24"
       ]
+    },
+    {
+      "index": 590,
+      "sourceId": "doi:10.1287/opre.2021.2135",
+      "label": "ALWAYS VALID",
+      "factualConcept": "Two narrowing gold rails guide seven concentric inspection rings above a dark slate base toward a glowing terminal bead.",
+      "prompt": "Studio direction for the procedural sculpture. Two narrowing gold rails guide seven concentric inspection rings above a dark slate base toward a glowing terminal bead.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 61110,
+      "sha256": "7b248ff858f158791ecfc7d6232ca1460262a7a87b09b66561c352df1570b34a",
+      "delivery": {
+        "sourceSha256": "aa435efc60cc4d3794ea4cef1ce442e41df18abe89e0b5821217fb1f526da1eb",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 590"
+      },
+      "output": "media/cards/card-590-always-valid.webp",
+      "kind": "paper",
+      "title": "Always Valid Inference: Continuous Monitoring of A/B Tests",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.1287/opre.2021.2135"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L92",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L139"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L92",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L139"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L92",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L139"
+      ]
+    },
+    {
+      "index": 591,
+      "sourceId": "url:https://scikit-learn.org/1.8/modules/calibration.html",
+      "label": "CALIBRATION BENCH",
+      "factualConcept": "Four coloured calibration curves bow gently around a straight silver diagonal on an obsidian bench.",
+      "prompt": "Studio direction for the procedural sculpture. Four coloured calibration curves bow gently around a straight silver diagonal on an obsidian bench.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 45276,
+      "sha256": "88cae7f992f29ea83811bdc8592c67c076a14dad8e8ea1a1521aa70d810b7410",
+      "delivery": {
+        "sourceSha256": "00d6beaca5b7873070f328eb88de3d3ba0bf04cebeedc9f0b04be98e2f417d2d",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 591"
+      },
+      "output": "media/cards/card-591-calibration-bench.webp",
+      "kind": "article",
+      "title": "scikit-learn: Probability calibration",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://scikit-learn.org/1.8/modules/calibration.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L28",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L201"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L28",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L201"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L28",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L201"
+      ]
+    },
+    {
+      "index": 592,
+      "sourceId": "github:betacal/python",
+      "label": "BETA CURVE",
+      "factualConcept": "A thick brass S-arch links two dark end drums while three coloured parameter rings stand on silver stems along its bend.",
+      "prompt": "Studio direction for the procedural sculpture. A thick brass S-arch links two dark end drums while three coloured parameter rings stand on silver stems along its bend.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 42440,
+      "sha256": "8c39effd5473417f0a1f405cf372b561faa7444c189cc796796adc2232b1ce24",
+      "delivery": {
+        "sourceSha256": "f10890ee50e7a46ef220b39ab0a548bf008041ba3fda8d28d62bf9b08c735dbd",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 592"
+      },
+      "output": "media/cards/card-592-beta-curve.webp",
+      "kind": "project",
+      "title": "betacal/python",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/betacal/python"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L29",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L207"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L29",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L207"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L29",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L207"
+      ]
+    },
+    {
+      "index": 593,
+      "sourceId": "url:https://pypi.org/project/dcurves/0.0.3",
+      "label": "DECISION CURVE",
+      "factualConcept": "A sweeping jade net-benefit curve rises cleanly above crossed silver and coral baseline bars on gold measurement pins.",
+      "prompt": "Studio direction for the procedural sculpture. A sweeping jade net-benefit curve rises cleanly above crossed silver and coral baseline bars on gold measurement pins.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 44358,
+      "sha256": "d67a829cf808c719ec56df49d741bd83b7a3d8c7043cd182693bc4d31a3352ba",
+      "delivery": {
+        "sourceSha256": "73b1cc3c9e196e438775abee5bb84e2d8c55487c2fb902ab0d90e73cb839e815",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 593"
+      },
+      "output": "media/cards/card-593-decision-curve.webp",
+      "kind": "project",
+      "title": "dcurves (Decision Curve Analysis)",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://pypi.org/project/dcurves/0.0.3/"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L30",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L213"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L30",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L213"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L30",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L213"
+      ]
+    },
+    {
+      "index": 594,
+      "sourceId": "github:st-tech/zr-obp",
+      "label": "BANDIT PIPELINE",
+      "factualConcept": "Three ringed propensity collars ride a central silver rail while alternating coral and ivory logged outcomes branch to either side.",
+      "prompt": "Studio direction for the procedural sculpture. Three ringed propensity collars ride a central silver rail while alternating coral and ivory logged outcomes branch to either side.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 55036,
+      "sha256": "c563c0b54fd0a4b3b6b789c69b10e7ef30774349a2fc301517604b96966d21c1",
+      "delivery": {
+        "sourceSha256": "2387bbda59550deec6ec88c9d4f5469cb4c2ee4ea2e1dbab1ebd965d40655699",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 594"
+      },
+      "output": "media/cards/card-594-bandit-pipeline.webp",
+      "kind": "project",
+      "title": "st-tech/zr-obp: Open Bandit Pipeline",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/st-tech/zr-obp"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L129",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L362"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L129",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L362"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L129",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L362"
+      ]
+    },
+    {
+      "index": 595,
+      "sourceId": "github:gostevehoward/confseq",
+      "label": "CONFIDENCE SEQUENCE",
+      "factualConcept": "Twin jade and coral wealth ribbons taper across nine dark observation slats flanking a line of bone beads.",
+      "prompt": "Studio direction for the procedural sculpture. Twin jade and coral wealth ribbons taper across nine dark observation slats flanking a line of bone beads.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 50374,
+      "sha256": "ef82505312c62216592802bd52c19aaad4f91d12b28932e1e48d7c1489f48fdd",
+      "delivery": {
+        "sourceSha256": "870e28148a7cb424aa304647ccf30640caa687bc63298cda808592f84992cdd7",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 595"
+      },
+      "output": "media/cards/card-595-confidence-sequence.webp",
+      "kind": "project",
+      "title": "gostevehoward/confseq",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/gostevehoward/confseq"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L130",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L368"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L130",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L368"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L130",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L368"
+      ]
+    },
+    {
+      "index": 596,
+      "sourceId": "arxiv:1211.0025",
+      "label": "VENN ABERS",
+      "factualConcept": "Two parallel staircases of blue and green isotonic tiles are linked by fine gold tie rods carrying a luminous centre bead.",
+      "prompt": "Studio direction for the procedural sculpture. Two parallel staircases of blue and green isotonic tiles are linked by fine gold tie rods carrying a luminous centre bead.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 45030,
+      "sha256": "d4463fa385dab8704caa85b9f690d117a2ed369da28fea50894be73844b926e2",
+      "delivery": {
+        "sourceSha256": "12c2678f41b3c7371eebb09819d29443517ac3a84d24b0b964321d529b6c20e1",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 596"
+      },
+      "output": "media/cards/card-596-venn-abers.webp",
+      "kind": "paper",
+      "title": "Venn-Abers predictors",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/1211.0025"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L33",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L376"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L33",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L376"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L33",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L376"
+      ]
+    },
+    {
+      "index": 597,
+      "sourceId": "arxiv:1511.00213",
+      "label": "INDUCTIVE INTERVAL",
+      "factualConcept": "A gold dividing post separates a dark calibration block from a blue validation slab bridged by four silver interval rods.",
+      "prompt": "Studio direction for the procedural sculpture. A gold dividing post separates a dark calibration block from a blue validation slab bridged by four silver interval rods.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 40472,
+      "sha256": "495299ac71cbae8e51d786d6029d51a062987068105971bb72d94474194e8ad4",
+      "delivery": {
+        "sourceSha256": "2321c3f4f26a842cd31fe7b05593c199c093b336b63589527c6d5a019ee6feea",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 597"
+      },
+      "output": "media/cards/card-597-inductive-interval.webp",
+      "kind": "paper",
+      "title": "Large-scale probabilistic predictors with and without guarantees of validity",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/1511.00213"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L34",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L382"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L34",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L382"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L34",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L382"
+      ]
+    },
+    {
+      "index": 598,
+      "sourceId": "github:ip200/venn-abers",
+      "label": "INTERVAL WRAPPER",
+      "factualConcept": "Three tilted brass, jade and gold rings orbit an ivory probability sphere flanked by twin lower and upper endpoint beads.",
+      "prompt": "Studio direction for the procedural sculpture. Three tilted brass, jade and gold rings orbit an ivory probability sphere flanked by twin lower and upper endpoint beads.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 55942,
+      "sha256": "c882823cfc585522b5162c42d6dc4c9fdfe72f4fc3b2df38888856e24168d62a",
+      "delivery": {
+        "sourceSha256": "0b8c2f2aa3a73f05bb8a4ad88e1d73f2f88ecb5767dbab259e0bbe456cc57ed0",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 598"
+      },
+      "output": "media/cards/card-598-interval-wrapper.webp",
+      "kind": "project",
+      "title": "ip200/venn-abers",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/ip200/venn-abers"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L35"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L35"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L35"
+      ]
+    },
+    {
+      "index": 599,
+      "sourceId": "github:ptocca/vennabers",
+      "label": "DUAL ISOTONIC",
+      "factualConcept": "Six pairs of stepped blue and jade prisms rise in tandem, each joined at the top by a sloped gold interval rod.",
+      "prompt": "Studio direction for the procedural sculpture. Six pairs of stepped blue and jade prisms rise in tandem, each joined at the top by a sloped gold interval rod.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 51062,
+      "sha256": "ccc7a545a67894140ea94c4b619eb7e98e312c62100015f6b90757552aa3caf2",
+      "delivery": {
+        "sourceSha256": "a6091102cd96b9094074817dc47c3ca5ae86f55a66519c55d51e7f6ddcae997a",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 599"
+      },
+      "output": "media/cards/card-599-dual-isotonic.webp",
+      "kind": "project",
+      "title": "ptocca/VennABERS",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/ptocca/VennABERS"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L36"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L36"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L36"
+      ]
+    },
+    {
+      "index": 600,
+      "sourceId": "arxiv:2011.10124",
+      "label": "DUAL PACING",
+      "factualConcept": "A tilted silver balance beam carries a coral spend pan and a jade budget pan regulated by a sliding gold dual ring.",
+      "prompt": "Studio direction for the procedural sculpture. A tilted silver balance beam carries a coral spend pan and a jade budget pan regulated by a sliding gold dual ring.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 38938,
+      "sha256": "b4fc56b3126d380681a3bdde335878a188ad3ef973be4ca1c93bec4c8415e0ee",
+      "delivery": {
+        "sourceSha256": "8e367ef20937c85b18e82a660b7481b9910b9fc443f8d92e752fa8522ff34b99",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 600"
+      },
+      "output": "media/cards/card-600-dual-pacing.webp",
+      "kind": "paper",
+      "title": "The Best of Many Worlds: Dual Mirror Descent for Online Allocation Problems",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2011.10124"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L37",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L388"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L37",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L388"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L37",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L388"
+      ]
+    },
+    {
+      "index": 601,
+      "sourceId": "arxiv:2611.05835",
+      "label": "TAIL BUDGET",
+      "factualConcept": "Six blue cost pillars step gradually toward one tall coral tail column guarded by an upright gold threshold post and glowing ring.",
+      "prompt": "Studio direction for the procedural sculpture. Six blue cost pillars step gradually toward one tall coral tail column guarded by an upright gold threshold post and glowing ring.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 42032,
+      "sha256": "6b8a89ebb96cada03994ed2fefbcd90a818a32e3d6504e4650be9e7cef1dd41a",
+      "delivery": {
+        "sourceSha256": "43298214cabae49346ba4ae80329635765b9f2731fd01a1a664d2ce32312120d",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 601"
+      },
+      "output": "media/cards/card-601-tail-budget.webp",
+      "kind": "paper",
+      "title": "Pathwise-Budgeted LLM Routing: Online Allocation with K-Bit Tail-Cost Learning",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2611.05835"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L38",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L394"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L38",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L394"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L38",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L394"
+      ]
+    },
+    {
+      "index": 602,
+      "sourceId": "arxiv:2610.11074",
+      "label": "BUDGET LEARNING",
+      "factualConcept": "A coiled brass helix winds between two dark end caps around a jade core encircled by a gold pacing ring.",
+      "prompt": "Studio direction for the procedural sculpture. A coiled brass helix winds between two dark end caps around a jade core encircled by a gold pacing ring.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 42534,
+      "sha256": "e9f8b91d457d49db25ccfc1c9403ac7bfd68b2dbec60088c30983968ce370526",
+      "delivery": {
+        "sourceSha256": "d271ca3d9a9ef6936270c0b04b1fa74d06a33fa065b40e16faaac2453ca155fa",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 602"
+      },
+      "output": "media/cards/card-602-budget-learning.webp",
+      "kind": "paper",
+      "title": "Optimally Pacing Budget Spending and Learning",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2610.11074"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L39"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L39"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L39"
+      ]
+    },
+    {
+      "index": 603,
+      "sourceId": "github:aangelopoulos/ltt",
+      "label": "RISK CONTROL",
+      "factualConcept": "Opposing rows of jade and coral risk posts converge on a single gold central gate topped with a mint passing beacon.",
+      "prompt": "Studio direction for the procedural sculpture. Opposing rows of jade and coral risk posts converge on a single gold central gate topped with a mint passing beacon.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 39414,
+      "sha256": "e8f01edaae516996805c68478c193366898f88c9f32d568390cf9b22e7127c0b",
+      "delivery": {
+        "sourceSha256": "7256fe88da38267ce20673b9960bc3af1ea3ec12c35e7ff0c0ad38d1ff7677b8",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 603"
+      },
+      "output": "media/cards/card-603-risk-control.webp",
+      "kind": "project",
+      "title": "aangelopoulos/ltt",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/aangelopoulos/ltt"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L41"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L41"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L41"
+      ]
+    },
+    {
+      "index": 604,
+      "sourceId": "github:scikit-learn-contrib/mapie",
+      "label": "INTERVAL GRID",
+      "factualConcept": "A calibrated fifteen-tile grid rises diagonally from indigo to jade pillars with gold rings marking two certified grid points.",
+      "prompt": "Studio direction for the procedural sculpture. A calibrated fifteen-tile grid rises diagonally from indigo to jade pillars with gold rings marking two certified grid points.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 52544,
+      "sha256": "0c336f9736b605cf2b5e30425f22b49cf089d03d23a70671ec0f3811b4e844ef",
+      "delivery": {
+        "sourceSha256": "4b2aecab86dfc770da6081f08e5bfbf6b9b50f8ed464fa490f9733828573679c",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 604"
+      },
+      "output": "media/cards/card-604-interval-grid.webp",
+      "kind": "project",
+      "title": "scikit-learn-contrib/MAPIE",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/scikit-learn-contrib/MAPIE"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L42"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L42"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L42"
+      ]
+    },
+    {
+      "index": 605,
+      "sourceId": "arxiv:1710.04087",
+      "label": "LOCAL SCALING",
+      "factualConcept": "Seven jade neighbour discs on a golden ring pull outward around a central coral hub sphere to normalize its reach.",
+      "prompt": "Studio direction for the procedural sculpture. Seven jade neighbour discs on a golden ring pull outward around a central coral hub sphere to normalize its reach.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 55046,
+      "sha256": "6704fbe59b017e36e37705be66f6fc6938e35460255884e1d66deb09f2273ed4",
+      "delivery": {
+        "sourceSha256": "54378c5c4dd7cca65c5cb3f94279fea6b931541643282502feef65058d456caa",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 605"
+      },
+      "output": "media/cards/card-605-local-scaling.webp",
+      "kind": "paper",
+      "title": "Word Translation Without Parallel Data",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/1710.04087"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L62",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L406"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L62",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L406"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L62",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L406"
+      ]
+    },
+    {
+      "index": 606,
+      "sourceId": "arxiv:2112.12777",
+      "label": "QUERYBANK NORM",
+      "factualConcept": "Six silver rays fan from a blue querybank block through a gold softmax collar toward one highlighted mint retrieval bead.",
+      "prompt": "Studio direction for the procedural sculpture. Six silver rays fan from a blue querybank block through a gold softmax collar toward one highlighted mint retrieval bead.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 55462,
+      "sha256": "1020bd1a5b20bc0b83587a196a8ec9081782f76044db00ddb462ecda621f861e",
+      "delivery": {
+        "sourceSha256": "ea736ce098fe9869f09d40eef0e14ac5dcde02625350a0669f641830178d410a",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 606"
+      },
+      "output": "media/cards/card-606-querybank-norm.webp",
+      "kind": "paper",
+      "title": "Cross Modal Retrieval with Querybank Normalisation",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2112.12777"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L63",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L412"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L63",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L412"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L63",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L412"
+      ]
+    },
+    {
+      "index": 607,
+      "sourceId": "github:varir/scikit-hubness",
+      "label": "HUBNESS METER",
+      "factualConcept": "Four modest jade bars and one towering coral hub column stand inside a graduated dial swept by a gold skewness pointer.",
+      "prompt": "Studio direction for the procedural sculpture. Four modest jade bars and one towering coral hub column stand inside a graduated dial swept by a gold skewness pointer.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 43144,
+      "sha256": "90a5b619f05c8e681f11ed11cfbe2ad2cc5c3968bbb81715a69f37ad9bc16a69",
+      "delivery": {
+        "sourceSha256": "694abe6af0e106067735be117bdf5a8074db9959e4534646b717434b32da9b85",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 607"
+      },
+      "output": "media/cards/card-607-hubness-meter.webp",
+      "kind": "project",
+      "title": "VarIr/scikit-hubness",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/VarIr/scikit-hubness"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L64",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L418"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L64",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L418"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L64",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L418"
+      ]
+    },
+    {
+      "index": 608,
+      "sourceId": "arxiv:2203.03532",
+      "label": "CHANGE DETECTOR",
+      "factualConcept": "Five low blue pre-change columns jump abruptly into three rising coral bars beside a tall gold alarm spire.",
+      "prompt": "Studio direction for the procedural sculpture. Five low blue pre-change columns jump abruptly into three rising coral bars beside a tall gold alarm spire.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 39770,
+      "sha256": "e97ad31ea169197811b59bac1db896725547cd97e115b10a31f99c73b63e87ae",
+      "delivery": {
+        "sourceSha256": "ca994685dae302af58f4ac1f14ca5e1d30bb83bf7d8fd5f1bab00c5050f77cf9",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 608"
+      },
+      "output": "media/cards/card-608-change-detector.webp",
+      "kind": "paper",
+      "title": "E-detectors: a nonparametric framework for sequential change detection",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2203.03532"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L96",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L424"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L96",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L424"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L96",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L424"
+      ]
+    },
+    {
+      "index": 609,
+      "sourceId": "arxiv:2105.01714",
+      "label": "FEATURE DRIFT",
+      "factualConcept": "A vertical gold divider separates a rising jade baseline histogram from an inverted coral recent-half distribution.",
+      "prompt": "Studio direction for the procedural sculpture. A vertical gold divider separates a rising jade baseline histogram from an inverted coral recent-half distribution.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 43706,
+      "sha256": "adc619ac9a5b6c27521d40996c472dadf90fefb7eef54fca6d5d08848cfff4eb",
+      "delivery": {
+        "sourceSha256": "6df5d677d3dd0b09d8713f07981b8f73da7e413f87a3b6007fc90c4c66465ba8",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 609"
+      },
+      "output": "media/cards/card-609-feature-drift.webp",
+      "kind": "paper",
+      "title": "Drifting Features: Detection and evaluation in the context of automatic RRLs identification in VVV",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2105.01714"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L97"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L97"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L97"
+      ]
+    },
+    {
+      "index": 610,
+      "sourceId": "arxiv:2307.16895",
+      "label": "CONFORMAL PID",
+      "factualConcept": "Three stacked blue, jade and gold feedback hoops climb a vertical silver spindle with offset indicator beads.",
+      "prompt": "Studio direction for the procedural sculpture. Three stacked blue, jade and gold feedback hoops climb a vertical silver spindle with offset indicator beads.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 48548,
+      "sha256": "df403a05d8a9c317706b79cb7d9103f8ec2a6a01fa51b66863e0bc69b285a083",
+      "delivery": {
+        "sourceSha256": "8f26b4cacb53133974f1aed4ad8bc8f116c636fce10ebc9810af49444ab712b6",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 610"
+      },
+      "output": "media/cards/card-610-conformal-pid.webp",
+      "kind": "paper",
+      "title": "Conformal PID Control for Time Series Prediction",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2307.16895"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L98"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L98"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L98"
+      ]
+    },
+    {
+      "index": 611,
+      "sourceId": "arxiv:2106.00170",
+      "label": "ADAPTIVE CONFORMAL",
+      "factualConcept": "Six alternating jade and blue blocks slide smoothly along twin silver rails with small golden threshold hoops.",
+      "prompt": "Studio direction for the procedural sculpture. Six alternating jade and blue blocks slide smoothly along twin silver rails with small golden threshold hoops.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 55702,
+      "sha256": "d45aa6be28383a8a03f6b59cb375e003053a45d4e018a146d5fc6154bd4b9420",
+      "delivery": {
+        "sourceSha256": "600ac7c6e3576e464beceafbd63e9e603a3b030674845bac7a663a8d01de3a0f",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 611"
+      },
+      "output": "media/cards/card-611-adaptive-conformal.webp",
+      "kind": "paper",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2106.00170"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L99"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L99"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L99"
+      ]
+    },
+    {
+      "index": 612,
+      "sourceId": "github:online-ml/river",
+      "label": "STREAM DRIFT",
+      "factualConcept": "A sinuous ice-blue stream ribbon weaves over dark and coral riverbed discs through a circular gold drift gauge.",
+      "prompt": "Studio direction for the procedural sculpture. A sinuous ice-blue stream ribbon weaves over dark and coral riverbed discs through a circular gold drift gauge.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 45762,
+      "sha256": "aca259bf9f927da7fe0d0b86eb784d536f506a17d438e500e25e6ca9e240d0ef",
+      "delivery": {
+        "sourceSha256": "6978c2bd1e12808f98a2e5e5f75d27c6bc3c0ae583053c55ad68249a1a724e66",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 612"
+      },
+      "output": "media/cards/card-612-stream-drift.webp",
+      "kind": "project",
+      "title": "online-ml/river",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/online-ml/river"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L100"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L100"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L100"
+      ]
+    },
+    {
+      "index": 613,
+      "sourceId": "arxiv:1507.02646",
+      "label": "PARETO TAIL",
+      "factualConcept": "A curving brass curve climbs steeply through five discs turning from jade to coral past a golden tail-threshold rod.",
+      "prompt": "Studio direction for the procedural sculpture. A curving brass curve climbs steeply through five discs turning from jade to coral past a golden tail-threshold rod.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 41368,
+      "sha256": "5a3d01d0c89e170ed9fb0da7f9d6db2036ba711bcb6eeffc73a6a67b3830b734",
+      "delivery": {
+        "sourceSha256": "69bc2ce9b00b714ff4175d5a230e75d27cce392784ba52124af9a85061f3f59b",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 613"
+      },
+      "output": "media/cards/card-613-pareto-tail.webp",
+      "kind": "paper",
+      "title": "Pareto Smoothed Importance Sampling",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/1507.02646"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L101",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L430"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L101",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L430"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L101",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L430"
+      ]
+    },
+    {
+      "index": 614,
+      "sourceId": "arxiv:1612.01205",
+      "label": "SWITCH ESTIMATOR",
+      "factualConcept": "A silver input rail splits at a gold rotary switch between a jade doubly-robust branch and a coral direct-model branch.",
+      "prompt": "Studio direction for the procedural sculpture. A silver input rail splits at a gold rotary switch between a jade doubly-robust branch and a coral direct-model branch.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 38866,
+      "sha256": "3a3385c062a728e2c9bde8598f4428f7ccaf071864ad75a9d71abd8ed8d75a77",
+      "delivery": {
+        "sourceSha256": "05e83bd506c94b39dc86057f5765e0cf495ed5a812cbbd043d4f2397f92520d8",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 614"
+      },
+      "output": "media/cards/card-614-switch-estimator.webp",
+      "kind": "paper",
+      "title": "Optimal and Adaptive Off-policy Evaluation in Contextual Bandits",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/1612.01205"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L102",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L436"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L102",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L436"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L102",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L436"
+      ]
+    },
+    {
+      "index": 615,
+      "sourceId": "arxiv:2102.09540",
+      "label": "POLICY SEQUENCE",
+      "factualConcept": "Five rising indicator posts march toward a golden archway where the final mint beacon clears the promotion gate.",
+      "prompt": "Studio direction for the procedural sculpture. Five rising indicator posts march toward a golden archway where the final mint beacon clears the promotion gate.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 39832,
+      "sha256": "fa2fdda6816e8f4b6eb80b748eec621936acbf8f75a2fcfb14c6ebd1b6dc8e2f",
+      "delivery": {
+        "sourceSha256": "554ce885e4e4cfb9ac77f1b544f2a6c6724989ebd0452a163ae79120671e950b",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 615"
+      },
+      "output": "media/cards/card-615-policy-sequence.webp",
+      "kind": "paper",
+      "title": "Off-policy Confidence Sequences",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2102.09540"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L103",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L442"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L103",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L442"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L103",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L442"
+      ]
+    },
+    {
+      "index": 616,
+      "sourceId": "arxiv:2210.10768",
+      "label": "ONLINE BANDIT",
+      "factualConcept": "Six interlocking jade and gold rings form a causal chain braced from below by angled silver struts.",
+      "prompt": "Studio direction for the procedural sculpture. Six interlocking jade and gold rings form a causal chain braced from below by angled silver struts.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 53362,
+      "sha256": "771ab5d430f390009d1945ff77c434c8c8f0ab891d863d2b8822c24a2cad0f5b",
+      "delivery": {
+        "sourceSha256": "995ae48dfab7791532101fde1515d33a1b00958a4746167e89573f2882451ec7",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 616"
+      },
+      "output": "media/cards/card-616-online-bandit.webp",
+      "kind": "paper",
+      "title": "Anytime-valid off-policy inference for contextual bandits",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://arxiv.org/abs/2210.10768"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L104",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L448"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L104",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L448"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L104",
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/deviations.md#L448"
+      ]
+    },
+    {
+      "index": 617,
+      "sourceId": "github:vowpalwabbit/estimators",
+      "label": "OFFPOLICY BOUNDS",
+      "factualConcept": "Opposed brass caliper brackets enclose five horizontal silver tracks holding blue and jade estimator beads.",
+      "prompt": "Studio direction for the procedural sculpture. Opposed brass caliper brackets enclose five horizontal silver tracks holding blue and jade estimator beads.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 61996,
+      "sha256": "302d683f7e3427842054e8568097dc40d78426f7c4b73205fe89e3acbfdd5ff8",
+      "delivery": {
+        "sourceSha256": "a967170b21135668b7e45c8b327f21c3b6345e9fa43ad59ebfc0defe4a1a2492",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 617"
+      },
+      "output": "media/cards/card-617-offpolicy-bounds.webp",
+      "kind": "project",
+      "title": "VowpalWabbit/estimators",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/VowpalWabbit/estimators"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L105"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L105"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/agentic-vault-decision-router/blob/0e7ffc98e79afed364adbaff1eb764a8b5b15ca2/docs/references.md#L105"
+      ]
     }
   ],
   "evidencePolicy": "generationEvidenceUrls preserve the public source URLs recorded when each image was generated. currentEvidenceUrls and the legacy evidenceUrls field follow the current citation snapshot. Repinning citations does not regenerate artwork or change original prompts.",
-  "updatedAt": "2026-12-16T01:36:24+00:00"
+  "updatedAt": "2026-12-16T05:55:04.635836+00:00"
 }

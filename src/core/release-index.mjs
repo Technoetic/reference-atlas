@@ -3,6 +3,47 @@ export const releases = [
   {
     "date": "2026-12-16",
     "versions": {
+      "agentic-vault-decision-router": [
+        "v0.11.0",
+        "v0.13.0"
+      ]
+    },
+    "added": [
+      "arxiv:1211.0025",
+      "arxiv:1507.02646",
+      "arxiv:1511.00213",
+      "arxiv:1612.01205",
+      "arxiv:1710.04087",
+      "arxiv:2011.10124",
+      "arxiv:2102.09540",
+      "arxiv:2105.01714",
+      "arxiv:2106.00170",
+      "arxiv:2112.12777",
+      "arxiv:2203.03532",
+      "arxiv:2210.10768",
+      "arxiv:2307.16895",
+      "arxiv:2610.11074",
+      "arxiv:2611.05835",
+      "doi:10.1287/opre.2021.2135",
+      "github:aangelopoulos/ltt",
+      "github:betacal/python",
+      "github:gostevehoward/confseq",
+      "github:ip200/venn-abers",
+      "github:online-ml/river",
+      "github:ptocca/vennabers",
+      "github:scikit-learn-contrib/mapie",
+      "github:st-tech/zr-obp",
+      "github:varir/scikit-hubness",
+      "github:vowpalwabbit/estimators",
+      "url:https://pypi.org/project/dcurves/0.0.3",
+      "url:https://scikit-learn.org/1.8/modules/calibration.html"
+    ],
+    "removed": 0,
+    "total": 608
+  },
+  {
+    "date": "2026-12-16",
+    "versions": {
       "pg-traceability": [
         null,
         "v0.2.0"
@@ -384,21 +425,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 409
-  },
-  {
-    "date": "2026-12-06",
-    "versions": {
-      "node-pg-defense": [
-        "v0.11.0",
-        "v0.12.1"
-      ]
-    },
-    "added": [
-      "url:https://www.rfc-editor.org/info/rfc9266",
-      "url:https://www.rfc-editor.org/info/rfc9881",
-      "url:https://www.rfc-editor.org/rfc/rfc8446"
-    ],
-    "removed": 0,
-    "total": 407
   }
 ];

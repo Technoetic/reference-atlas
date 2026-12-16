@@ -1991,6 +1991,245 @@ def sculpture(index):
         bar(.694*X+.54*Z, -.81*X+.54*Z, .073, 'gold')
         disc(-.81*X+.544*Z, .185, .183, 'jade')
         ball(-.81*X+.687*Z, .1, 'mint')
+    elif index == 590:  # always valid funnel narrowing over time
+        box(O-.55*Z, (4.0, 1.5, .16), 'ink')
+        for s in symmetric:
+            pts = np.array([X*(3.6*t-1.8) + Y*(s*(.95-.68*(t**.6))) + Z*(.25+.18*t) for t in time])
+            tube(pts, .055, 'gold')
+        for i in range(7):
+            x = -1.45 + .48*i
+            ring(x*X+.32*Z, .76-.085*i, .035, 'jade' if i%2 else 'silver', X)
+            ball(x*X+.32*Z, .09, 'mint' if i==6 else 'cream')
+    elif index == 591:  # calibration bench comparing four curves
+        box(O-.48*Z, (3.8, 2.0, .18), 'ink')
+        bar(-1.6*X-.2*Z, 1.6*X+.85*Z, .045, 'silver')
+        for j, (mat, bend) in enumerate((('coral', .35), ('gold', .18), ('jade', .06), ('lapis', -.15))):
+            y = (j-1.5)*.46
+            pts = np.array([X*(3.1*t-1.55) + y*Y + Z*(-.2+1.05*t+bend*sin(pi*t)) for t in time])
+            tube(pts, .048, mat)
+        disc(1.58*X+.85*Z, .24, .18, 'gold', X)
+    elif index == 592:  # beta curve three-parameter S-arch
+        disc(-1.5*X-.3*Z, .62, .22, 'ink', X)
+        disc(1.5*X+.55*Z, .62, .22, 'ink', X)
+        pts = np.array([X*(3.0*t-1.5) + Z*(-.3+.85*(3*t*t-2*t*t*t)) for t in time])
+        tube(pts, .095, 'brass')
+        for i, m in enumerate(('coral', 'jade', 'gold')):
+            t0 = .22 + .28*i
+            p = X*(3.0*t0-1.5) + Z*(-.3+.85*(3*t0*t0-2*t0*t0*t0))
+            ring(p, .34, .045, m, X)
+            ball(p+.42*Y, .13, m)
+            bar(p, p+.42*Y, .035, 'silver')
+    elif index == 593:  # decision curve net benefit wedge
+        box(O-.5*Z, (3.8, 1.8, .15), 'ink')
+        bar(-1.6*X-.35*Z, 1.6*X-.35*Z, .05, 'silver')
+        bar(-1.6*X+.75*Z, 1.2*X-.35*Z, .055, 'coral')
+        pts = np.array([X*(3.0*t-1.5) + Z*(-.32+1.15*(1-t)**1.5+.25*sin(pi*t)) for t in time])
+        tube(pts, .08, 'jade')
+        for i in range(5):
+            t0 = .15 + .17*i
+            x = 3.0*t0 - 1.5
+            z = -.32 + 1.15*(1-t0)**1.5 + .25*sin(pi*t0)
+            bar(x*X-.35*Z, x*X+z*Z, .04, 'gold')
+            ball(x*X+z*Z, .09, 'mint' if i==2 else 'cream')
+    elif index == 594:  # bandit pipeline logged propensities
+        for i, m in enumerate(('lapis', 'brass', 'jade')):
+            x = (i-1)*1.35
+            disc(x*X, .58, .32, m, X, hole=.32)
+            ring(x*X, .74, .045, 'gold', X)
+        bar(-2.0*X, 2.0*X, .065, 'silver')
+        for j in range(6):
+            p = (-1.65+.66*j)*X + (.48 if j%2 else -.48)*Y
+            ball(p, .14, 'coral' if j%2 else 'cream')
+            bar(p, (-1.65+.66*j)*X, .032, 'bronze')
+    elif index == 595:  # confidence sequence twin wealth rails
+        for s, m in zip(symmetric, ('jade', 'coral')):
+            pts = np.array([X*(3.6*t-1.8) + s*.62*Y + Z*(.45*sin(2*pi*t)*.35 + s*.35*(1-t)) for t in time])
+            tube(pts, .068, m)
+        for i in range(9):
+            x = -1.6 + .4*i
+            box(x*X-.45*Z, (.22, 1.5, .12), 'ink')
+            ball(x*X+.08*Z, .1, 'gold' if i==4 else 'bone')
+    elif index == 596:  # venn abers twin isotonic plates
+        for s, m in zip(symmetric, ('lapis', 'jade')):
+            for i in range(5):
+                box((-1.3+.65*i)*X + s*.55*Y + (-.35+.2*i+s*.1)*Z, (.52, .48, .12), m)
+        for i in range(5):
+            x = -1.3 + .65*i
+            z = -.35 + .2*i
+            bar(x*X-.55*Y+(z-.1)*Z, x*X+.55*Y+(z+.1)*Z, .038, 'gold')
+            ball(x*X+z*Z, .11, 'ember' if i==3 else 'cream')
+    elif index == 597:  # inductive interval split slab and caliper
+        box(-1.05*X-.2*Z, (1.6, 1.7, .35), 'ink')
+        box(1.15*X-.2*Z, (1.2, 1.7, .35), 'lapis')
+        bar(-.12*X-.2*Z, -.12*X+.95*Z, .065, 'gold')
+        for i in range(4):
+            y = -.6 + .4*i
+            bar(.65*X+y*Y+.15*Z, 1.65*X+y*Y+.15*Z, .04, 'silver')
+            ball((.95+.15*i)*X+y*Y+.15*Z, .11, 'mint')
+            ball((1.35-.08*i)*X+y*Y+.15*Z, .11, 'coral')
+    elif index == 598:  # interval wrapper nested rings around bead
+        disc(O-.42*Z, 1.45, .2, 'ink')
+        for r, m, tilt in ((1.15, 'brass', 18), (.86, 'jade', -24), (.58, 'gold', 32)):
+            n = unit(X*sin(tilt*pi/180) + Z*cos(tilt*pi/180))
+            ring(.25*Z, r, .058, m, n)
+        ball(.25*Z, .32, 'cream')
+        for s in symmetric:
+            ball(.25*Z+s*.92*X, .13, 'mint' if s>0 else 'coral')
+    elif index == 599:  # dual isotonic stepped twin prisms
+        for i in range(6):
+            x = -1.5 + .6*i
+            h0 = .28 + .16*i
+            h1 = h0 + .34
+            box(x*X-.36*Y+(h0/2-.5)*Z, (.44, .44, h0), 'lapis')
+            box(x*X+.36*Y+(h1/2-.5)*Z, (.44, .44, h1), 'jade')
+            bar(x*X-.36*Y+(h0-.5)*Z, x*X+.36*Y+(h1-.5)*Z, .034, 'gold')
+    elif index == 600:  # dual pacing balance beam with sliding multiplier
+        disc(O-.68*Z, .95, .24, 'ink')
+        bar(O-.56*Z, O+.48*Z, .11, 'brass')
+        bar(-1.85*X+.42*Z, 1.85*X+.68*Z, .085, 'silver')
+        disc(-1.7*X+.08*Z, .52, .2, 'coral')
+        bar(-1.7*X+.44*Z, -1.7*X+.18*Z, .04, 'gold')
+        disc(1.7*X+.32*Z, .52, .2, 'jade')
+        bar(1.7*X+.66*Z, 1.7*X+.42*Z, .04, 'gold')
+        disc(.55*X+.58*Z, .28, .28, 'gold', X, hole=.12)
+    elif index == 601:  # tail budget quantile gate over heavy tail bars
+        box(O-.55*Z, (3.9, 1.5, .16), 'ink')
+        heights = (.32, .38, .44, .52, .64, .88, 1.48)
+        for i, h in enumerate(heights):
+            x = -1.5 + .5*i
+            box(x*X+(h/2-.47)*Z, (.34, .65, h), 'coral' if i==6 else 'lapis')
+        bar(1.22*X-.45*Z, 1.22*X+1.15*Z, .06, 'gold')
+        ring(1.22*X+.58*Z, .42, .05, 'ember', Y)
+    elif index == 602:  # budget learning hourglass coil
+        disc(O-.85*Z, 1.15, .18, 'ink')
+        disc(O+.85*Z, 1.15, .18, 'ink')
+        pts = spiral(3.5, .72, 1.5, Z)
+        tube(pts, .055, 'brass')
+        for p in orbit(5, .92):
+            bar(p-.8*Z, p+.8*Z, .035, 'silver')
+        ball(O, .28, 'jade')
+        ring(O, .48, .042, 'gold')
+    elif index == 603:  # risk control dual orthogonal gates
+        box(O-.5*Z, (3.6, 2.2, .16), 'ink')
+        for i in range(5):
+            x = -1.2 + .6*i
+            bar(x*X-.8*Y-.42*Z, x*X-.8*Y+.85*Z, .045, 'jade' if i<=2 else 'silver')
+            bar(x*X+.8*Y-.42*Z, x*X+.8*Y+.85*Z, .045, 'coral' if i>=2 else 'silver')
+        box(O+.35*Z, (.42, 1.75, .28), 'gold')
+        ball(O+.72*Z, .19, 'mint')
+    elif index == 604:  # interval grid calibrated matrix tiles
+        for i in range(-2, 3):
+            for j in range(-1, 2):
+                p = .72*i*X + .72*j*Y
+                box(p-.35*Z, (.56, .56, .16), 'ink')
+                h = .18 + .15*(i+2) + .12*(j+1)
+                box(p+(h/2-.27)*Z, (.42, .42, h), 'jade' if i+j>=1 else 'lapis')
+                if (i, j) in ((0, 0), (1, 1)):
+                    ring(p+(h-.18)*Z, .28, .038, 'gold')
+    elif index == 605:  # local scaling hub deflated by neighbor ring
+        ball(O+.15*Z, .36, 'coral')
+        for p in orbit(7, 1.38):
+            bar(O+.15*Z, p+.15*Z, .036, 'silver')
+            disc(p+.15*Z, .28, .22, 'jade')
+        ring(O+.15*Z, 1.38, .048, 'gold')
+        disc(O-.42*Z, 1.65, .14, 'ink')
+    elif index == 606:  # querybank norm softmax prism fan
+        box(-1.35*X, (.75, 1.65, .75), 'lapis')
+        for i in range(6):
+            y = -.65 + .26*i
+            bar(-.95*X+y*Y, .95*X+y*Y*1.35+(i-.5)*.08*Z, .042, 'silver')
+            ball(1.12*X+y*Y*1.35+(i-.5)*.08*Z, .14 if i==4 else .09, 'mint' if i==4 else 'cream')
+        ring(.1*X, .85, .055, 'gold', X)
+    elif index == 607:  # hubness meter skewed occurrence dial
+        disc(O-.38*Z, 1.55, .2, 'ink')
+        ticks(-.24*Z, 1.28, 30, Z, .12, 'silver')
+        for i, h in enumerate((.18, .22, .24, .3, 1.25)):
+            ang = -1.1 + .55*i
+            p = .75*(cos(ang)*X + sin(ang)*Y)
+            disc(p+(h/2-.28)*Z, .22, h, 'coral' if i==4 else 'jade')
+        bar(O-.2*Z, 1.1*X+.35*Y+.18*Z, .055, 'gold')
+        ball(O-.18*Z, .18, 'brass')
+    elif index == 608:  # change detector sharp step alarm spire
+        box(O-.52*Z, (4.0, 1.4, .16), 'ink')
+        for i in range(8):
+            x = -1.6 + .46*i
+            h = .24 if i < 5 else .24 + .36*(i-4)
+            box(x*X+(h/2-.44)*Z, (.3, .55, h), 'lapis' if i<5 else 'coral')
+        bar(.48*X-.42*Z, .48*X+1.25*Z, .062, 'gold')
+        ball(.48*X+1.34*Z, .18, 'ember')
+    elif index == 609:  # feature drift split halves histogram
+        for side, offset, mat in ((-1, -.95, 'jade'), (1, .95, 'coral')):
+            box(offset*X-.48*Z, (1.55, 1.65, .16), 'ink')
+            for i in range(4):
+                h = (.3+.24*i) if side < 0 else (1.02-.22*i)
+                box((offset+(i-1.5)*.34)*X+(h/2-.4)*Z, (.24, .95, h), mat)
+        bar(O-.42*Z, O+1.05*Z, .055, 'gold')
+    elif index == 610:  # conformal PID three-loop governor
+        disc(O-.48*Z, 1.4, .18, 'ink')
+        for i, (r, m, z) in enumerate(((.98, 'lapis', .0), (.74, 'jade', .45), (.5, 'gold', .9))):
+            ring(z*Z, r, .06, m)
+            ball(z*Z+r*X*(1 if i%2==0 else -1), .14, 'ember' if i==2 else 'cream')
+        bar(O-.4*Z, O+1.1*Z, .075, 'silver')
+    elif index == 611:  # adaptive conformal sliding step track
+        bar(-1.8*X, 1.8*X, .07, 'silver')
+        bar(-1.8*X+.55*Z, 1.8*X+.55*Z, .07, 'silver')
+        for i in range(6):
+            x = -1.45 + .58*i
+            z = .12 + .18*sin(i*1.1)
+            box(x*X+z*Z, (.36, .72, .22), 'jade' if i%2 else 'lapis')
+            ring(x*X+(z+.24)*Z, .2, .035, 'gold', Y)
+    elif index == 612:  # stream drift river ribbon over pebbles
+        pts = np.array([X*(3.8*t-1.9) + Y*(.55*sin(2.5*pi*t)) + Z*(.25*cos(2*pi*t)) for t in time])
+        tube(pts, .085, 'ice')
+        for i in range(6):
+            p = (-1.4+.56*i)*X + (.42 if i%2 else -.42)*Y - .45*Z
+            disc(p, .34, .18, 'ink' if i<4 else 'coral')
+        ring(.65*X+.1*Z, .48, .05, 'gold', X)
+    elif index == 613:  # pareto tail heavy-tail trumpet curve
+        box(O-.52*Z, (3.8, 1.5, .15), 'ink')
+        pts = np.array([X*(3.3*t-1.65) + Z*(-.38 + 1.45*(t**3.2)) for t in time])
+        tube(pts, .075, 'brass')
+        for i in range(5):
+            t0 = .25 + .17*i
+            p = X*(3.3*t0-1.65) + Z*(-.38 + 1.45*(t0**3.2))
+            disc(p, .16+.05*i, .09, 'coral' if i>=3 else 'jade', X)
+        bar(.75*X-.45*Z, .75*X+1.15*Z, .048, 'gold')
+    elif index == 614:  # switch estimator railway turnout
+        bar(-1.8*X, .0*X, .08, 'silver')
+        bar(.0*X, 1.8*X+.68*Y, .08, 'jade')
+        bar(.0*X, 1.8*X-.68*Y, .08, 'coral')
+        disc(O, .42, .28, 'gold')
+        bar(O+.14*Z, .65*X+.24*Y+.52*Z, .055, 'brass')
+        ball(.65*X+.24*Y+.58*Z, .14, 'mint')
+        box(1.5*X+.58*Y, (.45, .45, .36), 'jade')
+        box(1.5*X-.58*Y, (.45, .45, .36), 'lapis')
+    elif index == 615:  # policy sequence stepped promotion gate
+        for i in range(5):
+            x = -1.35 + .68*i
+            box(x*X-.45*Z, (.48, 1.2, .16), 'ink')
+            bar(x*X-.36*Z, x*X+(.18+.22*i)*Z, .055, 'jade' if i>=3 else 'silver')
+            ball(x*X+(.24+.22*i)*Z, .12, 'mint' if i==4 else 'cream')
+        bar(O-.75*Y+.45*Z, O+.75*Y+.45*Z, .065, 'gold')
+        for s in symmetric:
+            bar(s*.75*Y-.45*Z, s*.75*Y+.45*Z, .065, 'gold')
+    elif index == 616:  # online bandit causal chain links
+        for i in range(6):
+            x = -1.5 + .6*i
+            n = X if i%2==0 else Y
+            ring(x*X+.15*Z, .42, .072, 'jade' if i<5 else 'gold', n)
+            if i > 0:
+                bar((x-.3)*X-.42*Z, x*X+.15*Z, .035, 'silver')
+        box(O-.5*Z, (3.8, 1.2, .14), 'ink')
+    elif index == 617:  # offpolicy bounds caliper brackets
+        for s in symmetric:
+            bar(s*1.45*X-.6*Z, s*1.45*X+.8*Z, .09, 'brass')
+            bar(s*1.45*X+.8*Z, s*1.05*X+.8*Z, .09, 'brass')
+            bar(s*1.45*X-.6*Z, s*1.05*X-.6*Z, .09, 'brass')
+        for i in range(5):
+            y = -.6 + .3*i
+            bar(-.95*X+y*Y+.1*Z, .95*X+y*Y+.1*Z, .042, 'silver')
+            ball((-.35+.2*i)*X+y*Y+.1*Z, .13, 'jade' if i==2 else 'lapis')
+        ring(O+.1*Z, .65, .045, 'gold', Y)
     return scene
 
 
@@ -2518,4 +2757,88 @@ EDITIONS = {
     589: ("url:https://www.sqlite.org/wal.html", "WRITE AHEAD LOG",
           "A long fanfold of orange log plates joins the nearest edge of a dark file block. A silver transfer bar crosses the fold at the checkpoint.",
           21, 38, "coral"),
+    590: ("doi:10.1287/opre.2021.2135", "ALWAYS VALID",
+          "Two narrowing gold rails guide seven concentric inspection rings above a dark slate base toward a glowing terminal bead.",
+          -22, 31, "jade"),
+    591: ("url:https://scikit-learn.org/1.8/modules/calibration.html", "CALIBRATION BENCH",
+          "Four coloured calibration curves bow gently around a straight silver diagonal on an obsidian bench.",
+          24, 34, "lapis"),
+    592: ("github:betacal/python", "BETA CURVE",
+          "A thick brass S-arch links two dark end drums while three coloured parameter rings stand on silver stems along its bend.",
+          -19, 28, "gold"),
+    593: ("url:https://pypi.org/project/dcurves/0.0.3", "DECISION CURVE",
+          "A sweeping jade net-benefit curve rises cleanly above crossed silver and coral baseline bars on gold measurement pins.",
+          23, 30, "jade"),
+    594: ("github:st-tech/zr-obp", "BANDIT PIPELINE",
+          "Three ringed propensity collars ride a central silver rail while alternating coral and ivory logged outcomes branch to either side.",
+          -25, 33, "lapis"),
+    595: ("github:gostevehoward/confseq", "CONFIDENCE SEQUENCE",
+          "Twin jade and coral wealth ribbons taper across nine dark observation slats flanking a line of bone beads.",
+          20, 36, "coral"),
+    596: ("arxiv:1211.0025", "VENN ABERS",
+          "Two parallel staircases of blue and green isotonic tiles are linked by fine gold tie rods carrying a luminous centre bead.",
+          -24, 34, "jade"),
+    597: ("arxiv:1511.00213", "INDUCTIVE INTERVAL",
+          "A gold dividing post separates a dark calibration block from a blue validation slab bridged by four silver interval rods.",
+          22, 32, "lapis"),
+    598: ("github:ip200/venn-abers", "INTERVAL WRAPPER",
+          "Three tilted brass, jade and gold rings orbit an ivory probability sphere flanked by twin lower and upper endpoint beads.",
+          -20, 30, "gold"),
+    599: ("github:ptocca/vennabers", "DUAL ISOTONIC",
+          "Six pairs of stepped blue and jade prisms rise in tandem, each joined at the top by a sloped gold interval rod.",
+          26, 33, "jade"),
+    600: ("arxiv:2011.10124", "DUAL PACING",
+          "A tilted silver balance beam carries a coral spend pan and a jade budget pan regulated by a sliding gold dual ring.",
+          -23, 29, "coral"),
+    601: ("arxiv:2611.05835", "TAIL BUDGET",
+          "Six blue cost pillars step gradually toward one tall coral tail column guarded by an upright gold threshold post and glowing ring.",
+          21, 31, "coral"),
+    602: ("arxiv:2610.11074", "BUDGET LEARNING",
+          "A coiled brass helix winds between two dark end caps around a jade core encircled by a gold pacing ring.",
+          -21, 32, "gold"),
+    603: ("github:aangelopoulos/ltt", "RISK CONTROL",
+          "Opposing rows of jade and coral risk posts converge on a single gold central gate topped with a mint passing beacon.",
+          24, 34, "jade"),
+    604: ("github:scikit-learn-contrib/mapie", "INTERVAL GRID",
+          "A calibrated fifteen-tile grid rises diagonally from indigo to jade pillars with gold rings marking two certified grid points.",
+          -26, 38, "lapis"),
+    605: ("arxiv:1710.04087", "LOCAL SCALING",
+          "Seven jade neighbour discs on a golden ring pull outward around a central coral hub sphere to normalize its reach.",
+          19, 36, "jade"),
+    606: ("arxiv:2112.12777", "QUERYBANK NORM",
+          "Six silver rays fan from a blue querybank block through a gold softmax collar toward one highlighted mint retrieval bead.",
+          -22, 31, "ice"),
+    607: ("github:varir/scikit-hubness", "HUBNESS METER",
+          "Four modest jade bars and one towering coral hub column stand inside a graduated dial swept by a gold skewness pointer.",
+          25, 35, "coral"),
+    608: ("arxiv:2203.03532", "CHANGE DETECTOR",
+          "Five low blue pre-change columns jump abruptly into three rising coral bars beside a tall gold alarm spire.",
+          -21, 29, "coral"),
+    609: ("arxiv:2105.01714", "FEATURE DRIFT",
+          "A vertical gold divider separates a rising jade baseline histogram from an inverted coral recent-half distribution.",
+          22, 33, "jade"),
+    610: ("arxiv:2307.16895", "CONFORMAL PID",
+          "Three stacked blue, jade and gold feedback hoops climb a vertical silver spindle with offset indicator beads.",
+          -19, 30, "lapis"),
+    611: ("arxiv:2106.00170", "ADAPTIVE CONFORMAL",
+          "Six alternating jade and blue blocks slide smoothly along twin silver rails with small golden threshold hoops.",
+          23, 32, "jade"),
+    612: ("github:online-ml/river", "STREAM DRIFT",
+          "A sinuous ice-blue stream ribbon weaves over dark and coral riverbed discs through a circular gold drift gauge.",
+          -24, 34, "ice"),
+    613: ("arxiv:1507.02646", "PARETO TAIL",
+          "A curving brass curve climbs steeply through five discs turning from jade to coral past a golden tail-threshold rod.",
+          20, 30, "coral"),
+    614: ("arxiv:1612.01205", "SWITCH ESTIMATOR",
+          "A silver input rail splits at a gold rotary switch between a jade doubly-robust branch and a coral direct-model branch.",
+          -25, 37, "jade"),
+    615: ("arxiv:2102.09540", "POLICY SEQUENCE",
+          "Five rising indicator posts march toward a golden archway where the final mint beacon clears the promotion gate.",
+          22, 31, "jade"),
+    616: ("arxiv:2210.10768", "ONLINE BANDIT",
+          "Six interlocking jade and gold rings form a causal chain braced from below by angled silver struts.",
+          -20, 32, "lapis"),
+    617: ("github:vowpalwabbit/estimators", "OFFPOLICY BOUNDS",
+          "Opposed brass caliper brackets enclose five horizontal silver tracks holding blue and jade estimator beads.",
+          24, 33, "gold"),
 }
