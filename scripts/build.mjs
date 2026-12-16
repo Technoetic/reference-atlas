@@ -85,16 +85,33 @@ if(process.env.RETAIN_BASE_URL){
   else if(response.status!==404)throw new Error('Could not verify previous deployment');
 }else{try{previous=JSON.parse(await readFile(path.join(dist,'deployment-manifest.json'),'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}}
 const retainedAssets=[];
+async function fetchRetained(url){
+  let lastStatus=0,lastError=null;
+  for(let attempt=0;attempt<5;attempt++){
+    try{
+      const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+      if(response.ok)return Buffer.from(await response.arrayBuffer());
+      lastStatus=response.status;
+      if(response.status!==429&&response.status<500)break;
+    }catch(error){lastError=error;}
+    await new Promise(resolve=>setTimeout(resolve,500*(2**attempt)));
+  }
+  throw new Error(`Missing previous asset (${lastStatus||lastError?.message||'unknown'}): ${url}`);
+}
 if(previous){
   if(!Array.isArray(previous.currentAssets)||previous.currentAssets.length>MAX_RETAINED_ASSETS||!previous.files)throw new Error('Invalid retention manifest');
   // CI-only republishes must not evict the last distinct bundle from open tabs.
   const prior=previous.buildId===buildId?previous.retainedAssets:previous.currentAssets;
   if(!Array.isArray(prior)||prior.length>MAX_RETAINED_ASSETS)throw new Error('Invalid retention manifest');
+  const localBySha=new Map([...images.values()].map(b=>[sha(b),b]));
   for(const rel of prior){
     if(!/^assets\/[A-Za-z0-9_./-]+$/.test(rel)||rel.split('/').includes('..')||!previous.files[rel])throw new Error('Invalid retained path');
     if(currentAssets.includes(rel))continue;
     let bytes;
-    if(remote){const response=await fetch(new URL(rel,process.env.RETAIN_BASE_URL),{signal:AbortSignal.timeout(15000)});if(!response.ok)throw new Error('Missing previous asset');bytes=Buffer.from(await response.arrayBuffer());}
+    if(remote){
+      const expectedSha=previous.files[rel].sha256;
+      bytes=localBySha.get(expectedSha)??await fetchRetained(new URL(rel,process.env.RETAIN_BASE_URL));
+    }
     else bytes=await readFile(path.join(dist,rel));
     if(bytes.length>2*1024*1024||sha(bytes)!==previous.files[rel].sha256)throw new Error('Retained asset integrity mismatch');
     const target=path.join(stage,rel);owned(target);await mkdir(path.dirname(target),{recursive:true});await writeFile(target,bytes);retainedAssets.push(rel);
