@@ -21,8 +21,8 @@ const SYSTEMS = [
     description: '요청의 의도에 맞는 판단 모델이나<br>도구를 찾습니다.',
   },
   {
-    id: 'pg-traceability', heading: 'PG<br>Traceability', eyebrow: 'MANUFACTURING TRACEABILITY',
-    description: '원료부터 출하까지 이력을 추적해<br>리콜 대상 제품을 찾습니다.',
+    id: 'epcis', heading: 'EPCIS', eyebrow: 'MANUFACTURING TRACEABILITY',
+    description: '다섯 유형의 사건을 연결해<br>출하 당시 구성을 재현합니다.',
   },
 ];
 

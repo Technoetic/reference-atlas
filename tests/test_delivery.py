@@ -118,7 +118,7 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(counts['total'], source_count)
             self.assertEqual(counts['citations'], sum(len(use['evidence']) for use in uses))
         has_npd='node-pg-defense' in catalog['snapshots']
-        axes = ('agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router', 'pg-traceability')
+        axes = ('agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router', 'epcis')
         versions = tuple(catalog['snapshots'][plugin]['version'] for plugin in axes if plugin in catalog['snapshots'])
         self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
         # A pin-only refresh can advance any axis without adding a record.

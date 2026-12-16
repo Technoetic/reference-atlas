@@ -5,7 +5,7 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck),
 [Node PG Defense](https://github.com/Technoetic/node-pg-defense),
 [Agentic Vault Decision Router](https://github.com/Technoetic/agentic-vault-decision-router) and
-[PG Traceability](https://github.com/Technoetic/pg-traceability).
+[EPCIS](https://github.com/Technoetic/epcis).
 
 **Live:** https://technoetic.github.io/reference-atlas/
 
@@ -20,8 +20,8 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 - [Recent additions](https://technoetic.github.io/reference-atlas/?view=sources&release=recent&sort=recent) and a ledger of the last 16 catalog updates. Registration order and publication year are separate sorts.
 - [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of repositories. Search, topic, type, page and open details survive reloads.
 - The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=agentic-vault-decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
-- [PG Traceability](https://technoetic.github.io/reference-atlas/?view=sources&plugin=pg-traceability) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=pg-traceability).
-- Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/pg-traceability`, opens the corresponding collection. The identity checker only looks up sources.
+- [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/epcis/blob/78070aad78dd1d92b3c6ab0bd6d876b484f49178/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
+- Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/epcis`, opens the corresponding collection. The identity checker only looks up sources.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.
 - A responsive, reduced-motion-aware interface; no framework, CDN or runtime dependency.
 

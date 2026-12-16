@@ -93,7 +93,7 @@ test('public header and home expose research exploration without the removed che
   assert.match(header, /data\/catalog\.csv/);
   const descriptions = header.match(/<meta (?:name|property)="(?:og:|twitter:)?description"[^>]*>/g);
   assert.equal(descriptions.length, 3);
-  for (const description of descriptions) assert.match(description, /PG Traceability/);
+  for (const description of descriptions) assert.match(description, /EPCIS/);
   assert.match(element.innerHTML, /FIVE SYSTEMS\. ONE KNOWLEDGE GRAPH\./);
   assert.match(element.innerHTML, /hero-map/);
   assert.match(element.innerHTML, /hub-npd/);
@@ -104,9 +104,9 @@ test('public header and home expose research exploration without the removed che
   assert.match(element.innerHTML, /class="system-panel system-avdr" href="\?view=sources&plugin=agentic-vault-decision-router"/);
   assert.equal((element.innerHTML.match(/class="map-hub /g) || []).length, 5);
   assert.equal((element.innerHTML.match(/class="system-panel /g) || []).length, 5);
-  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/pg-traceability"/);
-  assert.match(element.innerHTML, /class="map-hub hub-pgt" data-plugin="pg-traceability"/);
-  assert.match(element.innerHTML, /class="system-panel system-pgt" href="\?view=sources&plugin=pg-traceability"/);
+  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/epcis"/);
+  assert.match(element.innerHTML, /class="map-hub hub-pgt" data-plugin="epcis"/);
+  assert.match(element.innerHTML, /class="system-panel system-pgt" href="\?view=sources&plugin=epcis"/);
   assert.match(element.innerHTML, /id="systems"/);
   assert.match(element.innerHTML, /id="three-systems"/);
   assert.match(element.innerHTML, /연구 탐색하기/);
@@ -134,7 +134,7 @@ test('a sampled map retains an actual reference for every represented plugin', (
   const common = Array.from({ length: 301 }, (_, i) => ({
     id: `shared-${i}`, uses: [{ plugin: 'semantic-crosscheck' }, { plugin: 'agentic-vault' }],
   }));
-  const rare = ['agentic-vault-decision-router', 'node-pg-defense', 'pg-traceability'].map(plugin => ({ id: plugin, uses: [{ plugin }] }));
+  const rare = ['agentic-vault-decision-router', 'node-pg-defense', 'epcis'].map(plugin => ({ id: plugin, uses: [{ plugin }] }));
   const selected = Constellation.prototype.selectSources.call(Constellation.prototype, [...common, ...rare]);
   assert.equal(selected.length, 300);
   for (const source of rare) assert.ok(selected.includes(source));

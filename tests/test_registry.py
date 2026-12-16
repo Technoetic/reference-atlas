@@ -273,7 +273,7 @@ class IdentityTests(unittest.TestCase):
             ('https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets','url:https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai','url:https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://doi.org/10.1145/3689031.3696064','doi:10.1145/3689031.3696064',['semantic-crosscheck','node-pg-defense']),
-            ('https://www.postgresql.org/docs/17/ddl-partitioning.html','url:https://www.postgresql.org/docs/17/ddl-partitioning.html',['semantic-crosscheck','node-pg-defense','pg-traceability']),
+            ('https://www.postgresql.org/docs/17/ddl-partitioning.html','url:https://www.postgresql.org/docs/17/ddl-partitioning.html',['semantic-crosscheck','node-pg-defense','epcis']),
             ('https://github.com/zizmorcore/zizmor','github:zizmorcore/zizmor',['semantic-crosscheck','node-pg-defense']),
         ]:
             with self.subTest(url=url):
@@ -296,14 +296,14 @@ class IdentityTests(unittest.TestCase):
             ('https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html','url:https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/protocol-flow.html','url:https://www.postgresql.org/docs/17/protocol-flow.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/plpgsql-statements.html','url:https://www.postgresql.org/docs/17/plpgsql-statements.html','article',['node-pg-defense']),
-            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense','semantic-crosscheck','pg-traceability']),
+            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense','semantic-crosscheck','epcis']),
             ('https://www.postgresql.org/support/security/CVE-2024-4317/','url:https://www.postgresql.org/support/security/CVE-2024-4317','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/sql-copy.html','url:https://www.postgresql.org/docs/17/sql-copy.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/dblink.html','url:https://www.postgresql.org/docs/17/dblink.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/role-attributes.html','url:https://www.postgresql.org/docs/17/role-attributes.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/predefined-roles.html','url:https://www.postgresql.org/docs/17/predefined-roles.html','article',['node-pg-defense']),
             ('https://www.postgresql.org/docs/17/sql-altersystem.html','url:https://www.postgresql.org/docs/17/sql-altersystem.html','article',['node-pg-defense']),
-            ('https://www.postgresql.org/docs/17/ddl-rowsecurity.html','url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html','article',['semantic-crosscheck','node-pg-defense','pg-traceability']),
+            ('https://www.postgresql.org/docs/17/ddl-rowsecurity.html','url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html','article',['semantic-crosscheck','node-pg-defense','epcis']),
             ('https://www.postgresql.org/docs/17/sql-createview.html','url:https://www.postgresql.org/docs/17/sql-createview.html','article',['semantic-crosscheck','node-pg-defense']),
             ('https://www.postgresql.org/docs/17/rules-privileges.html','url:https://www.postgresql.org/docs/17/rules-privileges.html','article',['semantic-crosscheck','node-pg-defense']),
             ('https://www.postgresql.org/support/versioning/','url:https://www.postgresql.org/support/versioning','article',['semantic-crosscheck','node-pg-defense']),
@@ -354,7 +354,7 @@ class IdentityTests(unittest.TestCase):
             ('https://www.postgresql.org/docs/18/functions-uuid.html','url:https://www.postgresql.org/docs/18/functions-uuid.html','article',['semantic-crosscheck']),
             ('https://arxiv.org/abs/2611.20969','arxiv:2611.20969','paper',['semantic-crosscheck']),
             ('https://arxiv.org/abs/2610.36418','arxiv:2610.36418','paper',['semantic-crosscheck']),
-            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense','semantic-crosscheck','pg-traceability']),
+            ('https://www.postgresql.org/docs/17/sql-createfunction.html','url:https://www.postgresql.org/docs/17/sql-createfunction.html','article',['node-pg-defense','semantic-crosscheck','epcis']),
             ('https://www.postgresql.org/docs/17/collation.html','url:https://www.postgresql.org/docs/17/collation.html','article',['semantic-crosscheck']),
         ]
         for url,sid,kind,plugins in cases:
