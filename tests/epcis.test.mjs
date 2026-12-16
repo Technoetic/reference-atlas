@@ -50,7 +50,8 @@ test('repository name or URL browses both pages without inventing an external re
   assert.ok(paperList.every(item => item.kind === 'paper'));
   assert.ok(paperList.some(item => item.id === paper));
   if (original) {
-    assert.deepEqual(catalogStats(catalog, plugin), { total: 35, papers: 5, projects: 14, articles: 16, shared: 5 });
+    const shared = catalog.snapshots['node-pg-defense'].version === 'v0.19.0' ? 5 : 6;
+    assert.deepEqual(catalogStats(catalog, plugin), { total: 35, papers: 5, projects: 14, articles: 16, shared });
     const a = sourcePage(items, 1), b = sourcePage(items, 2);
     assert.equal(a.pages, 2);
     assert.equal(b.rows.length, 17);
@@ -90,7 +91,8 @@ test('pinned projects, encoded DOI and dated additions retain their actual ident
 test('all ten comparisons exist, including a zero intersection and a three-way comparison', () => {
   const html = comparisonOptions(catalog.sources);
   assert.equal(new Set([...html.matchAll(/data-pair="([^"]+)"/g)].map(match => match[1])).size, 10);
-  const counts = { 'agentic-vault': 1, 'semantic-crosscheck': 4, 'node-pg-defense': 4, 'agentic-vault-decision-router': 0 };
+  const npdShared = catalog.snapshots['node-pg-defense'].version === 'v0.19.0' ? 4 : 5;
+  const counts = { 'agentic-vault': 1, 'semantic-crosscheck': 4, 'node-pg-defense': npdShared, 'agentic-vault-decision-router': 0 };
   for (const [compare, count] of Object.entries(counts)) {
     assert.ok(html.includes(`data-pair="${compare},${plugin}"`));
     const references = filterSources(catalog, { plugin, compare });
