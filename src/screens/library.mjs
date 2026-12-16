@@ -25,7 +25,7 @@ export function comparisonOptions(sources) {
       <span><i class="evidence-dot ${pluginClass(a)}"></i>${esc(shortName(a))}<br>
       <i class="evidence-dot ${pluginClass(b)}"></i>${esc(shortName(b))}</span><strong>${count}</strong></button>`;
   }));
-  return `<p>두 플러그인이 함께 참고한 출처입니다. 아래 숫자는 전체 대장 기준이며 카드를 열면 인용 문맥을 비교할 수 있습니다.</p>
+  return `<p>두 저장소에서 함께 참고한 출처입니다. 아래 숫자는 전체 대장 기준이며 카드를 열면 인용 문맥을 비교할 수 있습니다.</p>
     <div class="pair-list">${pairs.join('')}</div>`;
 }
 

@@ -198,13 +198,14 @@ class SyncTests(unittest.TestCase):
             if key == 'url:https://astroq.ai3discovery.com/docs':
                 self.assertIn('docs/moai-diagnostics.md', files)
 
-    def test_four_axis_milestones_and_rfc_aliases(self):
+    def test_five_axis_milestones_and_rfc_aliases(self):
         catalog = sync.validate_catalog(json.loads((ROOT / "data/catalog.json").read_bytes()))
         pins = {
             "agentic-vault": ("v0.74.0", "421a7b3e385e2e5f46f7d7305e3a9ca506bdacd6", "arxiv:2612.05657"),
             "semantic-crosscheck": ("v0.51.0", "d10527bd775792431c97aba41bc150fd2ac6d22b", "github:ontodev/robot"),
             "node-pg-defense": ("v0.19.0", "b21e98d6f77afd645034c6d1c9f1011f89598b5c", "url:https://www.rfc-editor.org/info/rfc9000"),
             "agentic-vault-decision-router": ("v0.6.0", "53f1e3ca9382637cca061b759578cd87d23ae12d", "arxiv:2305.05176"),
+            "pg-traceability": ("v0.2.0", "942f41ef799ef5c28a5a1d514477d9197398b28c", "doi:10.1016/s0268-4012(03)00066-5"),
         }
         sources = {s["id"]: s for s in catalog["sources"]}
         for plugin, (tag, sha, reference) in pins.items():

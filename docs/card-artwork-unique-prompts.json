@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generationMode": "Individual image_gen commissions and procedural 3D sculptures",
   "policy": "Each public source has its own illustration. Historical aliases and excluded records keep their original artwork for audit only. Missing files use a text fallback.",
-  "count": 559,
+  "count": 589,
   "assets": [
     {
       "index": 1,
@@ -1851,7 +1851,8 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.44.0.md#L102",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/skills/semantic-crosscheck/references/counterexamples.md#L255",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.28.0.md#L65",
-        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L228"
+        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L228",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L52"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/c485fe1f848c47e96bc3542ccc52b831670e1ed4/docs/memory-evaluation.md#L1093",
@@ -1862,7 +1863,8 @@
         "https://github.com/Technoetic/agentic-vault/blob/6709b989d46dc2ab6dfb17b87feda5d5d8165c21/docs/releases/v0.44.0.md#L102",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/skills/semantic-crosscheck/references/counterexamples.md#L255",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.28.0.md#L65",
-        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L228"
+        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L228",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L52"
       ]
     },
     {
@@ -6995,7 +6997,8 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.32.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L293",
-        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L169"
+        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L169",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L7"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/ad335c06b27abf8608a209a4f3b967805b7a8888/docs/releases/v0.32.0.md#L61",
@@ -7004,7 +7007,8 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.32.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L293",
-        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L169"
+        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L169",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L7"
       ],
       "delivery": {
         "sourceSha256": "b69bd654300606213c028700a29b06d44d064c093ba9da7347f2c66776b1eb00",
@@ -7562,7 +7566,9 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.34.0.md#L63",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L317",
-        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L170"
+        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L170",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L6",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/381212b8d3f63eebaa3bef48540ec4be1b22bb98/docs/releases/v0.34.0.md#L63",
@@ -7571,7 +7577,9 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.34.0.md#L63",
         "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/THIRD_PARTY.md#L317",
-        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L170"
+        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L170",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L6",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57"
       ],
       "delivery": {
         "sourceSha256": "bc48df9dedeb76f9be1d8929db579f44669bd202449104a05297c71dc8cedd9c",
@@ -8819,14 +8827,16 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L167",
-        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.39.0.md#L62"
+        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.39.0.md#L62",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L10"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L29"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L167",
-        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.39.0.md#L62"
+        "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/releases/v0.39.0.md#L62",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L10"
       ],
       "delivery": {
         "sourceSha256": "82f995f71246a9498be76e76e905f3e8184d93b9214f6a8942378b9b06fa507b",
@@ -10470,13 +10480,15 @@
         640
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L175"
+        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L175",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L13"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L68"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L175"
+        "https://github.com/Technoetic/node-pg-defense/blob/b21e98d6f77afd645034c6d1c9f1011f89598b5c/docs/references.md#L175",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L13"
       ],
       "delivery": {
         "sourceSha256": "75b8121463d7a9caecfb0e93640e23bead3eb62e4827ad9d686bf7fb83d68019",
@@ -21515,8 +21527,1247 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/agentic-vault-decision-router/blob/f69cdcf21087f74dadaa9693620acb1fbf329185/docs/references.md#L25"
       ]
+    },
+    {
+      "index": 560,
+      "sourceId": "doi:10.1016/s0268-4012(03)00066-5",
+      "label": "LOT GENEALOGY",
+      "factualConcept": "One brass bobbin feeds two smaller spools and three finished, banded assemblies. Jade and orange wires identify which child batches share a physical parent.",
+      "prompt": "Studio direction for the procedural sculpture. One brass bobbin feeds two smaller spools and three finished, banded assemblies. Jade and orange wires identify which child batches share a physical parent.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 57362,
+      "sha256": "7c501e971d5992701d7bea2841288115221d26b4801f295cb3dd0e01225ba870",
+      "delivery": {
+        "sourceSha256": "f8e39dee6ca52f3f63912b395bc9e71fa7523dffc8b0e961dadc0e8e9a8420a2",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 560"
+      },
+      "output": "media/cards/card-560-lot-genealogy.webp",
+      "kind": "paper",
+      "title": "Managing traceability information in manufacture",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.1016/S0268-4012%2803%2900066-5"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L40"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L40"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L40"
+      ]
+    },
+    {
+      "index": 561,
+      "sourceId": "doi:10.1145/2815400.2815416",
+      "label": "COMPLETION RECEIPT",
+      "factualConcept": "Two equal ivory request discs approach a single brass gate which fastens one notched receipt to a single jade record, with a glowing pin passing through both layers.",
+      "prompt": "Studio direction for the procedural sculpture. Two equal ivory request discs approach a single brass gate which fastens one notched receipt to a single jade record, with a glowing pin passing through both layers.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 46642,
+      "sha256": "933d8429c7948558e85d0afa06aed6edb02c1d3bf570c33d8b122e5f49adffa5",
+      "delivery": {
+        "sourceSha256": "6953e8eae1553c3ffa342f7ba1c979c601a661acf0455ab0c918c3074f037924",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 561"
+      },
+      "output": "media/cards/card-561-completion-receipt.webp",
+      "kind": "paper",
+      "title": "Implementing Linearizability at Large Scale and Low Latency",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.1145/2815400.2815416"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L41"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L41"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L41"
+      ]
+    },
+    {
+      "index": 562,
+      "sourceId": "doi:10.4230/lipics.time.2018.2",
+      "label": "SHIPMENT INSTANT",
+      "factualConcept": "A luminous crosspiece on a silver gantry marks one instant across three parallel timelines, each of whose divided intervals has a gold rivet at the intersection.",
+      "prompt": "Studio direction for the procedural sculpture. A luminous crosspiece on a silver gantry marks one instant across three parallel timelines, each of whose divided intervals has a gold rivet at the intersection.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 57958,
+      "sha256": "4c9965bb944f96d3ecb1579f23a16965ca6d606024fceb1936786319982a3b30",
+      "delivery": {
+        "sourceSha256": "cb45531b80a52e7e0769cb9185aa89a650a9b925f9d8fedce0e9a0446fd37251",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 562"
+      },
+      "output": "media/cards/card-562-shipment-instant.webp",
+      "kind": "paper",
+      "title": "Database Technology for Processing Temporal Data",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.4230/LIPIcs.TIME.2018.2"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L42"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L42"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L42"
+      ]
+    },
+    {
+      "index": 563,
+      "sourceId": "doi:10.3390/fi18100549",
+      "label": "CORRECTION TARGET",
+      "factualConcept": "A rose correction pin above four identical event cylinders trails a red lead back past the latest cylinder to its intended, ringed predecessor.",
+      "prompt": "Studio direction for the procedural sculpture. A rose correction pin above four identical event cylinders trails a red lead back past the latest cylinder to its intended, ringed predecessor.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 48790,
+      "sha256": "b1d7fc67232e93c449df2c3ef2df69c7eeb3c22bda4ffbf7fff8bb7e1b7c7316",
+      "delivery": {
+        "sourceSha256": "d3120979966c1dce97e3ea815dccf1b116518ea0c379e5fef5ed449ce98135d2",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 563"
+      },
+      "output": "media/cards/card-563-correction-target.webp",
+      "kind": "paper",
+      "title": "EPCIS-MutBench: A Controlled Benchmark for Security-Relevant Semantic and Lifecycle Integrity Validation in EPCIS 2.0.1 Supply-Chain Histories",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.3390/fi18100549"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L43"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L43"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L43"
+      ]
+    },
+    {
+      "index": 564,
+      "sourceId": "doi:10.1016/j.jfoodeng.2004.05.074",
+      "label": "BATCH DISPERSION",
+      "factualConcept": "A tipped drum on an inclined chute delivers glowing orange portions to only three of six porcelain cups, revealing the extent of a dispersed lot.",
+      "prompt": "Studio direction for the procedural sculpture. A tipped drum on an inclined chute delivers glowing orange portions to only three of six porcelain cups, revealing the extent of a dispersed lot.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 58752,
+      "sha256": "b41e527abdcd2699817637fe4f581b80d18e9e318592efe3be9849b1d1937cfa",
+      "delivery": {
+        "sourceSha256": "7fc326c609ba923c37af7df227fb5f141924223075f9f5a0645cf6fa23c17c02",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 564"
+      },
+      "output": "media/cards/card-564-batch-dispersion.webp",
+      "kind": "paper",
+      "title": "Batch dispersion model to optimise traceability in food industry",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://doi.org/10.1016/j.jfoodeng.2004.05.074"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L44"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L44"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L44"
+      ]
+    },
+    {
+      "index": 565,
+      "sourceId": "github:inventree/inventree",
+      "label": "STOCK DIVISION",
+      "factualConcept": "An exploded inventory pallet with two offset stacks carries matching orange tags on a parent bundle and its separated child trays.",
+      "prompt": "Studio direction for the procedural sculpture. An exploded inventory pallet with two offset stacks carries matching orange tags on a parent bundle and its separated child trays.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 67812,
+      "sha256": "70fde38cdabb30453be52871855dc99428e76769010bcd21ae2a88d3775ba6d1",
+      "delivery": {
+        "sourceSha256": "487778a5b22c2d608c93b9765f60f780201c769902b24c6042e93bb914299fa5",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 565"
+      },
+      "output": "media/cards/card-565-stock-division.webp",
+      "kind": "project",
+      "title": "InvenTree",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/inventree/InvenTree"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L45"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L45"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L45"
+      ]
+    },
+    {
+      "index": 566,
+      "sourceId": "github:aws-powertools/powertools-lambda-python",
+      "label": "REPLAY CHECK",
+      "factualConcept": "A two-pronged brass key pairs up with a pair of payload gauges. The same key can turn the mint disc but stalls at a differently notched red disc.",
+      "prompt": "Studio direction for the procedural sculpture. A two-pronged brass key pairs up with a pair of payload gauges. The same key can turn the mint disc but stalls at a differently notched red disc.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 50168,
+      "sha256": "7d5fce316d5a6270cff2b6abdd009dd8609d2b7160e183bd4ddc5358b79f228f",
+      "delivery": {
+        "sourceSha256": "6cf67b53c5e1abefd8b9ea8bd13d1f61e79e96f002041f89cf17b6dd039a29d1",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 566"
+      },
+      "output": "media/cards/card-566-replay-check.webp",
+      "kind": "project",
+      "title": "AWS Lambda Powertools for Python",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/aws-powertools/powertools-lambda-python"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L46"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L46"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L46"
+      ]
+    },
+    {
+      "index": 567,
+      "sourceId": "github:xocolatl/periods",
+      "label": "PERIOD BOUNDARIES",
+      "factualConcept": "A gold measure bridges adjoining violet and blue plates in the front row while a single continuous green plate spans the full measure behind them.",
+      "prompt": "Studio direction for the procedural sculpture. A gold measure bridges adjoining violet and blue plates in the front row while a single continuous green plate spans the full measure behind them.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 54632,
+      "sha256": "1cb2095b55fe0b91c08a18167917e099beba16aba934963da4b6fb38d2a3a567",
+      "delivery": {
+        "sourceSha256": "29237dafe1455e1ffebfcb92a772c5e613f945a92e5a38ab04041f814d478977",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 567"
+      },
+      "output": "media/cards/card-567-period-boundaries.webp",
+      "kind": "project",
+      "title": "xocolatl/periods",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/xocolatl/periods"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L47"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L47"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L47"
+      ]
+    },
+    {
+      "index": 568,
+      "sourceId": "github:gs1/gs1-syntax-dictionary",
+      "label": "BARCODE FIELDS",
+      "factualConcept": "Five bands of alternating ink bars of different lengths sit on an ivory stock tag with a gold eyelet, a trailing loop and coloured field stops.",
+      "prompt": "Studio direction for the procedural sculpture. Five bands of alternating ink bars of different lengths sit on an ivory stock tag with a gold eyelet, a trailing loop and coloured field stops.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 76130,
+      "sha256": "dd26bbde103e1ab057c09bf0db929f68e58a1c2189d5e5b9ab0ba6ab46517f5a",
+      "delivery": {
+        "sourceSha256": "30ec066ada0bfc768634454877243525a134b09bfe7e8a2a34c4ad1052a38789",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 568"
+      },
+      "output": "media/cards/card-568-barcode-fields.webp",
+      "kind": "project",
+      "title": "GS1 Barcode Syntax Dictionary",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/gs1/gs1-syntax-dictionary"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L48"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L48"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L48"
+      ]
+    },
+    {
+      "index": 569,
+      "sourceId": "github:gs1/gs1-syntax-engine",
+      "label": "CHARACTER SET",
+      "factualConcept": "A jade rotary type wheel spreads its ivory keys around a central axle as a single red element is set aside by a sprung brass arm.",
+      "prompt": "Studio direction for the procedural sculpture. A jade rotary type wheel spreads its ivory keys around a central axle as a single red element is set aside by a sprung brass arm.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 76392,
+      "sha256": "486b279a3b70e9630ac59def700440ab3ca948cdfb1189f158a794ce366624a8",
+      "delivery": {
+        "sourceSha256": "014341b1ab62631a09e825c81ad75206b1b02ff228b04e8763d45e980589c214",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 569"
+      },
+      "output": "media/cards/card-569-character-set.webp",
+      "kind": "project",
+      "title": "GS1 Barcode Syntax Engine",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/gs1/gs1-syntax-engine"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L49"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L49"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L49"
+      ]
+    },
+    {
+      "index": 570,
+      "sourceId": "github:openepcis/openepcis-test-resources",
+      "label": "TRANSFORMATION EXAMPLES",
+      "factualConcept": "A hinged specimen case opens on a set of pale input balls opposite a matching finished product. The second lid holds small rings for corrected records.",
+      "prompt": "Studio direction for the procedural sculpture. A hinged specimen case opens on a set of pale input balls opposite a matching finished product. The second lid holds small rings for corrected records.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 56548,
+      "sha256": "022dade426a749df058f0de0ac47e03caa11090ed5a65f89bb1d8a232df9de2b",
+      "delivery": {
+        "sourceSha256": "560634efa0de33aab6b01a0dc6d0aff90e78aaac7cbbbe7a1f18cf155c1a3844",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 570"
+      },
+      "output": "media/cards/card-570-transformation-examples.webp",
+      "kind": "project",
+      "title": "OpenEPCIS Test Resources",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/openepcis/openepcis-test-resources"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L50"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L50"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L50"
+      ]
+    },
+    {
+      "index": 571,
+      "sourceId": "github:openepcis/openepcis-event-sentry",
+      "label": "PROFILE SCREEN",
+      "factualConcept": "Three tracking tokens pass under a broad plain arch toward a second smaller bronze arch with a precisely sized opening and its own light sensor.",
+      "prompt": "Studio direction for the procedural sculpture. Three tracking tokens pass under a broad plain arch toward a second smaller bronze arch with a precisely sized opening and its own light sensor.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 51688,
+      "sha256": "166bf8ff85b6aa64d5325a7e9bd8194f94e2c08645fc82a0caddfb13a124004f",
+      "delivery": {
+        "sourceSha256": "c9f784373f4f2dbb38d61640d5fbe8918636ba23f6d361336cc91bb128bc253c",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 571"
+      },
+      "output": "media/cards/card-571-profile-screen.webp",
+      "kind": "project",
+      "title": "OpenEPCIS Event Sentry",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/openepcis/openepcis-event-sentry"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L51"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L51"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L51"
+      ]
+    },
+    {
+      "index": 572,
+      "sourceId": "github:gs1/epcis",
+      "label": "SCHEMA SLOTS",
+      "factualConcept": "A brass rectangular stencil suspended above an indigo tray has three different open bays corresponding to a disc, a box and a matching violet triangle below.",
+      "prompt": "Studio direction for the procedural sculpture. A brass rectangular stencil suspended above an indigo tray has three different open bays corresponding to a disc, a box and a matching violet triangle below.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 72078,
+      "sha256": "5d8718adb0c0fe133b6d3d93f0516c7cfa88889701bf39d8f29f9ad29dde560a",
+      "delivery": {
+        "sourceSha256": "72306f8a5de016fd884bb74686738f7647c173779c322bb49739af33a0d5cfbd",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 572"
+      },
+      "output": "media/cards/card-572-schema-slots.webp",
+      "kind": "project",
+      "title": "GS1 EPCIS — JSON Schema",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/gs1/EPCIS"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L128"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L128"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L128"
+      ]
+    },
+    {
+      "index": 573,
+      "sourceId": "url:https://ref.gs1.org/standards/epcis/2.0.1",
+      "label": "PRODUCT TRANSFORMATION",
+      "factualConcept": "A coral strip and a brass rod feed a jade conversion chamber, emerging on the other side as two spools with orange winding and brass cores.",
+      "prompt": "Studio direction for the procedural sculpture. A coral strip and a brass rod feed a jade conversion chamber, emerging on the other side as two spools with orange winding and brass cores.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 54976,
+      "sha256": "e0f32afd7586cd4687bd37f009d13e5d8e5f1100b519f859a5dd5d6f5ca7c263",
+      "delivery": {
+        "sourceSha256": "ad313341b309464000e4415fdbbeb7f1eb110dcd30eef13366f66d5b1849c613",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 573"
+      },
+      "output": "media/cards/card-573-product-transformation.webp",
+      "kind": "format",
+      "title": "GS1 EPCIS 2.0.1",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://ref.gs1.org/standards/epcis/2.0.1/"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56"
+      ]
+    },
+    {
+      "index": 574,
+      "sourceId": "url:https://ref.gs1.org/standards/genspecs",
+      "label": "ITEM IDENTIFIERS",
+      "factualConcept": "A single strapped freight box carries five colour coded hanging plaques along its near face. Individually placed pins identify fields on each plaque.",
+      "prompt": "Studio direction for the procedural sculpture. A single strapped freight box carries five colour coded hanging plaques along its near face. Individually placed pins identify fields on each plaque.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 53528,
+      "sha256": "aac0314bcac5660aba9651cee6d84426f0ce60469b78b76a3e617cf550d76ffd",
+      "delivery": {
+        "sourceSha256": "c5e38367149082036b74b62a5397b4e5322911a44a78d554006153713b8ae70b",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 574"
+      },
+      "output": "media/cards/card-574-item-identifiers.webp",
+      "kind": "format",
+      "title": "GS1 General Specifications",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://ref.gs1.org/standards/genspecs/"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L28"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L28"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L28"
+      ]
+    },
+    {
+      "index": 575,
+      "sourceId": "url:https://www.rfc-editor.org/rfc/rfc9562",
+      "label": "TIME ORDERED UUID",
+      "factualConcept": "An ivory clock head with two dark hands feeds a straight row of sixteen brass and blue byte tiles, with six time tiles and a highlighted version nibble.",
+      "prompt": "Studio direction for the procedural sculpture. An ivory clock head with two dark hands feeds a straight row of sixteen brass and blue byte tiles, with six time tiles and a highlighted version nibble.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 47516,
+      "sha256": "1ee14677f457ce24a4b9ef8a303f2b06f042b1605bf549c39dd38dc9c0966a4c",
+      "delivery": {
+        "sourceSha256": "14e2ceff6abd2073dc4917e8e259ae64a5d71242ba83685c39eba4082bf1b672",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 575"
+      },
+      "output": "media/cards/card-575-time-ordered-uuid.webp",
+      "kind": "format",
+      "title": "RFC 9562 — Universally Unique IDentifiers (UUIDs)",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.rfc-editor.org/rfc/rfc9562"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L27"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L27"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L27"
+      ]
+    },
+    {
+      "index": 576,
+      "sourceId": "url:https://www.postgresql.org/docs/17/queries-with.html",
+      "label": "RECURSIVE WALK",
+      "factualConcept": "A branching silver staircase joins six landing pads. One path reaches a bright upper step while a red cable curls back to an earlier landing beside a stop bead.",
+      "prompt": "Studio direction for the procedural sculpture. A branching silver staircase joins six landing pads. One path reaches a bright upper step while a red cable curls back to an earlier landing beside a stop bead.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 48602,
+      "sha256": "035043fbb2c6b8a710c62b27440b4f5ab58b0d6e2d5d5c9b5a7927bb7ea994f4",
+      "delivery": {
+        "sourceSha256": "b9bd45f564e12f3fa655e9624a87cf493784d63db2c074a0b4e190c236333cbf",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 576"
+      },
+      "output": "media/cards/card-576-recursive-walk.webp",
+      "kind": "article",
+      "title": "PostgreSQL 17 — WITH Queries (Common Table Expressions)",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/queries-with.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L8"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L8"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L8"
+      ]
+    },
+    {
+      "index": 577,
+      "sourceId": "url:https://www.postgresql.org/docs/17/btree-gist.html",
+      "label": "EXCLUSION INDEX",
+      "factualConcept": "A three-level brass index forks into leaf trays of disjoint jade intervals, with a tilted scarlet bar held above a conflicting range.",
+      "prompt": "Studio direction for the procedural sculpture. A three-level brass index forks into leaf trays of disjoint jade intervals, with a tilted scarlet bar held above a conflicting range.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 53160,
+      "sha256": "d4b46edebe3df4d8c76cf8b63bdf2d3e407099db9a1ec5e4a5c8af20e79ca96e",
+      "delivery": {
+        "sourceSha256": "88d03173ba68dd180ce3adcdfa5b6d811a8ce24e7f3e277ebdacb3095e2e8985",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 577"
+      },
+      "output": "media/cards/card-577-exclusion-index.webp",
+      "kind": "article",
+      "title": "PostgreSQL 17 — btree_gist",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/btree-gist.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L9"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L9"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L9"
+      ]
+    },
+    {
+      "index": 578,
+      "sourceId": "url:https://www.postgresql.org/docs/17/monitoring-stats.html",
+      "label": "CHECKPOINT METERS",
+      "factualConcept": "Two different-sized needles sit on twin counter dials, with a spill of blue input beads on one side and a stack of checkpoint plates on the other.",
+      "prompt": "Studio direction for the procedural sculpture. Two different-sized needles sit on twin counter dials, with a spill of blue input beads on one side and a stack of checkpoint plates on the other.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 50598,
+      "sha256": "fcf9c8048b9cfbd6a624f1172b1c16a923b98aa793e060b5de998b0dcbdc8305",
+      "delivery": {
+        "sourceSha256": "af85ee67ce4b371f0ba89d59fb49a9b58cd8efd0411610eb1407aab5890f6e43",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 578"
+      },
+      "output": "media/cards/card-578-checkpoint-meters.webp",
+      "kind": "article",
+      "title": "PostgreSQL 17 — The Cumulative Statistics System",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/monitoring-stats.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L11"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L11"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L11"
+      ]
+    },
+    {
+      "index": 579,
+      "sourceId": "url:https://www.postgresql.org/docs/17/release-17.html",
+      "label": "SEVENTEEN SETTINGS",
+      "factualConcept": "Seventeen silver detents on a curved brass scale surround four vertical adjustment levers of different heights in a blue console.",
+      "prompt": "Studio direction for the procedural sculpture. Seventeen silver detents on a curved brass scale surround four vertical adjustment levers of different heights in a blue console.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 57042,
+      "sha256": "74a45de9c70d74a9138147ba3762ecbae52cac2fd12387f5d6fdd8703a2f88da",
+      "delivery": {
+        "sourceSha256": "e78365ff03620da5a5f22a7f3161137cc8a83d4b9e774709fffd5aab1d74c7e4",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 579"
+      },
+      "output": "media/cards/card-579-seventeen-settings.webp",
+      "kind": "article",
+      "title": "PostgreSQL 17 — Release 17",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/release-17.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L12"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L12"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L12"
+      ]
+    },
+    {
+      "index": 580,
+      "sourceId": "url:https://www.postgresql.org/docs/17/explicit-locking.html",
+      "label": "ADVISORY LOCK",
+      "factualConcept": "Two opposed handles slide on a silver guide. One jade carriage occupies a shared notch, holding back a coral carriage with a lowered brass latch.",
+      "prompt": "Studio direction for the procedural sculpture. Two opposed handles slide on a silver guide. One jade carriage occupies a shared notch, holding back a coral carriage with a lowered brass latch.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 46778,
+      "sha256": "f16a8a240b453d44647385b6c0145b1c2797ffa2e4c40f8e90afd75356f00c1d",
+      "delivery": {
+        "sourceSha256": "376addb54be24026ddb1936dad01082e951dedc17aa9190cb9acb9c152d54459",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 580"
+      },
+      "output": "media/cards/card-580-advisory-lock.webp",
+      "kind": "article",
+      "title": "PostgreSQL 17 — Explicit Locking",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/explicit-locking.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L14"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L14"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L14"
+      ]
+    },
+    {
+      "index": 581,
+      "sourceId": "url:https://www.postgresql.org/docs/17/sql-createtrigger.html",
+      "label": "TRIGGER TIMING",
+      "factualConcept": "Before and after a central turquoise event roller, two copper trip levers hover at different heights over a toothed conveyor strip.",
+      "prompt": "Studio direction for the procedural sculpture. Before and after a central turquoise event roller, two copper trip levers hover at different heights over a toothed conveyor strip.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 58208,
+      "sha256": "70a0e663f6ad5f2e5c6a0571c841637bbc437bad01e85183e2185205bf0e7f8c",
+      "delivery": {
+        "sourceSha256": "6622ce270f6062025a2ca4622633c2a212d7299dc944b542a778fce6b67eafd1",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 581"
+      },
+      "output": "media/cards/card-581-trigger-timing.webp",
+      "kind": "article",
+      "title": "PostgreSQL 17 — CREATE TRIGGER",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/17/sql-createtrigger.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57"
+      ]
+    },
+    {
+      "index": 582,
+      "sourceId": "url:https://www.postgresql.org/docs/18/sql-createtable.html",
+      "label": "TEMPORAL COVERAGE",
+      "factualConcept": "The teeth of three interlocking brass period segments fill a continuous interval beneath one long silver referencing bridge.",
+      "prompt": "Studio direction for the procedural sculpture. The teeth of three interlocking brass period segments fill a continuous interval beneath one long silver referencing bridge.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 53482,
+      "sha256": "c912a1a4c779e7a8fc11cce24b5e0f66e6912d69246cbfa1d580e1499baf0958",
+      "delivery": {
+        "sourceSha256": "c446a68f2805445d8db9d7bb7a95aed5fdfe1ff88a3c82b3fa755e761371a06d",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 582"
+      },
+      "output": "media/cards/card-582-temporal-coverage.webp",
+      "kind": "article",
+      "title": "PostgreSQL 18 — CREATE TABLE",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.postgresql.org/docs/18/sql-createtable.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L58",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/pg17-adaptation.md#L11",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L96"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L58",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/pg17-adaptation.md#L11",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L96"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L58",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/pg17-adaptation.md#L11",
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L96"
+      ]
+    },
+    {
+      "index": 583,
+      "sourceId": "github:pgpartman/pg_partman",
+      "label": "PARTITION RANGES",
+      "factualConcept": "A stack of four tabbed range drawers fans out from a common hinge. One pale new tray waits above the next allocation slot.",
+      "prompt": "Studio direction for the procedural sculpture. A stack of four tabbed range drawers fans out from a common hinge. One pale new tray waits above the next allocation slot.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 42620,
+      "sha256": "730e2fed567df4854aea79d9384aea34319dcbc1713d67144433419ebf4921ea",
+      "delivery": {
+        "sourceSha256": "1aab58701906a1331edb7a77e72ce39cbdcdb523a8465a7cc1fc7dc45c4c4a6d",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 583"
+      },
+      "output": "media/cards/card-583-partition-ranges.webp",
+      "kind": "project",
+      "title": "pg_partman",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/pgpartman/pg_partman"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L17"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L17"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L17"
+      ]
+    },
+    {
+      "index": 584,
+      "sourceId": "url:https://www.pgbouncer.org/config.html",
+      "label": "CONNECTION POOL",
+      "factualConcept": "A knot of six bent client leads meets a common gold manifold, with just two stout blue database couplers on the far side.",
+      "prompt": "Studio direction for the procedural sculpture. A knot of six bent client leads meets a common gold manifold, with just two stout blue database couplers on the far side.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 50878,
+      "sha256": "7c679600967deba962a2f96027b19bc625f82016da0673156fc83c450a1680ff",
+      "delivery": {
+        "sourceSha256": "bdc9de13a5a2b8ded4e1485f52f5dc2e705c9f61c11d0abc22b5ef8d899c416a",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 584"
+      },
+      "output": "media/cards/card-584-connection-pool.webp",
+      "kind": "article",
+      "title": "PgBouncer — Configuration",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.pgbouncer.org/config.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L18"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L18"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L18"
+      ]
+    },
+    {
+      "index": 585,
+      "sourceId": "url:https://patroni.readthedocs.io/",
+      "label": "LEADER LEASE",
+      "factualConcept": "Three small server towers stand around a raised connecting ring. A single three-pointed gold crown identifies the current lease holder.",
+      "prompt": "Studio direction for the procedural sculpture. Three small server towers stand around a raised connecting ring. A single three-pointed gold crown identifies the current lease holder.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 47494,
+      "sha256": "ba37c811081a85b6d200884ebe6e0bc90177d6f5229caa4e200869ac370fbccd",
+      "delivery": {
+        "sourceSha256": "724c22cdb0eb0b73c2452397dc9d6571069b4ba2f1de7114ec2d77ff0f8dc62d",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 585"
+      },
+      "output": "media/cards/card-585-leader-lease.webp",
+      "kind": "article",
+      "title": "Patroni Documentation",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://patroni.readthedocs.io/"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L19"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L19"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L19"
+      ]
+    },
+    {
+      "index": 586,
+      "sourceId": "url:https://pgbackrest.org/configuration.html",
+      "label": "BACKUP RETENTION",
+      "factualConcept": "A threaded archive spindle carries three compressed ivory bundles inside a brass frame. An older bundle sits outside the frame on its own tray.",
+      "prompt": "Studio direction for the procedural sculpture. A threaded archive spindle carries three compressed ivory bundles inside a brass frame. An older bundle sits outside the frame on its own tray.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 61704,
+      "sha256": "6aaf51f8721ccdf227003681864e7694737cb4ef48d54a1cc61c8c40d37322bd",
+      "delivery": {
+        "sourceSha256": "ce9d8ac35c5fbfe0b7f63f074377017cbd99ecf7f9f2990a01629d2f34a6ff38",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 586"
+      },
+      "output": "media/cards/card-586-backup-retention.webp",
+      "kind": "article",
+      "title": "pgBackRest — Configuration Reference",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://pgbackrest.org/configuration.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L20"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L20"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L20"
+      ]
+    },
+    {
+      "index": 587,
+      "sourceId": "github:prometheus-community/postgres_exporter",
+      "label": "REPLICA LAG",
+      "factualConcept": "A small gauge taps the vertical difference between a leading column of jade commits and a shorter indigo replica stack, with the missing pair outlined in brass.",
+      "prompt": "Studio direction for the procedural sculpture. A small gauge taps the vertical difference between a leading column of jade commits and a shorter indigo replica stack, with the missing pair outlined in brass.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 60868,
+      "sha256": "a7b8dbef98d3d421a9a9d96ca25b00e448e15408b1327665aa4b175d855e840e",
+      "delivery": {
+        "sourceSha256": "392b446025616d4f34a098b7e3bf208be33e1de35a7806b86341eceda8fe1ec6",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 587"
+      },
+      "output": "media/cards/card-587-replica-lag.webp",
+      "kind": "project",
+      "title": "Prometheus PostgreSQL Exporter",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/prometheus-community/postgres_exporter"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L22"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L22"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L22"
+      ]
+    },
+    {
+      "index": 588,
+      "sourceId": "url:https://www.psycopg.org/psycopg3/docs",
+      "label": "COPY STREAM",
+      "factualConcept": "Two gold connector halves face each other along a rigid transparent path of silver guide rails carrying a batch of turquoise and white row blocks.",
+      "prompt": "Studio direction for the procedural sculpture. Two gold connector halves face each other along a rigid transparent path of silver guide rails carrying a batch of turquoise and white row blocks.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 46088,
+      "sha256": "78a172b5ff190d27e814e08831d244fff2d8b70e695619254d88103322973a68",
+      "delivery": {
+        "sourceSha256": "0410d47e7a038a3ce428982dd46708537c0e283482ee6c90413a878e17b09b56",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 588"
+      },
+      "output": "media/cards/card-588-copy-stream.webp",
+      "kind": "article",
+      "title": "Psycopg 3 Documentation",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.psycopg.org/psycopg3/docs/"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L23"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L23"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L23"
+      ]
+    },
+    {
+      "index": 589,
+      "sourceId": "url:https://www.sqlite.org/wal.html",
+      "label": "WRITE AHEAD LOG",
+      "factualConcept": "A long fanfold of orange log plates joins the nearest edge of a dark file block. A silver transfer bar crosses the fold at the checkpoint.",
+      "prompt": "Studio direction for the procedural sculpture. A long fanfold of orange log plates joins the nearest edge of a dark file block. A silver transfer bar crosses the fold at the checkpoint.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 52132,
+      "sha256": "c74b3347b1be573f0a1cc9b8efea897037e609d3218675b4e91de515a58ab3b9",
+      "delivery": {
+        "sourceSha256": "f14ee59d80ca828a272b02ad1475b8d9b515daf0145673121edb01f746c96db1",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 12.3.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 589"
+      },
+      "output": "media/cards/card-589-write-ahead-log.webp",
+      "kind": "article",
+      "title": "SQLite — Write-Ahead Logging",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.sqlite.org/wal.html"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L24"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L24"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L24"
+      ]
     }
   ],
   "evidencePolicy": "generationEvidenceUrls preserve the public source URLs recorded when each image was generated. currentEvidenceUrls and the legacy evidenceUrls field follow the current citation snapshot. Repinning citations does not regenerate artwork or change original prompts.",
-  "updatedAt": "2026-12-14T05:30:03.365781+00:00"
+  "updatedAt": "2026-12-16T01:36:24+00:00"
 }

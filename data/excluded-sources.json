@@ -15,6 +15,18 @@
         "2026-11-29 14:45 KST: independent sweep of the remaining 279 links found no HTTP 404 or 410"
       ],
       "note": "The cited page appears under another address: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index returned HTTP 200 with the title 'Artificial Analysis Decision Index v2.1' on 2026-11-29. The Internet Archive has no capture of the cited address but has captures of that address from 2026-10-13. The citation in agentic-vault docs/releases/v0.51.0.md line 44 therefore looks mistyped rather than moved; this is not proven."
+    },
+    {
+      "id": "url:https://www.keepalived.org/manpage.html",
+      "url": "https://www.keepalived.org/manpage.html",
+      "title": "Keepalived — Configuration Manual",
+      "reason": "http-404",
+      "checkedAt": "2026-12-16",
+      "checks": [
+        "2026-12-16 10:35 KST — the link audit retried via GET and received HTTP 404.",
+        "2026-12-16 10:36 KST — a separate browser visit returned the 404 Not Found page. The host homepage loaded."
+      ],
+      "note": "The pg-traceability v0.2.0 citation in docs/references.md line 21 remains in the audit registry."
     }
   ]
 }

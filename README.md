@@ -1,24 +1,27 @@
 # REFERENCE ATLAS
 
-**Built on research.** A visual, source-bound map of the papers, public projects and official articles
+**Built on research.** A visual, source-bound map of papers, open-source projects, specifications and official documents
 referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck),
-[Node PG Defense](https://github.com/Technoetic/node-pg-defense), and
-[Agentic Vault Decision Router](https://github.com/Technoetic/agentic-vault-decision-router).
+[Node PG Defense](https://github.com/Technoetic/node-pg-defense),
+[Agentic Vault Decision Router](https://github.com/Technoetic/agentic-vault-decision-router) and
+[PG Traceability](https://github.com/Technoetic/pg-traceability).
 
 **Live:** https://technoetic.github.io/reference-atlas/
 
 ## Explore
 
-- The home map connects four plugin hubs to up to 300 sources. Light travels along the paths. Hover over a point or focus it with the arrow keys to see its title and highlight its connections. Click, tap or press Enter to open the source.
+- The home map connects five repositories to up to 300 sources. Select a name in the legend to browse its full collection. Light travels along the paths. Hover over a point or focus it with the arrow keys to see its title and highlight its connections. Click, tap or press Enter to open the source.
 - With the map focused, press `+` or `-` to zoom and `0` to reset. Drag to pan after zooming in. The map stays still with reduced motion enabled and pauses offscreen or in a hidden tab.
 - Filter the [full source library](https://technoetic.github.io/reference-atlas/?view=sources) by topic. Existing links with a `tag` parameter still work.
 - Separately generated conceptual artwork on source cards and details, with
   source-specific motifs and one-to-one source/image verification. A source
   without commissioned artwork shows a text fallback instead of another source's image.
 - [Recent additions](https://technoetic.github.io/reference-atlas/?view=sources&release=recent&sort=recent) and a ledger of the last 16 catalog updates. Registration order and publication year are separate sorts.
-- [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of plugins. Search, topic, type, page and open details survive reloads.
+- [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of repositories. Search, topic, type, page and open details survive reloads.
 - The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=agentic-vault-decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
+- [PG Traceability](https://technoetic.github.io/reference-atlas/?view=sources&plugin=pg-traceability) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=pg-traceability).
+- Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/pg-traceability`, opens the corresponding collection. The identity checker only looks up sources.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.
 - A responsive, reduced-motion-aware interface; no framework, CDN or runtime dependency.
 
@@ -35,6 +38,7 @@ an article never inflates paper or project counts.
 
 ```sh
 python scripts/check_references.py --url https://arxiv.org/pdf/2502.12110v7.pdf
+python scripts/check_references.py --published --url https://doi.org/10.1016/S0268-4012%2803%2900066-5 --json
 python scripts/check_references.py --url https://github.com/langchain-ai/openwiki/tree/main --json
 python scripts/check_references.py --url github:ontodev/robot --url url:https://www.rfc-editor.org/info/rfc9000 --json
 python scripts/check_references.py --input candidates.txt --json --fail-on-known
@@ -89,7 +93,7 @@ marked `historical` carries its original release and must resolve to an earlier
 commit in the same plugin's `historicalSnapshots`. The site labels those rows.
 
 [Audit public references](https://github.com/Technoetic/reference-atlas/actions/workflows/maintenance.yml)
-runs daily at 06:17 Korea time. It checks the four stable releases for new
+runs daily at 06:17 Korea time. It checks the five stable releases for new
 identifiers or uses, missing lines and ambiguous moves. Such changes stop
 publication and produce a `release-review` report for curation. A clean update
 goes to a temporary branch. Only a data-only commit that passes the required

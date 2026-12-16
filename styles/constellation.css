@@ -9,7 +9,7 @@
     padding-bottom: 88px;
   }
   .hero .hero-copy { width: 100%; }
-  .hero h1 { font-size: min(7.5vw, 133px); }
+  .hero h1 { font-size: min(7.35vw, 133px); }
   .hero .hero-stats { grid-column: 1 / -1; margin-top: 0; }
 }
 
@@ -40,10 +40,12 @@
   width: 108px;
   height: 108px;
 }
-.map-stage .hub-av { left: 32%; top: 69%; }
-.map-stage .hub-sc { left: 68%; top: 31%; }
-.map-stage .hub-npd { left: 68%; top: 69%; }
-.map-stage .hub-avdr { left: 32%; top: 31%; }
+/* A pentagon leaves the centre free for sources shared by several hubs. */
+.map-stage .hub-av { left: 50%; top: 19%; }
+.map-stage .hub-sc { left: 78%; top: 42%; }
+.map-stage .hub-npd { left: 67%; top: 76%; }
+.map-stage .hub-avdr { left: 22%; top: 42%; }
+.map-stage .hub-pgt { left: 33%; top: 76%; }
 .map-stage .map-hub[data-muted] { opacity: .58; }
 .map-stage .map-hub[data-connected] b { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -72,22 +74,39 @@
 .hero-map [hidden] { display: none; }
 .hero-map .map-legend {
   position: static;
-  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: center;
+  gap: 0 clamp(12px, 4cqi, 28px);
   transform: none;
   margin: 12px auto 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
 }
-.hero-map .map-legend span { white-space: nowrap; }
+.map-legend a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.map-legend a i { height: 7px; width: 7px; }
+.map-legend a:is(:hover, :focus-visible) { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
 .map-fallback { padding: 40px 16px; text-align: center; line-height: 1.7; }
 
 @container (max-width: 450px) {
   .map-stage .map-hub { width: 88px; height: 88px; }
-  .map-stage .hub-av, .map-stage .hub-avdr { left: 28%; }
-  .map-stage .hub-sc, .map-stage .hub-npd { left: 72%; }
-  .map-stage .map-hub b { font-size: 11px; }
-  .map-stage .hub-sc b { font-size: 10px; }
+  .map-stage .map-hub b { font-size: 11px; line-height: 1.25; }
+  .map-stage :is(.hub-sc, .hub-pgt) b { font-size: 10px; letter-spacing: -.02em; }
+  .hero-map .map-legend { grid-template-columns: repeat(2, max-content); column-gap: 7cqi; }
+  .map-legend a { min-height: 40px; }
+}
+@container (max-width: 310px) {
+  .map-stage .map-hub { width: 82px; height: 82px; }
+  .map-stage .hub-av { top: 17%; }
+  .map-stage .hub-avdr { left: 19%; top: 44%; }
+  .map-stage .hub-sc { left: 81%; top: 44%; }
+  .map-legend a { font-size: 11px; }
 }
 @media (max-width: 720px) {
   .hero .hero-map { margin: 22px auto 28px; }

@@ -104,11 +104,13 @@ export class Constellation {
     if (sources.length <= cap) return sources;
     const ranked = sources.map(source => ({ source, shared: pluginsFor(source).length > 1, seed: this.hash(source.id) }))
       .sort((a, b) => b.shared - a.shared || a.seed - b.seed).map(item => item.source);
-    // A small plugin should still have an actual citation edge on a sampled map.
+    // Reserve a point of each colour before filling with shared (white) points.
+    // Some filtered topics have only shared citations for a repository.
     const selected = new Set();
     for (const plugin of Object.keys(TONES)) {
       if (selected.size >= cap) break;
-      const representative = ranked.find(source => source.uses.some(use => use.plugin === plugin));
+      const representative = ranked.find(source => source.uses.length === 1 && source.uses[0].plugin === plugin)
+        ?? ranked.find(source => source.uses.some(use => use.plugin === plugin));
       if (representative) selected.add(representative);
     }
     // Keep shared references, then fill in rounds so the largest project

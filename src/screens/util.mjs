@@ -3,7 +3,7 @@ import { PLUGINS } from '../core/plugins.mjs';
 
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 export const kindLabel = kind => ({ paper: 'PAPER', project: 'OPEN PROJECT', article: 'ARTICLE', format: 'OPEN FORMAT' }[kind] || 'SOURCE');
-export const kindKorean = kind => ({ paper: '논문', project: '프로젝트', article: '기사', format: '규격' }[kind] || '출처');
+export const kindKorean = kind => ({ paper: '논문', project: '프로젝트', article: '공식 문서·기사', format: '규격' }[kind] || '출처');
 export const pluginLabel = plugin => Object.hasOwn(PLUGINS, plugin) ? PLUGINS[plugin].label : String(plugin ?? '');
 export const pluginClass = plugin => Object.hasOwn(PLUGINS, plugin) ? PLUGINS[plugin].css : 'av';
 export const isShared = source => new Set((source.uses || []).map(use => use.plugin)).size > 1;
