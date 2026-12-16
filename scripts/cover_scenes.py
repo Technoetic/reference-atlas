@@ -2230,6 +2230,366 @@ def sculpture(index):
             bar(-.95*X+y*Y+.1*Z, .95*X+y*Y+.1*Z, .042, 'silver')
             ball((-.35+.2*i)*X+y*Y+.1*Z, .13, 'jade' if i==2 else 'lapis')
         ring(O+.1*Z, .65, .045, 'gold', Y)
+    elif index == 618:  # KyberSlash division-timing notched wheel & pendulum
+        disc(O-.42*Z, 1.45, .18, 'ink')
+        ticks(-.3*Z, 1.22, 24, Z, .11, 'silver')
+        for i in range(6):
+            ang = i*TAU/6
+            p = .88*(cos(ang)*X + sin(ang)*Y)
+            h = .36 if i != 4 else .92
+            box(p+(h/2-.32)*Z, (.22, .42, h), 'coral' if i==4 else 'lapis')
+        bar(O-.32*Z, O+1.18*Z, .07, 'brass')
+        ring(O+.65*Z, .52, .055, 'gold')
+        ball(.88*(cos(4*TAU/6)*X+sin(4*TAU/6)*Y)+.72*Z, .16, 'ember')
+    elif index == 619:  # NIST PQC draft watchlist glass quarantine bell
+        disc(O-.48*Z, 1.55, .16, 'ink')
+        for i, mat in enumerate(('jade', 'jade', 'jade')):
+            x = (-1.05 + .52*i)*X
+            box(x-.1*Z, (.34, .68, .58), mat)
+            ball(x+.3*Z, .11, 'gold')
+        for j, y in enumerate((-.38, .38)):
+            p = .95*X + y*Y
+            disc(p-.12*Z, .28, .48, 'brass')
+            ring(p+.26*Z, .36, .042, 'coral')
+        ring(.95*X+.08*Z, .84, .055, 'silver')
+    elif index == 620:  # Node.js permission model walled sandbox with wildcard probe
+        box(O-.5*Z, (3.4, 2.2, .16), 'ink')
+        for s in symmetric:
+            box(s*1.25*X+.12*Z, (.18, 1.65, 1.05), 'lapis')
+            box(s*.82*Y+.12*Z, (2.3, .18, 1.05), 'lapis')
+        ball(O+.18*Z, .36, 'jade')
+        for p in orbit(6, .68):
+            bar(O+.18*Z, p+.18*Z, .028, 'gold')
+        bar(1.35*X+.75*Z, 2.0*X+1.05*Z, .06, 'coral')
+        ball(2.05*X+1.08*Z, .16, 'ember')
+    elif index == 621:  # CVE-2026-142201 pg-protocol NUL byte barrier
+        for i in range(6):
+            x = -1.55 + .62*i
+            box(x*X, (.46, .75, .52), 'coral' if i==3 else 'jade' if i<3 else 'lapis')
+        bar(-1.85*X, 1.85*X, .065, 'silver')
+        ring(.31*X, .58, .065, 'gold', X)
+        ball(.31*X+.72*Z, .17, 'ember')
+    elif index == 622:  # PostgreSQL 18 extension_control_path precedence track
+        box(O-.46*Z, (3.9, 1.5, .15), 'ink')
+        for i, (m, h) in enumerate((('coral', .95), ('brass', .62), ('jade', .78), ('jade', .78))):
+            x = -1.2 + .82*i
+            box(x*X+(h/2-.38)*Z, (.52, .95, h), m)
+            if i == 0:
+                ring(x*X+.72*Z, .38, .048, 'ember', Y)
+            elif i >= 2:
+                ball(x*X+(h-.26)*Z, .12, 'mint')
+        bar(-1.6*X+.05*Z, 1.6*X+.05*Z, .05, 'silver')
+    elif index == 623:  # PostgreSQL 18 OAuth bearer handshake over TLS tunnel
+        for s in symmetric:
+            disc(s*1.45*X, .62, .72, 'lapis' if s<0 else 'jade', X)
+            ring(s*1.05*X, .72, .055, 'gold', X)
+        for i in range(5):
+            x = -.76 + .38*i
+            ring(x*X, .52, .042, 'silver', X)
+        bar(-1.2*X, 1.2*X, .08, 'brass')
+        ball(O+.58*Z, .22, 'mint')
+        bar(O, O+.42*Z, .045, 'gold')
+    elif index == 624:  # PostgreSQL Security Information advisory pillars
+        disc(O-.48*Z, 1.6, .16, 'ink')
+        for i, (h, m) in enumerate(((.5, 'lapis'), (.78, 'brass'), (1.05, 'coral'), (.68, 'jade'), (.9, 'lapis'))):
+            ang = -.9 + .45*i
+            p = .95*(cos(ang)*X + sin(ang)*Y)
+            disc(p+(h/2-.4)*Z, .24, h, m)
+        bar(O-.4*Z, O+1.15*Z, .08, 'gold')
+        ring(O+.85*Z, .55, .05, 'silver')
+        ball(O+1.25*Z, .19, 'ember')
+    elif index == 625:  # draft-ietf-cose-pqc-kem compact CBOR capsule
+        disc(O, .76, 1.8, 'lapis', X, hole=.48)
+        for s in symmetric:
+            disc(s*1.12*X, .56, .34, 'brass', X)
+            ring(s*.62*X, .86, .048, 'gold', X)
+        ball(O, .38, 'mint')
+        for p in orbit(6, 1.05, X):
+            bar(p-.45*X, p+.45*X, .032, 'silver')
+    elif index == 626:  # draft-ietf-jose-hpke-pq-pqt layered JWE envelope
+        for i, (r, m) in enumerate(((1.18, 'ink'), (.92, 'lapis'), (.64, 'jade'))):
+            box(i*.28*Z-.35*Z, (r*2.2, r*1.3, .22), m)
+        ring(.48*Z, .72, .058, 'gold')
+        ring(.48*Z, .46, .045, 'coral', X)
+        ball(.48*Z, .22, 'star')
+    elif index == 627:  # draft-ietf-jose-pq-composite-sigs twin coupled stamps
+        box(O-.48*Z, (3.4, 1.6, .16), 'ink')
+        for s, m in ((-1, 'jade'), (1, 'lapis')):
+            disc(s*.88*X+.1*Z, .58, .82, m)
+            ring(s*.88*X+.55*Z, .48, .055, 'gold')
+        bar(-.88*X+.55*Z, .88*X+.55*Z, .075, 'brass')
+        disc(O+.55*Z, .28, .22, 'coral')
+        ball(O+.82*Z, .16, 'mint')
+    elif index == 628:  # draft-ietf-lamps-pq-composite-kem intertwined dual rings
+        ring(-.52*X, .88, .095, 'jade', Y)
+        ring(.52*X, .88, .095, 'lapis', X)
+        ring(O, 1.25, .055, 'gold')
+        for s in symmetric:
+            ball(s*1.25*X, .18, 'brass')
+        ball(O, .28, 'mint')
+        disc(O-.95*Z, 1.35, .14, 'ink')
+    elif index == 629:  # draft-ietf-plants-merkle-tree-certs tiered proof tree
+        for i in range(4):
+            x = -1.2 + .8*i
+            box(x*X-.48*Z, (.44, .44, .24), 'lapis')
+            bar(x*X-.36*Z, (-.6 if i<2 else .6)*X+.18*Z, .042, 'silver')
+        for s in symmetric:
+            box(s*.6*X+.18*Z, (.48, .48, .26), 'jade')
+            bar(s*.6*X+.31*Z, .88*Z, .048, 'brass')
+        disc(.92*Z, .44, .24, 'gold')
+        ball(1.18*Z, .18, 'mint')
+    elif index == 630:  # draft-ietf-tls-mlkem pure lattice key-agreement ring
+        disc(O-.42*Z, 1.5, .14, 'ink')
+        for i, p in enumerate(orbit(8, 1.05)):
+            bar(p-.35*Z, p+.55*Z, .052, 'jade' if i%2==0 else 'ice')
+            ball(p+.6*Z, .13, 'gold')
+        ring(.22*Z, 1.05, .062, 'silver')
+        ring(.55*Z, .65, .048, 'brass')
+        ball(.22*Z, .26, 'star')
+    elif index == 631:  # draft-irtf-cfrg-hybrid-kems Y-funnel combiner
+        for s, m in ((-1, 'lapis'), (1, 'jade')):
+            disc(s*1.05*X+.78*Z, .48, .28, m)
+            bar(s*1.05*X+.64*Z, .05*Z, .072, 'silver')
+        disc(O, .56, .42, 'gold')
+        bar(O-.2*Z, -.82*Z, .09, 'brass')
+        disc(-.92*Z, .78, .22, 'ink')
+        ball(-.92*Z+.18*Z, .22, 'mint')
+    elif index == 632:  # draft-westerbaan-dnssec-mldsa tiered DNS zone spire
+        for i, (r, z, m) in enumerate(((1.35, -.42, 'ink'), (1.02, -.02, 'lapis'), (.72, .38, 'jade'), (.42, .78, 'brass'))):
+            disc(z*Z, r, .22, m, hole=r*.45)
+        bar(O-.42*Z, O+1.25*Z, .065, 'silver')
+        ring(1.02*Z, .55, .048, 'gold', X)
+        ball(1.3*Z, .18, 'mint')
+    elif index == 633:  # IANA DNSSEC algorithm 18 numbered registry dial
+        disc(O-.36*Z, 1.52, .2, 'ink')
+        for i, p in enumerate(orbit(18, 1.18)):
+            h = .58 if i == 17 else .22
+            disc(p+(h/2-.26)*Z, .11, h, 'gold' if i==17 else 'silver' if i%3 else 'lapis')
+        bar(O-.22*Z, 1.12*(cos(17*TAU/18)*X+sin(17*TAU/18)*Y)+.08*Z, .055, 'coral')
+        ball(O-.18*Z, .22, 'brass')
+    elif index == 634:  # RFC 9807 OPAQUE aPAKE masked mirror chambers
+        for s, m in ((-1, 'lapis'), (1, 'jade')):
+            box(s*1.2*X, (.88, 1.35, .95), m)
+            ring(s*.62*X, .56, .052, 'silver', X)
+        disc(O, .76, .26, 'ink', X)
+        ring(O, .78, .06, 'gold', X)
+        ball(O+.75*Z, .2, 'star')
+    elif index == 635:  # RFC 9849 TLS ECH nested cloak shell
+        disc(O, 1.12, 1.65, 'ink', X, hole=.78)
+        disc(O, .64, 1.25, 'jade', X, hole=.34)
+        for s in symmetric:
+            ring(s*.88*X, 1.15, .058, 'gold', X)
+            bar(s*.88*X, s*1.55*X, .065, 'silver')
+        ball(O, .26, 'mint')
+    elif index == 636:  # RFC 9980 OpenPGP PQC keyring with twin hybrid locks
+        ring(O, 1.08, .085, 'brass')
+        for i, (ang, m) in enumerate(((0, 'jade'), (TAU/3, 'lapis'), (2*TAU/3, 'coral'))):
+            p = 1.08*(cos(ang)*X + sin(ang)*Y)
+            disc(p-.28*Z, .36, .48, m)
+            ring(p, .24, .042, 'gold', cos(ang)*X+sin(ang)*Y)
+        ball(O+.35*Z, .28, 'cream')
+        bar(O, O+.35*Z, .05, 'silver')
+    elif index == 637:  # ePrint 2026/2124 Falcon float-conversion drip
+        for i in range(7):
+            x = -1.5 + .5*i
+            box(x*X+.35*Z, (.36, .95, .22), 'lapis' if i<4 else 'coral')
+            if i >= 4:
+                bar(x*X+.24*Z, x*X-.45*Z, .034, 'ember')
+                ball(x*X-.52*Z, .13, 'coral')
+        box(O-.68*Z, (3.6, 1.25, .14), 'ink')
+        ring(.5*X+.35*Z, .65, .05, 'gold', X)
+    elif index == 638:  # ePrint 2026/2656 Falcon joint SamplerZ funnels
+        for s in symmetric:
+            disc(s*.82*X+.58*Z, .68, .22, 'lapis', hole=.36)
+            disc(s*.82*X+.18*Z, .46, .22, 'jade', hole=.22)
+            bar(s*.82*X+.08*Z, -.55*Z, .055, 'coral')
+        disc(-.68*Z, 1.05, .2, 'ink')
+        ring(-.52*Z, .55, .055, 'gold')
+        ball(-.52*Z, .22, 'ember')
+    elif index == 639:  # ePrint 2025/276 masked ML-DSA nonce y weak link
+        for i in range(6):
+            x = -1.5 + .6*i
+            ring(x*X, .44, .072 if i != 3 else .036, 'coral' if i==3 else 'jade', X if i%2 else Y)
+        bar(-1.7*X-.62*Z, 1.7*X-.62*Z, .055, 'silver')
+        ball(.3*X+.65*Z, .17, 'ember')
+        bar(.3*X+.18*Z, .3*X+.55*Z, .032, 'gold')
+    elif index == 640:  # ePrint 2026/2865 HIT single-trace NTT wave
+        box(O-.52*Z, (4.0, 1.35, .15), 'ink')
+        pts = np.array([X*(3.6*t-1.8) + Z*(.55*sin(6*pi*t)*cos(pi*t) + .12) for t in time])
+        tube(pts, .062, 'coral')
+        for i in range(8):
+            x = -1.4 + .4*i
+            bar(x*X-.45*Z, x*X+.75*Z, .022, 'silver')
+        ring(O+.12*Z, .72, .055, 'gold', X)
+        ball(O+.88*Z, .16, 'ember')
+    elif index == 641:  # ePrint 2025/1629 Concealed ILWE masked lattice grid
+        for i in range(-1, 2):
+            for j in range(-1, 2):
+                p = .82*i*X + .82*j*Y
+                bar(p-.65*Z, p+.65*Z, .036, 'silver')
+                ball(p+((i+j)*.15)*Z, .16, 'coral' if (i, j)==(0, 0) else 'lapis')
+        for k in (-0.5, 0.5):
+            ring(k*Z, 1.22, .048, 'gold')
+        disc(O-.75*Z, 1.48, .14, 'ink')
+    elif index == 642:  # ePrint 2025/904 ML-DSA fault-injection hedged guard
+        disc(O-.42*Z, 1.5, .16, 'ink')
+        disc(O+.15*Z, .92, .75, 'jade', hole=.56)
+        ring(O+.58*Z, .98, .065, 'gold')
+        ball(O+.15*Z, .34, 'mint')
+        bar(-1.85*X+.42*Z, -.98*X+.25*Z, .065, 'coral')
+        ball(-1.9*X+.44*Z, .15, 'ember')
+        bar(.98*X+.25*Z, 1.72*X+.52*Z, .05, 'silver')
+    elif index == 643:  # ePrint 2026/070 ML-KEM failure-oracle LDPC web
+        for p in orbit(6, 1.15):
+            disc(p-.25*Z, .24, .42, 'lapis')
+            bar(p, O+.45*Z, .036, 'silver')
+        for p in orbit(3, .62, Z, pi/3):
+            ball(p+.25*Z, .17, 'coral')
+            bar(p+.25*Z, O+.45*Z, .042, 'gold')
+        ball(O+.55*Z, .26, 'ember')
+        disc(O-.52*Z, 1.52, .14, 'ink')
+    elif index == 644:  # aws/aws-lc hardened FIPS assembly core
+        box(O-.45*Z, (2.6, 2.0, .24), 'ink')
+        for i in range(4):
+            z = -.18 + .26*i
+            box(z*Z, (1.9-.24*i, 1.35-.18*i, .16), 'brass' if i%2 else 'jade')
+        for s in symmetric:
+            bar(s*1.08*X-.35*Z, s*1.08*X+.85*Z, .065, 'silver')
+        ring(.82*Z, .52, .055, 'gold')
+        ball(.82*Z, .2, 'mint')
+    elif index == 645:  # CloudNativePG read-only OCI image volume stack
+        for i, (m, r) in enumerate((('ink', 1.35), ('lapis', 1.18), ('jade', 1.02), ('ice', .86))):
+            z = -.52 + .36*i
+            disc(z*Z, r, .24, m, hole=.32)
+        bar(O-.55*Z, O+.95*Z, .09, 'silver')
+        ring(.68*Z, .94, .058, 'gold')
+        ball(1.02*Z, .19, 'mint')
+    elif index == 646:  # cryspen/libcrux verified source vs unverified binary boundary
+        box(-.95*X, (1.35, 1.45, .72), 'jade')
+        box(.95*X, (1.35, 1.45, .72), 'carbon')
+        for i in range(4):
+            y = -.45 + .3*i
+            bar(-.95*X+y*Y+.42*Z, -.95*X+y*Y+.78*Z, .042, 'gold')
+        bar(O-.85*Y-.55*Z, O-.85*Y+.85*Z, .06, 'coral')
+        bar(O+.85*Y-.55*Z, O+.85*Y+.85*Z, .06, 'coral')
+        bar(O-.85*Y+.85*Z, O+.85*Y+.85*Z, .06, 'coral')
+        ball(.95*X+.52*Z, .18, 'ember')
+    elif index == 647:  # CycloneDX/cdxgen multi-language CBOM wheel
+        disc(O-.36*Z, 1.48, .18, 'ink')
+        for i, (ang, m) in enumerate(((0, 'jade'), (TAU/5, 'lapis'), (2*TAU/5, 'brass'), (3*TAU/5, 'ice'), (4*TAU/5, 'coral'))):
+            p = 1.02*(cos(ang)*X + sin(ang)*Y)
+            box(p+.1*Z, (.44, .44, .56), m)
+            bar(p+.1*Z, O+.42*Z, .042, 'silver')
+        ring(.42*Z, .55, .058, 'gold')
+        ball(.42*Z, .22, 'mint')
+    elif index == 648:  # dalibo/postgresql_anonymizer masking curtain shield
+        box(O-.48*Z, (3.6, 1.6, .16), 'ink')
+        for i in range(5):
+            x = -1.2 + .6*i
+            box(x*X-.12*Z, (.36, .42, .56), 'lapis')
+            box(x*X+.38*Z, (.38, .92, .22), 'brass' if i==2 else 'jade')
+        bar(-1.55*X+.72*Z, 1.55*X+.72*Z, .06, 'gold')
+        ball(.72*Z, .18, 'coral')
+    elif index == 649:  # knex/knex enum DDL guard gate
+        box(O-.46*Z, (3.6, 1.5, .15), 'ink')
+        for i in range(5):
+            x = -1.25 + .62*i
+            disc(x*X+.08*Z, .24, .65, 'coral' if i==3 else 'jade')
+        for s in symmetric:
+            bar(-1.55*X+s*.52*Y+.48*Z, 1.55*X+s*.52*Y+.48*Z, .052, 'silver')
+        ring(.61*X+.42*Z, .46, .055, 'gold', X)
+        ball(.61*X+.82*Z, .16, 'ember')
+    elif index == 650:  # opentelemetry-js-contrib trace span redaction bar
+        for i in range(5):
+            y = -.92 + .46*i
+            w = 2.6 - .32*abs(i-2)
+            box(y*Y+.15*Z, (w, .28, .22), 'coral' if i==2 else 'ice' if i%2 else 'lapis')
+        box(O+.36*Z, (.65, 2.25, .18), 'ink')
+        bar(O-1.2*Y+.52*Z, O+1.2*Y+.52*Z, .055, 'gold')
+        ball(O+.62*Z, .16, 'mint')
+    elif index == 651:  # oreparaz/dudect dual constant-time timing distributions
+        box(O-.5*Z, (3.8, 1.8, .15), 'ink')
+        for s, m in ((-1, 'jade'), (1, 'ice')):
+            pts = np.array([X*(3.2*t-1.6) + Y*(s*.38) + Z*(-.32 + 1.05*np.exp(-((t-.5)/.16)**2)) for t in time])
+            tube(pts, .062, m)
+        bar(O-.42*Z, O+.95*Z, .052, 'gold')
+        ring(.75*Z, .46, .048, 'brass', X)
+    elif index == 652:  # panva/jose RFC 9964 AKP JWK three-part JWT
+        for i, (m, r) in enumerate((('lapis', .54), ('jade', .64), ('gold', .54))):
+            x = (i-1)*1.18*X
+            disc(x, r, .52, m, X, hole=.22)
+        bar(-1.65*X, 1.65*X, .078, 'silver')
+        for s in symmetric:
+            ring(s*.59*X, .46, .045, 'brass', X)
+        ball(.85*Z, .2, 'mint')
+    elif index == 653:  # percona/pg_tde disk block layer vs app envelope
+        for i in range(3):
+            z = -.52 + .28*i
+            box(z*Z, (2.6, 1.65, .2), 'carbon' if i<2 else 'brass')
+        ring(.22*Z, 1.08, .048, 'coral')
+        box(.68*Z, (1.45, .95, .36), 'jade')
+        ring(.68*Z, .62, .055, 'gold', X)
+        ball(1.02*Z, .18, 'mint')
+    elif index == 654:  # pgAdmin 4 administration console & Kerberos gate
+        box(O-.42*Z, (3.2, 2.0, .2), 'ink')
+        for i in range(4):
+            x = -1.05 + .7*i
+            box(x*X+.15*Z, (.44, 1.25, .62 if i!=1 else .95), 'lapis' if i!=1 else 'coral')
+        bar(-1.4*X+.78*Z, 1.4*X+.78*Z, .06, 'gold')
+        ring(-.35*X+.78*Z, .36, .048, 'ember', Y)
+    elif index == 655:  # pgvector IVFFlat/HNSW vector space clusters
+        disc(O-.52*Z, 1.62, .14, 'ink')
+        centers = [(-.95*X-.45*Y+.12*Z, 'jade'), (.95*X-.35*Y+.25*Z, 'lapis'), (0*X+.88*Y+.35*Z, 'ice')]
+        for c, m in centers:
+            ball(c, .24, m)
+            for p in orbit(5, .45):
+                q = c + p*.9 + .12*Z
+                bar(c, q, .026, 'silver')
+                ball(q, .09, 'cream')
+        ring(.15*Z, 1.22, .048, 'gold')
+    elif index == 656:  # PQCA/cbomkit scanning prism & material ledger
+        box(-1.05*X, (.88, 1.75, .72), 'lapis')
+        for i in range(5):
+            y = -.6 + .3*i
+            bar(-.58*X+y*Y, 1.15*X+y*Y, .04, 'silver')
+            box(1.3*X+y*Y, (.42, .2, .45 if i%2==0 else .68), 'jade' if i<3 else 'brass')
+        ring(.25*X, .92, .058, 'gold', X)
+        ball(.25*X+.92*Z, .16, 'mint')
+    elif index == 657:  # prisma/prisma ORM operator sieve
+        disc(O+.52*Z, 1.12, .22, 'lapis', hole=.76)
+        for p in orbit(8, .56):
+            bar(p+.52*Z, p-.45*Z, .034, 'silver')
+        disc(O-.45*Z, 1.22, .2, 'jade')
+        ball(O+.92*Z, .24, 'coral')
+        ring(O+.52*Z, 1.18, .052, 'gold')
+        ball(O-.18*Z, .18, 'mint')
+    elif index == 658:  # timescale/pgvectorscale DiskANN radial graph
+        disc(O-.46*Z, 1.58, .18, 'ink')
+        ring(O+.18*Z, 1.28, .055, 'lapis')
+        ring(O+.18*Z, .72, .048, 'jade')
+        for i, p in enumerate(orbit(8, 1.28)):
+            q = orbit(8, .72)[(i+2)%8]
+            bar(p+.18*Z, q+.18*Z, .032, 'silver')
+            ball(p+.18*Z, .12, 'coral' if i==0 else 'ice')
+        ball(O+.18*Z, .24, 'gold')
+    elif index == 659:  # typeorm/typeorm sanitized query filter rails
+        for s in symmetric:
+            bar(-1.65*X+s*.65*Y, 1.65*X+s*.65*Y, .072, 'brass')
+        for i in range(5):
+            x = -1.2 + .6*i
+            box(x*X, (.24, 1.18, .58 if i==2 else .34), 'gold' if i==2 else 'jade' if i>2 else 'lapis')
+        ball(-1.45*X+.42*Z, .16, 'coral')
+        ball(1.45*X+.42*Z, .16, 'mint')
+    elif index == 660:  # wolfSSL SIMD partial comparison oracle leak
+        box(O-.48*Z, (3.8, 1.6, .16), 'ink')
+        for i in range(8):
+            x = -1.4 + .4*i
+            ok = i < 5
+            box(x*X+.15*Z, (.28, .85, .52 if ok else .24), 'jade' if ok else 'coral')
+            if ok:
+                bar(x*X+.42*Z, x*X+.75*Z, .032, 'gold')
+        bar(.42*X-.4*Z, .42*X+1.05*Z, .062, 'ember')
+        ball(.42*X+1.14*Z, .18, 'coral')
     return scene
 
 
@@ -2841,4 +3201,133 @@ EDITIONS = {
     617: ("github:vowpalwabbit/estimators", "OFFPOLICY BOUNDS",
           "Opposed brass caliper brackets enclose five horizontal silver tracks holding blue and jade estimator beads.",
           24, 33, "gold"),
+    618: ("url:https://kyberslash.cr.yp.to/", "DIVISION TIMING",
+          "Six radial bars stand on a ticked slate timing dial where one tall coral outlier bar exposes a secret-dependent division spike.",
+          -23, 34, "coral"),
+    619: ("url:https://csrc.nist.gov/projects/post-quantum-cryptography", "DRAFT WATCHLIST",
+          "Three finalized jade standard blocks stand clear while two brass candidate drums sit ringed inside a silver quarantine loop.",
+          21, 31, "lapis"),
+    620: ("url:https://nodejs.org/api/permissions.html", "PERMISSION BOUNDARY",
+          "Four blue containment walls surround a jade runtime core on gold rays while a coral wildcard probe pierces an outer corner.",
+          -26, 36, "lapis"),
+    621: ("url:https://nvd.nist.gov/vuln/detail/CVE-2026-142201", "NULL PARAMETER",
+          "A silver startup wire threads six protocol blocks, passing through a gold barrier ring around one coral NUL-byte splice.",
+          19, 29, "coral"),
+    622: ("url:https://www.postgresql.org/docs/18/runtime-config-client.html", "EXTENSION PATH",
+          "Four ordered search-path blocks align along a silver rail, with a ringed coral writable block shadowing two mint system blocks behind it.",
+          -22, 33, "coral"),
+    623: ("url:https://www.postgresql.org/docs/18/auth-oauth.html", "BEARER HANDSHAKE",
+          "Two gold-collared client and server drums exchange a glowing mint bearer token through five concentric silver TLS rings.",
+          24, 30, "jade"),
+    624: ("url:https://www.postgresql.org/support/security", "SECURITY BULLETIN",
+          "Five curved advisory drums of varying height surround a tall central gold beacon pillar on a dark circular plinth.",
+          -20, 35, "lapis"),
+    625: ("url:https://datatracker.ietf.org/doc/draft-ietf-cose-pqc-kem", "COSE ENCAPSULATION",
+          "A compact blue cylindrical capsule banded by twin gold rings and six silver ribs seals a glowing mint key core.",
+          22, 31, "ice"),
+    626: ("url:https://datatracker.ietf.org/doc/draft-ietf-jose-hpke-pq-pqt", "HYBRID ENVELOPE",
+          "Three stepped slate, blue and jade header plates support crossed gold and coral HPKE rings around a luminous star core.",
+          -25, 34, "lapis"),
+    627: ("url:https://datatracker.ietf.org/doc/draft-ietf-jose-pq-composite-sigs", "COMPOSITE SIGNATURE",
+          "Twin jade and blue signing drums stand coupled by a rigid brass bridge topped with a coral lock disc and mint witness bead.",
+          20, 32, "jade"),
+    628: ("url:https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem", "DUAL ENCAPSULATION",
+          "Interlocked vertical jade and blue KEM rings sit centered inside a horizontal gold binding ring around a shared mint sphere.",
+          -24, 30, "jade"),
+    629: ("url:https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs", "MERKLE CERTIFICATE",
+          "Four blue leaf tiles join upward in silver pairs through two jade checkpoint nodes to a single gold root disc.",
+          23, 33, "gold"),
+    630: ("url:https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem", "PURE AGREEMENT",
+          "Eight alternating jade and ice lattice posts rise inside twin silver and brass hoops orbiting a luminous star center.",
+          -21, 35, "ice"),
+    631: ("url:https://datatracker.ietf.org/doc/draft-irtf-cfrg-hybrid-kems", "HYBRID COMBINER",
+          "Two raised blue and jade input drums feed silver channels into one central gold combiner collar above a single mint output.",
+          25, 29, "gold"),
+    632: ("url:https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa", "ZONE SIGNATURE",
+          "Four stepped concentric DNS zone discs climb a central silver spindle crowned by an upright gold ML-DSA verification ring.",
+          -19, 34, "jade"),
+    633: ("url:https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml", "ALGORITHM EIGHTEEN",
+          "Eighteen numbered posts ring an obsidian registry dial where a coral pointer singles out the elevated eighteenth gold post.",
+          26, 36, "gold"),
+    634: ("url:https://www.rfc-editor.org/info/rfc9807", "OPAQUE EXCHANGE",
+          "Blue and jade authentication chambers face each other across an opaque obsidian barrier disc ringed in gold beneath a star beacon.",
+          -22, 31, "lapis"),
+    635: ("url:https://datatracker.ietf.org/doc/draft-ietf-tls-esni", "ENCRYPTED HELLO",
+          "A dark outer TLS cloak shell banded in gold completely encloses an inner jade ClientHello barrel carrying a mint payload bead.",
+          21, 29, "jade"),
+    636: ("url:https://www.rfc-editor.org/info/rfc9980", "OPENPGP QUANTUM",
+          "A heavy brass keyring links three jade, blue and coral subkey drums with gold eyelets around a central ivory trust sphere.",
+          -24, 33, "gold"),
+    637: ("url:https://eprint.iacr.org/2026/2124", "FLOAT LEAKAGE",
+          "Seven raised mantissa blocks cross a gold gauge ring where three coral blocks drip glowing ember droplets onto the dark base.",
+          23, 30, "coral"),
+    638: ("url:https://eprint.iacr.org/2026/2656", "SAMPLER LEAKAGE",
+          "Paired blue and jade discrete sampler funnels converge through coral side-channel stems onto a glowing ember recovery ring.",
+          -21, 34, "coral"),
+    639: ("url:https://eprint.iacr.org/2025/276", "MASKED NONCE",
+          "Six interlocking jade chain links span a silver bar with one thinned coral link spotlighted by an overhead ember probe.",
+          24, 32, "coral"),
+    640: ("url:https://eprint.iacr.org/2026/2865", "SINGLE TRACE",
+          "A single undulating coral NTT power-trace wave threads eight vertical silver clock pins through a gold inference ring.",
+          -25, 31, "coral"),
+    641: ("url:https://eprint.iacr.org/2025/1629", "CONCEALED LATTICE",
+          "A nine-post silver lattice grid framed by twin gold rings conceals one central coral defect bead among eight blue nodes.",
+          22, 35, "lapis"),
+    642: ("url:https://eprint.iacr.org/2025/904", "HEDGED GUARD",
+          "A thick jade hedged ring crowned in gold shields a mint signing core while deflecting an incoming coral fault-injection bolt.",
+          -20, 32, "jade"),
+    643: ("url:https://eprint.iacr.org/2026/070", "FAILURE ORACLE",
+          "Six outer blue query drums and three inner coral failure nodes wire upward along silver and gold struts to an ember oracle sphere.",
+          25, 34, "coral"),
+    644: ("github:aws/aws-lc", "VERIFIED CRYPTO",
+          "Four stepped brass and jade cryptographic layers stack between twin silver guide rods under a golden FIPS verification ring.",
+          -22, 33, "jade"),
+    645: ("url:https://cloudnative-pg.io/", "IMMUTABLE VOLUME",
+          "Four coaxial slate, blue, jade and ice OCI image discs lock onto a vertical silver mount spindle under a gold digest collar.",
+          20, 31, "ice"),
+    646: ("github:cryspen/libcrux", "PROOF BOUNDARY",
+          "A gold-pinned jade verified source block faces a dark carbon binary block across a raised coral scope-boundary frame.",
+          -24, 30, "jade"),
+    647: ("github:cyclonedx/cdxgen", "CRYPTO INVENTORY",
+          "Five multicolored source-module blocks orbit an obsidian base and wire into a central golden CBOM hub ring.",
+          23, 34, "lapis"),
+    648: ("url:https://gitlab.com/dalibo/postgresql_anonymizer", "MASKING SHIELD",
+          "Five blue data columns sit beneath an overhanging row of jade and brass masking baffles suspended from a gold rail.",
+          -19, 32, "jade"),
+    649: ("github:knex/knex", "ENUM GUARD",
+          "Five vertical enum value drums run between twin silver DDL rails where a gold collar isolates one coral unescaped entry.",
+          22, 31, "coral"),
+    650: ("github:open-telemetry/opentelemetry-js-contrib", "SPAN REDACTION",
+          "Five tiered blue, ice and coral trace-span bars pass beneath a heavy obsidian redaction plate strapped in gold.",
+          -23, 35, "ice"),
+    651: ("github:oreparaz/dudect", "CONSTANT TIMING",
+          "Twin parallel jade and ice bell-curve timing tubes arch identically over a dark bench bisected by a gold t-statistic post.",
+          21, 30, "jade"),
+    652: ("github:panva/jose", "TOKEN KEYPAIR",
+          "Three coaxial blue header, jade payload and gold ML-DSA signature drums thread a rigid silver axis with brass couplers.",
+          -25, 32, "gold"),
+    653: ("github:percona/pg_tde", "STORAGE ENCRYPTION",
+          "Three stacked disk-block plates sit below a coral boundary ring that separates them from a gold-banded jade application envelope above.",
+          24, 33, "jade"),
+    654: ("url:https://www.pgadmin.org/", "ADMIN GATEWAY",
+          "Four console blocks sit on a dark deck beneath a gold authentication bar where an ember ring flags one tall coral Kerberos gate.",
+          -21, 31, "lapis"),
+    655: ("github:pgvector/pgvector", "VECTOR INDEX",
+          "Three color-coded jade, blue and ice centroid spheres radiate fine silver neighborhood spokes inside a shared golden index hoop.",
+          22, 36, "ice"),
+    656: ("github:pqca/cbomkit", "BILL SCANNER",
+          "Five silver scan beams cross from a blue repository block through a vertical gold aperture into stepped jade and brass inventory bars.",
+          -24, 31, "gold"),
+    657: ("github:prisma/prisma", "OPERATOR FILTER",
+          "A gold-rimmed blue sieve ring drops eight silver filter bars onto a jade base, holding an untrusted coral operator orb above the mesh.",
+          19, 33, "jade"),
+    658: ("github:timescale/pgvectorscale", "DISKANN GRAPH",
+          "Concentric blue and jade graph rings connect eight outer nodes to inner shortcuts by silver chords around a central gold hub.",
+          -23, 35, "lapis"),
+    659: ("github:typeorm/typeorm", "QUERY SANITIZER",
+          "Five gate blocks ride between twin brass rails where a tall central gold sanitizer turns an incoming coral bead into a mint output.",
+          25, 29, "jade"),
+    660: ("url:https://www.wolfssl.com/", "PARTIAL COMPARE",
+          "Five matching jade byte blocks stand pinned in gold beside three shortened coral tail blocks separated by an ember oracle divider.",
+          -20, 32, "coral"),
 }
