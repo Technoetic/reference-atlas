@@ -221,3 +221,25 @@ class SyncTests(unittest.TestCase):
             self.assertNotIn("url:" + url, sources)
         self.assertFalse(set(sources) & sync.excluded_ids(ROOT))
         self.assertEqual(sum(bool(row.get("historical")) for row in sync.rows(catalog, PLUGIN)), 72)
+
+    def test_renamed_epcis_repository_slug_is_used_for_release_requests(self):
+        self.assertEqual(sync.pin('epcis', B, 'docs/references.md', 5),
+                         f'https://github.com/Technoetic/EPCIS-CBV/blob/{B}/docs/references.md#L5')
+        self.assertEqual(sync.pin(PLUGIN, B, 'README.md', 2),
+                         f'https://github.com/Technoetic/{PLUGIN}/blob/{B}/README.md#L2')
+        with patch.object(sync, 'fetch') as fetch:
+            fetch.side_effect = [json.dumps({'tag_name': 'v0.6.0', 'draft': False, 'prerelease': False}).encode(),
+                                 json.dumps({'object': {'type': 'commit', 'sha': B}}).encode()]
+            self.assertEqual(sync.latest('epcis')['url'],
+                             f'https://github.com/Technoetic/EPCIS-CBV/tree/{B}')
+        self.assertEqual(fetch.call_args_list[0].args[1], 'repos/Technoetic/EPCIS-CBV/releases/latest')
+        self.assertEqual(fetch.call_args_list[1].args[1], 'repos/Technoetic/EPCIS-CBV/git/ref/tags/v0.6.0')
+
+    def test_example_and_vocabulary_identifiers_are_not_sources(self):
+        found = sync.identifiers({'docs/a.md': [
+            'See https://example.org/work/unloading and https://id.gs1.org/00/012345666638689852',
+            'terms https://ref.gs1.org/voc/Temperature and https://ref.gs1.org/cbv/BizStep-shipping',
+            'real https://www.cve.org/CVERecord?id=CVE-2026-126837 and https://ref.gs1.org/standards/tds/2.3.0/',
+        ]})
+        self.assertEqual(set(found), {'url:https://www.cve.org/CVERecord?id=CVE-2026-126837',
+                                      'url:https://ref.gs1.org/standards/tds/2.3.0'})

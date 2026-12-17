@@ -104,7 +104,7 @@ test('public header and home expose research exploration without the removed che
   assert.match(element.innerHTML, /class="system-panel system-avdr" href="\?view=sources&plugin=agentic-vault-decision-router"/);
   assert.equal((element.innerHTML.match(/class="map-hub /g) || []).length, 5);
   assert.equal((element.innerHTML.match(/class="system-panel /g) || []).length, 5);
-  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/epcis"/);
+  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/EPCIS-CBV"/);
   assert.match(element.innerHTML, /class="map-hub hub-pgt" data-plugin="epcis"/);
   assert.match(element.innerHTML, /class="system-panel system-pgt" href="\?view=sources&plugin=epcis"/);
   assert.match(element.innerHTML, /id="systems"/);

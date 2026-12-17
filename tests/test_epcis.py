@@ -7,13 +7,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from reference_identity import PLUGINS, find_matches, validate_catalog
+from reference_identity import PLUGINS, find_matches, repository, validate_catalog
 from sync_releases import identifiers, rows
 
 PLUGIN = "epcis"
 VERSION = "v0.4.0"
 COMMIT = "78070aad78dd1d92b3c6ab0bd6d876b484f49178"
-URL = f"https://github.com/Technoetic/{PLUGIN}"
+URL = f"https://github.com/Technoetic/{repository(PLUGIN)}"
 BROKEN = "https://www.keepalived.org/manpage.html"
 DOI = "doi:10.1016/s0268-4012(03)00066-5"
 HYPOTHESIS = "github:hypothesisworks/hypothesis"

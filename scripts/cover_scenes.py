@@ -2789,6 +2789,274 @@ def sculpture(index):
         ball(.2*Y-.45*Z, .22, 'lapis')
         ring(O, 1.95, .06, 'gold', X)
         ball(-1.0*Y+2.05*Z, .24, 'coral')
+    elif index == 684:  # seed entropy and a faulted seed pointer
+        for dz, mat in ((-.9, 'ink'), (-.3, 'jade'), (.3, 'ice'), (.9, 'lapis')):
+            box(-1.35*X + dz*Y + .05*Z, (.72, .42, .42), mat)
+        tube(np.array([-1.0*X+.05*Z, -.2*X+.45*Z, .55*X+.8*Z]), .05, 'gold')
+        disc(.75*X-.55*Z, .62, .9, 'silver')
+        ball(.75*X-.05*Z, .2, 'ember')
+        for s in symmetric:
+            bar(.05*X + s*.7*Y+.05*Z, .05*X + s*1.15*Y+.05*Z, .03, 'coral')
+    elif index == 685:  # rejected signature challenges leak a signing key
+        for i in range(6):
+            a = TAU * i / 6
+            p = (1.25*cos(a))*X + (1.25*sin(a))*Y + .1*Z
+            box(p, (.42, .3, .18), 'coral' if i % 2 else 'brass')
+        ring(O+.1*Z, 1.62, .055, 'silver', Z)
+        disc(O-.25*Z, .5, .72, 'ink')
+        ball(O+.35*Z, .24, 'ember')
+        bar(.85*X-.95*Z, 1.7*X-.95*Z, .05, 'jade')
+        ball(1.78*X-.95*Z, .16, 'mint')
+    elif index == 686:  # hybrid PAKE between classical and PQ halves
+        disc(-1.2*X-.15*Z, .58, 1.75, 'brass')
+        disc(1.2*X-.15*Z, .58, 1.75, 'jade')
+        bar(-1.2*X+.65*Z, 1.2*X+.65*Z, .08, 'gold')
+        ball(O+.75*Z, .24, 'ice')
+        ring(O+.05*Z, .92, .05, 'silver', X)
+        ball(-1.2*X+.95*Z, .16, 'ember')
+        ball(1.2*X+.95*Z, .16, 'ember')
+    elif index == 687:  # threshold signers around a shared nonce core
+        disc(O-.35*Z, .68, .58, 'ink')
+        ring(O-.35*Z, .9, .05, 'gold')
+        for i, p in enumerate(orbit(5, 1.45)):
+            disc(p-.15*Z, .26, .72, 'jade' if i < 3 else 'ice')
+            bar(p-.15*Z, O-.05*Z, .028, 'silver')
+        ball(O+.3*Z, .2, 'ember')
+    elif index == 688:  # Shamir nonce shares on a degree curve
+        pts = np.array([(-1.7 + 3.4*t)*X + (.55 - .48*(2*t-1)**2)*Z for t in time])
+        tube(pts, .052, 'gold')
+        samples = ((-1.35, 'jade'), (-.65, 'ice'), (.05, 'lapis'), (.75, 'brass'), (1.45, 'jade'))
+        for x, mat in samples:
+            z = .55 - .48*(2*((x+1.7)/3.4)-1)**2
+            ball(x*X + (z+.12)*Z, .15, mat)
+            bar(x*X + .03*Z, x*X + (z+.02)*Z, .026, 'silver')
+        box(O-.72*Z, (3.4, .72, .14), 'ink')
+        ball(.35*X + 1.2*Z, .21, 'ember')
+    elif index == 689:  # patch floor for pg 8.21.0
+        for i in range(4):
+            box((-.86 + .57*i)*X + .05*Z, (1.05, 1.4 - .18*i, .2), ('carbon', 'ink', 'jade', 'ice')[i])
+        bar(-1.75*X+.32*Z, 1.75*X+.32*Z, .05, 'gold')
+        disc(.98*X-.45*Z, .32, .8, 'brass')
+        ball(.98*X+.02*Z, .15, 'ember')
+    elif index == 690:  # prototype chain leading to a command gadget
+        for i in range(3):
+            disc((-1.2 + .95*i)*X - .05*Z, .42, .55, ('jade', 'ice', 'lapis')[i])
+            bar((-1.2 + .95*i)*X + .38*Z, (-1.2 + .95*(i+1))*X - .35*Z, .034, 'silver')
+        box(1.72*X - .05*Z, (.6, .7, .7), 'ink')
+        ring(1.72*X - .05*Z, .58, .05, 'coral')
+        ball(1.72*X + .48*Z, .18, 'ember')
+        box(-1.05*X - .7*Z, (2.6, .8, .1), 'carbon')
+    elif index == 691:  # session SET leaking tenant context across a pool
+        bar(-1.9*X+.9*Z, 1.9*X+.9*Z, .055, 'silver')
+        for i, x in enumerate((-.75, .05, .85)):
+            disc(x*X+.35*Z, .36, .95, ('jade', 'lapis', 'coral')[i])
+            bar(x*X+.82*Z, x*X+.9*Z, .032, 'silver')
+        tube(np.array([-.75*X-.35*Z, .05*X-.55*Z, .85*X-.35*Z]), .04, 'ember')
+        ball(1.5*X-.3*Z, .17, 'ember')
+        box(O-1.05*Z, (3.6, .7, .12), 'ink')
+    elif index == 692:  # dual-axis fail-closed fence for tenant and domain
+        for i in range(5):
+            bar((-.9 + .45*i)*X - .8*Z, (-.9 + .45*i)*X + .85*Z, .03, 'brass')
+        for i in range(4):
+            bar(-1.35*X + (.55*i - .8)*Y + .02*Z, 1.15*X + (.55*i - .8)*Y + .02*Z, .03, 'jade')
+        box(1.55*X - .05*Z, (.42, 1.8, 1.8), 'ink')
+        ball(1.55*X + 1.02*Z, .16, 'ember')
+        ring(-1.42*X+.05*Z, .7, .05, 'gold', Y)
+    elif index == 693:  # stacked statements escaping a read-only wrapper
+        for i, (mat, z, w) in enumerate((('jade', .85, 1.5), ('ice', .37, 1.35), ('brass', -.11, 1.2), ('coral', -.59, 1.05))):
+            box((-.15 + .09*i)*X + z*Z, (w, .68, .24), mat)
+        ring(.18*X - .62*Z, .86, .05, 'silver', X)
+        ball(-1.2*X - .75*Z, .2, 'ember')
+        bar(-1.65*X+.05*Z, -1.7*X+1.45*Z, .045, 'gold')
+    elif index == 694:  # SRV seedlist host compared before canonicalization
+        disc(-1.25*X-.05*Z, .55, 1.55, 'ink')
+        for i, (dz, mat) in enumerate(((.75, 'jade'), (0, 'ice'), (-.75, 'coral'))):
+            disc(.25*X + dz*Y + .25*Z, .3, .6, mat)
+            bar(-.7*X-.05*Z, .25*X + dz*Y+.25*Z, .03, 'silver')
+        ball(1.5*X+.35*Z, .22, 'ember')
+        tube(np.array([1.05*X-.65*Z, 1.3*X-.35*Z, 1.55*X-.72*Z]), .045, 'gold')
+    elif index == 695:  # URL authority state and canonical host
+        box(-1.1*X-.05*Z, (1.7, 1.1, .9), 'ink')
+        bar(-.25*X-.05*Z, .65*X-.05*Z, .06, 'silver')
+        disc(1.15*X-.1*Z, .58, .85, 'jade')
+        ring(1.15*X+.34*Z, .58, .05, 'gold')
+        for dz in (.55, 0, -.55):
+            ball(.25*X + dz*Y+.3*Z, .12, 'brass')
+        ball(1.15*X+.78*Z, .17, 'ember')
+    elif index == 696:  # HTTP/2 stream reset interrupts an in-flight file read
+        disc(-1.15*X-.1*Z, .62, 1.45, 'jade')
+        for i in range(3):
+            ring((-.4 + .28*i)*X + .12*i*Z, .78 - .12*i, .045, 'silver', X)
+        box(1.15*X-.05*Z, (.72, .74, .74), 'ink')
+        ball(1.15*X+.42*Z, .16, 'ember')
+        tube(np.array([-.55*X+.62*Z, .2*X+.85*Z, .8*X+.3*Z]), .04, 'coral')
+    elif index == 697:  # live PQ probe across hosts and endpoints
+        ring(O+.05*Z, 1.35, .065, 'lapis', X, arc=(20, 340))
+        disc(O-.55*Z, .48, .42, 'ink')
+        ball(O+.08*Z, .24, 'jade')
+        for s in symmetric:
+            disc(s*1.02*X+.78*Z, .28, .5, 'ice')
+            bar(s*1.02*X+.05*Z, s*1.02*X+.53*Z, .034, 'silver')
+        ball(-.45*X-1.25*Z, .17, 'ember')
+        tube(np.array([O+.32*Z, .65*X+.4*Z, 1.45*X-.15*Z]), .045, 'gold')
+    elif index == 698:  # Gen 2 tag memory bank encoding an EPC
+        box(O+.05*Z, (1.9, 1.15, .2), 'ink')
+        for i in range(4):
+            box((-.72 + .48*i)*X - .02*Y + .2*Z, (.36, .5, .16), ('jade', 'ice', 'brass', 'jade')[i])
+        for s in symmetric:
+            tube(np.array([s*.6*X+.05*Z, s*1.35*X+.55*Z, s*1.05*X+1.12*Z, s*.2*X+1.15*Z]), .045, 'gold')
+        ball(O+1.12*Z, .19, 'ember')
+    elif index == 699:  # URI chain from an EPC URN to a Digital Link web address
+        for i, (mat, z) in enumerate((('ink', -.55), ('jade', -.15), ('ice', .25), ('gold', .65))):
+            disc((-1.45 + .95*i)*X + z*Z, .34, .5, mat)
+        for i in range(3):
+            bar((-1.45 + .95*i)*X - .3*Z, (-1.45 + .95*(i+1))*X - .4*Z, .03, 'silver')
+        ring(1.55*X + .65*Z, .52, .05, 'brass', X)
+        ball(1.55*X + .65*Z, .2, 'ember')
+    elif index == 700:  # bidirectional translator between URN and Digital Link
+        disc(-1.25*X+.05*Z, .55, 1.25, 'lapis')
+        disc(1.25*X+.05*Z, .55, 1.25, 'jade')
+        for s in symmetric:
+            bar(s*.4*X-.35*Z, s*1.0*X-.35*Z, .045, 'silver')
+            ball(s*.95*X-.35*Z, .13, 'brass')
+        tube(np.array([-.3*X+.5*Z, .3*X+.78*Z, .3*X+.5*Z]), .035, 'gold')
+        ball(O-.78*Z, .17, 'ember')
+    elif index == 701:  # verifiable credential envelope carrying traceability events
+        box(O+.29*Z, (1.7, .42, 1.35), 'cream')
+        box(O+.29*Z, (1.25, .18, .92), 'ink')
+        for i, (dx, mat) in enumerate(((-.36, 'jade'), (0, 'ice'), (.36, 'brass'))):
+            ball(dx*X - .3*Y + .3*Z, .13, mat)
+        ring(O+.05*Z, 1.02, .055, 'gold', X)
+        ball(1.18*X + .5*Z, .16, 'ember')
+    elif index == 702:  # object URI and GLN replaced by hash URI and DID hashes
+        for i in range(5):
+            a = TAU * i / 5 + .3
+            p = (1.2*cos(a))*X + (1.2*sin(a))*Y + .05*Z
+            box(p, (.36, .36, .36), ('jade', 'ice', 'coral', 'brass', 'lapis')[i], angles=(0, 0, 25*i))
+        ring(O+.05*Z, 1.62, .05, 'silver', Z)
+        disc(O-.55*Z, .62, .28, 'ink')
+        ball(O+.62*Z, .2, 'gold')
+        bar(.05*X-.88*Z, 1.55*X-.88*Z, .035, 'gold')
+    elif index == 703:  # event time and record time rails folded at an as_of cut
+        for i, z in enumerate((.72, -.05)):
+            bar(-1.65*X+z*Z, 1.65*X+z*Z, .055, 'jade' if i == 0 else 'ice')
+        for i in range(4):
+            x = -.95 + .62*i
+            bar(x*X+.72*Z, x*X-.05*Z, .03, 'silver')
+            ball(x*X+.72*Z, .1, 'brass')
+        box(1.42*X-.05*Z, (.14, .9, 1.9), 'gold')
+        disc(.15*X-.95*Z, .4, .28, 'ink')
+        ball(.95*X-.95*Z, .16, 'ember')
+    elif index == 704:  # salted commitments hide sensitive attributes off-chain
+        box(-1.35*X-.05*Z, (.8, .95, 1.0), 'ink')
+        ring(-1.35*X+.58*Z, .48, .045, 'silver', X)
+        for mat, z in (('jade', -.55), ('ice', 0), ('lapis', .55)):
+            disc(.15*X + z*Y + .05*Z, .26, .45, mat)
+            bar(-.92*X-.05*Z, .15*X + z*Y+.05*Z, .03, 'gold')
+        disc(1.3*X-.05*Z, .46, .75, 'coral')
+        ball(1.3*X+.5*Z, .17, 'ember')
+    elif index == 705:  # EPCIS 2.0 graph feeding a digital product passport
+        for i, p in enumerate(orbit(5, 1.0)):
+            disc(p+.1*Z, .26, .4, ('jade', 'ice', 'brass', 'lapis', 'jade')[i])
+            bar(O+.1*Z, p+.1*Z, .026, 'silver')
+        ball(O+.28*Z, .22, 'gold')
+        box(1.72*X+.05*Z, (.55, .9, 1.15), 'ink')
+        ring(1.72*X+.62*Z, .4, .04, 'coral')
+        ball(1.72*X+1.12*Z, .14, 'ember')
+    elif index == 706:  # mass balance scale reconciling two regulatory regimes
+        bar(-1.35*X+.05*Z, 1.35*X+.05*Z, .055, 'gold')
+        bar(O-1.25*Z, O+.95*Z, .06, 'brass')
+        for s, mat in ((-1, 'jade'), (1, 'ice')):
+            bar(s*1.25*X+.05*Z, s*1.25*X-.5*Z, .03, 'silver')
+            disc(s*1.25*X-.68*Z, .42, .2, mat)
+            for i in range(3):
+                ball(s*(1.05 + .2*i)*X-.5*Z, .1, 'brass')
+        ring(O-1.15*Z, .35, .04, 'coral', X)
+        ball(O+1.1*Z, .18, 'ember')
+    elif index == 707:  # flexible document schema kept on PostgreSQL JSONB
+        box(-1.05*X-.1*Z, (1.25, 1.25, 1.55), 'jade')
+        for dx, dz, mat in ((-.3, .45, 'ice'), (.05, -.1, 'brass'), (-.15, .05, 'cream')):
+            box(-1.05*X+dx*X+dz*Z-.35*Z, (.55, .3, .38), mat)
+        for i in range(3):
+            disc(.15*X+(.9 - .65*i)*Y + .05*Z, .3, .45, ('lapis', 'jade', 'ice')[i])
+            bar(-.4*X-.1*Z, .15*X+(.9 - .65*i)*Y+.05*Z, .028, 'silver')
+        disc(1.35*X-.35*Z, .42, .95, 'ink')
+        ball(1.35*X+.32*Z, .16, 'ember')
+    elif index == 708:  # four vocabularies aligned into one DPP ring
+        for i, mat in enumerate(('jade', 'ice', 'brass', 'lapis')):
+            a = TAU * i / 4 + .4
+            p = (1.35*cos(a))*X + (1.35*sin(a))*Y
+            disc(p+.05*Z, .34, .55, mat)
+            bar(p+.05*Z, O+.05*Z, .03, 'silver')
+        ring(O+.05*Z, 1.7, .05, 'gold', Z)
+        disc(O-.45*Z, .75, .26, 'ink')
+        ball(O+.55*Z, .21, 'ember')
+    elif index == 709:  # serialization engine on a packaging line
+        bar(-1.8*X-.62*Z, 1.8*X-.62*Z, .05, 'silver')
+        for i in range(5):
+            x = -1.45 + .72*i
+            box(x*X-.42*Z, (.46, .46, .3), ('jade', 'ice', 'brass', 'jade', 'lapis')[i])
+            disc(x*X+.72*Z, .17, .2, 'ink')
+        disc(1.65*X+.15*Z, .5, .95, 'ink')
+        ring(1.65*X+.68*Z, .52, .05, 'gold', X)
+        ball(-1.45*X+.95*Z, .16, 'ember')
+    elif index == 710:  # eight vocabulary groups around the CBV core
+        disc(O-.55*Z, .66, .34, 'ink')
+        ring(O-.55*Z, .86, .045, 'gold')
+        for i, p in enumerate(orbit(8, 1.45)):
+            box(p+.05*Z, (.32, .32, .46), ('jade', 'ice', 'brass', 'lapis')[i % 4], angles=(0, 0, 22*i))
+            bar(p+.28*Z, O-.4*Z, .022, 'silver')
+        ball(O+.48*Z, .2, 'ember')
+    elif index == 711:  # stacked archive editions of a standard
+        for i in range(4):
+            box(-1.0*X + .62*i*Z, (1.45 - .12*i, 1.2, .18), ('ink', 'jade', 'ice', 'brass')[i])
+        bar(-1.6*X - .55*Z, 1.55*X - .55*Z, .05, 'silver')
+        ring(1.65*X + .55*Z, .56, .045, 'gold', X)
+        ball(1.65*X + .55*Z, .2, 'ember')
+        disc(-1.35*X + .7*Z, .26, .38, 'coral')
+    elif index == 712:  # context entries binding terms to web URIs
+        ring(O+.05*Z, 1.35, .05, 'gold', Y)
+        for p in orbit(6, 1.35, axis=Y):
+            ball(p+.05*Z, .14, 'brass')
+            bar(p+.05*Z, p*.55+.5*X+.05*Z, .028, 'silver')
+        disc(.75*X-.35*Z, .5, .7, 'jade')
+        for i in range(3):
+            ball((.55 + .22*i)*X + .5*Z, .12, 'ice')
+        ball(.75*X+.4*Z, .16, 'ember')
+    elif index == 713:  # twin ontology rings pairing web URIs with URNs
+        for s, mat in ((-1, 'jade'), (1, 'ice')):
+            ring(s*.72*X-.05*Z, .72, .05, mat, X)
+            ball(s*.72*X-.05*Z, .2, 'ink')
+        for i in range(4):
+            z = .45 - .3*i
+            bar(-.72*X+z*Z, .72*X+z*Z, .028, 'silver')
+            ball(-.72*X+z*Z, .09, 'brass')
+            ball(.72*X+z*Z, .09, 'brass')
+        disc(O+.95*Z, .32, .26, 'gold')
+        ball(O+1.3*Z, .15, 'ember')
+    elif index == 714:  # legal entity record and registration number
+        box(O-.1*Z, (1.25, .9, 1.35), 'cream')
+        disc(O-.1*Z+.32*Y, .34, .16, 'ink', X)
+        for i in range(3):
+            bar(-.55*X + (.5 - .35*i)*Z -.35*Y, .55*X + (.5 - .35*i)*Z -.35*Y, .026, 'silver')
+        ring(O-.1*Z, 1.02, .055, 'gold')
+        ball(1.1*X+.9*Z, .18, 'ember')
+        disc(-1.18*X-.45*Z, .3, .5, 'jade')
+    elif index == 715:  # pinned context stamp over the SEMIC release
+        disc(O-.1*Z, .68, .26, 'bone')
+        ring(O-.1*Z, .9, .05, 'brass', X)
+        for i in range(4):
+            box((-.9 + .6*i)*X-.1*Z+.55*Y, (.36, .22, .36), ('jade', 'ice', 'brass', 'lapis')[i])
+        ball(.05*X+1.28*Z, .18, 'ember')
+        bar(-1.45*X+.42*Y-.1*Z, 1.45*X+.42*Y-.1*Z, .04, 'silver')
+    elif index == 716:  # prior CBV edition compared against the current one
+        disc(-.9*X-.1*Z, .5, .95, 'brass')
+        disc(.4*X-.1*Z, .55, 1.35, 'jade')
+        disc(1.55*X-.1*Z, .55, 1.35, 'ice')
+        ring(.98*X-.1*Z, .92, .045, 'gold', X)
+        ball(.98*X+.62*Z, .17, 'ember')
+        box(O-1.0*Z, (3.4, .8, .12), 'ink')
+        bar(-.9*X+.55*Z, -.9*X+.75*Z, .03, 'coral')
     return scene
 
 
@@ -3598,4 +3866,103 @@ EDITIONS = {
     683: ("arxiv:2608.16654", "NOVELTY RING",
           "Three nested jade, ice and silver density rings hold three crowded familiar beads while a single coral novel bead sits outside a wider gold threshold ring.",
           24, 32, "ice"),
+    684: ("url:https://eprint.iacr.org/2025/2009", "SEED ENTROPY",
+          "Four dark, jade, ice and lapis seed blocks feed a curling gold tube into a silver drum under a single ember bead between two coral pointer bars.",
+          21, 31, "silver"),
+    685: ("url:https://eprint.iacr.org/2025/214", "REJECTED CHALLENGE",
+          "Six alternating brass and coral signature blocks circle a silver ring around a dark core whose ember bead leaks toward a mint bead across a jade bar.",
+          -22, 33, "coral"),
+    686: ("url:https://eprint.iacr.org/2026/1832", "HYBRID PAKE",
+          "A brass column and a jade column stand side by side under a silver halo around a gold bridge and ice bead, each topped by an ember bead.",
+          19, 29, "brass"),
+    687: ("url:https://eprint.iacr.org/2026/013", "THRESHOLD SIGNERS",
+          "Five jade and ice signer drums stand on silver spokes around a dark rose-ringed core crowned by one ember bead.",
+          -24, 34, "jade"),
+    688: ("arxiv:2601.20917", "SHAMIR NONCE",
+          "A golden degree curve carries five jade, ice, lapis, brass and jade nonce beads on silver stems above a dark base, with one ember bead raised at the side.",
+          23, 30, "gold"),
+    689: ("url:https://www.npmjs.com/package/pg", "PATCH FLOOR",
+          "Four carbon, ink, jade and ice version slabs step across a gold floor rail beside a brass drum topped by an ember bead.",
+          -20, 32, "jade"),
+    690: ("arxiv:2207.11171", "PROTOTYPE GADGET",
+          "Three chained jade, ice and lapis prototype drums feed a silver link into a dark gadget box ringed in coral with an ember bead, over a carbon base.",
+          18, 31, "ice"),
+    691: ("url:https://now-next.nl/en/insights/pgbouncer-row-level-security-tenant-context", "TENANT CONTEXT",
+          "Three jade, lapis and coral tenant drums hang from a silver pool rail while an ember tube leaks from the first to the last above a dark base.",
+          -25, 33, "lapis"),
+    692: ("github:gusitllc/fail-closed-dual-axis-tenant-rls-schema-firewall", "DUAL AXIS FENCE",
+          "Five brass vertical bars cross four jade horizontal bars as a locked fence beside a dark gate box with an ember bead and a gold ring on the left.",
+          22, 30, "jade"),
+    693: ("url:https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server", "STACKED QUERY",
+          "Four descending jade, ice, brass and coral query slabs stack through a silver hoop beside a gold post with an ember bead.",
+          -21, 32, "coral"),
+    694: ("url:https://www.cve.org/CVERecord?id=CVE-2026-126837", "SRV VALIDATION",
+          "A dark DNS server drum sends three silver spokes to jade, ice and coral host drums, one gold hook reaching an ember bead on the right.",
+          20, 29, "jade"),
+    695: ("url:https://url.spec.whatwg.org/", "AUTHORITY STATE",
+          "A dark authority block connects by a silver bar to a jade host drum under a gold ring, three brass beads above and one ember bead on top.",
+          -18, 30, "lapis"),
+    696: ("url:https://www.cve.org/cverecord?id=CVE-2026-143941", "IN-FLIGHT READ",
+          "A jade HTTP/2 stream drum holds three silver nested rings while a coral reset tube arcs toward a dark file block capped by an ember bead.",
+          24, 31, "jade"),
+    697: ("github:fakiolinho/pq-doctor", "PQ PROBE",
+          "An open lapis ring cradles a dark hub and jade probe bead above two ice endpoint drums on silver stems, with a gold probe arm and an ember bead below.",
+          -23, 32, "ice"),
+    698: ("url:https://ref.gs1.org/standards/tds/2.3.0", "TAG DATA STANDARD",
+          "A dark Gen 2 tag plate carries four jade, ice, brass and jade memory blocks beneath twin gold antenna loops and one ember bead.",
+          22, 30, "gold"),
+    699: ("url:https://ref.gs1.org/standards/digital-link", "DIGITAL LINK",
+          "Four dark, jade, ice and gold URI drums climb a silver stair toward a brass ring framing one ember bead.",
+          -24, 31, "ice"),
+    700: ("github:openepcis/openepcis-epc-digitallink-translator", "LINK TRANSLATOR",
+          "A lapis URN drum and a jade Digital Link drum face each other across two silver arrows and brass beads with a small gold curl and one ember bead below.",
+          19, 29, "lapis"),
+    701: ("url:https://untp.unece.org/docs/specification/traceability-event", "TRACEABILITY ENVELOPE",
+          "A cream credential envelope opens over a dark inset holding three jade, ice and brass subject beads inside a gold ring with one ember bead.",
+          -20, 30, "cream"),
+    702: ("url:https://ref.gs1.org/docs/2022/GS1-WhitePaper-VerifiableCredentials-EPCIS-end-to-end-traceability", "HASHED IDENTITY",
+          "Five jade, ice, coral, brass and lapis rotated identity blocks circle a silver ring around a dark masked disc crowned by a gold bead, with a gold bar below.",
+          23, 33, "silver"),
+    703: ("github:jchen7222/supply-chain-event-platform", "BITEMPORAL FOLD",
+          "A jade event-time rail and an ice record-time rail are crossed by four silver fold bars and a gold as_of cut plate, with a dark drum and one ember bead.",
+          -21, 30, "ice"),
+    704: ("arxiv:2609.00340", "LIMITED DISCLOSURE",
+          "A dark off-chain block with a silver ring feeds three jade, ice and lapis commitment drums on gold bars toward a coral verified drum topped by an ember bead.",
+          20, 32, "gold"),
+    705: ("doi:10.1109/rfid64926.2025.11015538", "PRODUCT PASSPORT",
+          "Five jade, ice, brass, lapis and jade graph drums on silver spokes gather around a gold bead next to a dark passport box with a coral ring and ember bead.",
+          -22, 33, "jade"),
+    706: ("url:https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.2003270/full", "MASS BALANCE",
+          "A brass balance post holds a gold beam with jade and ice scale pans and six brass weight beads, a coral fulcrum ring and one ember bead above.",
+          24, 31, "brass"),
+    707: ("doi:10.1016/j.softx.2023.101477", "FLEXIBLE SCHEMA",
+          "A jade document box carries three ice, brass and cream nested blocks beside three lapis, jade and ice flexible field drums on silver spokes and a dark drum with an ember bead.",
+          -19, 30, "lapis"),
+    708: ("github:openepcis/openepcis-dpp-ready", "DPP VOCABULARY",
+          "Four jade, ice, brass and lapis vocabulary drums on silver spokes stand around a gold ring over a dark disc with one ember bead.",
+          21, 32, "jade"),
+    709: ("github:saturnis-io/ephemeris", "PACKAGING LINE",
+          "A silver conveyor rail carries five jade, ice, brass, jade and lapis serial boxes beneath ink rollers toward a dark engine drum held by a gold ring and an ember bead.",
+          -23, 29, "gold"),
+    710: ("url:https://ref.gs1.org/standards/cbv/2.0.0", "CORE VOCABULARY",
+          "Eight rotated jade, ice, brass and lapis vocabulary blocks send silver spokes to a dark core inside a gold ring with one ember bead.",
+          22, 34, "ink"),
+    711: ("url:https://ref.gs1.org/standards/cbv/archive", "EDITION ARCHIVE",
+          "Four stacked ink, jade, ice and brass archive slabs rest on a silver shelf beside a gold ringed ember bead and a small coral disc.",
+          -20, 31, "brass"),
+    712: ("url:https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld", "CONTEXT TERMS",
+          "A gold term ring holds six brass beads whose silver spokes fan toward a jade binding drum with three ice term beads and one ember bead.",
+          24, 30, "gold"),
+    713: ("url:https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl", "URI AND URN",
+          "Twin jade and ice ontology rings on dark hubs are linked by four silver pair bars with brass endpoint beads and a gold disc crowned by an ember bead.",
+          -22, 32, "silver"),
+    714: ("url:https://semiceu.github.io/Core-Business-Vocabulary/releases/2.3.0", "LEGAL ENTITY",
+          "A cream legal entity block with three silver registration lines sits inside a gold ring with an ink seal disc, a jade drum and one ember bead.",
+          19, 30, "cream"),
+    715: ("url:https://semiceu.github.io/Core-Business-Vocabulary/releases/2.3.0/context/core-business-ap.jsonld", "SEMIC CONTEXT",
+          "A bone context disc bound by a brass ring carries four jade, ice, brass and lapis stamps under a silver bar and one ember bead.",
+          -21, 31, "bone"),
+    716: ("url:https://ref.gs1.org/standards/cbv/1.2.2", "PRIOR EDITION",
+          "A brass prior-edition drum stands apart from two taller jade and ice current-edition drums inside a gold ring with a coral pin and one ember bead.",
+          23, 32, "brass"),
 }

@@ -37,9 +37,12 @@ def destination(url):
             or parts.path.startswith("//")):
         raise UnsafeAddress()
     # No free-form query strings, tracking or signed download links. The published
-    # YouTube reference requires a video identifier in its canonical watch URL.
+    # YouTube reference requires a video identifier in its canonical watch URL, and
+    # CVE records on cve.org require their CVE identifier in the id parameter.
     if parts.query and not (host == "www.youtube.com" and parts.path == "/watch"
-                            and re.fullmatch(r"v=[\w-]{11}", parts.query)):
+                            and re.fullmatch(r"v=[\w-]{11}", parts.query)
+                            or (host == "www.cve.org" and parts.path.lower() == "/cverecord"
+                                and re.fullmatch(r"id=CVE-\d{4}-\d{4,}", parts.query))):
         raise UnsafeAddress()
     return host, urlunsplit(("", "", parts.path or "/", parts.query, ""))
 

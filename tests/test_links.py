@@ -50,6 +50,21 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(result["counts"]["ok"], 2)
         self.assertEqual(sum(result["counts"].values()), 2)
 
+    def test_reviewed_query_destinations_are_allowed(self):
+        for url, target in [
+            ("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "/watch?v=dQw4w9WgXcQ"),
+            ("https://www.cve.org/CVERecord?id=CVE-2026-126837", "/CVERecord?id=CVE-2026-126837"),
+            ("https://www.cve.org/cverecord?id=CVE-2026-143941", "/cverecord?id=CVE-2026-143941"),
+        ]:
+            with self.subTest(url=url):
+                self.assertEqual(links.destination(url)[1], target)
+        with patch.object(links, "request") as send:
+            for url in ["https://www.cve.org/CVERecord?id=CVE-2026-1", URL + "?x=1",
+                        "https://www.cve.org/CVERecord?other=CVE-2026-126837"]:
+                with self.subTest(url=url):
+                    self.assertEqual(links.check(url, links.Pacer())["status"], "blocked")
+        send.assert_not_called()
+
     def test_forbidden_destinations_never_reach_transport(self):
         with patch.object(links, "request") as send:
             for url in ["http://example.org", "https://127.0.0.1", "https://[::1]/",

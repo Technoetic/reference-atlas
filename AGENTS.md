@@ -2,7 +2,7 @@
 
 Build and publish the public research/reference catalog for Technoetic/agentic-vault,
 Technoetic/semantic-crosscheck, Technoetic/node-pg-defense,
-Technoetic/agentic-vault-decision-router, and Technoetic/epcis. Public GitHub Pages only. No Sites hosting.
+Technoetic/agentic-vault-decision-router, and Technoetic/EPCIS-CBV (plugin id `epcis`). Public GitHub Pages only. No Sites hosting.
 
 - Use only published repository citations. No company data, secrets, credentials or
   local source paths in generated public data. All citations point to pinned GitHub commits.
