@@ -4,6 +4,20 @@ export const releases = [
     "date": "2026-12-17",
     "versions": {
       "agentic-vault": [
+        "v0.80.0",
+        "v0.81.0"
+      ]
+    },
+    "added": [
+      "github:pickle-com/credential-enclave"
+    ],
+    "removed": 0,
+    "total": 720
+  },
+  {
+    "date": "2026-12-17",
+    "versions": {
+      "agentic-vault": [
         "v0.76.0",
         "v0.80.0"
       ],
@@ -479,45 +493,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 478
-  },
-  {
-    "date": "2026-12-11",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.46.0",
-        "v0.49.0"
-      ],
-      "node-pg-defense": [
-        "v0.15.1",
-        "v0.17.0"
-      ]
-    },
-    "added": [
-      "arxiv:1806.04649",
-      "arxiv:1910.07820",
-      "arxiv:2412.10544",
-      "arxiv:2602.19363",
-      "arxiv:2610.03447",
-      "doi:10.4018/ijswis.2014040102",
-      "github:liveontologies/elk-reasoner",
-      "github:ontop/ontop",
-      "github:rdf-ext/shacl-engine",
-      "github:rdflib/pyshacl",
-      "github:sdm-tib/trav-shacl",
-      "url:https://eprint.iacr.org/2020/1525",
-      "url:https://eprint.iacr.org/2023/1933",
-      "url:https://eprint.iacr.org/2026/2414",
-      "url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
-      "url:https://www.nsa.gov/Cybersecurity/Quantum",
-      "url:https://www.rfc-editor.org/info/rfc10042",
-      "url:https://www.rfc-editor.org/info/rfc10073",
-      "url:https://www.rfc-editor.org/info/rfc10082",
-      "url:https://www.rfc-editor.org/info/rfc9814",
-      "url:https://www.rfc-editor.org/info/rfc9846",
-      "url:https://www.rfc-editor.org/info/rfc9882",
-      "url:https://www.rfc-editor.org/info/rfc9909"
-    ],
-    "removed": 0,
-    "total": 454
   }
 ];

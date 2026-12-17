@@ -728,4 +728,5 @@ export const artworkIndex = Object.freeze({
   "arxiv:2611.18642": Object.freeze({key: "card-726-handoff-lineage", src: new URL("../../media/cards/card-726-handoff-lineage.webp", import.meta.url).href, label: "HANDOFF LINEAGE", word: "HANDOFF LINEAGE"}),
   "github:morph-kgc/morph-kgc": Object.freeze({key: "card-727-rml-materialization", src: new URL("../../media/cards/card-727-rml-materialization.webp", import.meta.url).href, label: "RML MATERIALIZATION", word: "RML MATERIALIZATION"}),
   "url:https://bitol.io/odcs": Object.freeze({key: "card-728-data-contract", src: new URL("../../media/cards/card-728-data-contract.webp", import.meta.url).href, label: "DATA CONTRACT", word: "DATA CONTRACT"}),
+  "github:pickle-com/credential-enclave": Object.freeze({key: "card-729-offline-verifier", src: new URL("../../media/cards/card-729-offline-verifier.webp", import.meta.url).href, label: "OFFLINE VERIFIER", word: "OFFLINE VERIFIER"}),
 });

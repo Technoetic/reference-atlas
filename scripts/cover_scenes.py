@@ -3165,6 +3165,15 @@ def sculpture(index):
         disc(1.0*X + .15*Z, .5, .3, 'gold')
         ring(1.0*X + .35*Z, .38, .045, 'coral', Z)
         ball(1.0*X + .75*Z, .16, 'ember')
+    elif index == 729:  # three-way offline verifier and closed boundary enclave
+        box(O - .55*Z, (2.2, 1.65, .24), 'ink')
+        ring(O + .12*Z, .88, .055, 'silver', Z)
+        disc(-.95*X + .15*Z, .34, .32, 'jade')
+        box(O + .18*Z, (.44, .44, .44), 'coral', angles=(0, 0, 22))
+        ring(.95*X + .15*Z, .32, .055, 'brass', Y)
+        for x in (-.95, 0.0, .95):
+            bar(x*X - .42*Z, x*X + .15*Z, .03, 'gold')
+        ball(O + .88*Z, .18, 'ember')
     return scene
 
 
@@ -4109,4 +4118,7 @@ EDITIONS = {
     728: ("url:https://bitol.io/odcs", "DATA CONTRACT",
           "A tilted cream contract sheet carries four jade, ice, brass and lapis field bars under three ink rules beside a gold lint disc and one ember bead.",
           24, 31, "bone"),
+    729: ("github:pickle-com/credential-enclave", "OFFLINE VERIFIER",
+          "An ink enclave slab encircled by a silver boundary ring holds a jade pass disc, a tilted coral reject cube, and a brass no-verdict ring on gold posts under one ember bead.",
+          -18, 30, "lapis"),
 }
