@@ -3,7 +3,7 @@ export const PLUGINS = {
   'semantic-crosscheck': { label: 'Semantic Crosscheck', css: 'sc' },
   'node-pg-defense': { label: 'Node PG Defense', css: 'npd' },
   'agentic-vault-decision-router': { label: 'Agentic Vault Decision Router', css: 'avdr' },
-  'epcis': { label: 'EPCIS', css: 'pgt' },
+  'epcis': { label: 'EPCIS & CBV', css: 'pgt' },
 };
 
 // Public GitHub repository slug for a plugin whose repository was renamed.
