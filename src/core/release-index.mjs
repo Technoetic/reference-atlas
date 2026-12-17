@@ -3,6 +3,56 @@ export const releases = [
   {
     "date": "2026-12-17",
     "versions": {
+      "node-pg-defense": [
+        "v0.23.0",
+        "v0.24.0"
+      ],
+      "epcis": [
+        "v0.4.0",
+        "v0.6.0"
+      ]
+    },
+    "added": [
+      "arxiv:2207.11171",
+      "arxiv:2601.20917",
+      "arxiv:2609.00340",
+      "doi:10.1016/j.softx.2023.101477",
+      "doi:10.1109/rfid64926.2025.11015538",
+      "github:fakiolinho/pq-doctor",
+      "github:gusitllc/fail-closed-dual-axis-tenant-rls-schema-firewall",
+      "github:jchen7222/supply-chain-event-platform",
+      "github:openepcis/openepcis-dpp-ready",
+      "github:openepcis/openepcis-epc-digitallink-translator",
+      "github:saturnis-io/ephemeris",
+      "url:https://eprint.iacr.org/2025/2009",
+      "url:https://eprint.iacr.org/2025/214",
+      "url:https://eprint.iacr.org/2026/013",
+      "url:https://eprint.iacr.org/2026/1832",
+      "url:https://now-next.nl/en/insights/pgbouncer-row-level-security-tenant-context",
+      "url:https://ref.gs1.org/docs/2022/GS1-WhitePaper-VerifiableCredentials-EPCIS-end-to-end-traceability",
+      "url:https://ref.gs1.org/standards/cbv/1.2.2",
+      "url:https://ref.gs1.org/standards/cbv/2.0.0",
+      "url:https://ref.gs1.org/standards/cbv/archive",
+      "url:https://ref.gs1.org/standards/digital-link",
+      "url:https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl",
+      "url:https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld",
+      "url:https://ref.gs1.org/standards/tds/2.3.0",
+      "url:https://securitylabs.datadoghq.com/articles/mcp-vulnerability-case-study-SQL-injection-in-the-postgresql-mcp-server",
+      "url:https://semiceu.github.io/Core-Business-Vocabulary/releases/2.3.0",
+      "url:https://semiceu.github.io/Core-Business-Vocabulary/releases/2.3.0/context/core-business-ap.jsonld",
+      "url:https://untp.unece.org/docs/specification/traceability-event",
+      "url:https://url.spec.whatwg.org/",
+      "url:https://www.cve.org/CVERecord?id=CVE-2026-126837",
+      "url:https://www.cve.org/cverecord?id=CVE-2026-143941",
+      "url:https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.2003270/full",
+      "url:https://www.npmjs.com/package/pg"
+    ],
+    "removed": 0,
+    "total": 707
+  },
+  {
+    "date": "2026-12-17",
+    "versions": {
       "agentic-vault-decision-router": [
         "v0.13.0",
         "v0.14.0"
@@ -458,31 +508,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 431
-  },
-  {
-    "date": "2026-12-09",
-    "versions": {
-      "node-pg-defense": [
-        "v0.14.0",
-        "v0.15.1"
-      ]
-    },
-    "added": [
-      "url:https://csrc.nist.gov/pubs/sp/800/208/final",
-      "url:https://csrc.nist.gov/pubs/sp/800/38/d/final",
-      "url:https://cyclonedx.org/docs/1.6/json",
-      "url:https://docs.oasis-open.org/kmip/kmip-profiles/v3.0/kmip-profiles-v3.0.pdf",
-      "url:https://googlechrome.github.io/chromerootprogram/cqrp/policy",
-      "url:https://nodejs.org/api/tls.html",
-      "url:https://nodejs.org/api/webcrypto.html",
-      "url:https://www.kpqc.or.kr/",
-      "url:https://www.ncsc.go.kr/",
-      "url:https://www.postgresql.org/docs/18/runtime-config-connection.html",
-      "url:https://www.postgresql.org/docs/current/monitoring-stats.html",
-      "url:https://www.rfc-editor.org/rfc/rfc10024.html",
-      "url:https://www.rfc-editor.org/rfc/rfc9802.html"
-    ],
-    "removed": 0,
-    "total": 426
   }
 ];

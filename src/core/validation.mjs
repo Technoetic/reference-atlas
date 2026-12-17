@@ -1,5 +1,5 @@
 import {canonicalKey} from './identity.mjs';
-import {PLUGINS} from './plugins.mjs';
+import {PLUGINS, repository} from './plugins.mjs';
 function older(archived, current) {
   if (typeof current !== 'string' || !/^v\d+\.\d+\.\d+$/.test(current)) return false;
   const left=archived.slice(1).split('.').map(BigInt);
@@ -21,7 +21,7 @@ export function validateCatalog(catalog){
       if(!entry||typeof entry.commit!=='string'||!/^[a-f0-9]{40}$/.test(entry.commit)
           ||typeof entry.version!=='string'||!/^v\d+\.\d+\.\d+$/.test(entry.version)
           ||!older(entry.version,snapshots[plugin]?.version)||snapshots[plugin].commit===entry.commit
-          ||entry.url!=='https://github.com/Technoetic/'+plugin+'/tree/'+entry.commit
+          ||entry.url!=='https://github.com/Technoetic/'+repository(plugin)+'/tree/'+entry.commit
           ||pins.has(plugin+':'+entry.version))fail();
       pins.set(plugin+':'+entry.version,entry.commit);
     }
@@ -39,7 +39,7 @@ export function validateCatalog(catalog){
       if(!use||typeof use.plugin!=='string'||!Object.hasOwn(PLUGINS,use.plugin)||!['reference','background','unresolved'].includes(use.role)||!Array.isArray(use.evidence)||!use.evidence.length)fail();
       for(const row of use.evidence){
         if(!row||typeof row.file!=='string'||!row.file||row.file.startsWith('/')||row.file.includes('\\')||row.file.includes(':')||row.file.split('/').some(x=>x==='..'||x==='.')||!Number.isInteger(row.line)||row.line<1||typeof row.excerpt!=='string'||!row.excerpt.trim()||typeof row.url!=='string')fail();
-        const prefix=`https://github.com/Technoetic/${use.plugin}/blob/`,suffix=`/${row.file}#L${row.line}`;
+        const prefix=`https://github.com/Technoetic/${repository(use.plugin)}/blob/`,suffix=`/${row.file}#L${row.line}`;
         if(!row.url.startsWith(prefix)||!row.url.endsWith(suffix))fail();
         const commit=row.url.slice(prefix.length,-suffix.length);
         if(!/^[a-f0-9]{40}$/.test(commit))fail();

@@ -13,10 +13,10 @@ import { TONES } from '../src/visuals/orbits.mjs';
 
 const catalog = validateCatalog(JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url))));
 const plugin = 'epcis';
-const repository = 'https://github.com/Technoetic/epcis';
+const repository = 'https://github.com/Technoetic/EPCIS-CBV';
 const paper = 'doi:10.1016/s0268-4012(03)00066-5';
 const items = filterSources(catalog, { plugin });
-const original = catalog.snapshots[plugin].version === 'v0.4.0';
+const current = catalog.snapshots[plugin].version === 'v0.6.0';
 
 test('the five map hubs, colours, legend links and registry agree', () => {
   const axes = Object.keys(PLUGINS);
@@ -42,22 +42,24 @@ test('the five map hubs, colours, legend links and registry agree', () => {
 
 test('repository name or URL browses both pages without inventing an external reference', () => {
   for (const query of [plugin, 'EPCIS', 'PG Traceability', 'pg-traceability', repository,
-    repository + '/tree/v0.4.0', 'https://github.com/Technoetic/pg-traceability/tree/v0.2.0']) {
+    repository + '/tree/v0.6.0', 'https://github.com/Technoetic/epcis',
+    'https://github.com/Technoetic/epcis/tree/v0.4.0',
+    'https://github.com/Technoetic/pg-traceability/tree/v0.2.0']) {
     assert.deepEqual(filterSources(catalog, { query }), items);
   }
   assert.equal(findMatches(catalog, repository).status, 'not_found');
   const paperList = filterSources(catalog, { query: repository, kind: 'paper' });
   assert.ok(paperList.every(item => item.kind === 'paper'));
   assert.ok(paperList.some(item => item.id === paper));
-  if (original) {
+  if (current) {
     const shared = 5
       + (catalog.snapshots['node-pg-defense'].version === 'v0.19.0' ? 0 : 1)
       + (catalog.snapshots['semantic-crosscheck'].version === 'v0.52.0' ? 0 : 1);
-    assert.deepEqual(catalogStats(catalog, plugin), { total: 35, papers: 5, projects: 14, articles: 16, shared });
-    const a = sourcePage(items, 1), b = sourcePage(items, 2);
-    assert.equal(a.pages, 2);
-    assert.equal(b.rows.length, 17);
-    assert.deepEqual([...a.rows, ...b.rows], items);
+    assert.deepEqual(catalogStats(catalog, plugin), { total: 54, papers: 9, projects: 28, articles: 17, shared });
+    const a = sourcePage(items, 1), b = sourcePage(items, 2), c = sourcePage(items, 3);
+    assert.equal(a.pages, 3);
+    assert.equal(c.rows.length, 18);
+    assert.deepEqual([...a.rows, ...b.rows, ...c.rows], items);
   }
 });
 
@@ -69,6 +71,7 @@ test('collection names cover all axes while exact GitHub sources retain priority
     const { matches } = findMatches(catalog, query);
     assert.deepEqual(filterSources(catalog, { query }), matches.length ? matches : collection);
   }
+  assert.deepEqual(filterSources(catalog, { query: repository }), filterSources(catalog, { plugin }));
   const query = 'https://github.com/Technoetic/agentic-vault';
   assert.deepEqual(filterSources(catalog, { query }).map(s => s.id), ['github:technoetic/agentic-vault']);
 });
@@ -100,7 +103,7 @@ test('all ten comparisons exist, including a zero intersection and a three-way c
     assert.ok(html.includes(`data-pair="${compare},${plugin}"`));
     const references = filterSources(catalog, { plugin, compare });
     assert.deepEqual(filterSources(catalog, { plugin: compare, compare: plugin }), references);
-    if (original) assert.equal(references.length, count);
+    if (current) assert.equal(references.length, count);
   }
   const source = items.find(s => s.id === 'github:hypothesisworks/hypothesis');
   const groups = evidenceGroups(source, { plugin, compare: 'semantic-crosscheck' });

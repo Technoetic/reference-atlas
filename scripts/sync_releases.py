@@ -21,7 +21,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from build_catalog import ROOT, build, excluded_ids, merge_sources
-from reference_identity import PLUGINS, canonical_key, validate_catalog
+from reference_identity import PLUGINS, canonical_key, repository, validate_catalog
 
 VERSION = re.compile(r"v([0-9]+)\.([0-9]+)\.([0-9]+)")
 COMMIT = re.compile(r"[0-9a-f]{40}")
@@ -57,8 +57,10 @@ def fetch(host, path, limit):
 
 
 def latest(plugin):
+    repo = repository(plugin)
+
     def api(endpoint):
-        data = fetch("api.github.com", f"repos/Technoetic/{plugin}/{endpoint}", 4 << 20)
+        data = fetch("api.github.com", f"repos/Technoetic/{repo}/{endpoint}", 4 << 20)
         return json.loads(data)
 
     release = api("releases/latest")
@@ -71,14 +73,15 @@ def latest(plugin):
     if commit["type"] != "commit" or not COMMIT.fullmatch(commit["sha"]):
         raise ValueError("unresolved tag")
     sha = commit["sha"]
-    return {"version": tag, "commit": sha, "url": f"https://github.com/Technoetic/{plugin}/tree/{sha}"}
+    return {"version": tag, "commit": sha, "url": f"https://github.com/Technoetic/{repo}/tree/{sha}"}
 
 
 def documents(plugin, sha, required):
     """Read regular UTF-8 documents in memory. Never extract or execute repository content."""
     if plugin not in PLUGINS or not COMMIT.fullmatch(sha):
         raise ValueError("unexpected repository or revision")
-    data = fetch("codeload.github.com", f"Technoetic/{plugin}/tar.gz/{sha}", 48 << 20)
+    repo = repository(plugin)
+    data = fetch("codeload.github.com", f"Technoetic/{repo}/tar.gz/{sha}", 48 << 20)
     result = {}
     budget = 192 << 20
     with tarfile.open(fileobj=io.BytesIO(data), mode="r|gz") as tar:
@@ -89,7 +92,7 @@ def documents(plugin, sha, required):
             root, _, name = member.name.partition("/")
             if not member.isfile() or (name not in required and not name.lower().endswith(".md")):
                 continue
-            if root != f"{plugin}-{sha}" or name in result or member.size > (8 << 20):
+            if root != f"{repo}-{sha}" or name in result or member.size > (8 << 20):
                 raise ValueError("unexpected file in archive")
             result[name] = tar.extractfile(member).read().decode("utf-8-sig").splitlines()
     if not result:
@@ -108,10 +111,15 @@ def identifiers(files):
                 raw = match.group().rstrip(".,:;)")
                 if raw.lower().startswith("http"):
                     parsed = urlsplit(raw)
-                    # Avoid treating badges and internal documentation as new sources.
-                    if parsed.hostname == "img.shields.io" or (
-                        parsed.hostname == "github.com" and parsed.path.lower().startswith("/technoetic/")
-                    ):
+                    host = (parsed.hostname or "").lower()
+                    path = parsed.path.lower()
+                    # Avoid treating badges, internal documentation, RFC 2606 example hosts,
+                    # loopback examples and GS1 vocabulary/identifier values as new sources.
+                    if host in {"img.shields.io", "example.com", "example.org", "example.net",
+                                "example.invalid", "localhost", "127.0.0.1", "::1", "id.gs1.org"} or (
+                        host == "github.com" and path.startswith("/technoetic/")
+                    ) or (host in {"ref.gs1.org", "gs1.org", "www.gs1.org"}
+                          and path.startswith(("/voc/", "/voc", "/cbv/"))):
                         continue
                 identity = canonical_key(raw)
                 if identity and not identity["key"].startswith("name:"):
@@ -131,7 +139,7 @@ def normalize(text):
 
 
 def pin(plugin, sha, file, line):
-    return f"https://github.com/Technoetic/{plugin}/blob/{sha}/{file}#L{line}"
+    return f"https://github.com/Technoetic/{repository(plugin)}/blob/{sha}/{file}#L{line}"
 
 
 def plan(registry, excluded, release=latest, read=documents):
