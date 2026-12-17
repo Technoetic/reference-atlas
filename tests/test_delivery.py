@@ -87,6 +87,7 @@ EXPECTED_COVERAGE={
     ('v0.76.0','v0.52.0','v0.19.0','v0.13.0','v0.2.0'):(112,80,58,620,1205),
     ('v0.76.0','v0.52.0','v0.23.0','v0.13.0','v0.4.0'):(112,80,58,663,1278),
     ('v0.76.0','v0.55.0','v0.23.0','v0.13.0','v0.4.0'):(112,80,58,681,1324),
+    ('v0.76.0','v0.55.0','v0.23.0','v0.14.0','v0.4.0'):(112,80,58,686,1336),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -125,7 +126,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
         # A pin-only refresh can advance any axis without adding a record.
         # Require exact counts for curated milestones and the last baseline for pin-only updates.
-        baseline=('v0.76.0','v0.55.0','v0.23.0','v0.13.0','v0.4.0')
+        baseline=('v0.76.0','v0.55.0','v0.23.0','v0.14.0','v0.4.0')
         expected=EXPECTED_COVERAGE.get(versions,EXPECTED_COVERAGE[baseline])
         av=coverage('agentic-vault')
         self.assertEqual(av['paper'],expected[0])

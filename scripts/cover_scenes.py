@@ -2745,6 +2745,50 @@ def sculpture(index):
             bar(x*X+.35*Z, x*X+.74*Z, .052, 'silver')
             ring(x*X+.74*Z, .22, .038, 'brass', X)
         box(O-.58*Z, (3.8, 1.4, .14), 'ink', edge=.05)
+    elif index == 679:  # arbitrage quota between primary and guardian
+        disc(-1.42*X-.85*Z, .6, 2.5, 'lapis')
+        disc(1.42*X-1.05*Z, .5, 2.1, 'jade')
+        box(O-.1*Z, (.12, 2.4, 1.85), 'gold')
+        ring(.4*Z, .98, .055, 'coral', Z)
+        ball(-.3*X+1.25*Z, .19, 'ember')
+        for s in symmetric:
+            ring(s*1.42*X-1.35*Z, .72, .045, 'silver', Z)
+    elif index == 680:  # cost-capped model cascade
+        steps = [(-1.55, .55, .76, 'jade'), (-.62, .18, .58, 'ice'), (.28, -.2, .44, 'lapis')]
+        for x, z, size, mat in steps:
+            box(x*X+z*Z, (size, size, size), mat)
+        for a, b in zip(steps, steps[1:]):
+            bar(a[0]*X+a[1]*Z, b[0]*X+b[1]*Z, .05, 'silver')
+        bar(steps[-1][0]*X+steps[-1][1]*Z, (steps[-1][0]+1.0)*X-1.0*Z, .05, 'silver')
+        ring(.15*X-.2*Z, 1.42, .07, 'brass', X)
+        for s in symmetric:
+            ball(s*.62*X-1.15*Z, .17, 'coral')
+    elif index == 681:  # bounded boost above fused candidates
+        for i in range(5):
+            x = -1.62 + .7*i
+            lifted = i == 3
+            disc(x*X+(.5 if lifted else -.45)*Z, .3, 1.2 if lifted else .52,
+                 'ice' if lifted else 'jade')
+        bar(-1.72*X-.95*Z, 1.32*X-.95*Z, .04, 'silver')
+        bar(1.62*X-.9*Z, 1.62*X+1.0*Z, .06, 'gold')
+        ball(1.62*X+1.1*Z, .16, 'ember')
+    elif index == 682:  # query planning fan-out into retrieval
+        box(-1.6*X+.1*Z, (.95, .55, .55), 'ink')
+        for i, dz in enumerate((.95, .15, -.65)):
+            p = (-.35+.12*i)*X + dz*Z
+            ball(p, .155, 'brass')
+            bar(-1.12*X+.1*Z, p, .032, 'silver')
+            tube(np.array([p, .55*X+.35*dz*Z+.1*Y, 1.5*X-.1*Z]), .04, 'silver')
+        disc(1.95*X-.1*Z, .52, 1.15, 'lapis')
+        ring(1.95*X+.52*Z, .54, .05, 'gold')
+    elif index == 683:  # novelty density rings around familiar beads
+        for r, mat, thick in ((1.62, 'jade', .055), (1.06, 'ice', .05), (.52, 'silver', .04)):
+            ring(O, r, thick, mat, X)
+        ball(-.25*Y+.3*Z, .21, 'jade')
+        ball(.35*Y+.55*Z, .18, 'ice')
+        ball(.2*Y-.45*Z, .22, 'lapis')
+        ring(O, 1.95, .06, 'gold', X)
+        ball(-1.0*Y+2.05*Z, .24, 'coral')
     return scene
 
 
@@ -3539,4 +3583,19 @@ EDITIONS = {
     678: ("url:https://www.postgresql.org/docs/18/sql-set-transaction.html", "SNAPSHOT ISOLATION",
           "Three separated jade, blue and cream session chambers suspend from one unbroken golden horizontal MVCC snapshot bar.",
           -20, 31, "lapis"),
+    679: ("arxiv:2506.00911", "ARBITRAGE QUOTA",
+          "A tall blue primary column and a shorter jade guardian column stand on silver foot rings either side of a thin gold quota plate circled by a coral risk band, with one ember bead above it.",
+          22, 31, "ice"),
+    680: ("arxiv:2511.07396", "COST-CAPPED CASCADE",
+          "Three shrinking jade, ice and lapis model cubes step down a silver rail inside one oversized brass cost-budget hoop, with two coral escalation beads held below it.",
+          -23, 33, "gold"),
+    681: ("arxiv:2612.06553", "BOUNDED BOOST",
+          "Five flat jade candidate drums sit on a long silver rail while a sixth ice drum floats above them beside a capped gold post topped by an ember bead.",
+          20, 30, "jade"),
+    682: ("arxiv:2601.07782", "QUERY PLANNING",
+          "One dark instruction block feeds three brass sub-task beads whose silver arcs converge on a tall blue retrieval drum bound by a gold ring.",
+          -25, 34, "lapis"),
+    683: ("arxiv:2608.16654", "NOVELTY RING",
+          "Three nested jade, ice and silver density rings hold three crowded familiar beads while a single coral novel bead sits outside a wider gold threshold ring.",
+          24, 32, "ice"),
 }

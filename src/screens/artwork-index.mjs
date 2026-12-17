@@ -678,4 +678,9 @@ export const artworkIndex = Object.freeze({
   "github:rudof-project/rudof": Object.freeze({key: "card-676-rust-validator", src: new URL("../../media/cards/card-676-rust-validator.webp", import.meta.url).href, label: "RUST VALIDATOR", word: "RUST VALIDATOR"}),
   "url:https://www.postgresql.org/docs/18/functions-admin.html": Object.freeze({key: "card-677-snapshot-export", src: new URL("../../media/cards/card-677-snapshot-export.webp", import.meta.url).href, label: "SNAPSHOT EXPORT", word: "SNAPSHOT EXPORT"}),
   "url:https://www.postgresql.org/docs/18/sql-set-transaction.html": Object.freeze({key: "card-678-snapshot-isolation", src: new URL("../../media/cards/card-678-snapshot-isolation.webp", import.meta.url).href, label: "SNAPSHOT ISOLATION", word: "SNAPSHOT ISOLATION"}),
+  "arxiv:2506.00911": Object.freeze({key: "card-679-arbitrage-quota", src: new URL("../../media/cards/card-679-arbitrage-quota.webp", import.meta.url).href, label: "ARBITRAGE QUOTA", word: "ARBITRAGE QUOTA"}),
+  "arxiv:2511.07396": Object.freeze({key: "card-680-cost-capped-cascade", src: new URL("../../media/cards/card-680-cost-capped-cascade.webp", import.meta.url).href, label: "COST-CAPPED CASCADE", word: "COST-CAPPED CASCADE"}),
+  "arxiv:2612.06553": Object.freeze({key: "card-681-bounded-boost", src: new URL("../../media/cards/card-681-bounded-boost.webp", import.meta.url).href, label: "BOUNDED BOOST", word: "BOUNDED BOOST"}),
+  "arxiv:2601.07782": Object.freeze({key: "card-682-query-planning", src: new URL("../../media/cards/card-682-query-planning.webp", import.meta.url).href, label: "QUERY PLANNING", word: "QUERY PLANNING"}),
+  "arxiv:2608.16654": Object.freeze({key: "card-683-novelty-ring", src: new URL("../../media/cards/card-683-novelty-ring.webp", import.meta.url).href, label: "NOVELTY RING", word: "NOVELTY RING"}),
 });
