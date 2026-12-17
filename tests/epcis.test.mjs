@@ -98,7 +98,7 @@ test('all ten comparisons exist, including a zero intersection and a three-way c
   assert.equal(new Set([...html.matchAll(/data-pair="([^"]+)"/g)].map(match => match[1])).size, 10);
   const npdShared = catalog.snapshots['node-pg-defense'].version === 'v0.19.0' ? 4 : 5;
   const sxcShared = catalog.snapshots['semantic-crosscheck'].version === 'v0.52.0' ? 4 : 5;
-  const counts = { 'agentic-vault': 1, 'semantic-crosscheck': sxcShared, 'node-pg-defense': npdShared, 'agentic-vault-decision-router': 0 };
+  const counts = { 'agentic-vault': 1, 'semantic-crosscheck': sxcShared, 'node-pg-defense': npdShared, 'decision-router': 0 };
   for (const [compare, count] of Object.entries(counts)) {
     assert.ok(html.includes(`data-pair="${compare},${plugin}"`));
     const references = filterSources(catalog, { plugin, compare });

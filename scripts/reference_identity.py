@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,urlunsplit,parse_qsl,urlencode,unquote
 
 ARXIV=re.compile(r'^(\d{4}\.\d{4,5})(?:v[1-9]\d*)?(?:\.pdf)?$',re.I)
 DOI=re.compile(r'^10\.\d{4,9}/\S+$',re.I)
-PLUGINS={'agentic-vault','semantic-crosscheck','node-pg-defense','agentic-vault-decision-router','epcis'}
+PLUGINS={'agentic-vault','semantic-crosscheck','node-pg-defense','decision-router','epcis'}
 # Public GitHub repository slug for a plugin whose repository was renamed.
 REPOSITORIES={'epcis':'EPCIS-CBV'}
 

@@ -74,7 +74,7 @@ class AppliedNpd017Sxc049Tests(unittest.TestCase):
             # The three original axes stay; Decision Router v0.11.0 also cites both pages.
             self.assertLessEqual({'agentic-vault', 'semantic-crosscheck', 'node-pg-defense'}, plugins)
             self.assertLessEqual(plugins, {'agentic-vault', 'semantic-crosscheck', 'node-pg-defense',
-                                           'agentic-vault-decision-router'})
+                                           'decision-router'})
             self.assertIn('v0.49.0', entry['note'])
             self.assertIn('v0.17.0', entry['note'])
         openssl = self.sources['url:https://openssl-library.org/news/vulnerabilities-3.5']

@@ -4,7 +4,7 @@
 referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck),
 [Node PG Defense](https://github.com/Technoetic/node-pg-defense),
-[Agentic Vault Decision Router](https://github.com/Technoetic/agentic-vault-decision-router) and
+[Decision Router](https://github.com/Technoetic/decision-router) and
 [EPCIS & CBV](https://github.com/Technoetic/EPCIS-CBV).
 
 **Live:** https://technoetic.github.io/reference-atlas/
@@ -19,7 +19,7 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
   without commissioned artwork shows a text fallback instead of another source's image.
 - [Recent additions](https://technoetic.github.io/reference-atlas/?view=sources&release=recent&sort=recent) and a ledger of the last 16 catalog updates. Registration order and publication year are separate sorts.
 - [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of repositories. Search, topic, type, page and open details survive reloads.
-- The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=agentic-vault-decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
+- The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
 - [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
 - Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/EPCIS-CBV` (or its former name `epcis`), opens the corresponding collection. The identity checker only looks up sources.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.

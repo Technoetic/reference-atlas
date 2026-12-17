@@ -13,7 +13,9 @@ class DecisionRouterV040RenameTests(unittest.TestCase):
         catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
         plugin = 'agentic-vault-decision-router'
         self.assertNotIn('agentic-vault-prompt-router', catalog['snapshots'])
-        snap = catalog['snapshots'][plugin]
+        snap = catalog['snapshots'].get(plugin)
+        if not snap:
+            self.skipTest('The v0.4.0–v0.14.0 audit belongs to pre-rename agentic-vault-decision-router.')
         commit = snap['commit']
         self.assertEqual(snap['name'], 'Agentic Vault Decision Router')
         self.assertRegex(snap['version'], r'^v\d+\.\d+\.\d+$')

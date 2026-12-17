@@ -6,7 +6,7 @@ import {pluginLabel,pluginClass} from '../src/screens/util.mjs';
 const fixture=()=>({schemaVersion:1,sources:[{id:'arxiv:2502.12110',kind:'paper',title:'A-MEM',url:'https://arxiv.org/abs/2502.12110',year:2025,tags:[],aliases:[],keys:['arxiv:2502.12110'],uses:[{plugin:'agentic-vault',role:'reference',evidence:[{file:'docs/x.md',line:1,url:`https://github.com/Technoetic/agentic-vault/blob/${'a'.repeat(40)}/docs/x.md#L1`,excerpt:'A-MEM'}]}]}]});
 test('complete public source structure is accepted',()=>assert.equal(validateCatalog(fixture()).sources.length,1));
 test('Decision Router has a separate identity, library filter and shared-source membership', () => {
-  const plugin = 'agentic-vault-decision-router';
+  const plugin = 'decision-router';
   const catalog = fixture();
   assert.deepEqual(filterSources(catalog, { plugin }), []);
   const evidence = { file:'README.md', line:1, url:`https://github.com/Technoetic/${plugin}/blob/${'b'.repeat(40)}/README.md#L1`, excerpt:'example' };
@@ -14,7 +14,7 @@ test('Decision Router has a separate identity, library filter and shared-source 
   assert.equal(validateCatalog(catalog).sources.length, 1);
   assert.equal(filterSources(catalog, { plugin }).length, 1);
   assert.equal(filterSources(catalog, { plugin:'shared' }).length, 1);
-  assert.equal(pluginLabel(plugin), 'Agentic Vault Decision Router');
+  assert.equal(pluginLabel(plugin), 'Decision Router');
   assert.equal(pluginClass(plugin), 'avdr');
 });
 test('node-pg-defense is accepted as the third catalog plugin and filterable alongside shared sources',()=>{

@@ -92,6 +92,7 @@ EXPECTED_COVERAGE={
     ('v0.76.0','v0.55.0','v0.24.0','v0.14.0','v0.6.0'):(112,80,58,719,1390),
     ('v0.80.0','v0.56.0','v0.24.0','v0.14.0','v0.6.0'):(122,80,58,731,1418),
     ('v0.81.0','v0.56.0','v0.24.0','v0.14.0','v0.6.0'):(122,81,58,732,1423),
+    ('v0.81.0','v0.56.0','v0.24.0','v0.15.0','v0.6.0'):(122,81,58,732,1423),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -125,12 +126,12 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(counts['total'], source_count)
             self.assertEqual(counts['citations'], sum(len(use['evidence']) for use in uses))
         has_npd='node-pg-defense' in catalog['snapshots']
-        axes = ('agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router', 'epcis')
+        axes = ('agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis')
         versions = tuple(catalog['snapshots'][plugin]['version'] for plugin in axes if plugin in catalog['snapshots'])
         self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
         # A pin-only refresh can advance any axis without adding a record.
         # Require exact counts for curated milestones and the last baseline for pin-only updates.
-        baseline=('v0.81.0','v0.56.0','v0.24.0','v0.14.0','v0.6.0')
+        baseline=('v0.81.0','v0.56.0','v0.24.0','v0.15.0','v0.6.0')
         expected=EXPECTED_COVERAGE.get(versions,EXPECTED_COVERAGE[baseline])
         av=coverage('agentic-vault')
         self.assertEqual(av['paper'],expected[0])
@@ -309,8 +310,8 @@ class DeliveryTests(unittest.TestCase):
         bp = sources['url:https://antigravity.google/docs/build-plugins']
         bp_plugins = {use['plugin'] for use in bp['uses']}
         expected_plugins = {'agentic-vault', 'semantic-crosscheck'}
-        if 'agentic-vault-decision-router' in catalog['snapshots']:
-            expected_plugins.add('agentic-vault-decision-router')
+        if 'decision-router' in catalog['snapshots']:
+            expected_plugins.add('decision-router')
         self.assertEqual(bp_plugins, expected_plugins)
         bp_use = next(use for use in bp['uses'] if use['plugin'] == 'semantic-crosscheck')
         self.assertEqual(bp_use['role'], 'reference')

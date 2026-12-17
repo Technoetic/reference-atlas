@@ -35,8 +35,8 @@ NEW = [
 
 CROSS_AXIS = {
     'url:https://www.postgresql.org/docs/18/sql-createtable.html': {'epcis', PLUGIN},
-    'url:https://bioq.bio/docs': {'agentic-vault', 'node-pg-defense', 'agentic-vault-decision-router', PLUGIN},
-    'url:https://astroq.ai3discovery.com/docs': {'agentic-vault', 'node-pg-defense', 'agentic-vault-decision-router', PLUGIN},
+    'url:https://bioq.bio/docs': {'agentic-vault', 'node-pg-defense', 'decision-router', PLUGIN},
+    'url:https://astroq.ai3discovery.com/docs': {'agentic-vault', 'node-pg-defense', 'decision-router', PLUGIN},
 }
 
 ALIASES = {

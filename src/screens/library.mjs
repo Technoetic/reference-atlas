@@ -3,7 +3,7 @@ import { releaseId } from '../core/catalog.mjs';
 import { PLUGINS } from '../core/plugins.mjs';
 import { escapeHTML as esc, pluginClass, pluginLabel, safeURL } from './util.mjs';
 
-const shortName = key => key === 'agentic-vault-decision-router' ? 'Decision Router' : pluginLabel(key);
+const shortName = key => pluginLabel(key);
 export const filterDefaults = { q: '', kind: 'all', plugin: 'all', compare: '', tag: '', sort: null, release: '', source: null, page: null };
 
 export function releaseHistory() {

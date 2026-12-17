@@ -501,7 +501,7 @@ test('the ten formerly unillustrated v0.52.0 and v0.28.0 references render their
     assert.deepEqual(record.evidenceUrls,citations);
     assert.deepEqual(record.currentEvidenceUrls,citations);
     const baseCitations=source.uses
-      .filter(use=>!['node-pg-defense','agentic-vault-decision-router'].includes(use.plugin)&&(!id.includes('about-rulesets')||use.plugin==='agentic-vault'))
+      .filter(use=>!['node-pg-defense','decision-router'].includes(use.plugin)&&(!id.includes('about-rulesets')||use.plugin==='agentic-vault'))
       .flatMap(use=>use.evidence.map(row=>row.url));
     if(avCatalogVersion==='v0.52.0') assert.deepEqual(record.generationEvidenceUrls,baseCitations);
     else assert.deepEqual(record.generationEvidenceUrls.map(releasedFile),baseCitations.map(releasedFile));
