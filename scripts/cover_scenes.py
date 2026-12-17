@@ -3057,6 +3057,114 @@ def sculpture(index):
         ball(.98*X+.62*Z, .17, 'ember')
         box(O-1.0*Z, (3.4, .8, .12), 'ink')
         bar(-.9*X+.55*Z, -.9*X+.75*Z, .03, 'coral')
+    elif index == 717:  # compaction that cuts and drops text instead of rewriting it
+        for i in range(4):
+            box(-1.2*X + .55*i*Z, (2.15 - .34*i, 1.75 - .16*i, .22), ('jade', 'ice', 'brass', 'ink')[i])
+        box(.95*X + .05*Z, (.1, 2.15, 1.85), 'gold')
+        for i, mat in enumerate(('coral', 'rust', 'coral')):
+            box((1.45 + .1*i)*X + (.9 - .55*i)*Z, (.3, .3, .3), mat, angles=(0, 0, 20*i))
+        ball(1.5*X + .55*Z, .16, 'ember')
+    elif index == 718:  # failures repaired one by one, rarely carried to new tasks
+        for i, y in enumerate((-.9, -.3, .3, .9)):
+            box(-1.05*X + y*Y + .05*Z, (.55, .34, .42), 'coral' if i % 3 else 'brass')
+        box(.05*X + .05*Z, (.12, 2.25, 1.55), 'silver')
+        for y in (-.75, 0, .75):
+            disc(1.15*X + y*Y + .05*Z, .3, .46, 'jade')
+            bar(1.15*X + y*Y + .05*Z, .4*X + y*Y + .05*Z, .026, 'silver')
+        bar(.1*X + .05*Z, 1.1*X + .05*Z, .05, 'gold')
+        ball(1.15*X + .62*Z, .17, 'ember')
+    elif index == 719:  # spectroscopic binary candidates produced by callable tools
+        disc(O - .35*Z, .44, .55, 'ink')
+        ring(O - .35*Z, .98, .045, 'silver', Z)
+        for i, mat in enumerate(('jade', 'ice')):
+            ball(orbit(2, .98, offset=pi*i)[0] - .05*Z, .28, mat)
+        for i in range(4):
+            bar((.45 + .3*i)*X - .95*Z, (.45 + .3*i)*X - .35*Z, .022, 'brass')
+        tube(np.array([1.5*X + .55*Z, 1.0*X + .92*Z, .55*X + .55*Z]), .035, 'gold')
+        ball(O + .78*Z, .18, 'ember')
+    elif index == 720:  # corrected experience weighed against the pre-fix run
+        bar(O - 1.1*Z, O + .95*Z, .055, 'silver')
+        for s, mat in ((-1, 'jade'), (1, 'ice')):
+            bar(s*.98*X + .78*Z, s*.98*X - .08*Z, .028, 'brass')
+            disc(s*.98*X - .24*Z, .38, .18, mat)
+            ball(s*.98*X + .16*Z, .12, 'cream')
+        for i in range(3):
+            ball((-.34 + .34*i)*X + 1.16*Z, .1, 'gold')
+        ring(O + .45*Z, .42, .04, 'coral', X)
+        ball(O + 1.16*Z, .17, 'ember')
+    elif index == 721:  # keep or drop chosen per calibration interval
+        disc(-1.2*X - .1*Z, .52, 1.15, 'jade')
+        disc(1.2*X - .1*Z, .52, 1.15, 'ink', hole=.3)
+        box(O + .15*Z, (.14, .92, .95), 'silver', angles=(0, 0, 18))
+        ring(O + .15*Z, .74, .05, 'gold', Y)
+        for i in range(4):
+            ball((-1.42 + .2*i)*X + .78*Z, .1, 'brass')
+        bar(1.2*X + .55*Z, .58*X + .95*Z, .03, 'coral')
+        ball(.16*X + 1.05*Z, .17, 'ember')
+    elif index == 722:  # write-time screening crossed by a flood of poisoned entries
+        for z in (-.62, 0, .62):
+            bar(-1.45*X + z*Z - .95*Y, -1.45*X + z*Z + .95*Y, .02, 'silver')
+        for y in (-.62, 0, .62):
+            bar(-1.45*X + y*Y - .72*Z, -1.45*X + y*Y + .72*Z, .02, 'silver')
+        for i in range(5):
+            ball((-1.05 + .29*i)*X + (.55 - .28*i)*Y + (.75 - .32*i)*Z, .11, 'coral' if i % 2 else 'rust')
+        disc(1.05*X - .15*Z, .62, .8, 'jade')
+        ring(1.05*X - .15*Z, .8, .05, 'gold', Z)
+        ball(1.05*X + .55*Z, .18, 'ember')
+    elif index == 723:  # untrusted origin held under a provenance ceiling
+        box(O + 1.05*Z, (2.6, 2.0, .16), 'gold')
+        box(O - .9*Z, (2.3, 1.7, .18), 'ink')
+        for i in range(4):
+            box((-.75 + .5*i)*X + .35*Z, (.34, .42, .95 - .14*i), ('jade', 'ice', 'brass', 'lapis')[i])
+        for s in symmetric:
+            bar(s*1.15*X - .9*Z, s*1.15*X + 1.05*Z, .03, 'silver')
+        ball(1.35*X - .9*Z, .16, 'ember')
+    elif index == 724:  # a capability tag travelling beside the value
+        box(-1.0*X - .1*Z, (1.0, 1.0, 1.0), 'jade', angles=(0, 0, 20))
+        ring(-1.0*X + .62*Z, .52, .045, 'silver', Z)
+        tube(np.array([-.3*X + .75*Z, .45*X + 1.15*Z, 1.2*X + .7*Z]), .03, 'gold')
+        box(.95*X + .45*Z, (.62, .42, .1), 'cream', angles=(0, 25, 0))
+        for i in range(3):
+            ball((-.45 + .38*i)*X + (1.2 - .05*i)*Z, .09, 'brass')
+        ball(1.25*X + .72*Z, .16, 'ember')
+    elif index == 725:  # a killed process whose partial output was read as confirmed
+        disc(-1.15*X - .55*Z, .62, .35, 'ink')
+        box(-1.15*X + .35*Z, (.65, .65, 1.5), 'jade')
+        box(-1.15*X + 1.25*Z, (.5, .5, .18), 'brass', angles=(0, 0, 14))
+        for i in range(3):
+            box((-.55 + .5*i)*X + (1.55 - .14*i)*Z, (.22, .22, .22), 'coral', angles=(18*i, 0, 0))
+        bar(.05*X - .7*Z, 1.5*X - .7*Z, .03, 'silver')
+        ring(.55*X + .55*Z, .5, .04, 'gold', X)
+        ball(.55*X + .55*Z, .18, 'ember')
+    elif index == 726:  # handoff generations with a broken original record
+        for i in range(4):
+            disc((-1.5 + .95*i)*X + .05*Z, .34, .5, ('jade', 'ice', 'brass', 'lapis')[i])
+            if i < 3:
+                bar((-1.5 + .95*i + .36)*X + .05*Z, (-1.5 + .95*(i + 1) - .36)*X + .05*Z, .032, 'silver')
+        ring(1.35*X + .05*Z, .5, .04, 'coral', Z)
+        bar(-1.12*X - .8*Z, 1.35*X - .8*Z, .028, 'gold')
+        for i in range(3):
+            ball((-.4 + .4*i)*X - .8*Z, .09, 'brass')
+        ball(O + .85*Z, .18, 'ember')
+    elif index == 727:  # RML mappings materializing one graph from three source shapes
+        for mat, z in (('jade', -.7), ('ice', 0), ('brass', .7)):
+            box(-1.45*X + z*Z, (.5, .75, .4), mat)
+            bar(-1.15*X + z*Z, -.25*X + z*.4*Z, .028, 'silver')
+        for i, p in enumerate(orbit(4, .8, axis=X)):
+            ball(p + .45*X, .16, ('jade', 'ice', 'brass', 'lapis')[i])
+            bar(.45*X, p + .45*X, .022, 'silver')
+        disc(1.35*X + .05*Z, .34, .55, 'ink')
+        ring(1.35*X + .55*Z, .36, .04, 'gold', X)
+        ball(1.35*X + .9*Z, .16, 'ember')
+    elif index == 728:  # a data contract document checked by an external lint
+        box(-.9*X - .45*Z, (1.5, 2.0, .2), 'cream')
+        for i, mat in enumerate(('jade', 'ice', 'brass', 'lapis')):
+            box(-.9*X + (.62 - .38*i)*Y - .26*Z, (.95, .16, .06), mat)
+        for i in range(3):
+            box(-.9*X + (-.75 + .1*i)*Y - .26*Z, (.5, .05, .05), 'ink')
+        disc(1.0*X + .15*Z, .5, .3, 'gold')
+        ring(1.0*X + .35*Z, .38, .045, 'coral', Z)
+        ball(1.0*X + .75*Z, .16, 'ember')
     return scene
 
 
@@ -3965,4 +4073,40 @@ EDITIONS = {
     716: ("url:https://ref.gs1.org/standards/cbv/1.2.2", "PRIOR EDITION",
           "A brass prior-edition drum stands apart from two taller jade and ice current-edition drums inside a gold ring with a coral pin and one ember bead.",
           23, 32, "brass"),
+    717: ("arxiv:2609.26779", "CLIFF COMPACTION",
+          "Four jade, ice, brass and ink strata step down a cliff face cut by a gold blade, with two coral drops below and one ember bead.",
+          -21, 30, "ink"),
+    718: ("arxiv:2610.22984", "FAILURE GENERALIZATION",
+          "Four coral failure blocks and a brass block sit left of a silver wall while three jade rule drums on the right reach a gold bridge and one ember bead.",
+          22, 31, "coral"),
+    719: ("arxiv:2608.10866", "BINARY CANDIDATE",
+          "A jade star and an ice star orbit a dark hub inside a silver ring, beside four brass spectral bars, a gold tool arm and one ember bead.",
+          -24, 33, "silver"),
+    720: ("arxiv:2609.34603", "CORRECTED EXPERIENCE",
+          "A silver post holds two pans, jade and ice, with cream weights and three gold transition beads under a coral ring and one ember bead.",
+          19, 29, "jade"),
+    721: ("arxiv:2611.17338", "RETENTION GATE",
+          "A jade keep drum and a bored ink drop drum face a silver flap inside a gold ring, with four brass calibration beads and one ember bead.",
+          -20, 31, "gold"),
+    722: ("arxiv:2608.21230", "UTILITY UNDER ATTACK",
+          "A silver screening grid is crossed by six coral and rust entry beads toward a jade drum in a gold ring with one ember bead.",
+          23, 34, "rust"),
+    723: ("arxiv:2606.22030", "PROVENANCE CEILING",
+          "Four jade, ice, brass and lapis columns rise from an ink tray but stop under a gold ceiling plate on two silver posts beside one ember bead.",
+          -22, 32, "cream"),
+    724: ("arxiv:2503.18813", "CAPABILITY TAG",
+          "A jade value cube carries a silver ring while a gold arc guides three brass beads to a cream tag plate and one ember bead.",
+          21, 30, "lapis"),
+    725: ("arxiv:2607.13071", "KILLED PROCESS",
+          "A jade column is cut off above a brass cap, three coral fragments float beside it over an ink drum, a silver rail and a gold ring with one ember bead.",
+          -23, 33, "brass"),
+    726: ("arxiv:2611.18642", "HANDOFF LINEAGE",
+          "Four jade, ice, brass and lapis generation drums chain along a silver line with three brass markers under a coral ring and one ember bead.",
+          20, 29, "ice"),
+    727: ("github:morph-kgc/morph-kgc", "RML MATERIALIZATION",
+          "Three jade, ice and brass source trays feed silver spokes into a four-bead graph facing an ink drum with a gold ring and one ember bead.",
+          -20, 32, "jade"),
+    728: ("url:https://bitol.io/odcs", "DATA CONTRACT",
+          "A tilted cream contract sheet carries four jade, ice, brass and lapis field bars under three ink rules beside a gold lint disc and one ember bead.",
+          24, 31, "bone"),
 }

@@ -3,6 +3,35 @@ export const releases = [
   {
     "date": "2026-12-17",
     "versions": {
+      "agentic-vault": [
+        "v0.76.0",
+        "v0.80.0"
+      ],
+      "semantic-crosscheck": [
+        "v0.55.0",
+        "v0.56.0"
+      ]
+    },
+    "added": [
+      "arxiv:2503.18813",
+      "arxiv:2606.22030",
+      "arxiv:2607.13071",
+      "arxiv:2608.10866",
+      "arxiv:2608.21230",
+      "arxiv:2609.26779",
+      "arxiv:2609.34603",
+      "arxiv:2610.22984",
+      "arxiv:2611.17338",
+      "arxiv:2611.18642",
+      "github:morph-kgc/morph-kgc",
+      "url:https://bitol.io/odcs"
+    ],
+    "removed": 0,
+    "total": 719
+  },
+  {
+    "date": "2026-12-17",
+    "versions": {
       "node-pg-defense": [
         "v0.23.0",
         "v0.24.0"
@@ -490,23 +519,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 454
-  },
-  {
-    "date": "2026-12-10",
-    "versions": {
-      "agentic-vault-decision-router": [
-        null,
-        "v0.2.1"
-      ]
-    },
-    "added": [
-      "github:technoetic/agentic-vault",
-      "url:https://bizrouter.ai/docs/embeddings",
-      "url:https://bizrouter.ai/docs/systemone",
-      "url:https://docs.typesafe.ai/models",
-      "url:https://learn.chatgpt.com/docs/hooks"
-    ],
-    "removed": 0,
-    "total": 431
   }
 ];
