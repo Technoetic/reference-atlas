@@ -107,7 +107,7 @@ test('all ten comparisons exist, including a zero intersection and a three-way c
   }
   const source = items.find(s => s.id === 'github:hypothesisworks/hypothesis');
   const groups = evidenceGroups(source, { plugin, compare: 'semantic-crosscheck' });
-  assert.ok(groups.includes('EPCIS') && groups.indexOf('EPCIS') < groups.indexOf('Semantic Crosscheck'));
+  assert.ok(groups.includes('EPCIS &amp; CBV') && groups.indexOf('EPCIS &amp; CBV') < groups.indexOf('Semantic Crosscheck'));
   assert.ok(groups.indexOf('Semantic Crosscheck') < groups.indexOf('Agentic Vault'));
   assert.ok(groups.includes(`${repository}/blob/${catalog.snapshots[plugin].commit}/`));
 });
