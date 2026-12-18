@@ -17,6 +17,7 @@ export function repository(plugin) {
 export function canonicalPlugin(value) {
   if (
     value === 'agentic-vault-prompt-router'
+    || value === 'agentic vault prompt router'
     || value === 'agentic-vault-decision-router'
     || value === 'agentic vault decision router'
   ) return 'decision-router';

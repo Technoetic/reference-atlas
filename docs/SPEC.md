@@ -4,7 +4,7 @@
 
 A visually assertive, Korean-first public catalog of the papers, public
 projects, specifications and official documents cited by five repositories
-(`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Agentic Vault Decision Router`
+(`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Decision Router`
 and `EPCIS`). Publish to
 `https://technoetic.github.io/reference-atlas/`. Future improvement research must
 check the registry before describing a source as newly referenced.

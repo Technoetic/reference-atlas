@@ -16,6 +16,15 @@ test('Decision Router has a separate identity, library filter and shared-source 
   assert.equal(filterSources(catalog, { plugin:'shared' }).length, 1);
   assert.equal(pluginLabel(plugin), 'Decision Router');
   assert.equal(pluginClass(plugin), 'avdr');
+  for (const query of [
+    'https://github.com/Technoetic/decision-router',
+    'https://github.com/Technoetic/agentic-vault-decision-router',
+    'https://github.com/Technoetic/agentic-vault-prompt-router',
+    'Agentic Vault Decision Router',
+    'Agentic Vault Prompt Router',
+  ]) {
+    assert.equal(filterSources(catalog, { query }).length, 1, `legacy query should match: ${query}`);
+  }
 });
 test('node-pg-defense is accepted as the third catalog plugin and filterable alongside shared sources',()=>{
   const commit='b'.repeat(40);
