@@ -16,7 +16,7 @@ const plugin = 'epcis';
 const repository = 'https://github.com/Technoetic/EPCIS-CBV';
 const paper = 'doi:10.1016/s0268-4012(03)00066-5';
 const items = filterSources(catalog, { plugin });
-const current = catalog.snapshots[plugin].version === 'v0.6.0';
+const current = catalog.snapshots[plugin].version === 'v0.7.0';
 
 test('the five map hubs, colours, legend links and registry agree', () => {
   const axes = Object.keys(PLUGINS);
@@ -42,7 +42,7 @@ test('the five map hubs, colours, legend links and registry agree', () => {
 
 test('repository name or URL browses both pages without inventing an external reference', () => {
   for (const query of [plugin, 'EPCIS', 'PG Traceability', 'pg-traceability', repository,
-    repository + '/tree/v0.6.0', 'https://github.com/Technoetic/epcis',
+    repository + '/tree/v0.6.0', repository + '/tree/v0.7.0', 'https://github.com/Technoetic/epcis',
     'https://github.com/Technoetic/epcis/tree/v0.4.0',
     'https://github.com/Technoetic/pg-traceability/tree/v0.2.0']) {
     assert.deepEqual(filterSources(catalog, { query }), items);
@@ -55,11 +55,11 @@ test('repository name or URL browses both pages without inventing an external re
     const shared = 5
       + (catalog.snapshots['node-pg-defense'].version === 'v0.19.0' ? 0 : 1)
       + (catalog.snapshots['semantic-crosscheck'].version === 'v0.52.0' ? 0 : 1);
-    assert.deepEqual(catalogStats(catalog, plugin), { total: 54, papers: 9, projects: 28, articles: 17, shared });
-    const a = sourcePage(items, 1), b = sourcePage(items, 2), c = sourcePage(items, 3);
-    assert.equal(a.pages, 3);
-    assert.equal(c.rows.length, 18);
-    assert.deepEqual([...a.rows, ...b.rows, ...c.rows], items);
+    assert.deepEqual(catalogStats(catalog, plugin), { total: 57, papers: 11, projects: 29, articles: 17, shared });
+    const a = sourcePage(items, 1), b = sourcePage(items, 2), c = sourcePage(items, 3), d = sourcePage(items, 4);
+    assert.equal(a.pages, 4);
+    assert.equal(d.rows.length, 3);
+    assert.deepEqual([...a.rows, ...b.rows, ...c.rows, ...d.rows], items);
   }
 });
 

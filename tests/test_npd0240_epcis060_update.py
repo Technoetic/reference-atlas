@@ -106,6 +106,8 @@ class NpdV0240EpcisV060Tests(unittest.TestCase):
         self.check_pin(NPD, 'v0.24.0', NPD_COMMIT, 'node-pg-defense', NPD_COUNTS)
 
     def test_epcis_v060_pin_uses_renamed_repository(self):
+        if self.catalog['snapshots'][EPCIS]['version'] != 'v0.6.0':
+            self.skipTest('The v0.6.0 pin check applies when epcis is pinned at v0.6.0.')
         self.check_pin(EPCIS, 'v0.6.0', EPCIS_COMMIT, 'EPCIS-CBV', EPCIS_COUNTS)
         self.assertNotIn('Technoetic/epcis/', (ROOT / 'data/registry.source.json').read_text(encoding='utf8'))
 

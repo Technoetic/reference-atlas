@@ -3276,6 +3276,33 @@ def sculpture(index):
         bar(-1.4*X + 1.0*Z, 1.4*X + 1.0*Z, .04, 'coral')
         bar(.95*X - 1.1*Z, .95*X - .35*Z, .03, 'gold')
         ball(-1.2*X + 1.55*Z, .16, 'ember')
+    elif index == 742:  # a univariate time-series benchmark with one flagged outlier
+        box(O - .95*Z, (3.4, 1.3, .16), 'ink')
+        bar(-1.65*X - .55*Z, 1.65*X - .55*Z, .045, 'silver')
+        for i, (x, z) in enumerate(zip((-1.5, -1.0, -.5, 0.0, .5, 1.0, 1.5),
+                                       (.28, .46, .34, .92, .38, .56, .30))):
+            mat = ('jade', 'ice', 'brass', 'jade', 'ice', 'brass', 'jade')[i]
+            bar(x*X - .55*Z, x*X + (z - .55)*Z, .026, 'silver')
+            ball(x*X + (z - .55)*Z, .16, 'coral' if i == 3 else mat)
+        ring(.0*X + .4*Z, .4, .05, 'gold', Y)
+        ball(-1.4*X + 1.05*Z, .16, 'ember')
+    elif index == 743:  # a public benchmark repository rack of labeled series strips
+        box(.05*X + .9*Z, (2.9, .18, 1.75), 'bone')
+        for i, (mat, h) in enumerate(zip(('jade', 'ice', 'brass', 'jade'), (.55, 1.15, .8, .42))):
+            box((-1.05 + .7*i)*X + (.9 - .95 + h/2)*Z - .16*Y, (.32, .12, h), mat)
+        ball(-.35*X + 1.62*Z - .22*Y, .15, 'coral')
+        bar(-1.55*X - .12*Z - .15*Y, 1.55*X - .12*Z - .15*Y, .045, 'silver')
+        ring(1.98*X + .35*Z - .12*Y, .33, .05, 'gold', Y)
+        ball(-1.78*X + .98*Z - .08*Y, .16, 'ember')
+    elif index == 744:  # overlapping predicted and true ranges under a precision ring
+        bar(-1.75*X - .62*Z, 1.75*X - .62*Z, .045, 'silver')
+        bar(-1.45*X + .08*Y + .06*Z, .25*X + .08*Y + .06*Z, .18, 'jade')
+        bar(-.3*X - .28*Y + .5*Z, 1.4*X - .28*Y + .5*Z, .18, 'coral')
+        ring(-.02*X - .1*Y + .28*Z, .6, .055, 'gold', Y)
+        bar(.55*X - .55*Z, .55*X + 1.02*Z, .03, 'brass')
+        ball(-1.58*X + .08*Y + .08*Z, .12, 'cream')
+        ball(1.52*X - .28*Y + .5*Z, .12, 'cream')
+        ball(-1.48*X + 1.05*Z, .16, 'ember')
     return scene
 
 
@@ -4259,4 +4286,13 @@ EDITIONS = {
     741: ("url:https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442", "NOVEMBER PATCH SET",
           "A silver release plate bearing a brass version ring holds four jade and ice patch tiles above a dark tray with a coral EOL bar and one ember bead.",
           -21, 31, "silver"),
+    742: ("url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf", "TSB-UAD BENCHMARK",
+          "Seven jade, ice and brass series beads rise on silver stems above a dark calibration slab while one taller coral outlier sits inside a gold ring beside a single ember bead.",
+          -20, 31, "lapis"),
+    743: ("github:thedatumorg/tsb-uad", "BENCHMARK REPOSITORY",
+          "An upright bone rack carries four vertical jade, ice and brass series strips with a coral spike bead pinned to one strip, a silver base rail below, a gold ring floating on the right and one ember bead.",
+          22, 30, "bone"),
+    744: ("url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html", "RANGE PRECISION RECALL",
+          "A jade predicted range bar and a coral true range bar overlap above a silver time axis inside a gold ring, crossed by a brass bar and capped by two cream range beads and one ember bead.",
+          -23, 32, "jade"),
 }
