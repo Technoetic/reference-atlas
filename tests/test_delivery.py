@@ -96,6 +96,7 @@ EXPECTED_COVERAGE={
     ('v0.81.0','v0.56.0','v0.25.0','v0.15.0','v0.6.0'):(122,81,58,744,1438),
     ('v0.81.0','v0.56.0','v0.25.0','v0.15.0','v0.7.0'):(122,81,58,747,1441),
     ('v0.81.0','v0.56.0','v0.25.0','v0.16.0','v0.7.0'):(122,81,58,748,1444),
+    ('v0.81.0','v0.57.0','v0.25.0','v0.16.0','v0.7.0'):(122,81,58,758,1460),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -134,7 +135,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
         # A pin-only refresh can advance any axis without adding a record.
         # Require exact counts for curated milestones and the last baseline for pin-only updates.
-        baseline=('v0.81.0','v0.56.0','v0.25.0','v0.16.0','v0.7.0')
+        baseline=('v0.81.0','v0.57.0','v0.25.0','v0.16.0','v0.7.0')
         expected=EXPECTED_COVERAGE.get(versions,EXPECTED_COVERAGE[baseline])
         av=coverage('agentic-vault')
         self.assertEqual(av['paper'],expected[0])
@@ -165,7 +166,8 @@ class DeliveryTests(unittest.TestCase):
                       'v0.49.0':(51,144,271,55 if versions[3:] in {('v0.3.0',), ('v0.4.0',)} else 52),
                       'v0.52.0':(53,154,287,62 if len(versions)==5 and versions[2]=='v0.23.0' else 60 if len(versions)==5 and versions[3]=='v0.13.0' else 59 if len(versions)==5 else 58 if versions[3:]==('v0.11.0',) else 57),
                       'v0.55.0':(59,173,333,63),
-                      'v0.56.0':(59,175,340,63)}
+                      'v0.56.0':(59,175,340,63),
+                      'v0.57.0':(65,185,356,63)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')

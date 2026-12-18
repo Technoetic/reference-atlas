@@ -3313,6 +3313,111 @@ def sculpture(index):
         ball(.68*Z, .3, 'cream')
         ring(.68*Z, .44, .035, 'coral', X)
         ball(-1.62*X + .96*Z, .16, 'ember')
+    elif index == 746:  # Felis paper: one key reaches two measurements and their metadata
+        disc(-.92*Z, 1.61, .18, 'ink')
+        ring(-.8*Z, 1.43, .036, 'brass')
+        bar(-1.08*X, 1.08*X, .066, 'gold')
+        for x, mat, h in [(-1.06, 'jade', .55), (0, 'cream', 1.04), (1.06, 'lapis', .55)]:
+            bar(x*X-.83*Z, x*X+h*Z, .058, 'silver')
+            box(x*X+h*Z, (.72, .44, .62), mat)
+            disc(x*X+h*Z-.24*Y, .12, .065, 'gold', Y)
+        ring(1.05*Z, .62, .04, 'mint', Y)
+        ball(O, .16, 'coral')
+    elif index == 747:  # FITS: a missing section at the interface between file layers
+        for i, mat in enumerate(('ink', 'jade', 'cream')):
+            p = .56*(i-1)*Z
+            box(p, (2.6, 1.94, .21), mat)
+            for j in range(4):
+                box(p + (-.81+.54*j)*X-.98*Y, (.27, .08, .11), 'gold', edge=.02)
+        for k in range(3):
+            box(-.68*X+(-.49+.48*k)*Y+.69*Z, (.76, .16, .09), 'lapis', edge=.02)
+        ring(.61*X+.69*Z, .46, .05, 'coral', Z, arc=(16, 310))
+        bar(.61*X+.69*Z, .61*X+1.33*Z, .023, 'silver')
+        ball(.61*X+1.34*Z, .17, 'ember')
+    elif index == 748:  # Gaia: two independent views of one sky
+        disc(O, 1.67, .16, 'lapis', Y)
+        ring(-.12*Y, 1.61, .045, 'gold', Y)
+        for k, p in enumerate(orbit(11, 1.21, Y, .17)):
+            ball(p*(1 if k % 3 else .6)-.14*Y, .082 if k % 2 else .048, 'star')
+        for sign, mat in [(-1, 'ice'), (1, 'jade')]:
+            ring(.48*sign*X-.4*Y, .87, .065, mat, Y)
+            bar(1.13*sign*X-.4*Y-.59*Z, 1.72*sign*X-.4*Y-1.14*Z, .096, 'brass')
+        ball(-.5*Y, .16, 'cream')
+        ring(-.5*Y, .31, .03, 'coral', Y)
+    elif index == 749:  # DANTE: a frozen waveform and its recorded identity
+        box(-.36*Z, (3.76, 1.08, .22), 'ink')
+        for k, mat in enumerate(('silver', 'jade', 'brass', 'ice', 'coral')):
+            p = (-1.41+.705*k)*X
+            box(p, (.52, .75, .45), mat)
+            disc(p-.394*Y, .095, .06, 'cream', Y, hole=.041)
+        tube([3.4*(t-.5)*X+(.94+(.09+.49*t)*sin(TAU*(1.5*t+2*t*t)))*Z
+              for t in np.linspace(0, 1, 360)], .043, 'gold', segments=18, normal=Y)
+        ball(1.7*X+.94*Z, .12, 'ember')
+        bar(-1.7*X+.94*Z, -1.7*X-.3*Z, .026, 'silver')
+    elif index == 750:  # crowded-field assignment: two plausible matches to one object
+        for sign, mat in [(-1, 'jade'), (1, 'lapis')]:
+            bar(1.41*sign*X-1.18*Z, 1.41*sign*X+1.18*Z, .055, 'ink')
+            for h in (-1, 0, 1):
+                ball(1.41*sign*X+h*Z, .205, mat)
+        for i, j, mat in [(-1, -1, 'gold'), (0, 0, 'silver'), (1, 0, 'coral'), (1, 1, 'gold')]:
+            bar(-1.41*X+i*Z, 1.41*X+j*Z, .048, mat)
+        ring(1.41*X, .36, .053, 'ember', Y)
+    elif index == 751:  # Faro: three visit measurements under a shared aperture
+        disc(-.53*Z, 1.42, .32, 'ink')
+        for p, mat, h in zip(orbit(3, .78, offset=-1.77), ('jade', 'gold', 'ice'), (.44, .87, 1.21)):
+            disc(p+(.5*h-.37)*Z, .35, h, mat)
+            disc(p+(h-.35)*Z, .24, .09, 'silver', hole=.14)
+            ball(p+(h-.31)*Z, .11, 'star')
+        ring(1.31*Z, 1.37, .078, 'brass')
+        ticks(1.31*Z, 1.4, 30, depth=.145, mat='cream')
+        bar(-1.37*X-.5*Z, -1.37*X+1.31*Z, .05, 'silver')
+    elif index == 752:  # Felis library: structured comparison of column definitions
+        for s, mat in [(-1, 'jade'), (1, 'lapis')]:
+            p = 1.02*s*X
+            box(p, (1.51, .26, 2.2), mat)
+            for i, length in enumerate((.91, .56, .77, .91)):
+                diff = s == 1 and i == 1
+                box(p-.16*Y+(.72-.47*i)*Z, (1.11 if diff else length, .09, .154),
+                    'coral' if diff else 'bone', edge=.034)
+        ring(1.02*X-.3*Y+.25*Z, .41, .041, 'gold', Y)
+        for h in (-.88, .88):
+            bar(-.3*X+h*Z, .3*X+h*Z, .055, 'silver')
+    elif index == 753:  # Faro pipelines: focal plane with a single flagged sensor
+        disc(O, 1.73, .24, 'ink')
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                if abs(i)+abs(j) > 3:
+                    continue
+                p = .54*i*X+.54*j*Y
+                flagged = (i, j) == (1, -1)
+                mat = 'coral' if flagged else ('jade' if (i+j)%2 else 'ice')
+                box(p+(.55 if flagged else .25)*Z, (.46, .46, .25), mat)
+        ring(.54*X-.54*Y+.84*Z, .39, .038, 'gold')
+        ring(.22*Z, 1.63, .037, 'brass')
+    elif index == 754:  # pandas: two key columns slide into a joined table
+        for s, mat in [(-1, 'jade'), (1, 'ice')]:
+            for h in range(3):
+                p = 1.25*s*X + (.69-.63*h)*Z
+                box(p, (1.15, .53, .43), mat)
+                box(p-.36*s*X-.278*Y, (.25, .05, .29), 'cream', edge=.02)
+                bar(p-.58*s*X, .31*s*X+(.69-.63*h)*Z, .032, 'silver')
+        for h in range(3):
+            disc((.69-.63*h)*Z, .29, .6, 'brass', Y, hole=.13)
+        bar(-1.82*X-1.07*Z, 1.82*X-1.07*Z, .065, 'ink')
+        ball(-.36*Y+.06*Z, .14, 'mint')
+    elif index == 755:  # Argo: a rollout stops at an inconclusive measurement
+        for i, mat in enumerate(('jade', 'jade', 'brass', 'silver')):
+            p = (-1.44+.96*i)*X+(-.81+.54*i)*Z
+            box(p, (.91, 1.05, .29), mat)
+            if i == 2:
+                for s in (-1, 1):
+                    box(p+.14*s*X+.57*Z, (.155, .26, .54), 'gold', edge=.035)
+                ring(p+.57*Z, .54, .044, 'coral', Y)
+            elif i < 2:
+                ball(p+.33*Z, .18, 'mint')
+            else:
+                ring(p+.24*Z, .21, .04, 'cream')
+        bar(-1.87*X-1.12*Z+.32*Y, 1.78*X+.9*Z+.32*Y, .064, 'ink')
     return scene
 
 
@@ -4308,4 +4413,34 @@ EDITIONS = {
     745: ("url:https://huggingface.co/perplexity-ai/pplx-decider-v1.3", "DECIDER TRIAD",
           "Three jade, ice and brass decision drums rise at unequal heights on silver stems above a dark base inside a gold ring, converging along spokes onto a cream consensus bead ringed in coral beside one ember bead.",
           21, 31, "lapis"),
+    746: ("arxiv:2412.09721", "FELIS METADATA",
+          "A cream key cube inside a mint halo branches over brass into jade and lapis measurement cubes on a dark plinth.",
+          26, 26, "jade"),
+    747: ("arxiv:1502.00996", "FITS LAYERS",
+          "Three stacked file slabs carry header strips and front contacts while an ember bead hovers over the gap in a coral hoop.",
+          -23, 33, "brass"),
+    748: ("arxiv:2612.02792", "GAIA VALIDATION",
+          "Two overlapping jade and ice observing circles frame a cream target against a lapis star field with a gold rim.",
+          17, 16, "lapis"),
+    749: ("arxiv:2609.08695", "DANTE WORKFLOW",
+          "A rising brass chirp links five differently colored record blocks with matching cream sockets and a glowing endpoint.",
+          14, 19, "coral"),
+    750: ("arxiv:1609.03065", "CROWDED FIELD",
+          "Colored assignment rods connect two ranks of sources with two competing links entering a highlighted right-hand node.",
+          -19, 22, "ice"),
+    751: ("arxiv:2206.15447", "FARO METRICS",
+          "Three jewel drums rise to distinct levels under a suspended graduated brass aperture with a silver support.",
+          30, 26, "jade"),
+    752: ("github:lsst/felis", "FELIS DIFF",
+          "Two hinged teal and blue schema plates show matching porcelain bars except for a longer coral field inside a golden lens.",
+          -13, 19, "lapis"),
+    753: ("github:lsst/faro", "FARO VISITS",
+          "A round brass-edged focal plane carries twenty blue and jade detector tiles and a raised coral outlier marked with a brass ring.",
+          32, 47, "ice"),
+    754: ("github:pandas-dev/pandas", "MERGE VALIDATION",
+          "Jade and ice key columns slide toward three hollow brass hinge pins with a lit center key above a dark rail.",
+          15, 26, "jade"),
+    755: ("github:argoproj/argo-rollouts", "ROLLOUT PAUSE",
+          "An ascending rollout staircase holds two mint lights, twin gold pause bars inside a coral hoop and an empty final position.",
+          -27, 24, "brass"),
 }
