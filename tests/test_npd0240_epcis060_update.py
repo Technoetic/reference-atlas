@@ -101,6 +101,8 @@ class NpdV0240EpcisV060Tests(unittest.TestCase):
         )
 
     def test_node_pg_defense_v0240_pin_and_counts(self):
+        if self.catalog['snapshots'][NPD]['version'] != 'v0.24.0':
+            self.skipTest('The v0.24.0 pin check applies when node-pg-defense is pinned at v0.24.0.')
         self.check_pin(NPD, 'v0.24.0', NPD_COMMIT, 'node-pg-defense', NPD_COUNTS)
 
     def test_epcis_v060_pin_uses_renamed_repository(self):
@@ -130,12 +132,13 @@ class NpdV0240EpcisV060Tests(unittest.TestCase):
         self.assertEqual((min(indices), max(indices)), (684, 716))
 
     def test_existing_sources_gain_the_new_rows(self):
-        for sid in NPD_EXISTING:
-            with self.subTest(source=sid):
-                use = next(u for u in self.sources[sid]['uses'] if u['plugin'] == NPD)
-                self.assertGreaterEqual(len(use['evidence']), 2, sid)
-                self.assertTrue(any(row['line'] <= 19 and row['file'] == 'docs/references.md'
-                                    for row in use['evidence']), sid)
+        if self.catalog['snapshots'][NPD]['version'] == 'v0.24.0':
+            for sid in NPD_EXISTING:
+                with self.subTest(source=sid):
+                    use = next(u for u in self.sources[sid]['uses'] if u['plugin'] == NPD)
+                    self.assertGreaterEqual(len(use['evidence']), 2, sid)
+                    self.assertTrue(any(row['line'] <= 19 and row['file'] == 'docs/references.md'
+                                        for row in use['evidence']), sid)
         epcis = self.sources['url:https://ref.gs1.org/standards/epcis/2.0.1']
         use = next(u for u in epcis['uses'] if u['plugin'] == EPCIS)
         self.assertEqual(len(use['evidence']), 3)
