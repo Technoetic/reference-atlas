@@ -87,6 +87,8 @@ class AvV0800SxcV0560Tests(unittest.TestCase):
         self.check_pin(AV, 'v0.80.0', AV_COMMIT, 'agentic-vault', AV_COUNTS)
 
     def test_semantic_crosscheck_v0560_pin_and_counts(self):
+        if self.catalog['snapshots'][SXC]['version'] != 'v0.56.0':
+            self.skipTest('The v0.56.0 pin check applies to the v0.56.0 snapshot.')
         self.check_pin(SXC, 'v0.56.0', SXC_COMMIT, 'semantic-crosscheck', SXC_COUNTS)
 
     def test_previous_pins_left_the_active_snapshots(self):

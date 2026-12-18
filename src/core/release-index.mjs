@@ -3,6 +3,29 @@ export const releases = [
   {
     "date": "2026-12-18",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.56.0",
+        "v0.57.0"
+      ]
+    },
+    "added": [
+      "arxiv:1502.00996",
+      "arxiv:1609.03065",
+      "arxiv:2206.15447",
+      "arxiv:2412.09721",
+      "arxiv:2609.08695",
+      "arxiv:2612.02792",
+      "github:argoproj/argo-rollouts",
+      "github:lsst/faro",
+      "github:lsst/felis",
+      "github:pandas-dev/pandas"
+    ],
+    "removed": 0,
+    "total": 746
+  },
+  {
+    "date": "2026-12-18",
+    "versions": {
       "decision-router": [
         "v0.15.0",
         "v0.16.0"
@@ -424,19 +447,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 520
-  },
-  {
-    "date": "2026-12-13",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.51.0",
-        "v0.52.0"
-      ]
-    },
-    "added": [
-      "url:https://www.usenix.org/conference/osdi24/presentation/jiang"
-    ],
-    "removed": 0,
-    "total": 512
   }
 ];
