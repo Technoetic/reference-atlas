@@ -3,6 +3,20 @@ export const releases = [
   {
     "date": "2026-12-18",
     "versions": {
+      "decision-router": [
+        "v0.15.0",
+        "v0.16.0"
+      ]
+    },
+    "added": [
+      "url:https://huggingface.co/perplexity-ai/pplx-decider-v1.3"
+    ],
+    "removed": 0,
+    "total": 736
+  },
+  {
+    "date": "2026-12-18",
+    "versions": {
       "epcis": [
         "v0.6.0",
         "v0.7.0"
@@ -424,21 +438,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 512
-  },
-  {
-    "date": "2026-12-13",
-    "versions": {
-      "agentic-vault": [
-        "v0.74.0",
-        "v0.75.0"
-      ]
-    },
-    "added": [
-      "arxiv:2612.11578",
-      "github:google-research/symmetric-q-stability-lean",
-      "url:https://deploymentsafety.openai.com/gpt-6-3-astra"
-    ],
-    "removed": 0,
-    "total": 511
   }
 ];
