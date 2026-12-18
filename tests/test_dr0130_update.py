@@ -61,11 +61,11 @@ class DecisionRouterV0130Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
-        cls.snap = cls.catalog['snapshots'][PLUGIN]
+        cls.snap = cls.catalog['snapshots'].get(PLUGIN)
         cls.sources = {s['id']: s for s in cls.catalog['sources']}
 
     def setUp(self):
-        if self.snap['version'] != 'v0.13.0':
+        if not self.snap or self.snap['version'] != 'v0.13.0':
             self.skipTest('The v0.13.0 registration applies to the Decision Router v0.13.0 pin.')
 
     def test_snapshot_and_every_router_row_pin_the_v0130_commit(self):

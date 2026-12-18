@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { AtlasScreen, mapMarkup } from '../src/screens/atlas.mjs';
 import { Constellation, orbitSlots } from '../src/visuals/constellation.mjs';
 
-const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'agentic-vault-decision-router', 'epcis'];
+const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis'];
 const sources = Array.from({ length: 420 }, (_, i) => ({
   id: `id${i}`, title: `Source ${i}`, tags: i === 419 ? ['A & B'] : ['SQL'],
   uses: (i === 419 ? plugins.slice(0, 2) : [plugins[i % plugins.length]]).map(plugin => ({ plugin })),

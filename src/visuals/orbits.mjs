@@ -3,7 +3,7 @@ export const TONES = {
   'agentic-vault': '#d3fc70',
   'semantic-crosscheck': '#c3b0f6',
   'node-pg-defense': '#ffbf83',
-  'agentic-vault-decision-router': '#79d8e5',
+  'decision-router': '#79d8e5',
   'epcis': '#ff9eb2',
 };
 const WHITE = '#f5f8ee';

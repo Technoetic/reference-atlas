@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'src/core/release-index.mjs'
 RENAME = {
-    'agentic-vault-prompt-router': 'agentic-vault-decision-router',
+    'agentic-vault-prompt-router': 'decision-router',
+    'agentic-vault-decision-router': 'decision-router',
     'pg-traceability': 'epcis',
 }
 

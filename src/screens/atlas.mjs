@@ -17,7 +17,7 @@ const SYSTEMS = [
     description: 'Node.js와 PostgreSQL의<br>SQL 방어 규칙을 점검합니다.',
   },
   {
-    id: 'agentic-vault-decision-router', heading: 'Decision<br>Router', eyebrow: 'AGENTIC VAULT · DECISION ROUTING',
+    id: 'decision-router', heading: 'Decision<br>Router', eyebrow: 'DECISION ROUTING · TOOL SEARCH',
     description: '요청의 의도에 맞는 판단 모델이나<br>도구를 찾습니다.',
   },
   {

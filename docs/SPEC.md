@@ -4,7 +4,7 @@
 
 A visually assertive, Korean-first public catalog of the papers, public
 projects, specifications and official documents cited by five repositories
-(`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Agentic Vault Decision Router`
+(`Agentic Vault`, `Semantic Crosscheck`, `Node PG Defense`, `Decision Router`
 and `EPCIS`). Publish to
 `https://technoetic.github.io/reference-atlas/`. Future improvement research must
 check the registry before describing a source as newly referenced.
@@ -47,7 +47,7 @@ Each source: `{id,kind,title,url,year,tags,keys,aliases,uses,note?}`.
 Published kinds: `paper`, `project`, `article`, `format`. Official articles
 have their own facet and counts; they do not inflate paper/project/format totals. A use has
 `{plugin,role,evidence:[{file,line,url,excerpt}]}`; plugin is `agentic-vault`,
-`semantic-crosscheck`, `node-pg-defense`, or `agentic-vault-decision-router`, role is `reference`, `background`, or `unresolved`.
+`semantic-crosscheck`, `node-pg-defense`, `decision-router`, or `epcis`, role is `reference`, `background`, or `unresolved`.
 Evidence URLs pin the source plugin commit. `year` may be null. An arXiv-derived
 year is a registration-year hint, not a journal publication claim.
 
