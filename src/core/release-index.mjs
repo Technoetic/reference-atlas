@@ -3,6 +3,31 @@ export const releases = [
   {
     "date": "2026-12-18",
     "versions": {
+      "node-pg-defense": [
+        "v0.24.0",
+        "v0.25.0"
+      ]
+    },
+    "added": [
+      "arxiv:2608.13784",
+      "doi:10.5281/zenodo.21910571",
+      "doi:10.5281/zenodo.23927631",
+      "github:paulmillr/noble-post-quantum",
+      "url:https://eprint.iacr.org/2025/181",
+      "url:https://eprint.iacr.org/2026/1418",
+      "url:https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365",
+      "url:https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442",
+      "url:https://www.postgresql.org/support/security/CVE-2026-116311",
+      "url:https://www.postgresql.org/support/security/CVE-2026-116330",
+      "url:https://www.postgresql.org/support/security/CVE-2026-14666",
+      "url:https://www.postgresql.org/support/security/CVE-2026-16237"
+    ],
+    "removed": 0,
+    "total": 732
+  },
+  {
+    "date": "2026-12-18",
+    "versions": {
       "decision-router": [
         "v0.14.0",
         "v0.15.0"
@@ -456,17 +481,5 @@ export const releases = [
     ],
     "removed": 2,
     "total": 508
-  },
-  {
-    "date": "2026-12-11",
-    "versions": {
-      "decision-router": [
-        "v0.3.0",
-        "v0.4.0"
-      ]
-    },
-    "added": [],
-    "removed": 0,
-    "total": 478
   }
 ];

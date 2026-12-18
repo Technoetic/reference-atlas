@@ -3174,6 +3174,108 @@ def sculpture(index):
         for x in (-.95, 0.0, .95):
             bar(x*X - .42*Z, x*X + .15*Z, .03, 'gold')
         ball(O + .88*Z, .18, 'ember')
+    elif index == 730:  # three read-only layers guarding a database drum
+        disc(O - .9*Z, .95, .45, 'ink')
+        ring(O - .62*Z, .72, .05, 'gold', Z)
+        for i, mat in enumerate(('jade', 'ice', 'brass')):
+            box((i - 1)*1.35*X + .15*Z + .34*i*Z, (.55, 1.55 - .18*i, .14), mat)
+        box(.45*X - .55*Z, (.5, .5, .5), 'coral', angles=(0, 0, 18))
+        ball(-1.3*X + .75*Z, .16, 'ember')
+        bar(O + .55*Z, O + 1.15*Z, .03, 'silver')
+    elif index == 731:  # nine verdict grades around a default-deny gate
+        disc(O, .7, .3, 'ink')
+        ring(O, 1.08, .055, 'silver', Z)
+        for i, p in enumerate(orbit(9, 1.08)):
+            mat = ('jade', 'ice', 'brass', 'coral', 'ink', 'lapis', 'rose', 'rust', 'violet')[i]
+            ball(p + .06*Z, .17, mat)
+            bar(p, p + .28*Z, .018, 'silver')
+        box(O + .22*Z, (.9, .14, 1.1), 'gold')
+        ball(O + 1.22*Z, .16, 'ember')
+    elif index == 732:  # NTT, CRT and fault-detection axes around one core
+        disc(O, .52, .6, 'ink')
+        tube(spiral(2.5, .78, 1.55, Z), .05, 'brass')
+        ring(O, 1.06, .055, 'jade', X)
+        ring(O, 1.06, .055, 'silver', Y)
+        bar(-1.5*X, 1.5*X, .035, 'silver')
+        for s in symmetric:
+            ball(s*1.32*X + .35*Z, .11, 'coral')
+        ball(.7*X + .5*Y + .95*Z, .16, 'ember')
+    elif index == 733:  # a pure-JS PQC baseline cube under a version ring
+        disc(O - .95*Z, .95, .35, 'lapis')
+        box(O - .2*Z, (.95, .95, .95), 'ice', angles=(0, 0, 20))
+        ring(O + .55*Z, .78, .055, 'gold', Z)
+        for i in range(3):
+            box((-1.35 + .18*i)*X + .2*Z, (.22, .32, .8 - .12*i), 'coral', angles=(0, 0, 12))
+        bar(.75*X - .5*Z, .75*X + .75*Z, .03, 'silver')
+        ball(.75*X + .95*Z, .16, 'ember')
+    elif index == 734:  # three implementations aligned on pinned ACVP vectors
+        bar(-1.9*X - .55*Z, 1.9*X - .55*Z, .045, 'silver')
+        for i, mat in enumerate(('jade', 'ice', 'brass')):
+            p = (-1.2 + 1.2*i)*X - .55*Z
+            disc(p, .34, .95, mat)
+            ball(p + .48*Z, .09, 'cream')
+        box(O + 1.1*Z, (3.6, .95, .15), 'gold')
+        for i in range(4):
+            bar((-1.5 + 1.0*i)*X + .55*Z, (-1.5 + 1.0*i)*X + 1.0*Z, .02, 'silver')
+        ball(1.55*X + 1.15*Z, .15, 'ember')
+    elif index == 735:  # sealed reproducibility artifact holding pinned vector cards
+        box(-.5*X - .55*Z, (2.0, 1.45, .9), 'bone')
+        box(-.5*X - .55*Z, (2.12, .22, 1.02), 'silver')
+        for i, mat in enumerate(('jade', 'ice', 'brass')):
+            box(-.5*X + (.4 - .4*i)*Y - .04*Z, (1.0, .26, .08), mat)
+        disc(1.2*X + .25*Z, .42, .16, 'jade')
+        ring(1.2*X + .42*Z, .32, .04, 'gold', Z)
+        ball(1.2*X + .78*Z, .15, 'ember')
+    elif index == 736:  # a stale policy cache reused after a role swap
+        disc(-1.25*X - .15*Z, .62, 1.1, 'jade')
+        disc(1.25*X - .15*Z, .62, 1.1, 'coral')
+        disc(O + .55*Z, .5, .28, 'ink')
+        ring(O + .55*Z, .66, .05, 'gold', X)
+        tube(np.array([-1.25*X + .48*Z, -1.25*X + 1.15*Z, O + 1.32*Z, 1.25*X + 1.15*Z, 1.25*X + .48*Z]), .035, 'silver')
+        ball(.55*X - .55*Z, .14, 'ember')
+    elif index == 737:  # six patch slabs stacked for the August minor release
+        box(O - .85*Z, (2.7, 1.75, .22), 'ink')
+        for i in range(6):
+            col, row = i % 3, i // 3
+            p = (-.8 + .8*col)*X + (.42 - .84*row)*Y + (-.18 + .46*row)*Z
+            box(p, (.62, .58, .26), ('jade', 'ice', 'silver')[col])
+        ring(1.55*X + .3*Z, .46, .05, 'gold', Y)
+        ball(1.55*X + .55*Z, .15, 'ember')
+    elif index == 738:  # a restrictive policy plate lifted from non-owned tables
+        for i, mat in enumerate(('jade', 'ice', 'brass')):
+            disc((i - 1)*.8*X - .55*Z, .36, .75, mat)
+        box(O + .55*Z, (1.7, 1.25, .14), 'jade', angles=(0, 0, 12))
+        ring(.35*X + 1.05*Z, .48, .05, 'gold', X)
+        tube(np.array([1.2*X + .85*Z, 1.62*X + .75*Z, 1.7*X + .25*Z]), .04, 'brass')
+        ring(-1.1*X + .55*Y + .25*Z, .3, .045, 'coral', Z, (20, 250))
+        ball(-1.25*X + .75*Z, .15, 'ember')
+    elif index == 739:  # an upsert path piercing a view WHERE bar
+        disc(-.65*X - .85*Z, .55, .4, 'ink')
+        box(-.65*X + .1*Z, (1.95, .16, 1.55), 'ice', angles=(0, 20, 0))
+        bar(-1.25*X + .35*Z, 1.25*X - .05*Z, .045, 'gold')
+        tube(np.array([-.65*X - .65*Z, -.4*X - .1*Z, .15*X + .45*Z, .55*X + 1.1*Z]), .07, 'coral')
+        ring(.55*X + 1.1*Z, .32, .04, 'coral', Z)
+        ball(.55*X + 1.1*Z, .17, 'ember')
+        ball(-1.45*X + .55*Z, .15, 'cream')
+    elif index == 740:  # a tar restore.sql sheet fed into a psql slit
+        disc(-1.15*X - .35*Z, .72, 1.15, 'brass', X)
+        box(-.15*X + .15*Z, (1.05, 1.3, .1), 'cream', angles=(0, 28, 0))
+        for i in range(3):
+            box(-.1*X + (.25 - .2*i)*Y + .2*Z, (.65, .06, .03), 'ink', angles=(0, 28, 0))
+        box(1.25*X - .75*Z, (.9, .9, .2), 'ink')
+        bar(1.25*X - .1*Z, 1.25*X - .62*Z, .16, 'carbon')
+        bar(.95*X + .7*Z, .95*X + .95*Z, .035, 'silver')
+        bar(1.55*X + .7*Z, 1.55*X + .95*Z, .035, 'silver')
+        ball(1.25*X + .9*Z, .16, 'ember')
+    elif index == 741:  # four patch tiles on a November release plate with an EOL bar
+        box(O + .95*Z, (2.2, 1.9, .14), 'silver')
+        ring(O + 1.05*Z, .55, .055, 'brass', Z)
+        for i in range(4):
+            box((-.75 + .5*i)*X - 1.05*Z + .05*Z, (.38, .46, .32), ('jade', 'ice', 'jade', 'ice')[i])
+        box(O - 1.3*Z, (2.4, 1.5, .16), 'ink')
+        bar(-1.4*X + 1.0*Z, 1.4*X + 1.0*Z, .04, 'coral')
+        bar(.95*X - 1.1*Z, .95*X - .35*Z, .03, 'gold')
+        ball(-1.2*X + 1.55*Z, .16, 'ember')
     return scene
 
 
@@ -4121,4 +4223,40 @@ EDITIONS = {
     729: ("github:pickle-com/credential-enclave", "OFFLINE VERIFIER",
           "An ink enclave slab encircled by a silver boundary ring holds a jade pass disc, a tilted coral reject cube, and a brass no-verdict ring on gold posts under one ember bead.",
           -18, 30, "lapis"),
+    730: ("doi:10.5281/zenodo.23927631", "READ-ONLY TIERS",
+          "Three stepped jade, ice and brass gate plates stand in front of a dark database drum under a gold ring while a coral write cube sits beside one ember bead.",
+          20, 30, "jade"),
+    731: ("url:https://eprint.iacr.org/2026/1418", "CONSTANT-TIME GRADES",
+          "Nine colored verdict beads on silver stems ring a dark disc behind a gold deny wall, with one ember bead raised above the gate.",
+          -22, 32, "ice"),
+    732: ("url:https://eprint.iacr.org/2025/181", "THREE-AXIS BLINDING",
+          "A brass spiral tube, a jade ring and a silver ring cross three different axes around a dark core while two coral beads flank a single ember bead.",
+          24, 33, "silver"),
+    733: ("github:paulmillr/noble-post-quantum", "NOBLE PQC BASELINE",
+          "An ice lattice cube turns on a lapis pedestal beneath a gold version ring beside three coral warning bars and one ember bead.",
+          -19, 29, "lapis"),
+    734: ("arxiv:2608.13784", "ACVP REPRODUCIBILITY",
+          "Three jade, ice and brass implementation drums stand on a silver vector rail beneath a wide gold tray with four silver pins and one ember bead.",
+          21, 31, "gold"),
+    735: ("doi:10.5281/zenodo.21910571", "FROZEN ACVP ARTIFACT",
+          "A sealed bone archive box strapped in silver holds three jade, ice and brass vector cards beside a jade hash disc in a gold ring and one ember bead.",
+          -23, 30, "bone"),
+    736: ("url:https://www.postgresql.org/support/security/CVE-2026-14666", "STALE ROLE CACHE",
+          "A jade and a coral session drum face each other across a dark cached policy disc in a gold ring, joined by a silver return tube with one ember bead below.",
+          19, 32, "coral"),
+    737: ("url:https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365", "AUGUST PATCH SET",
+          "Six jade, ice and silver patch slabs sit in two rows on a dark release tray beside a gold calendar ring and one ember bead.",
+          -20, 30, "ink"),
+    738: ("url:https://www.postgresql.org/support/security/CVE-2026-116311", "RESTRICTIVE POLICY DROP",
+          "A tilted jade restrictive policy plate is lifted above three table drums by a brass hook beside a broken coral ring and one ember bead.",
+          22, 31, "jade"),
+    739: ("url:https://www.postgresql.org/support/security/CVE-2026-16237", "VIEW WHERE BYPASS",
+          "A tilted ice view pane crossed by a gold WHERE bar is pierced by a coral upsert tube from a dark drum toward a coral ring and one ember bead.",
+          -24, 33, "ice"),
+    740: ("url:https://www.postgresql.org/support/security/CVE-2026-116330", "RESTORE SQL INJECTION",
+          "A brass dump drum spills a tilted cream restore.sql sheet into a dark psql slit watched by two short silver key bars and one ember bead.",
+          18, 30, "brass"),
+    741: ("url:https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442", "NOVEMBER PATCH SET",
+          "A silver release plate bearing a brass version ring holds four jade and ice patch tiles above a dark tray with a coral EOL bar and one ember bead.",
+          -21, 31, "silver"),
 }
