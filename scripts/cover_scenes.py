@@ -3418,6 +3418,48 @@ def sculpture(index):
             else:
                 ring(p+.24*Z, .21, .04, 'cream')
         bar(-1.87*X-1.12*Z+.32*Y, 1.78*X+.9*Z+.32*Y, .064, 'ink')
+    elif index == 756:  # MCP: two protocol eras share one read-only doorway
+        box(-.85*X-.55*Z, (1.25, 1.5, .22), 'ink')
+        box(.85*X-.55*Z, (1.25, 1.5, .22), 'lapis')
+        ring(-.85*X+.35*Z, .42, .045, 'silver', Y)
+        ring(.85*X+.35*Z, .42, .045, 'gold', Y)
+        for x in (-.85, .85):
+            bar(x*X-.42*Z, x*X+.35*Z, .03, 'brass')
+        ball(O+.95*Z, .17, 'mint')
+        bar(-.85*X+.35*Z, .85*X+.35*Z, .028, 'silver')
+    elif index == 757:  # ASI06: a poisoned note is quarantined outside the ring
+        ring(O+.1*Z, 1.05, .05, 'jade', Z)
+        disc(O-.55*Z, .8, .3, 'ink')
+        for i, p in enumerate(orbit(6, .62)):
+            ball(p+.05*Z, .15, ('ice', 'brass', 'cream')[i % 3])
+        box(1.55*X+.35*Z, (.55, .75, .16), 'coral', angles=(0, 0, 24))
+        ring(1.55*X+.35*Z, .52, .04, 'gold', Y)
+        ball(O+.95*Z, .16, 'ember')
+    elif index == 758:  # MinHash/LSH: banded signatures sort near-duplicates
+        for i in range(4):
+            box((i-1.5)*.82*X-.75*Z, (.62, 1.15, .18), ('jade', 'ice', 'lapis', 'violet')[i])
+            for j in range(3):
+                ball((i-1.5)*.82*X+(.25-.5*j)*Z, .11, 'cream')
+        ring(-.41*X+.62*Z, .55, .04, 'gold', Y)
+        ring(.41*X+.62*Z, .55, .04, 'coral', Y)
+        bar(-1.23*X-.1*Z, 1.23*X-.1*Z, .03, 'silver')
+    elif index == 759:  # dedup-first consolidation: duplicates fold into one stack
+        for i, mat in enumerate(('ice', 'jade', 'brass', 'coral')):
+            box((-1.35+.45*i)*X+(-.7+.28*i)*Z, (.95, 1.25, .14), mat, angles=(0, 0, -18+12*i))
+        box(1.05*X+.25*Z, (1.0, 1.3, .3), 'cream')
+        ring(1.05*X+.25*Z, .68, .045, 'gold', Y)
+        ball(1.05*X+1.05*Z, .16, 'mint')
+        bar(-.2*X-.1*Z, .55*X+.1*Z, .032, 'silver')
+    elif index == 760:  # MAC: a merge threshold weighed against an error budget
+        bar(O-.85*Z, O+.75*Z, .05, 'brass')
+        bar(-1.35*X+.75*Z, 1.35*X+.75*Z, .04, 'silver')
+        disc(-1.35*X+.35*Z, .5, .12, 'jade')
+        disc(1.35*X+.45*Z, .5, .12, 'coral')
+        for x in (-1.35, 1.35):
+            bar(x*X+.75*Z, x*X+.42*Z, .025, 'gold')
+        ball(-1.35*X+.62*Z, .15, 'mint')
+        box(1.35*X+.72*Z, (.34, .34, .34), 'ink', angles=(0, 0, 20))
+        ring(O+1.15*Z, .34, .04, 'gold', Z)
     return scene
 
 
@@ -4443,4 +4485,19 @@ EDITIONS = {
     755: ("github:argoproj/argo-rollouts", "ROLLOUT PAUSE",
           "An ascending rollout staircase holds two mint lights, twin gold pause bars inside a coral hoop and an empty final position.",
           -27, 24, "brass"),
+    756: ("url:https://modelcontextprotocol.io/specification/2025-11-25", "DUAL ERA DOORWAY",
+          "Two protocol-era doorways share one read-only passage, the legacy ring in silver and the stateless ring in gold under a mint beacon.",
+          -21, 30, "lapis"),
+    757: ("url:https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026", "QUARANTINED NOTE",
+          "A tilted coral note is held outside a jade memory ring in a gold quarantine hoop while clean beads stay inside.",
+          18, 34, "jade"),
+    758: ("github:ekzhu/datasketch", "BANDED SIGNATURES",
+          "Four colored signature slabs carry cream hash beads while gold and coral banding rings mark the near-duplicate pair.",
+          -16, 40, "violet"),
+    759: ("arxiv:2605.08538", "DEDUP STACK",
+          "Four fanned duplicate slabs fold toward one cream consolidated stack circled in gold with a mint retention bead.",
+          24, 26, "ice"),
+    760: ("arxiv:2612.15556", "MERGE BALANCE",
+          "A brass balance weighs a mint measured error rate against a dark threshold cube under a gold accountability ring.",
+          -28, 22, "brass"),
 }

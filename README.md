@@ -150,6 +150,16 @@ the commit, then use `--apply` to update the registry. Run
 `python scripts/render_cards.py 746 747 748 749 750 751 752 753 754 755` and
 review the previews before repeating that command with `--apply`.
 
+To reproduce the Agentic Vault v0.81.0 to v0.82.0 update from the prior
+Atlas snapshot, run `python scripts/update_av0820_references.py --av-repo <checkout>`
+with both public tags available. The dry run repins every prior vault citation
+and registers the Model Context Protocol specification, the OWASP agentic
+applications list (ASI06), datasketch, and the dedup-first consolidation papers
+arXiv:2605.08538 and arXiv:2612.15556; Graphiti gains the v0.82.0 bi-temporal
+citation. Verify the commit, then use `--apply` to update the registry. Run
+`python scripts/render_cards.py 756 757 758 759 760` and review the previews
+before repeating that command with `--apply`.
+
 The registry is not a live literature index. New versions and new uses may warrant
 review after explicitly stating their difference from the prior reference.
 
