@@ -3303,6 +3303,16 @@ def sculpture(index):
         ball(-1.58*X + .08*Y + .08*Z, .12, 'cream')
         ball(1.52*X - .28*Y + .5*Z, .12, 'cream')
         ball(-1.48*X + 1.05*Z, .16, 'ember')
+    elif index == 745:  # three-way decision triad around a 2-of-3 consensus ring
+        disc(O - .55*Z, 1.48, .22, 'ink')
+        ring(O + .22*Z, 1.18, .055, 'gold')
+        for p, mat, h in zip(orbit(3, 1.08, offset=pi/6), ('jade', 'ice', 'brass'), (.95, .72, 1.12)):
+            bar(p - .44*Z, p + (h - .44)*Z, .06, 'silver')
+            disc(p + (h - .44)*Z, .36, .34, mat, hole=.16)
+            bar(p + (h - .44)*Z, .62*Z, .04, 'gold' if mat != 'ice' else 'silver')
+        ball(.68*Z, .3, 'cream')
+        ring(.68*Z, .44, .035, 'coral', X)
+        ball(-1.62*X + .96*Z, .16, 'ember')
     return scene
 
 
@@ -4295,4 +4305,7 @@ EDITIONS = {
     744: ("url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html", "RANGE PRECISION RECALL",
           "A jade predicted range bar and a coral true range bar overlap above a silver time axis inside a gold ring, crossed by a brass bar and capped by two cream range beads and one ember bead.",
           -23, 32, "jade"),
+    745: ("url:https://huggingface.co/perplexity-ai/pplx-decider-v1.3", "DECIDER TRIAD",
+          "Three jade, ice and brass decision drums rise at unequal heights on silver stems above a dark base inside a gold ring, converging along spokes onto a cream consensus bead ringed in coral beside one ember bead.",
+          21, 31, "lapis"),
 }

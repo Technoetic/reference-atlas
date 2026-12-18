@@ -744,4 +744,5 @@ export const artworkIndex = Object.freeze({
   "url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf": Object.freeze({key: "card-742-tsb-uad-benchmark", src: new URL("../../media/cards/card-742-tsb-uad-benchmark.webp", import.meta.url).href, label: "TSB-UAD BENCHMARK", word: "TSB-UAD BENCHMARK"}),
   "github:thedatumorg/tsb-uad": Object.freeze({key: "card-743-benchmark-repository", src: new URL("../../media/cards/card-743-benchmark-repository.webp", import.meta.url).href, label: "BENCHMARK REPOSITORY", word: "BENCHMARK REPOSITORY"}),
   "url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html": Object.freeze({key: "card-744-range-precision-recall", src: new URL("../../media/cards/card-744-range-precision-recall.webp", import.meta.url).href, label: "RANGE PRECISION RECALL", word: "RANGE PRECISION RECALL"}),
+  "url:https://huggingface.co/perplexity-ai/pplx-decider-v1.3": Object.freeze({key: "card-745-decider-triad", src: new URL("../../media/cards/card-745-decider-triad.webp", import.meta.url).href, label: "DECIDER TRIAD", word: "DECIDER TRIAD"}),
 });
