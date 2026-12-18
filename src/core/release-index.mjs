@@ -3,6 +3,22 @@ export const releases = [
   {
     "date": "2026-12-18",
     "versions": {
+      "epcis": [
+        "v0.6.0",
+        "v0.7.0"
+      ]
+    },
+    "added": [
+      "github:thedatumorg/tsb-uad",
+      "url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html",
+      "url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf"
+    ],
+    "removed": 0,
+    "total": 735
+  },
+  {
+    "date": "2026-12-18",
+    "versions": {
       "node-pg-defense": [
         "v0.24.0",
         "v0.25.0"
@@ -424,62 +440,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 511
-  },
-  {
-    "date": "2026-12-12",
-    "versions": {
-      "agentic-vault": [
-        "v0.68.0",
-        "v0.74.0"
-      ],
-      "semantic-crosscheck": [
-        "v0.49.0",
-        "v0.51.0"
-      ],
-      "node-pg-defense": [
-        "v0.17.0",
-        "v0.19.0"
-      ],
-      "decision-router": [
-        "v0.4.0",
-        "v0.6.0"
-      ]
-    },
-    "added": [
-      "arxiv:2305.05176",
-      "arxiv:2310.12963",
-      "arxiv:2404.14618",
-      "arxiv:2407.10834",
-      "arxiv:2601.03436",
-      "arxiv:2601.06007",
-      "arxiv:2604.25345",
-      "arxiv:2605.11154",
-      "arxiv:2605.12477",
-      "arxiv:2606.00920",
-      "arxiv:2608.08453",
-      "arxiv:2609.35900",
-      "arxiv:2611.23334",
-      "arxiv:2612.05657",
-      "arxiv:2612.07908",
-      "github:aksw/rdfunit",
-      "github:berriai/litellm",
-      "github:nikhil-mukund/marvel",
-      "github:oeg-upm/astrea",
-      "github:ontodev/robot",
-      "github:rdflib/owl-rl",
-      "github:topquadrant/shacl",
-      "url:https://jena.apache.org/",
-      "url:https://nvd.nist.gov/vuln/detail/CVE-2026-115791",
-      "url:https://nvd.nist.gov/vuln/detail/CVE-2026-88066",
-      "url:https://robot.obolibrary.org/examples/release-diff.txt",
-      "url:https://www.postgresql.org/docs/current/continuous-archiving.html",
-      "url:https://www.rfc-editor.org/info/rfc7296",
-      "url:https://www.rfc-editor.org/info/rfc7858",
-      "url:https://www.rfc-editor.org/info/rfc8484",
-      "url:https://www.rfc-editor.org/info/rfc9000",
-      "url:https://www.rfc-editor.org/info/rfc9250"
-    ],
-    "removed": 2,
-    "total": 508
   }
 ];
