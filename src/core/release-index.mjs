@@ -3,6 +3,24 @@ export const releases = [
   {
     "date": "2026-12-18",
     "versions": {
+      "agentic-vault": [
+        "v0.81.0",
+        "v0.82.0"
+      ]
+    },
+    "added": [
+      "arxiv:2605.08538",
+      "arxiv:2612.15556",
+      "github:ekzhu/datasketch",
+      "url:https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026",
+      "url:https://modelcontextprotocol.io/specification/2025-11-25"
+    ],
+    "removed": 0,
+    "total": 751
+  },
+  {
+    "date": "2026-12-18",
+    "versions": {
       "semantic-crosscheck": [
         "v0.56.0",
         "v0.57.0"
@@ -426,26 +444,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 550
-  },
-  {
-    "date": "2026-12-14",
-    "versions": {
-      "agentic-vault": [
-        "v0.75.0",
-        "v0.76.0"
-      ]
-    },
-    "added": [
-      "arxiv:2609.04322",
-      "arxiv:2610.30656",
-      "arxiv:2610.36523",
-      "arxiv:2611.07483",
-      "arxiv:2612.06851",
-      "arxiv:2612.13980",
-      "github:eugeniughelbur/obsidian-second-brain",
-      "url:https://astroq.us/parallax"
-    ],
-    "removed": 0,
-    "total": 520
   }
 ];

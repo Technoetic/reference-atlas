@@ -755,4 +755,9 @@ export const artworkIndex = Object.freeze({
   "github:lsst/faro": Object.freeze({key: "card-753-faro-visits", src: new URL("../../media/cards/card-753-faro-visits.webp", import.meta.url).href, label: "FARO VISITS", word: "FARO VISITS"}),
   "github:pandas-dev/pandas": Object.freeze({key: "card-754-merge-validation", src: new URL("../../media/cards/card-754-merge-validation.webp", import.meta.url).href, label: "MERGE VALIDATION", word: "MERGE VALIDATION"}),
   "github:argoproj/argo-rollouts": Object.freeze({key: "card-755-rollout-pause", src: new URL("../../media/cards/card-755-rollout-pause.webp", import.meta.url).href, label: "ROLLOUT PAUSE", word: "ROLLOUT PAUSE"}),
+  "url:https://modelcontextprotocol.io/specification/2025-11-25": Object.freeze({key: "card-756-dual-era-doorway", src: new URL("../../media/cards/card-756-dual-era-doorway.webp", import.meta.url).href, label: "DUAL ERA DOORWAY", word: "DUAL ERA DOORWAY"}),
+  "url:https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026": Object.freeze({key: "card-757-quarantined-note", src: new URL("../../media/cards/card-757-quarantined-note.webp", import.meta.url).href, label: "QUARANTINED NOTE", word: "QUARANTINED NOTE"}),
+  "github:ekzhu/datasketch": Object.freeze({key: "card-758-banded-signatures", src: new URL("../../media/cards/card-758-banded-signatures.webp", import.meta.url).href, label: "BANDED SIGNATURES", word: "BANDED SIGNATURES"}),
+  "arxiv:2605.08538": Object.freeze({key: "card-759-dedup-stack", src: new URL("../../media/cards/card-759-dedup-stack.webp", import.meta.url).href, label: "DEDUP STACK", word: "DEDUP STACK"}),
+  "arxiv:2612.15556": Object.freeze({key: "card-760-merge-balance", src: new URL("../../media/cards/card-760-merge-balance.webp", import.meta.url).href, label: "MERGE BALANCE", word: "MERGE BALANCE"}),
 });
