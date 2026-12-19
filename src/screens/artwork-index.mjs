@@ -760,4 +760,5 @@ export const artworkIndex = Object.freeze({
   "github:ekzhu/datasketch": Object.freeze({key: "card-758-banded-signatures", src: new URL("../../media/cards/card-758-banded-signatures.webp", import.meta.url).href, label: "BANDED SIGNATURES", word: "BANDED SIGNATURES"}),
   "arxiv:2605.08538": Object.freeze({key: "card-759-dedup-stack", src: new URL("../../media/cards/card-759-dedup-stack.webp", import.meta.url).href, label: "DEDUP STACK", word: "DEDUP STACK"}),
   "arxiv:2612.15556": Object.freeze({key: "card-760-merge-balance", src: new URL("../../media/cards/card-760-merge-balance.webp", import.meta.url).href, label: "MERGE BALANCE", word: "MERGE BALANCE"}),
+  "github:anthropics/via-align": Object.freeze({key: "card-761-aligned-rows", src: new URL("../../media/cards/card-761-aligned-rows.webp", import.meta.url).href, label: "ALIGNED ROWS", word: "ALIGNED ROWS"}),
 });

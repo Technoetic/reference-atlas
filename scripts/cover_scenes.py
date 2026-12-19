@@ -3460,6 +3460,27 @@ def sculpture(index):
         ball(-1.35*X+.62*Z, .15, 'mint')
         box(1.35*X+.72*Z, (.34, .34, .34), 'ink', angles=(0, 0, 20))
         ring(O+1.15*Z, .34, .04, 'gold', Z)
+    elif index == 761:  # via-align: a visibly skipped input between otherwise aligned rows
+        for h in (-.56, .56):
+            box(.14*Y+h*Z, (3.98, .27, .88), 'ink', edge=.105)
+            for x in (-1.82, 1.82):
+                disc(x*X-.04*Y+h*Z, .068, .12, 'brass', Y)
+        for i, mat in enumerate(('ice', 'jade', 'cream', 'lapis', 'jade')):
+            p = (i-2)*.69*X
+            for h in (-.56, .56):
+                q = p-.14*Y+h*Z
+                if h < 0 and i == 2:
+                    ring(q, .302, .041, 'coral', Y)
+                    ball(q-.04*Y, .105, 'ember')
+                else:
+                    box(q, (.54, .36, .62), mat, edge=.078)
+                    box(q-.19*Y, (.26, .036, .078), 'gold' if i == 2 else 'bone', edge=.015)
+            if i != 2:
+                bar(p-.028*Y-.25*Z, p-.028*Y+.25*Z, .044, 'silver')
+        for s in (-1, 1):
+            x = s*1.83*X
+            bar(x+.16*Y-.87*Z, x+.16*Y+.87*Z, .086, 'brass')
+        bar(-1.28*X-1.19*Z, 1.28*X-1.19*Z, .052, 'gold')
     return scene
 
 
@@ -4500,4 +4521,7 @@ EDITIONS = {
     760: ("arxiv:2612.15556", "MERGE BALANCE",
           "A brass balance weighs a mint measured error rate against a dark threshold cube under a gold accountability ring.",
           -28, 22, "brass"),
+    761: ("github:anthropics/via-align", "ALIGNED ROWS",
+          "Two dark rails carry paired jade, ice, lapis and cream tiles. Four silver pins join the rows while a coral ring and amber light mark a single omitted tile.",
+          19, 21, "jade"),
 }

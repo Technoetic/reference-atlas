@@ -8,9 +8,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, repository, validate_catalog
 
 NPD = 'node-pg-defense'
-NPD_COMMIT = 'eb7a7111cd84b5fbe1c354ea6876c62000c9d0db'
-
-NPD_COUNTS = (43, 54, 82, 42, 221, 282, 41)
+# The v0.25.0 references stay in the catalog when the plugin advances.
+PINS = {
+    'v0.25.0': ('eb7a7111cd84b5fbe1c354ea6876c62000c9d0db', (43, 54, 82, 42, 221, 282, 41), (17, 16, 265)),
+    'v0.26.0': ('69d0e858a4cd9dc6f7b60bc6284da9fc139b8c21', (43, 55, 82, 42, 222, 284, 41), (23, 22, 271)),
+}
 
 NPD_NEW = [
     'doi:10.5281/zenodo.23927631',
@@ -37,16 +39,17 @@ class NpdV0250Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
+        cls.commit, cls.counts, cls.lines = PINS[cls.catalog['snapshots'][NPD]['version']]
         cls.sources = {s['id']: s for s in cls.catalog['sources']}
         cls.art = {a['sourceId']: a for a in json.loads(
             (ROOT / 'docs/card-artwork-unique-prompts.json').read_text(encoding='utf8'))['assets']}
 
-    def test_node_pg_defense_v0250_pin_and_counts(self):
+    def test_node_pg_defense_pin_and_counts(self):
         snap = self.catalog['snapshots'][NPD]
-        self.assertEqual((snap['version'], snap['commit']), ('v0.25.0', NPD_COMMIT))
+        self.assertEqual(snap['commit'], self.commit)
         self.assertEqual(repository(NPD), 'node-pg-defense')
-        self.assertEqual(snap['url'], f'https://github.com/Technoetic/node-pg-defense/tree/{NPD_COMMIT}')
-        prefix = f'https://github.com/Technoetic/node-pg-defense/blob/{NPD_COMMIT}/'
+        self.assertEqual(snap['url'], f'https://github.com/Technoetic/node-pg-defense/tree/{self.commit}')
+        prefix = f'https://github.com/Technoetic/node-pg-defense/blob/{self.commit}/'
         rows = 0
         for source in self.catalog['sources']:
             for use in source['uses']:
@@ -60,7 +63,7 @@ class NpdV0250Tests(unittest.TestCase):
         self.assertEqual(
             (got['paper'], got['project'], got['article'], got['format'],
              got['total'], got['citations'], got['shared']),
-            NPD_COUNTS,
+            self.counts,
         )
 
     def test_new_sources_have_cited_evidence_and_unique_procedural_artwork(self):
@@ -88,7 +91,7 @@ class NpdV0250Tests(unittest.TestCase):
             with self.subTest(source=sid):
                 use = next(u for u in self.sources[sid]['uses'] if u['plugin'] == NPD)
                 self.assertGreaterEqual(len(use['evidence']), 4, sid)
-                self.assertTrue(any(row['line'] == 17 and row['file'] == 'docs/references.md'
+                self.assertTrue(any(row['line'] == self.lines[0] and row['file'] == 'docs/references.md'
                                     for row in use['evidence']), sid)
         self.assertEqual(find_matches(self.catalog, 'https://astroq.us/api/v1/freshness')['status'], 'known')
 
@@ -100,7 +103,7 @@ class NpdV0250Tests(unittest.TestCase):
     def test_pg_18_7_release_cites_both_the_v0250_and_control_30_rows(self):
         source = self.sources['url:https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442']
         use = next(u for u in source['uses'] if u['plugin'] == NPD)
-        self.assertEqual(sorted(row['line'] for row in use['evidence']), [16, 265])
+        self.assertEqual(sorted(row['line'] for row in use['evidence']), list(self.lines[1:]))
 
 
 if __name__ == '__main__':

@@ -98,6 +98,7 @@ EXPECTED_COVERAGE={
     ('v0.81.0','v0.56.0','v0.25.0','v0.16.0','v0.7.0'):(122,81,58,748,1444),
     ('v0.81.0','v0.57.0','v0.25.0','v0.16.0','v0.7.0'):(122,81,58,758,1460),
     ('v0.82.0','v0.57.0','v0.25.0','v0.16.0','v0.7.0'):(124,83,59,763,1473),
+    ('v0.82.0','v0.57.0','v0.26.0','v0.16.0','v0.7.0'):(124,83,59,764,1475),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -136,7 +137,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(set(catalog['countsByPlugin']), set(catalog['snapshots']))
         # A pin-only refresh can advance any axis without adding a record.
         # Require exact counts for curated milestones and the last baseline for pin-only updates.
-        baseline=('v0.82.0','v0.57.0','v0.25.0','v0.16.0','v0.7.0')
+        baseline=('v0.82.0','v0.57.0','v0.26.0','v0.16.0','v0.7.0')
         expected=EXPECTED_COVERAGE.get(versions,EXPECTED_COVERAGE[baseline])
         av=coverage('agentic-vault')
         self.assertEqual(av['paper'],expected[0])
@@ -185,7 +186,8 @@ class DeliveryTests(unittest.TestCase):
                           'v0.17.0':(24,56,64,144,157,36),  # +12 new (3 paper, 7 format, 2 article) + 2 shared BioQ/AstroQ + OpenSSL CVE-2026-84786
                           'v0.23.0':(32,92,71,195,240,41),  # +43 new (7 paper, 17 project, 12 format, 7 article) + 4 cross-axis shared + v0.20..v0.23 rows
                           'v0.24.0':(38,95,76,209,267,41),  # +14 new (6 paper, 2 project, 1 format, 5 article) + 12 existing-source v0.24.0 rows
-                          'v0.25.0':(43,96,82,221,282,41)}  # +12 new (5 paper, 1 project, 6 article) + 2 existing-source v0.25.0 rows
+                          'v0.25.0':(43,96,82,221,282,41),  # +12 new and 2 existing-source rows
+                          'v0.26.0':(43,97,82,222,284,41)}  # via-align and two pinned citations
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage.get(versions[2], (24,61,63,148,167,37 if len(versions)==5 else 36)),

@@ -160,6 +160,15 @@ citation. Verify the commit, then use `--apply` to update the registry. Run
 `python scripts/render_cards.py 756 757 758 759 760` and review the previews
 before repeating that command with `--apply`.
 
+To reproduce the Node PG Defense v0.25.0 to v0.26.0 update from the prior
+Atlas snapshot, run `python scripts/update_npd0260_references.py --npd-repo <checkout>`
+with both release tags present. The dry run checks the two public commits,
+repins 282 existing citations and adds two citations for the via-align project.
+Review the report before repeating the command with `--apply`. Preview card 761
+with `python scripts/render_cards.py 761`, then apply the reviewed preview with
+`python scripts/render_cards.py 761 --apply`. Rebuild the release history with
+`python scripts/release_history.py`.
+
 The registry is not a live literature index. New versions and new uses may warrant
 review after explicitly stating their difference from the prior reference.
 
