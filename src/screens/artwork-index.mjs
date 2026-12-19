@@ -763,4 +763,6 @@ export const artworkIndex = Object.freeze({
   "github:anthropics/via-align": Object.freeze({key: "card-761-aligned-rows", src: new URL("../../media/cards/card-761-aligned-rows.webp", import.meta.url).href, label: "ALIGNED ROWS", word: "ALIGNED ROWS"}),
   "url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf": Object.freeze({key: "card-762-group-mean-reward", src: new URL("../../media/cards/card-762-group-mean-reward.webp", import.meta.url).href, label: "GROUP MEAN REWARD", word: "GROUP MEAN REWARD"}),
   "github:perplexityai/hydra": Object.freeze({key: "card-763-budget-milestones", src: new URL("../../media/cards/card-763-budget-milestones.webp", import.meta.url).href, label: "BUDGET MILESTONES", word: "BUDGET MILESTONES"}),
+  "github:blackcat-informatics/purrdf": Object.freeze({key: "card-764-expression-gate", src: new URL("../../media/cards/card-764-expression-gate.webp", import.meta.url).href, label: "EXPRESSION GATE", word: "EXPRESSION GATE"}),
+  "url:http://w3id.org/rml": Object.freeze({key: "card-765-mapping-bridges", src: new URL("../../media/cards/card-765-mapping-bridges.webp", import.meta.url).href, label: "MAPPING BRIDGES", word: "MAPPING BRIDGES"}),
 });

@@ -19,7 +19,7 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
   without commissioned artwork shows a text fallback instead of another source's image.
 - [Recent additions](https://technoetic.github.io/reference-atlas/?view=sources&release=recent&sort=recent) and a ledger of the last 16 catalog updates. Registration order and publication year are separate sorts.
 - [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of repositories. Search, topic, type, page and open details survive reloads.
-- [Semantic Crosscheck](https://technoetic.github.io/reference-atlas/?view=sources&plugin=semantic-crosscheck) links the [v0.57.0 references](https://github.com/Technoetic/semantic-crosscheck/blob/v0.57.0/docs/references.md) to checks for missing contract declarations, stale results, duplicate keys and RDF graph equality.
+- [Semantic Crosscheck](https://technoetic.github.io/reference-atlas/?view=sources&plugin=semantic-crosscheck) links the [v0.59.0 references](https://github.com/Technoetic/semantic-crosscheck/blob/v0.59.0/docs/references.md) to checks for missing contract declarations, stale results, duplicate keys and RDF graph equality.
 - The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
 - [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/EPCIS-CBV/blob/0573b06e0ca1066c677ff3bbf3b80a75ebc29119/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
 - Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/EPCIS-CBV` (or its former name `epcis`), opens the corresponding collection. The identity checker only looks up sources.
@@ -149,6 +149,16 @@ and six additional uses of existing references in the release section. Verify
 the commit, then use `--apply` to update the registry. Run
 `python scripts/render_cards.py 746 747 748 749 750 751 752 753 754 755` and
 review the previews before repeating that command with `--apply`.
+
+To reproduce the Semantic Crosscheck v0.57.0 to v0.59.0 update (covering the
+v0.58.0 and v0.59.0 reference sections) from the prior Atlas snapshot, run
+`python scripts/update_sxc0590_references.py --sxc-repo <checkout>` with both
+public tags available. The dry run repins every prior semantic citation,
+registers PurRDF and the RML vocabulary, and adds citations for w3c/data-shapes,
+Morph-KGC, datacontract-cli and pgvector. Verify the commit, then use
+`--apply` to update the registry. Run `python scripts/render_cards.py 764 765`
+and review the previews before repeating that command with `--apply`. Rebuild
+the release history with `python scripts/release_history.py`.
 
 To reproduce the Agentic Vault v0.81.0 to v0.82.0 update from the prior
 Atlas snapshot, run `python scripts/update_av0820_references.py --av-repo <checkout>`

@@ -214,7 +214,7 @@ class AppliedCatalogTests(unittest.TestCase):
                      for row in u['evidence']}
         self.assertEqual(soi_files, {TRIAGE, 'docs/releases/v0.45.0.md', RELEASE, CHANGELOG})
         self.assertIn('v0.46.0', soi['note'])
-        expected_sxc_citations = {'v0.55.0': 331, 'v0.56.0': 338, 'v0.57.0': 354}.get(snapshot['version'], 285)
+        expected_sxc_citations = {'v0.55.0': 331, 'v0.56.0': 338, 'v0.57.0': 354, 'v0.59.0': 360}.get(snapshot['version'], 285)
         self.assertEqual(catalog['countsByPlugin']['semantic-crosscheck']['citations'], expected_sxc_citations)
 
 
