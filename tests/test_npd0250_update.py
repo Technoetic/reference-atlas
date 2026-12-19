@@ -11,7 +11,7 @@ NPD = 'node-pg-defense'
 # The v0.25.0 references stay in the catalog when the plugin advances.
 PINS = {
     'v0.25.0': ('eb7a7111cd84b5fbe1c354ea6876c62000c9d0db', (43, 54, 82, 42, 221, 282, 41), (17, 16, 265)),
-    'v0.26.0': ('69d0e858a4cd9dc6f7b60bc6284da9fc139b8c21', (43, 55, 82, 42, 222, 284, 41), (23, 22, 271)),
+    'v0.26.0': ('69d0e858a4cd9dc6f7b60bc6284da9fc139b8c21', (43, 55, 82, 42, 222, 284, 42), (23, 22, 271)),
 }
 
 NPD_NEW = [

@@ -3,6 +3,25 @@ export const releases = [
   {
     "date": "2026-12-19",
     "versions": {
+      "decision-router": [
+        "v0.16.0",
+        "v0.17.0"
+      ],
+      "epcis": [
+        "v0.7.0",
+        "v0.8.0"
+      ]
+    },
+    "added": [
+      "github:perplexityai/hydra",
+      "url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf"
+    ],
+    "removed": 0,
+    "total": 754
+  },
+  {
+    "date": "2026-12-19",
+    "versions": {
       "node-pg-defense": [
         "v0.25.0",
         "v0.26.0"
@@ -372,48 +391,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 608
-  },
-  {
-    "date": "2026-12-16",
-    "versions": {
-      "epcis": [
-        null,
-        "v0.2.0"
-      ]
-    },
-    "added": [
-      "doi:10.1016/j.jfoodeng.2004.05.074",
-      "doi:10.1016/s0268-4012(03)00066-5",
-      "doi:10.1145/2815400.2815416",
-      "doi:10.3390/fi18100549",
-      "doi:10.4230/lipics.time.2018.2",
-      "github:aws-powertools/powertools-lambda-python",
-      "github:gs1/epcis",
-      "github:gs1/gs1-syntax-dictionary",
-      "github:gs1/gs1-syntax-engine",
-      "github:inventree/inventree",
-      "github:openepcis/openepcis-event-sentry",
-      "github:openepcis/openepcis-test-resources",
-      "github:pgpartman/pg_partman",
-      "github:prometheus-community/postgres_exporter",
-      "github:xocolatl/periods",
-      "url:https://patroni.readthedocs.io/",
-      "url:https://pgbackrest.org/configuration.html",
-      "url:https://ref.gs1.org/standards/epcis/2.0.1",
-      "url:https://ref.gs1.org/standards/genspecs",
-      "url:https://www.pgbouncer.org/config.html",
-      "url:https://www.postgresql.org/docs/17/btree-gist.html",
-      "url:https://www.postgresql.org/docs/17/explicit-locking.html",
-      "url:https://www.postgresql.org/docs/17/monitoring-stats.html",
-      "url:https://www.postgresql.org/docs/17/queries-with.html",
-      "url:https://www.postgresql.org/docs/17/release-17.html",
-      "url:https://www.postgresql.org/docs/17/sql-createtrigger.html",
-      "url:https://www.postgresql.org/docs/18/sql-createtable.html",
-      "url:https://www.psycopg.org/psycopg3/docs",
-      "url:https://www.rfc-editor.org/rfc/rfc9562",
-      "url:https://www.sqlite.org/wal.html"
-    ],
-    "removed": 0,
-    "total": 580
   }
 ];

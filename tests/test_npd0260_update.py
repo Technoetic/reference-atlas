@@ -25,8 +25,12 @@ class NodePgDefenseCoverageTests(unittest.TestCase):
             self.assertEqual(result['status'], 'known')
             self.assertEqual([item['id'] for item in result['matches']], [KEY])
         self.assertEqual(self.source['kind'], 'project')
-        self.assertEqual([(u['plugin'], u['role']) for u in self.source['uses']], [(PLUGIN, 'reference')])
-        rows = self.source['uses'][0]['evidence']
+        use = next(u for u in self.source['uses'] if u['plugin'] == PLUGIN)
+        self.assertEqual(use['role'], 'reference')
+        self.assertTrue(all(u['role'] == 'reference' for u in self.source['uses']))
+        self.assertIn('decision-router', {u['plugin'] for u in self.source['uses']})
+        self.assertIn('epcis', {u['plugin'] for u in self.source['uses']})
+        rows = use['evidence']
         snap = self.catalog['snapshots'][PLUGIN]
         self.assertEqual({row['file'] for row in rows}, {'docs/references.md', 'docs/releases/v0.26.0.md'})
         for row in rows:
@@ -45,7 +49,8 @@ class NodePgDefenseCoverageTests(unittest.TestCase):
         self.assertEqual((card['index'], card['label'], card['dimensions']), (761, 'ALIGNED ROWS', [960, 640]))
         self.assertEqual(card['generationMode'], 'procedural 3D')
         self.assertEqual(card['generationReferenceUrls'], [SOURCE])
-        self.assertEqual(card['currentEvidenceUrls'], [e['url'] for e in self.source['uses'][0]['evidence']])
+        self.assertEqual(card['currentEvidenceUrls'], [e['url'] for u in self.source['uses'] for e in u['evidence']])
+        self.assertEqual(card['generationEvidenceUrls'], [e['url'] for e in self.source['uses'][0]['evidence']])
         self.assertEqual(hashlib.sha256((ROOT / card['output']).read_bytes()).hexdigest(), card['sha256'])
         self.assertEqual(sum(a['sha256'] == card['sha256'] for a in self.art), 1)
 
