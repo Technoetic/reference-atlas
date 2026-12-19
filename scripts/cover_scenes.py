@@ -3530,6 +3530,15 @@ def sculpture(index):
         ball(1.35*X+1.08*Z, .12, 'mint')
         bar(1.35*X+.78*Z, 1.35*X+1.08*Z, .035, 'silver')
         ball(-1.62*X-.95*Z, .13, 'ember')
+    elif index == 766:  # proactive agent discussion: a bell held silent behind a cooldown ring
+        box(O-.95*Z, (3.55, 1.0, .16), 'ink')
+        disc(-.85*X-.25*Z, .62, .5, 'brass')
+        ball(-.85*X+.18*Z, .2, 'gold')
+        ring(.55*X+.25*Z, .55, .05, 'coral', Y)
+        bar(.55*X-.3*Z, .55*X+.25*Z, .04, 'silver')
+        for x, mat in zip((1.15, 1.5), ('jade', 'ice')):
+            box(x*X-.62*Z, (.3, .26, .42), mat, edge=.06)
+        ball(1.62*X+.72*Z, .13, 'ember')
     return scene
 
 
@@ -4585,4 +4594,7 @@ EDITIONS = {
     765: ("url:http://w3id.org/rml", "MAPPING BRIDGES",
           "Three silver mapping bridges join jade, ice and lapis row tiles to matching triple tiles between two dark rails, with a gold ring and mint bead at the end and an ember bead below.",
           22, 24, "lapis"),
+    766: ("url:https://www.youtube.com/watch?v=PDHSgAsz_IE", "QUIET BELL",
+          "A brass bell with a gold bead rests on a dark slab beside a coral cooldown ring on a silver stem, with jade and ice tiles and an ember bead marking a resolved issue kept silent.",
+          -20, 24, "jade"),
 }

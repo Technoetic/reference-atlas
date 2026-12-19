@@ -11,9 +11,9 @@ from update_dr0170_epcis080_references import prepare
 
 DR = 'decision-router'
 EPCIS = 'epcis'
-DR_COMMIT = '1423ddbc090934c711edc1dc72956c6a18c73903'
+DR_COMMIT = 'cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3'  # repinned by v0.18.1 sync
 EPCIS_COMMIT = '0573b06e0ca1066c677ff3bbf3b80a75ebc29119'
-DR_COUNTS = (77, 27, 12, 2, 118, 191, 20)
+DR_COUNTS = (77, 27, 13, 2, 119, 193, 20)
 EPCIS_COUNTS = (12, 18, 17, 13, 60, 72, 10)
 
 HYDRA_PDF = 'url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'
@@ -42,7 +42,7 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
 
     def test_pins_and_counts(self):
         for plugin, version, commit, repo, counts in (
-            (DR, 'v0.17.0', DR_COMMIT, 'decision-router', DR_COUNTS),
+            (DR, 'v0.18.1', DR_COMMIT, 'decision-router', DR_COUNTS),
             (EPCIS, 'v0.8.0', EPCIS_COMMIT, 'EPCIS-CBV', EPCIS_COUNTS),
         ):
             with self.subTest(plugin=plugin):

@@ -150,6 +150,15 @@ the commit, then use `--apply` to update the registry. Run
 `python scripts/render_cards.py 746 747 748 749 750 751 752 753 754 755` and
 review the previews before repeating that command with `--apply`.
 
+To reproduce the Decision Router v0.17.0 to v0.18.1 update from the prior Atlas
+snapshot, run `python scripts/update_dr0181_references.py --dr-repo <checkout>`
+with both release tags present. The dry run repins every prior decision-router
+citation and registers the proactive-agent design discussion video. Review the
+report before repeating the command with `--apply`. Preview card 766 with
+`python scripts/render_cards.py 766`, then apply the reviewed preview with
+`python scripts/render_cards.py 766 --apply`. Rebuild the release history with
+`python scripts/release_history.py`.
+
 To reproduce the Semantic Crosscheck v0.57.0 to v0.59.0 update (covering the
 v0.58.0 and v0.59.0 reference sections) from the prior Atlas snapshot, run
 `python scripts/update_sxc0590_references.py --sxc-repo <checkout>` with both
