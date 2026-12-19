@@ -3508,6 +3508,28 @@ def sculpture(index):
         for x, mat in ((-1.05, 'ice'), (-.35, 'jade'), (.35, 'cream')):
             box(x*X-.78*Z-.42*Y, (.44, .24, .18), mat)
         ball(1.65*X+.92*Z, .16, 'ember')
+    elif index == 764:  # PurRDF: expression tiles evaluated through a rule gate
+        box(O-.95*Z, (3.55, 1.0, .16), 'ink')
+        for x, mat in zip((-1.35, -.45, .45), ('jade', 'ice', 'cream')):
+            box(x*X-.45*Z, (.62, .3, .62), mat, edge=.08)
+            bar(x*X-.1*Z, x*X+.35*Z, .04, 'silver')
+        ring(1.35*X+.45*Z, .42, .05, 'gold', Y)
+        ball(1.35*X+.45*Z, .16, 'mint')
+        bar(-1.35*X+.35*Z, 1.35*X+.45*Z, .04, 'brass')
+        ring(-.45*X+.72*Z, .24, .04, 'coral', Y)
+        ball(1.62*X-.62*Z, .13, 'ember')
+    elif index == 765:  # RML vocabulary: mapping bridges from rows to a triple term
+        for h in (-.62, .62):
+            box(h*Z, (3.7, .24, .7), 'ink', edge=.09)
+        for i, mat in enumerate(('jade', 'ice', 'lapis')):
+            x = (i-1)*1.05*X
+            box(x-.62*Z, (.6, .34, .5), mat, edge=.07)
+            bar(x-.32*Z, x+.32*Z, .045, 'silver')
+            box(x+.62*Z, (.6, .34, .5), mat, edge=.07)
+        ring(1.35*X+1.08*Z, .3, .04, 'gold', Y)
+        ball(1.35*X+1.08*Z, .12, 'mint')
+        bar(1.35*X+.78*Z, 1.35*X+1.08*Z, .035, 'silver')
+        ball(-1.62*X-.95*Z, .13, 'ember')
     return scene
 
 
@@ -4557,4 +4579,10 @@ EDITIONS = {
     763: ("github:perplexityai/hydra", "BUDGET MILESTONES",
           "Four rising jade, ice, lapis and brass milestone posts on silver stems sit on a dark gauge slab below a wide gold bar and coral ring, with three small ice, jade and cream tiles along the front and one ember bead.",
           20, 27, "brass"),
+    764: ("github:blackcat-informatics/purrdf", "EXPRESSION GATE",
+          "Three jade, ice and cream expression tiles rise on silver stems toward a gold rule ring holding a mint bead, with a coral ring on the middle tile and an ember bead at the corner.",
+          -17, 25, "jade"),
+    765: ("url:http://w3id.org/rml", "MAPPING BRIDGES",
+          "Three silver mapping bridges join jade, ice and lapis row tiles to matching triple tiles between two dark rails, with a gold ring and mint bead at the end and an ember bead below.",
+          22, 24, "lapis"),
 }
