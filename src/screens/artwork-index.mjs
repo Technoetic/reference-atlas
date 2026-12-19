@@ -765,4 +765,5 @@ export const artworkIndex = Object.freeze({
   "github:perplexityai/hydra": Object.freeze({key: "card-763-budget-milestones", src: new URL("../../media/cards/card-763-budget-milestones.webp", import.meta.url).href, label: "BUDGET MILESTONES", word: "BUDGET MILESTONES"}),
   "github:blackcat-informatics/purrdf": Object.freeze({key: "card-764-expression-gate", src: new URL("../../media/cards/card-764-expression-gate.webp", import.meta.url).href, label: "EXPRESSION GATE", word: "EXPRESSION GATE"}),
   "url:http://w3id.org/rml": Object.freeze({key: "card-765-mapping-bridges", src: new URL("../../media/cards/card-765-mapping-bridges.webp", import.meta.url).href, label: "MAPPING BRIDGES", word: "MAPPING BRIDGES"}),
+  "url:https://www.youtube.com/watch?v=PDHSgAsz_IE": Object.freeze({key: "card-766-quiet-bell", src: new URL("../../media/cards/card-766-quiet-bell.webp", import.meta.url).href, label: "QUIET BELL", word: "QUIET BELL"}),
 });
