@@ -21,7 +21,7 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 - [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of repositories. Search, topic, type, page and open details survive reloads.
 - [Semantic Crosscheck](https://technoetic.github.io/reference-atlas/?view=sources&plugin=semantic-crosscheck) links the [v0.57.0 references](https://github.com/Technoetic/semantic-crosscheck/blob/v0.57.0/docs/references.md) to checks for missing contract declarations, stale results, duplicate keys and RDF graph equality.
 - The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
-- [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/EPCIS-CBV/blob/d102aa993f8d60d86b72ee90d2f880173763b641/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
+- [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/EPCIS-CBV/blob/0573b06e0ca1066c677ff3bbf3b80a75ebc29119/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
 - Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/EPCIS-CBV` (or its former name `epcis`), opens the corresponding collection. The identity checker only looks up sources.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.
 - A responsive, reduced-motion-aware interface; no framework, CDN or runtime dependency.
@@ -168,6 +168,17 @@ Review the report before repeating the command with `--apply`. Preview card 761
 with `python scripts/render_cards.py 761`, then apply the reviewed preview with
 `python scripts/render_cards.py 761 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
+
+To reproduce the Decision Router v0.16.0 to v0.17.0 and EPCIS & CBV v0.7.0 to
+v0.8.0 update from the prior Atlas snapshot, run
+`python scripts/update_dr0170_epcis080_references.py --dr-repo <checkout> --epcis-repo <checkout>`
+with both release tags present. The dry run repins every prior decision-router
+and EPCIS citation, adds decision-router and EPCIS uses to the existing
+via-align source and registers the Perplexity Hydra technical report and
+repository. Review the report before repeating the command with `--apply`.
+Preview cards 762 and 763 with `python scripts/render_cards.py 762 763`, then
+apply the reviewed previews with `python scripts/render_cards.py 762 763 --apply`.
+Rebuild the release history with `python scripts/release_history.py`.
 
 The registry is not a live literature index. New versions and new uses may warrant
 review after explicitly stating their difference from the prior reference.

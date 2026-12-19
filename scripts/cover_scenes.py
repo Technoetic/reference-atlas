@@ -3481,6 +3481,33 @@ def sculpture(index):
             x = s*1.83*X
             bar(x+.16*Y-.87*Z, x+.16*Y+.87*Z, .086, 'brass')
         bar(-1.28*X-1.19*Z, 1.28*X-1.19*Z, .052, 'gold')
+    elif index == 762:  # Hydra paper: group-mean relative reward across receipt drums under a gate
+        disc(O-.95*Z, 1.78, .22, 'ink')
+        for x, h, mat in ((-1.05, .52, 'jade'), (0, 1.12, 'ice'), (1.05, .82, 'brass')):
+            disc(x*X+(-.84+h/2)*Z, .27, h, mat)
+            ring(x*X+(-.84+h+.045)*Z, .26, .03, 'gold' if x == 0 else 'silver', Z)
+        ring(.12*Y+.08*Z, 1.16, .05, 'gold', Y)
+        bar(-.5*X+.34*Z, .5*X+.34*Z, .034, 'silver')
+        disc(.43*Z, .18, .12, 'brass')
+        ring(.43*Z, .26, .03, 'coral', Z)
+        bar(.02*X+.56*Z, .02*X+1.16*Z, .028, 'silver')
+        ring(1.42*Z, .3, .042, 'gold', Y)
+        ball(1.42*Z, .12, 'mint')
+        bar(-1.72*X-.84*Z, -1.72*X-.32*Z, .03, 'silver')
+        ring(-1.72*X-.32*Z, .24, .04, 'coral', Y)
+        disc(-1.72*X-.32*Z, .11, .1, 'ink', Y)
+        ball(-1.55*X+.95*Z, .15, 'ember')
+    elif index == 763:  # Hydra repo: step-budget milestone posts below a force-answer bar
+        box(O-.95*Z, (3.55, 1.0, .16), 'ink')
+        bar(-1.62*X-.52*Z, 1.62*X-.52*Z, .04, 'silver')
+        for x, h, mat in zip((-1.2, -.4, .4, 1.2), (.36, .64, .9, 1.16), ('jade', 'ice', 'lapis', 'brass')):
+            bar(x*X-.87*Z, x*X+(-.87+h)*Z, .036, 'silver')
+            disc(x*X+(-.87+h+.1)*Z, .14, .1, mat)
+        bar(-1.68*X+.42*Z, 1.68*X+.42*Z, .052, 'gold')
+        ring(.42*Z, .3, .036, 'coral', Y)
+        for x, mat in ((-1.05, 'ice'), (-.35, 'jade'), (.35, 'cream')):
+            box(x*X-.78*Z-.42*Y, (.44, .24, .18), mat)
+        ball(1.65*X+.92*Z, .16, 'ember')
     return scene
 
 
@@ -4524,4 +4551,10 @@ EDITIONS = {
     761: ("github:anthropics/via-align", "ALIGNED ROWS",
           "Two dark rails carry paired jade, ice, lapis and cream tiles. Four silver pins join the rows while a coral ring and amber light mark a single omitted tile.",
           19, 21, "jade"),
+    762: ("url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf", "GROUP MEAN REWARD",
+          "Three jade, ice and brass receipt drums of unequal height stand on a dark disc inside a gold group ring, with a brass cost weight and coral ring on the tallest, a mint gate bead above and a coral-ringed excluded row on its own post.",
+          -18, 26, "lapis"),
+    763: ("github:perplexityai/hydra", "BUDGET MILESTONES",
+          "Four rising jade, ice, lapis and brass milestone posts on silver stems sit on a dark gauge slab below a wide gold bar and coral ring, with three small ice, jade and cream tiles along the front and one ember bead.",
+          20, 27, "brass"),
 }

@@ -9,8 +9,13 @@ from reference_identity import find_matches, repository, validate_catalog
 
 EPCIS = 'epcis'
 EPCIS_COMMIT = 'd102aa993f8d60d86b72ee90d2f880173763b641'
+EPCIS_COMMIT_080 = '0573b06e0ca1066c677ff3bbf3b80a75ebc29119'
 
-EPCIS_COUNTS = (11, 16, 17, 13, 57, 69, 7)
+# The v0.7.0 references stay in the catalog when epcis advances.
+PINS = {
+    'v0.7.0': (EPCIS_COMMIT, (11, 16, 17, 13, 57, 69, 7), (100, 101), 90),
+    'v0.8.0': (EPCIS_COMMIT_080, (12, 18, 17, 13, 60, 72, 10), (109, 110), 99),
+}
 
 EPCIS_NEW = [
     'url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf',
@@ -23,16 +28,17 @@ class EpcisV070Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
+        cls.commit, cls.counts, cls.new_lines, cls.hypothesis_line = PINS[cls.catalog['snapshots'][EPCIS]['version']]
         cls.sources = {s['id']: s for s in cls.catalog['sources']}
         cls.art = {a['sourceId']: a for a in json.loads(
             (ROOT / 'docs/card-artwork-unique-prompts.json').read_text(encoding='utf8'))['assets']}
 
-    def test_epcis_v070_pin_and_counts(self):
+    def test_epcis_pin_and_counts(self):
         snap = self.catalog['snapshots'][EPCIS]
-        self.assertEqual((snap['version'], snap['commit']), ('v0.7.0', EPCIS_COMMIT))
+        self.assertEqual(snap['commit'], self.commit)
         self.assertEqual(repository(EPCIS), 'EPCIS-CBV')
-        self.assertEqual(snap['url'], f'https://github.com/Technoetic/EPCIS-CBV/tree/{EPCIS_COMMIT}')
-        prefix = f'https://github.com/Technoetic/EPCIS-CBV/blob/{EPCIS_COMMIT}/'
+        self.assertEqual(snap['url'], f'https://github.com/Technoetic/EPCIS-CBV/tree/{self.commit}')
+        prefix = f'https://github.com/Technoetic/EPCIS-CBV/blob/{self.commit}/'
         rows = 0
         for source in self.catalog['sources']:
             for use in source['uses']:
@@ -46,7 +52,7 @@ class EpcisV070Tests(unittest.TestCase):
         self.assertEqual(
             (got['paper'], got['project'], got['article'], got['format'],
              got['total'], got['citations'], got['shared']),
-            EPCIS_COUNTS,
+            self.counts,
         )
 
     def test_new_sources_have_cited_evidence_and_unique_procedural_artwork(self):
@@ -58,7 +64,7 @@ class EpcisV070Tests(unittest.TestCase):
                 rows = source['uses'][0]['evidence']
                 self.assertEqual(len(rows), 1)
                 self.assertEqual(rows[0]['file'], 'docs/references.md')
-                self.assertIn(rows[0]['line'], (100, 101))
+                self.assertIn(rows[0]['line'], self.new_lines)
                 self.assertIn(sid, self.art)
                 self.assertEqual(self.art[sid]['generationMode'], 'procedural 3D')
                 self.assertGreaterEqual(self.art[sid]['index'], 742)
@@ -86,13 +92,15 @@ class EpcisV070Tests(unittest.TestCase):
         self.assertGreater(clipped, 0)
         hypothesis = self.sources['github:hypothesisworks/hypothesis']
         use = next(u for u in hypothesis['uses'] if u['plugin'] == EPCIS)
-        row = next(r for r in use['evidence'] if r['line'] == 90)
+        row = next(r for r in use['evidence'] if r['line'] == self.hypothesis_line)
         self.assertEqual(len(row['excerpt']), 220)
         self.assertTrue(row['excerpt'].endswith('e508a0145c41f70edd…'))
 
-    def test_old_epcis_citations_were_repinned_to_d102aa9(self):
+    def test_old_epcis_citations_were_repinned(self):
         registry = json.loads((ROOT / 'data/registry.source.json').read_text(encoding='utf8'))
         self.assertNotIn('bdca9861dcf9dbdc18b3ac4f63690df46f5b2496', json.dumps(registry))
+        if self.catalog['snapshots'][EPCIS]['version'] == 'v0.8.0':
+            self.assertNotIn(EPCIS_COMMIT, json.dumps(registry))
 
 
 if __name__ == '__main__':
