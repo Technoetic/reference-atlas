@@ -3,6 +3,36 @@ export const releases = [
   {
     "date": "2026-12-20",
     "versions": {
+      "epcis": [
+        "v0.8.0",
+        "v0.9.0"
+      ]
+    },
+    "added": [
+      "arxiv:1207.5578",
+      "arxiv:2007.08615",
+      "arxiv:2510.19610",
+      "doi:10.1016/j.eswa.2020.113287",
+      "doi:10.1145/1559845.1559901",
+      "doi:10.1155/2014/535690",
+      "doi:10.3233/sw-180310",
+      "github:dagrejs/graphlib",
+      "github:ift-gftc/opentraceability",
+      "github:iitdbgroup/pug",
+      "github:lightkurve/lightkurve",
+      "github:mgh128/unitunity",
+      "github:openlineage/openlineage",
+      "github:qudt/qudt-public-repo",
+      "url:https://qudt.org/vocab/unit/V.html",
+      "url:https://ref.gs1.org/guidelines/epcis-cbv/2.0.0",
+      "url:https://service.unece.org/trade/uncefact/vocabulary/rec20"
+    ],
+    "removed": 0,
+    "total": 779
+  },
+  {
+    "date": "2026-12-20",
+    "versions": {
       "node-pg-defense": [
         "v0.26.0",
         "v0.27.0"
@@ -298,36 +328,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 674
-  },
-  {
-    "date": "2026-12-16",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.52.0",
-        "v0.55.0"
-      ]
-    },
-    "added": [
-      "arxiv:2406.08018",
-      "arxiv:2508.00137",
-      "arxiv:2608.15709",
-      "doi:10.1145/3802053",
-      "doi:10.14778/3659437.3659445",
-      "github:de-tu-dresden-inf-lat/evee",
-      "github:linli1724647576/valscope",
-      "github:oxigraph/oxigraph",
-      "github:paolo7/shacl2fol",
-      "github:pwin/semopssystem",
-      "github:rudof-project/rudof",
-      "url:https://www.postgresql.org/docs/18/functions-admin.html",
-      "url:https://www.postgresql.org/docs/18/sql-set-transaction.html",
-      "url:https://www.usenix.org/conference/osdi26/presentation/lin-li",
-      "url:https://www.w3.org/TR/shacl12-core",
-      "url:https://www.w3.org/TR/shacl12-inference-rules",
-      "url:https://www.w3.org/TR/shacl12-node-expr",
-      "url:https://www.w3.org/TR/shacl12-sparql"
-    ],
-    "removed": 0,
-    "total": 669
   }
 ];
