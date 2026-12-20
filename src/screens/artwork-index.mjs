@@ -796,4 +796,7 @@ export const artworkIndex = Object.freeze({
   "github:rivestack/pgvector-bench": Object.freeze({key: "card-794-recall-bench", src: new URL("../../media/cards/card-794-recall-bench.webp", import.meta.url).href, label: "RECALL BENCH", word: "RECALL BENCH"}),
   "arxiv:2601.11415": Object.freeze({key: "card-795-zero-norm", src: new URL("../../media/cards/card-795-zero-norm.webp", import.meta.url).href, label: "ZERO NORM", word: "ZERO NORM"}),
   "arxiv:2611.05251": Object.freeze({key: "card-796-bound-counts", src: new URL("../../media/cards/card-796-bound-counts.webp", import.meta.url).href, label: "BOUND COUNTS", word: "BOUND COUNTS"}),
+  "github:astra-project/astra-spec": Object.freeze({key: "card-797-single-fault", src: new URL("../../media/cards/card-797-single-fault.webp", import.meta.url).href, label: "SINGLE FAULT", word: "SINGLE FAULT"}),
+  "url:https://www.anthropic.com/research/progress-on-flashprove": Object.freeze({key: "card-798-sealed-rules", src: new URL("../../media/cards/card-798-sealed-rules.webp", import.meta.url).href, label: "SEALED RULES", word: "SEALED RULES"}),
+  "github:cloudspannerecosystem/spannercg": Object.freeze({key: "card-799-blast-radius", src: new URL("../../media/cards/card-799-blast-radius.webp", import.meta.url).href, label: "BLAST RADIUS", word: "BLAST RADIUS"}),
 });

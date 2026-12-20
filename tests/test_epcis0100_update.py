@@ -1,0 +1,58 @@
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from reference_identity import find_matches, validate_catalog
+
+SHA = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'
+PREFIX = f'https://github.com/Technoetic/EPCIS-CBV/blob/{SHA}/'
+ADDED = {
+    'github:astra-project/astra-spec': (797, 'SINGLE FAULT'),
+    'url:https://www.anthropic.com/research/progress-on-flashprove': (798, 'SEALED RULES'),
+    'github:cloudspannerecosystem/spannercg': (799, 'BLAST RADIUS'),
+}
+
+
+class EpcisV0100Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
+        cls.sources = {s['id']: s for s in cls.data['sources']}
+        cls.cards = {a['sourceId']: a for a in json.loads(
+            (ROOT / 'docs/card-artwork-unique-prompts.json').read_text(encoding='utf8'))['assets']}
+
+    def test_pin_and_counts(self):
+        snap = self.data['snapshots']['epcis']
+        self.assertEqual((snap['version'], snap['commit']), ('v0.10.0', SHA))
+        rows = [row for s in self.sources.values() for u in s['uses']
+                if u['plugin'] == 'epcis' for row in u['evidence']]
+        self.assertEqual(len(rows), 97)
+        for row in rows:
+            self.assertTrue(row['url'].startswith(PREFIX), row['url'])
+        metrics = self.data['countsByPlugin']['epcis']
+        self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
+                         [20, 27, 22, 14, 83, 13])
+
+    def test_new_sources_have_cards_and_evidence(self):
+        for sid, (index, label) in ADDED.items():
+            with self.subTest(sid=sid):
+                source = self.sources[sid]
+                uses = [u for u in source['uses'] if u['plugin'] == 'epcis']
+                self.assertEqual(len(uses), 1)
+                self.assertEqual(len(uses[0]['evidence']), 1)
+                self.assertTrue(uses[0]['evidence'][0]['url'].startswith(PREFIX + 'docs/references.md#L'))
+                self.assertIn('v0.10.0', source['note'])
+                card = self.cards[sid]
+                self.assertEqual((card['index'], card['label']), (index, label))
+                self.assertEqual(card['dimensions'], [960, 640])
+                self.assertEqual(hashlib.sha256((ROOT / card['output']).read_bytes()).hexdigest(),
+                                 card['sha256'])
+                self.assertEqual(find_matches(self.data, source['url'])['status'], 'known')
+
+
+if __name__ == '__main__':
+    unittest.main()
