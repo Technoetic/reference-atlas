@@ -3,6 +3,24 @@ export const releases = [
   {
     "date": "2026-12-20",
     "versions": {
+      "node-pg-defense": [
+        "v0.26.0",
+        "v0.27.0"
+      ]
+    },
+    "added": [
+      "url:https://eprint.iacr.org/2024/1522",
+      "url:https://eprint.iacr.org/2025/1956",
+      "url:https://eprint.iacr.org/2025/2025",
+      "url:https://eprint.iacr.org/2026/1147",
+      "url:https://www.postgresql.org/support/security/CVE-2026-19385"
+    ],
+    "removed": 0,
+    "total": 762
+  },
+  {
+    "date": "2026-12-20",
+    "versions": {
       "decision-router": [
         "v0.17.0",
         "v0.18.1"
@@ -311,61 +329,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 669
-  },
-  {
-    "date": "2026-12-16",
-    "versions": {
-      "node-pg-defense": [
-        "v0.19.0",
-        "v0.23.0"
-      ]
-    },
-    "added": [
-      "github:aws/aws-lc",
-      "github:cryspen/libcrux",
-      "github:cyclonedx/cdxgen",
-      "github:knex/knex",
-      "github:open-telemetry/opentelemetry-js-contrib",
-      "github:oreparaz/dudect",
-      "github:panva/jose",
-      "github:percona/pg_tde",
-      "github:pgvector/pgvector",
-      "github:pqca/cbomkit",
-      "github:prisma/prisma",
-      "github:timescale/pgvectorscale",
-      "github:typeorm/typeorm",
-      "url:https://cloudnative-pg.io/",
-      "url:https://csrc.nist.gov/projects/post-quantum-cryptography",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-cose-pqc-kem",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-jose-hpke-pq-pqt",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-jose-pq-composite-sigs",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-lamps-pq-composite-kem",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-tls-esni",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem",
-      "url:https://datatracker.ietf.org/doc/draft-irtf-cfrg-hybrid-kems",
-      "url:https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa",
-      "url:https://eprint.iacr.org/2025/1629",
-      "url:https://eprint.iacr.org/2025/276",
-      "url:https://eprint.iacr.org/2025/904",
-      "url:https://eprint.iacr.org/2026/070",
-      "url:https://eprint.iacr.org/2026/2124",
-      "url:https://eprint.iacr.org/2026/2656",
-      "url:https://eprint.iacr.org/2026/2865",
-      "url:https://gitlab.com/dalibo/postgresql_anonymizer",
-      "url:https://kyberslash.cr.yp.to/",
-      "url:https://nodejs.org/api/permissions.html",
-      "url:https://nvd.nist.gov/vuln/detail/CVE-2026-142201",
-      "url:https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml",
-      "url:https://www.pgadmin.org/",
-      "url:https://www.postgresql.org/docs/18/auth-oauth.html",
-      "url:https://www.postgresql.org/docs/18/runtime-config-client.html",
-      "url:https://www.postgresql.org/support/security",
-      "url:https://www.rfc-editor.org/info/rfc9807",
-      "url:https://www.rfc-editor.org/info/rfc9980",
-      "url:https://www.wolfssl.com/"
-    ],
-    "removed": 0,
-    "total": 651
   }
 ];

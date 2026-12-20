@@ -3539,6 +3539,63 @@ def sculpture(index):
         for x, mat in zip((1.15, 1.5), ('jade', 'ice')):
             box(x*X-.62*Z, (.3, .26, .42), mat, edge=.06)
         ball(1.62*X+.72*Z, .13, 'ember')
+    elif index == 767:  # FATT Chance: one standalone pillar against a paired hybrid span
+        box(O-.95*Z, (3.55, 1.0, .16), 'ink')
+        disc(-1.0*X-.4*Z, .36, .9, 'brass')
+        ring(-1.0*X+.62*Z, .56, .05, 'coral', Z)
+        ball(-1.0*X+1.24*Z, .15, 'ember')
+        for x, mat, h in ((-.05, 'jade', .74), (.44, 'ice', .74)):
+            bar(x*X-.87*Z, x*X+(-.87+h)*Z, .095, mat)
+            disc(x*X+(-.87+h+.07)*Z, .14, .08, 'gold')
+        bar(-.2*X-.12*Z, .59*X-.12*Z, .055, 'gold')
+        ring(.2*X+.98*Z, .27, .045, 'mint', Y)
+        ball(.2*X+.98*Z, .1, 'mint')
+    elif index == 768:  # Shuffled Kyber CCA: shuffled tiles still leak through a classifier hoop
+        disc(O-.92*Z, 1.72, .18, 'ink')
+        for x, y, mat in ((-1.1, -.25, 'jade'), (-.52, .32, 'ice'), (.05, -.36, 'jade'),
+                          (.6, .2, 'ice'), (1.08, -.22, 'jade')):
+            box(x*X+y*Y-.42*Z, (.42, .42, .58), mat, edge=.07)
+        ring(.02*X+.05*Y+.64*Z, .94, .045, 'coral', Z)
+        for x in (1.05, 1.38, 1.71):
+            bar(x*X+.6*Y+.36*Z, x*X+.6*Y+.76*Z, .03, 'silver')
+            ball(x*X+.6*Y+.82*Z, .11, 'ember')
+        ball(-1.5*X+.8*Z, .12, 'mint')
+    elif index == 769:  # Mind the Faulty Keccak: a sponge spiral cut mid-loop by a loop-abort fault
+        disc(O-.9*Z, 1.5, .2, 'ink')
+        disc(O-.2*Z, .68, 1.15, 'lapis')
+        ring(.35*Z, .72, .05, 'gold', Z)
+        pts = spiral(2.6, .84, 1.75, Z)
+        for i in range(0, len(pts)-13, 4):
+            ball(pts[i], .085, 'silver')
+        ball(.3*X+.92*Z, .14, 'ember')
+        ring(.3*X+.92*Z, .26, .04, 'coral', Z)
+        for x, mat in ((-1.22, 'ice'), (1.18, 'ice')):
+            box(x*X-.55*Z+.35*Y, (.34, .34, .5), mat, edge=.06)
+        ball(1.55*X+.86*Z, .11, 'mint')
+    elif index == 770:  # ECDSA to ML-DSA migration: retiring drum, broken bridge and six checkpoints
+        box(O-.95*Z, (3.55, 1.0, .16), 'ink')
+        disc(-1.3*X-.4*Z, .48, .82, 'brass')
+        ring(-1.3*X-.4*Z, .56, .045, 'silver', Z)
+        box(-.68*X-.55*Z, (.3, .26, .2), 'coral', edge=.04)
+        bar(-.95*X+.55*Z, -.42*X+.55*Z, .045, 'coral')
+        disc(.25*X-.35*Z, .6, .95, 'lapis')
+        for i in range(6):
+            box((.25+(i-2.5)*.34)*X-.6*Y-.58*Z, (.24, .24, .32), 'cream', edge=.05)
+        ring(.25*X+.68*Z, .46, .05, 'gold', Y)
+        ball(.25*X+.68*Z, .15, 'mint')
+        ball(1.58*X+.86*Z, .12, 'ember')
+    elif index == 771:  # CVE-2026-19385: a long transform list overflowing the pg_dump buffer rim
+        box(O-1.0*Z, (3.5, 1.0, .16), 'ink')
+        for i in range(9):
+            box(O+(-.7+.18*i)*Z, (.86, .54, .13), 'silver' if i < 7 else 'cream', edge=.03)
+        for x in (-.56, .56):
+            bar(x*X+.5*Z-.38*Y, x*X+.5*Z+.38*Y, .045, 'brass')
+        for y in (-.38, .38):
+            bar(-.56*X+.5*Z+y*Y, .56*X+.5*Z+y*Y, .045, 'brass')
+        bar(.42*X+.72*Z, .95*X+.9*Z, .04, 'silver')
+        ball(.98*X+.94*Z, .16, 'ember')
+        ring(.98*X+.94*Z, .28, .045, 'coral', Y)
+        ball(-1.32*X+.92*Z, .12, 'ice')
     return scene
 
 
@@ -4597,4 +4654,19 @@ EDITIONS = {
     766: ("url:https://www.youtube.com/watch?v=PDHSgAsz_IE", "QUIET BELL",
           "A brass bell with a gold bead rests on a dark slab beside a coral cooldown ring on a silver stem, with jade and ice tiles and an ember bead marking a resolved issue kept silent.",
           -20, 24, "jade"),
+    767: ("url:https://eprint.iacr.org/2026/1147", "HYBRID SPAN",
+          "A lone brass pillar stands in a coral fault ring beside twin jade and ice columns joined by a gold span under a mint beacon.",
+          -18, 25, "lapis"),
+    768: ("url:https://eprint.iacr.org/2025/1956", "SHUFFLED LEAK",
+          "Five out-of-order jade and ice tiles sit beneath a coral classifier hoop while three ember beads still line up on silver stems.",
+          24, 22, "brass"),
+    769: ("url:https://eprint.iacr.org/2024/1522", "ABORTED SPIRAL",
+          "A silver sponge spiral around a lapis drum breaks mid-loop at a coral ring and ember bead, with two ice state blocks on a dark base.",
+          -22, 30, "violet"),
+    770: ("url:https://eprint.iacr.org/2025/2025", "SIX CHECKPOINTS",
+          "A retiring brass drum stands past a broken coral bridge from a new lapis drum ringed by six cream checkpoint blocks and a mint gate bead.",
+          16, 28, "jade"),
+    771: ("url:https://www.postgresql.org/support/security/CVE-2026-19385", "OVERFULL STACK",
+          "A tall stack of silver transform bars rises past a square brass buffer rim, spilling one ember bead over a coral ring to the side.",
+          -26, 24, "coral"),
 }

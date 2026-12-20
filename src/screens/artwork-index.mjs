@@ -766,4 +766,9 @@ export const artworkIndex = Object.freeze({
   "github:blackcat-informatics/purrdf": Object.freeze({key: "card-764-expression-gate", src: new URL("../../media/cards/card-764-expression-gate.webp", import.meta.url).href, label: "EXPRESSION GATE", word: "EXPRESSION GATE"}),
   "url:http://w3id.org/rml": Object.freeze({key: "card-765-mapping-bridges", src: new URL("../../media/cards/card-765-mapping-bridges.webp", import.meta.url).href, label: "MAPPING BRIDGES", word: "MAPPING BRIDGES"}),
   "url:https://www.youtube.com/watch?v=PDHSgAsz_IE": Object.freeze({key: "card-766-quiet-bell", src: new URL("../../media/cards/card-766-quiet-bell.webp", import.meta.url).href, label: "QUIET BELL", word: "QUIET BELL"}),
+  "url:https://eprint.iacr.org/2026/1147": Object.freeze({key: "card-767-hybrid-span", src: new URL("../../media/cards/card-767-hybrid-span.webp", import.meta.url).href, label: "HYBRID SPAN", word: "HYBRID SPAN"}),
+  "url:https://eprint.iacr.org/2025/1956": Object.freeze({key: "card-768-shuffled-leak", src: new URL("../../media/cards/card-768-shuffled-leak.webp", import.meta.url).href, label: "SHUFFLED LEAK", word: "SHUFFLED LEAK"}),
+  "url:https://eprint.iacr.org/2024/1522": Object.freeze({key: "card-769-aborted-spiral", src: new URL("../../media/cards/card-769-aborted-spiral.webp", import.meta.url).href, label: "ABORTED SPIRAL", word: "ABORTED SPIRAL"}),
+  "url:https://eprint.iacr.org/2025/2025": Object.freeze({key: "card-770-six-checkpoints", src: new URL("../../media/cards/card-770-six-checkpoints.webp", import.meta.url).href, label: "SIX CHECKPOINTS", word: "SIX CHECKPOINTS"}),
+  "url:https://www.postgresql.org/support/security/CVE-2026-19385": Object.freeze({key: "card-771-overfull-stack", src: new URL("../../media/cards/card-771-overfull-stack.webp", import.meta.url).href, label: "OVERFULL STACK", word: "OVERFULL STACK"}),
 });
