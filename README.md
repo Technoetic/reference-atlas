@@ -199,6 +199,16 @@ with `python scripts/render_cards.py 761`, then apply the reviewed preview with
 `python scripts/render_cards.py 761 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
 
+To reproduce the EPCIS & CBV v0.10.0 update from the v0.9.0 Atlas snapshot,
+run `python scripts/update_epcis0100_references.py --epcis-repo <checkout>`.
+The checkout must contain both public tags. Review the preview before adding
+`--apply`. This repins 99 existing citations and registers three new sources
+(astra-spec, Anthropic FlashProve, SpannerCG) with one citation each. The
+EPCIS axis has 83 sources and 97 citations. Generate the three procedural
+card previews with `python scripts/render_cards.py 797 798 799`, review the
+previews, repeat the command with `--apply` and run
+`python scripts/release_history.py` with full Atlas history.
+
 To reproduce the EPCIS & CBV v0.9.0 update from the v0.8.0 Atlas snapshot,
 run `python scripts/update_epcis090_references.py --epcis-repo <checkout>`.
 The checkout must contain both public tags. Review the preview before adding

@@ -3938,6 +3938,36 @@ def sculpture(index):
         ring(.86*X+.32*Y+.56*Z, .32, .044, 'coral', Y)
         ball(-.86*X+.32*Y+.66*Z, .16, 'mint')
         ball(1.48*X-.06*Z, .12, 'ember')
+    elif index == 797:  # Single fault: aligned rule tiles with one tilted coral tile
+        box(O-.98*Z, (3.6, 1.1, .16), 'ink')
+        for i in range(5):
+            x = (i-2)*.68
+            if i == 3:
+                box(x*X+.1*Z, (.52, .18, 1.05), 'coral', angles=(0, .35, 0), edge=.05)
+            else:
+                box(x*X, (.52, .18, 1.05), 'jade', edge=.05)
+        ring(0.68*X+.62*Z, .3, .042, 'gold', Y)
+        box(1.5*X-.55*Y-.45*Z, (.7, .14, .5), 'cream', edge=.04)
+        ball(-1.55*X+.55*Z, .14, 'mint')
+    elif index == 798:  # Sealed rules: seal press over a folded ruleset scroll under a dome
+        box(O-.98*Z, (3.4, 1.1, .16), 'ink')
+        disc(O-.55*Z, .78, .5, 'cream')
+        ring(O-.28*Z, .82, .045, 'brass', Z)
+        bar(O+.95*Z, O-.05*Z, .09, 'brass')
+        disc(O+1.02*Z, .42, .22, 'gold')
+        ring(O-.1*Z, 1.05, .035, 'ice', Z, arc=(0, 180))
+        ball(1.15*X-.6*Z, .2, 'mint')
+        ball(-1.2*X-.68*Z, .13, 'ember')
+    elif index == 799:  # Blast radius: concentric rings, solid exact core, hollow estimated lots
+        box(O-.98*Z, (3.7, 1.2, .16), 'ink')
+        ball(O-.35*Z, .34, 'jade')
+        for r, mat in ((.75, 'brass'), (1.2, 'silver'), (1.62, 'coral')):
+            ring(O-.35*Z, r, .04, mat, Z)
+        for p in orbit(6, .75):
+            ball(p-.35*Z, .13, 'mint')
+        for p in orbit(8, 1.62, offset=.3):
+            ring(p-.35*Z, .13, .035, 'cream', Z)
+        bar(O-.35*Z, 1.62*X-.35*Z, .04, 'gold')
     return scene
 
 
@@ -5086,4 +5116,13 @@ EDITIONS = {
     796: ("arxiv:2611.05251", "BOUND COUNTS",
           "Two cream report tablets lock to two dark execution artifact drums across twin gold binding pins and a silver ledger rail, crowned by a mint verified bead and a coral unbound-claim ring.",
           18, 25, "jade"),
+    797: ("github:astra-project/astra-spec", "SINGLE FAULT",
+          "Nine aligned jade rule tiles stand in a brass frame while one coral tile tilts alone, marked by a gold pointer ring and an ivory error-code tablet.",
+          -20, 28, "jade"),
+    798: ("url:https://www.anthropic.com/research/progress-on-flashprove", "SEALED RULES",
+          "A brass seal press closes over a folded ivory ruleset scroll inside a glass dome, with a mint verdict bead visible and the document text hidden.",
+          22, 30, "gold"),
+    799: ("github:cloudspannerecosystem/spannercg", "BLAST RADIUS",
+          "Concentric brass rings spread from a serialised jade core across a dark graph slab, exact inner beads solid and estimated outer lot beads hollow.",
+          -23, 26, "coral"),
 }

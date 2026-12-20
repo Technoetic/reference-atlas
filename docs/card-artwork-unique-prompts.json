@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generationMode": "Individual image_gen commissions and procedural 3D sculptures",
   "policy": "Each public source has its own illustration. Historical aliases and excluded records keep their original artwork for audit only. Missing files use a text fallback.",
-  "count": 796,
+  "count": 799,
   "assets": [
     {
       "index": 1,
@@ -1860,7 +1860,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/skills/semantic-crosscheck/references/counterexamples.md#L255",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.28.0.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/THIRD_PARTY.md#L263",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L99"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L99"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/agentic-vault/blob/c485fe1f848c47e96bc3542ccc52b831670e1ed4/docs/memory-evaluation.md#L1093",
@@ -1872,7 +1872,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/skills/semantic-crosscheck/references/counterexamples.md#L255",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.28.0.md#L65",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/THIRD_PARTY.md#L263",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L99"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L99"
       ]
     },
     {
@@ -7030,7 +7030,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.32.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/THIRD_PARTY.md#L328",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L272",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L7"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L7"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/ad335c06b27abf8608a209a4f3b967805b7a8888/docs/releases/v0.32.0.md#L61",
@@ -7040,7 +7040,7 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.32.0.md#L61",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/THIRD_PARTY.md#L328",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L272",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L7"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L7"
       ],
       "delivery": {
         "sourceSha256": "b69bd654300606213c028700a29b06d44d064c093ba9da7347f2c66776b1eb00",
@@ -7603,8 +7603,8 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.34.0.md#L63",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/THIRD_PARTY.md#L352",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L273",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L6",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L104"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L6",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L104"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/381212b8d3f63eebaa3bef48540ec4be1b22bb98/docs/releases/v0.34.0.md#L63",
@@ -7614,8 +7614,8 @@
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.34.0.md#L63",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/THIRD_PARTY.md#L352",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L273",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L6",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L104"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L6",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L104"
       ],
       "delivery": {
         "sourceSha256": "bc48df9dedeb76f9be1d8929db579f44669bd202449104a05297c71dc8cedd9c",
@@ -8878,7 +8878,7 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L270",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.39.0.md#L62",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L10"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L10"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/fcf5b73fb7cc6d8095d26cdaaeff2feb81c1d401/docs/references.md#L29"
@@ -8886,7 +8886,7 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L270",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.39.0.md#L62",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L10"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L10"
       ],
       "delivery": {
         "sourceSha256": "82f995f71246a9498be76e76e905f3e8184d93b9214f6a8942378b9b06fa507b",
@@ -10533,14 +10533,14 @@
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L278",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L13"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L13"
       ],
       "generationEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/70204fbf4b508aa1a9a8278fd24524afe1656fc3/docs/references.md#L68"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L278",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L13"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L13"
       ],
       "delivery": {
         "sourceSha256": "75b8121463d7a9caecfb0e93640e23bead3eb62e4827ad9d686bf7fb83d68019",
@@ -15542,7 +15542,7 @@
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L472",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L140",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L512",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L132"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L132"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.44.0.md#L20",
@@ -15573,7 +15573,7 @@
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L472",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L140",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L512",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L132"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L132"
       ],
       "sha256": "dff5c616b372b0324d2954d3cf074a86b31b3dfd827a8f786397522f7d48c5ec",
       "bytes": 71118
@@ -15637,7 +15637,7 @@
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L454",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L460",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L466",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L133"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L133"
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.44.0.md#L21",
@@ -15667,7 +15667,7 @@
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L454",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L460",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L466",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L133"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L133"
       ],
       "sha256": "d298206228abceee1c5cfb94796f4b86fd98f1a45a58b8e31649749485de2a12",
       "bytes": 72322
@@ -21753,10 +21753,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L40"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L87"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L87"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L87"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L87"
       ]
     },
     {
@@ -21794,10 +21794,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L41"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L88"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L88"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L88"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L88"
       ]
     },
     {
@@ -21835,10 +21835,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L42"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L89"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L89"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L89"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L89"
       ]
     },
     {
@@ -21876,10 +21876,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L43"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L90"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L90"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L90"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L90"
       ]
     },
     {
@@ -21917,10 +21917,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L44"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L91"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L91"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L91"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L91"
       ]
     },
     {
@@ -21958,10 +21958,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L45"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L92"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L92"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L92"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L92"
       ]
     },
     {
@@ -21999,10 +21999,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L46"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L93"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L93"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L93"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L93"
       ]
     },
     {
@@ -22040,10 +22040,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L47"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L94"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L94"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L94"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L94"
       ]
     },
     {
@@ -22081,10 +22081,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L48"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L95"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L95"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L95"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L95"
       ]
     },
     {
@@ -22122,10 +22122,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L49"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L96"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L96"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L96"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L96"
       ]
     },
     {
@@ -22163,10 +22163,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L50"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L97"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L97"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L97"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L97"
       ]
     },
     {
@@ -22204,10 +22204,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L51"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L98"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L98"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L98"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L98"
       ]
     },
     {
@@ -22246,12 +22246,12 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L128"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L103",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/upgrade-0.2.md#L131"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L103",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/upgrade-0.2.md#L131"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L103",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/upgrade-0.2.md#L131"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L103",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/upgrade-0.2.md#L131"
       ]
     },
     {
@@ -22289,16 +22289,16 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L56"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L74",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L66",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L67",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L134"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L74",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L66",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L67",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L134"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L74",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L66",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L67",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L134"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L74",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L66",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L67",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L134"
       ]
     },
     {
@@ -22336,10 +22336,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L28"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L28"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L28"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L28"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L28"
       ]
     },
     {
@@ -22377,10 +22377,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L27"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L27"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L27"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L27"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L27"
       ]
     },
     {
@@ -22418,10 +22418,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L8"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L8"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L8"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L8"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L8"
       ]
     },
     {
@@ -22459,10 +22459,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L9"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L9"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L9"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L9"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L9"
       ]
     },
     {
@@ -22500,10 +22500,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L11"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L11"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L11"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L11"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L11"
       ]
     },
     {
@@ -22541,10 +22541,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L12"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L12"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L12"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L12"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L12"
       ]
     },
     {
@@ -22582,10 +22582,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L14"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L14"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L14"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L14"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L14"
       ]
     },
     {
@@ -22623,10 +22623,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L57"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L104"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L104"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L104"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L104"
       ]
     },
     {
@@ -22666,16 +22666,16 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/upgrade-0.2.md#L96"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L105",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/pg17-adaptation.md#L11",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/upgrade-0.2.md#L99",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L105",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/pg17-adaptation.md#L11",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/upgrade-0.2.md#L99",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/references.md#L161",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.55.0.md#L16"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L105",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/pg17-adaptation.md#L11",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/upgrade-0.2.md#L99",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L105",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/pg17-adaptation.md#L11",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/upgrade-0.2.md#L99",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/references.md#L161",
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/releases/v0.55.0.md#L16"
       ]
@@ -22715,10 +22715,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L17"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L17"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L17"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L17"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L17"
       ]
     },
     {
@@ -22756,12 +22756,12 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L18"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L18",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L18",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L77",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L50"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L18",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L18",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L77",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L50"
       ]
@@ -22801,10 +22801,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L19"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L19"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L19"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L19"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L19"
       ]
     },
     {
@@ -22842,10 +22842,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L20"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L20"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L20"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L20"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L20"
       ]
     },
     {
@@ -22883,10 +22883,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L22"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L22"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L22"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L22"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L22"
       ]
     },
     {
@@ -22924,10 +22924,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L23"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L23"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L23"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L23"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L23"
       ]
     },
     {
@@ -22965,10 +22965,10 @@
         "https://github.com/Technoetic/pg-traceability/blob/942f41ef799ef5c28a5a1d514477d9197398b28c/docs/references.md#L24"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L24"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L24"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L24"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L24"
       ]
     },
     {
@@ -27549,12 +27549,12 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/cbv.md#L104"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L49",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L104"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L49",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L104"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L49",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L104"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L49",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L104"
       ]
     },
     {
@@ -27592,10 +27592,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L40"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L49"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L49"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L49"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L49"
       ]
     },
     {
@@ -27633,10 +27633,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L40"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L49"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L49"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L49"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L49"
       ]
     },
     {
@@ -27674,10 +27674,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L41"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L50"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L50"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L50"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L50"
       ]
     },
     {
@@ -27715,10 +27715,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L42"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L51"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L51"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L51"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L51"
       ]
     },
     {
@@ -27756,10 +27756,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L43"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L52"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L52"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L52"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L52"
       ]
     },
     {
@@ -27797,10 +27797,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L44"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L53"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L53"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L53"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L53"
       ]
     },
     {
@@ -27838,10 +27838,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L45"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L54"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L54"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L54"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L54"
       ]
     },
     {
@@ -27879,10 +27879,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L46"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L55"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L55"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L55"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L55"
       ]
     },
     {
@@ -27920,10 +27920,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L47"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L56"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L56"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L56"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L56"
       ]
     },
     {
@@ -27961,10 +27961,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L48"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L57"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L57"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L57"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L57"
       ]
     },
     {
@@ -28002,10 +28002,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L48"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L57"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L57"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L57"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L57"
       ]
     },
     {
@@ -28046,18 +28046,18 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/cbv.md#L46"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L64",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L66",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L67",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L46",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L136"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L64",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L66",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L67",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L46",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L136"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L64",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L66",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L67",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L46",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L136"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L64",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L66",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L67",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L46",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L136"
       ]
     },
     {
@@ -28095,10 +28095,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L55"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L64"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L64"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L64"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L64"
       ]
     },
     {
@@ -28136,10 +28136,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L56"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L65"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L65"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L65"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L65"
       ]
     },
     {
@@ -28178,12 +28178,12 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/cbv.md#L33"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L65",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L33"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L65",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L33"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L65",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L33"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L65",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L33"
       ]
     },
     {
@@ -28222,12 +28222,12 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/cbv.md#L124"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L68",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L146"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L68",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L146"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L68",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L146"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L68",
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L146"
       ]
     },
     {
@@ -28265,10 +28265,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/references.md#L59"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L68"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L68"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L68"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L68"
       ]
     },
     {
@@ -28306,10 +28306,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/bdca9861dcf9dbdc18b3ac4f63690df46f5b2496/docs/cbv.md#L35"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L35"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L35"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/cbv.md#L35"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/cbv.md#L35"
       ]
     },
     {
@@ -29426,10 +29426,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/d102aa993f8d60d86b72ee90d2f880173763b641/docs/references.md#L100"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L109"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L109"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L109"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L109"
       ]
     },
     {
@@ -29467,10 +29467,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/d102aa993f8d60d86b72ee90d2f880173763b641/docs/references.md#L100"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L109"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L109"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L109"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L109"
       ]
     },
     {
@@ -29508,10 +29508,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/d102aa993f8d60d86b72ee90d2f880173763b641/docs/references.md#L101"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L110"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L110"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L110"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L110"
       ]
     },
     {
@@ -29758,11 +29758,11 @@
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/references.md#L206",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L123"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L123"
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/references.md#L206",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L123"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L123"
       ]
     },
     {
@@ -30236,14 +30236,14 @@
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/releases/v0.26.0.md#L21",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L149",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L528",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L41"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L41"
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/references.md#L25",
         "https://github.com/Technoetic/node-pg-defense/blob/9a9826c72fe29bef9d21c40db973c98dd20ab013/docs/releases/v0.26.0.md#L21",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L149",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L528",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L41"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L41"
       ]
     },
     {
@@ -30285,12 +30285,12 @@
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L147",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L522",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L40"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L40"
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L147",
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/deviations.md#L522",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L40"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L40"
       ]
     },
     {
@@ -30330,11 +30330,11 @@
       ],
       "currentEvidenceUrls": [
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L148",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L40"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L40"
       ],
       "evidenceUrls": [
         "https://github.com/Technoetic/decision-router/blob/cb950e3e839f23a1c05dfdd44bd13e9d2cd117e3/docs/references.md#L148",
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L40"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L40"
       ]
     },
     {
@@ -30703,10 +30703,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L119"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L119"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L119"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L119"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L119"
       ]
     },
     {
@@ -30744,10 +30744,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L120"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L120"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L120"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L120"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L120"
       ]
     },
     {
@@ -30785,10 +30785,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L121"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L121"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L121"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L121"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L121"
       ]
     },
     {
@@ -30826,10 +30826,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L122"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L122"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L122"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L122"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L122"
       ]
     },
     {
@@ -30867,10 +30867,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L124"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L124"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L124"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L124"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L124"
       ]
     },
     {
@@ -30908,10 +30908,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L125"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L125"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L125"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L125"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L125"
       ]
     },
     {
@@ -30949,10 +30949,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L126"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L126"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L126"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L126"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L126"
       ]
     },
     {
@@ -30990,10 +30990,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L127"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L127"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L127"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L127"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L127"
       ]
     },
     {
@@ -31031,10 +31031,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L128"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L128"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L128"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L128"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L128"
       ]
     },
     {
@@ -31072,10 +31072,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L129"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L129"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L129"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L129"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L129"
       ]
     },
     {
@@ -31113,10 +31113,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L130"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L130"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L130"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L130"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L130"
       ]
     },
     {
@@ -31154,10 +31154,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L131"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L131"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L131"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L131"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L131"
       ]
     },
     {
@@ -31195,10 +31195,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L135"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L135"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L135"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L135"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L135"
       ]
     },
     {
@@ -31236,10 +31236,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L137"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L137"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L137"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L137"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L137"
       ]
     },
     {
@@ -31277,10 +31277,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L137"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L137"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L137"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L137"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L137"
       ]
     },
     {
@@ -31318,10 +31318,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L138"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L138"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L138"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L138"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L138"
       ]
     },
     {
@@ -31359,10 +31359,10 @@
         "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L138"
       ],
       "currentEvidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L138"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L138"
       ],
       "evidenceUrls": [
-        "https://github.com/Technoetic/EPCIS-CBV/blob/63e10cd786a613519a07899ffb3237f61c3765fd/docs/references.md#L138"
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L138"
       ]
     },
     {
@@ -31692,8 +31692,131 @@
       "evidenceUrls": [
         "https://github.com/Technoetic/semantic-crosscheck/blob/cb989c149eb5e047b9abf550935b8da145e8898e/docs/references.md#L240"
       ]
+    },
+    {
+      "index": 797,
+      "sourceId": "github:astra-project/astra-spec",
+      "label": "SINGLE FAULT",
+      "factualConcept": "Nine aligned jade rule tiles stand in a brass frame while one coral tile tilts alone, marked by a gold pointer ring and an ivory error-code tablet.",
+      "prompt": "Studio direction for the procedural sculpture. Nine aligned jade rule tiles stand in a brass frame while one coral tile tilts alone, marked by a gold pointer ring and an ivory error-code tablet.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 40202,
+      "sha256": "1726713a6c8ba49b660689c4fbfaba3ee49d19c6075310ab5b2345055e140657",
+      "delivery": {
+        "sourceSha256": "86195f90ade9a07c7f2e603fd5271e68b901d5037d6086b41290e8ee9ebd1d33",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 13.0.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 797"
+      },
+      "output": "media/cards/card-797-single-fault.webp",
+      "kind": "project",
+      "title": "ASTRA spec",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/astra-project/astra-spec"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L149"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L149"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L149"
+      ]
+    },
+    {
+      "index": 798,
+      "sourceId": "url:https://www.anthropic.com/research/progress-on-flashprove",
+      "label": "SEALED RULES",
+      "factualConcept": "A brass seal press closes over a folded ivory ruleset scroll inside a glass dome, with a mint verdict bead visible and the document text hidden.",
+      "prompt": "Studio direction for the procedural sculpture. A brass seal press closes over a folded ivory ruleset scroll inside a glass dome, with a mint verdict bead visible and the document text hidden.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 45530,
+      "sha256": "0151a1879cb0b0e45074936e4a92f52e297ef25a8e2b74025c0cb18fe06f8232",
+      "delivery": {
+        "sourceSha256": "3d42ea78df7139168cbf04f30a8ea7ec29a47f02e7df2813b4fb303d517a3c45",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 13.0.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 798"
+      },
+      "output": "media/cards/card-798-sealed-rules.webp",
+      "kind": "article",
+      "title": "Progress on FlashProve",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://www.anthropic.com/research/progress-on-flashprove"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L150"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L150"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L150"
+      ]
+    },
+    {
+      "index": 799,
+      "sourceId": "github:cloudspannerecosystem/spannercg",
+      "label": "BLAST RADIUS",
+      "factualConcept": "Concentric brass rings spread from a serialised jade core across a dark graph slab, exact inner beads solid and estimated outer lot beads hollow.",
+      "prompt": "Studio direction for the procedural sculpture. Concentric brass rings spread from a serialised jade core across a dark graph slab, exact inner beads solid and estimated outer lot beads hollow.",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 64040,
+      "sha256": "89badc5770f582ef4ee1415cc87adb3f81fff43b09db82f4acfdd078e3cab143",
+      "delivery": {
+        "sourceSha256": "05c84bdc62e00e04289a05413a3c4e4b991d0de9892d81bddba149c062edb6c8",
+        "sourceDimensions": [
+          1440,
+          960
+        ],
+        "operation": "Render procedural 3D scene, hash row-major RGB pixels, Lanczos downsample, encode WebP",
+        "tool": "Atlas studio / Pillow 13.0.0",
+        "quality": 92,
+        "compressionLevel": 5,
+        "commandTemplate": "python scripts/render_cards.py 799"
+      },
+      "output": "media/cards/card-799-blast-radius.webp",
+      "kind": "project",
+      "title": "SpannerCG",
+      "generationMode": "procedural 3D",
+      "generationReferenceUrls": [
+        "https://github.com/cloudspannerecosystem/spannercg"
+      ],
+      "generationEvidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L151"
+      ],
+      "currentEvidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L151"
+      ],
+      "evidenceUrls": [
+        "https://github.com/Technoetic/EPCIS-CBV/blob/5488a86f78fd122c10cfdc77cb3953ff3be71b72/docs/references.md#L151"
+      ]
     }
   ],
   "evidencePolicy": "generationEvidenceUrls preserve the public source URLs recorded when each image was generated. currentEvidenceUrls and the legacy evidenceUrls field follow the current citation snapshot. Repinning citations does not regenerate artwork or change original prompts.",
-  "updatedAt": "2026-12-20T01:29:28.509970+00:00"
+  "updatedAt": "2026-12-20T23:44:22.670747+00:00"
 }
