@@ -3847,6 +3847,97 @@ def sculpture(index):
             q = sign*.79*X-.74*Z-.54*Y
             disc(q,.151,.29,m,Y)
             tube([q+.51*t*t*sign*X-.29*(1-cos(5*t))*Y-.69*t*Z for t in time],.051,m,normal=X)
+    elif index == 789:  # RCheck: high mean recall bar masking a steep tail recall drop
+        box(O-.98*Z, (3.6, 1.05, .16), 'ink')
+        heights = (1.38, 1.32, 1.28, 1.24, 1.18, .44, .24)
+        for i, h in enumerate(heights):
+            x = -1.38 + i*.46
+            mat = 'jade' if i < 5 else 'coral'
+            box(x*X+(-0.9+h*.5)*Z, (.28, .42, h), mat, edge=.04)
+        bar(-1.55*X+.28*Z, 1.55*X+.28*Z, .048, 'silver')
+        ring(1.15*X-.32*Z, .52, .048, 'gold', Y)
+        ball(1.38*X-.52*Z, .14, 'ember')
+        ball(-1.38*X+.66*Z, .11, 'mint')
+    elif index == 790:  # VDBMS Bugs: three index blocks wired to a filter gate with a tilted fault tile
+        box(O-.96*Z, (3.55, 1.15, .16), 'ink')
+        for i, (x, mat) in enumerate(((-1.12, 'jade'), (0.0, 'ice'), (1.12, 'lapis'))):
+            p = x*X+.25*Y-.32*Z
+            box(p, (.66, .48, .92), mat, edge=.06)
+            bar(p-.35*Y+.15*Z, x*X-.45*Y-.18*Z, .042, 'silver')
+        box(O-.52*Y-.34*Z, (2.75, .24, .68), 'brass', edge=.04)
+        box(.58*X-.58*Y+.22*Z, (.68, .28, .58), 'coral', (0, 22, -16), edge=.04)
+        ring(.58*X-.58*Y+.22*Z, .48, .042, 'gold', Y)
+        ball(.58*X-.58*Y+.78*Z, .14, 'ember')
+    elif index == 791:  # VDBMS Testing Roadmap: four rising milestone arches and a narrow low-selectivity gate
+        box(O-1.0*Z, (3.65, 1.1, .16), 'ink')
+        road = [(-1.45+2.9*t)*X + .24*sin(pi*t)*Y + (-.82+.92*t)*Z for t in np.linspace(0, 1, 24)]
+        tube(road, .065, 'bronze', normal=Z)
+        for i, (x, z, r, mat) in enumerate(((-1.18, -.52, .42, 'jade'), (-.4, -.24, .5, 'ice'),
+                                            (.38, .06, .58, 'lapis'), (1.16, .38, .66, 'gold'))):
+            ring(x*X+z*Z, r, .055, mat, X)
+            bar(x*X-.92*Z, x*X+(z-r)*Z, .038, 'silver')
+        ring(.76*X+.22*Z, .34, .045, 'coral', X)
+        ball(1.16*X+1.16*Z, .15, 'mint')
+        ball(-.4*X+.52*Z, .11, 'ember')
+    elif index == 792:  # MeTMaP: mirrored query beads with a diverging false-match bead outside equivalence ring
+        box(O-.98*Z, (3.55, 1.05, .16), 'ink')
+        box(O-.1*Z, (.1, 1.12, 1.56), 'silver', edge=.02)
+        for sign, mat in ((-1, 'jade'), (1, 'ice')):
+            box(sign*1.08*X-.35*Z, (.72, .68, .22), 'brass', edge=.04)
+            bar(sign*.05*X+.12*Z, sign*1.08*X+.12*Z, .042, 'silver')
+            ball(sign*1.08*X+.12*Z, .24, mat)
+        ring(1.08*X+.12*Z, .46, .045, 'gold', Y)
+        bar(1.08*X+.12*Z, 1.52*X+.78*Z, .04, 'coral')
+        ball(1.56*X+.82*Z, .15, 'coral')
+        ball(-1.08*X+.64*Z, .12, 'mint')
+    elif index == 793:  # VDBFuzz: brass boundary cage around a lapis core probed at corners with overflow rim
+        box(O-1.0*Z, (3.5, 1.1, .16), 'ink')
+        disc(O-.22*Z, .56, .92, 'lapis')
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                bar(sx*.82*X+sy*.48*Y-.86*Z, sx*.82*X+sy*.48*Y+.52*Z, .044, 'brass')
+        for sz in (-.86, .52):
+            corners = [sx*.82*X+sy*.48*Y+sz*Z for sx, sy in ((-1,-1),(1,-1),(1,1),(-1,1),(-1,-1))]
+            chain(corners, .044, 'brass')
+        ring(O+.62*Z, .78, .046, 'silver', Z)
+        for p0, p1 in ((-1.48*X+.24*Z, -.84*X+.24*Z), (1.48*X-.18*Z, .84*X-.18*Z), (1.35*X+.52*Z, .82*X+.52*Z)):
+            bar(p0, p1, .045, 'coral')
+            ball(p0, .11, 'coral')
+        ball(.18*X+.92*Z, .16, 'ember')
+        box(-1.32*X-.56*Z, (.42, .42, .48), 'ice', edge=.05)
+    elif index == 794:  # pgvector-bench: exact reference dial facing slotted HNSW drum over four comparator rails
+        box(O-.98*Z, (3.6, 1.05, .16), 'ink')
+        disc(-1.18*X-.08*Z, .66, .28, 'gold', X)
+        ticks(-1.02*X-.08*Z, .52, 12, X, .06, 'ink')
+        disc(1.12*X-.08*Z, .62, .56, 'jade', X)
+        for i in range(4):
+            z = -.52 + i*.32
+            bar(-.98*X+z*Z, .84*X+z*Z, .036, 'silver')
+            ball((-.42+i*.28)*X+z*Z, .13, 'mint' if i < 3 else 'coral')
+        ring(1.12*X-.08*Z, .74, .044, 'brass', X)
+        ball(.42*X+.74*Z, .14, 'ember')
+    elif index == 795:  # Representation provenance: lapis encoder tower beside hollow carbon zero-norm drum
+        box(O-1.0*Z, (3.55, 1.08, .16), 'ink')
+        disc(-.98*X-.12*Z, .54, 1.56, 'lapis')
+        for z in (-.55, -.1, .35):
+            ring(-.98*X+z*Z, .62, .042, 'ice', Z)
+        disc(.72*X-.34*Z, .64, 1.08, 'carbon', hole=.42)
+        ring(.72*X+.24*Z, .72, .052, 'coral', Z)
+        bar(-.42*X+.16*Z, .72*X+.16*Z, .048, 'brass')
+        disc(.15*X+.16*Z, .24, .32, 'brass', X)
+        bar(.72*X-.88*Z, .72*X+.96*Z, .042, 'silver')
+        ball(.72*X+.98*Z, .17, 'ember')
+    elif index == 796:  # Bound counts: paired cream report tablets locked to dark execution artifact drums
+        box(O-.98*Z, (3.6, 1.1, .16), 'ink')
+        bar(-1.45*X-.06*Z, 1.45*X-.06*Z, .052, 'silver')
+        for i, x in enumerate((-.86, .86)):
+            box(x*X+.32*Y-.18*Z, (.92, .22, 1.12), 'cream', edge=.05)
+            disc(x*X-.34*Y-.32*Z, .42, .86, 'carbon')
+            bar(x*X-.34*Y+.14*Z, x*X+.32*Y+.14*Z, .058, 'gold')
+            bar(x*X-.34*Y-.32*Z, x*X+.32*Y-.32*Z, .058, 'gold')
+        ring(.86*X+.32*Y+.56*Z, .32, .044, 'coral', Y)
+        ball(-.86*X+.32*Y+.66*Z, .16, 'mint')
+        ball(1.48*X-.06*Z, .12, 'ember')
     return scene
 
 
@@ -4971,4 +5062,28 @@ EDITIONS = {
     788: ("url:https://qudt.org/vocab/unit/V.html", "VOLT READING",
           "A red pointer crosses a graduated ivory voltmeter dial above two round terminals with flexible test leads.",
           19, 17, "coral"),
+    789: ("arxiv:2608.25185", "TAIL RECALL",
+          "Five tall jade mean-recall pillars stand under a silver mean bar on a dark query slab while two coral tail pillars plunge through a gold threshold ring toward an ember drop bead.",
+          -21, 26, "jade"),
+    790: ("arxiv:2506.02617", "VECTOR FAULTS",
+          "Three jade, ice and lapis index blocks wire via silver bars into a front brass filter gate where one tilted coral fault tile breaks alignment beneath a gold ring and ember beacon.",
+          23, 25, "coral"),
+    791: ("arxiv:2502.20812", "TEST ROADMAP",
+          "Four ascending jade, ice, lapis and gold milestone arches rise along a curved bronze track over a dark base, threaded by a narrow coral selectivity ring beneath a mint oracle bead.",
+          -19, 28, "lapis"),
+    792: ("arxiv:2402.14480", "METAMORPHIC MATCH",
+          "Twin brass plates mirror a jade query bead and an ice transformed bead across a silver symmetry plane, while a diverging coral false-match bead escapes past a gold equivalence ring.",
+          21, 27, "ice"),
+    793: ("github:security-pride/vdbfuzz", "BOUNDARY FUZZ",
+          "A brass limit cage surrounds a lapis vector core as three coral boundary probes strike its frame, lifting an ember overflow bead past a silver rim beside an ice calibration cube.",
+          -24, 24, "brass"),
+    794: ("github:rivestack/pgvector-bench", "RECALL BENCH",
+          "A gold exact-reference dial faces a jade HNSW index drum across four silver comparator rails carrying three mint matched beads and one missed coral bead.",
+          22, 26, "gold"),
+    795: ("arxiv:2601.11415", "ZERO NORM",
+          "A banded lapis encoder tower connects through a brass provenance collar to a hollow carbon zero-norm drum ringed in coral, with a silver axis lifting an ember warning bead.",
+          -20, 29, "violet"),
+    796: ("arxiv:2611.05251", "BOUND COUNTS",
+          "Two cream report tablets lock to two dark execution artifact drums across twin gold binding pins and a silver ledger rail, crowned by a mint verified bead and a coral unbound-claim ring.",
+          18, 25, "jade"),
 }

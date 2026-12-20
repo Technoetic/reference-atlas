@@ -3,6 +3,27 @@ export const releases = [
   {
     "date": "2026-12-20",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.59.0",
+        "v0.60.0"
+      ]
+    },
+    "added": [
+      "arxiv:2402.14480",
+      "arxiv:2502.20812",
+      "arxiv:2506.02617",
+      "arxiv:2601.11415",
+      "arxiv:2608.25185",
+      "arxiv:2611.05251",
+      "github:rivestack/pgvector-bench",
+      "github:security-pride/vdbfuzz"
+    ],
+    "removed": 0,
+    "total": 787
+  },
+  {
+    "date": "2026-12-20",
+    "versions": {
       "epcis": [
         "v0.8.0",
         "v0.9.0"
@@ -310,23 +331,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 707
-  },
-  {
-    "date": "2026-12-17",
-    "versions": {
-      "decision-router": [
-        "v0.13.0",
-        "v0.14.0"
-      ]
-    },
-    "added": [
-      "arxiv:2506.00911",
-      "arxiv:2511.07396",
-      "arxiv:2601.07782",
-      "arxiv:2608.16654",
-      "arxiv:2612.06553"
-    ],
-    "removed": 0,
-    "total": 674
   }
 ];
