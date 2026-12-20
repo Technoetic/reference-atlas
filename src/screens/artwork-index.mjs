@@ -788,4 +788,12 @@ export const artworkIndex = Object.freeze({
   "github:mgh128/unitunity": Object.freeze({key: "card-786-unit-bridge", src: new URL("../../media/cards/card-786-unit-bridge.webp", import.meta.url).href, label: "UNIT BRIDGE", word: "UNIT BRIDGE"}),
   "github:qudt/qudt-public-repo": Object.freeze({key: "card-787-dimension-frame", src: new URL("../../media/cards/card-787-dimension-frame.webp", import.meta.url).href, label: "DIMENSION FRAME", word: "DIMENSION FRAME"}),
   "url:https://qudt.org/vocab/unit/V.html": Object.freeze({key: "card-788-volt-reading", src: new URL("../../media/cards/card-788-volt-reading.webp", import.meta.url).href, label: "VOLT READING", word: "VOLT READING"}),
+  "arxiv:2608.25185": Object.freeze({key: "card-789-tail-recall", src: new URL("../../media/cards/card-789-tail-recall.webp", import.meta.url).href, label: "TAIL RECALL", word: "TAIL RECALL"}),
+  "arxiv:2506.02617": Object.freeze({key: "card-790-vector-faults", src: new URL("../../media/cards/card-790-vector-faults.webp", import.meta.url).href, label: "VECTOR FAULTS", word: "VECTOR FAULTS"}),
+  "arxiv:2502.20812": Object.freeze({key: "card-791-test-roadmap", src: new URL("../../media/cards/card-791-test-roadmap.webp", import.meta.url).href, label: "TEST ROADMAP", word: "TEST ROADMAP"}),
+  "arxiv:2402.14480": Object.freeze({key: "card-792-metamorphic-match", src: new URL("../../media/cards/card-792-metamorphic-match.webp", import.meta.url).href, label: "METAMORPHIC MATCH", word: "METAMORPHIC MATCH"}),
+  "github:security-pride/vdbfuzz": Object.freeze({key: "card-793-boundary-fuzz", src: new URL("../../media/cards/card-793-boundary-fuzz.webp", import.meta.url).href, label: "BOUNDARY FUZZ", word: "BOUNDARY FUZZ"}),
+  "github:rivestack/pgvector-bench": Object.freeze({key: "card-794-recall-bench", src: new URL("../../media/cards/card-794-recall-bench.webp", import.meta.url).href, label: "RECALL BENCH", word: "RECALL BENCH"}),
+  "arxiv:2601.11415": Object.freeze({key: "card-795-zero-norm", src: new URL("../../media/cards/card-795-zero-norm.webp", import.meta.url).href, label: "ZERO NORM", word: "ZERO NORM"}),
+  "arxiv:2611.05251": Object.freeze({key: "card-796-bound-counts", src: new URL("../../media/cards/card-796-bound-counts.webp", import.meta.url).href, label: "BOUND COUNTS", word: "BOUND COUNTS"}),
 });

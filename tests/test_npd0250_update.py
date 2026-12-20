@@ -41,7 +41,7 @@ class NpdV0250Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = validate_catalog(json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf8')))
         cls.commit, cls.counts, cls.lines = PINS[cls.catalog['snapshots'][NPD]['version']]
-        if cls.catalog['snapshots']['semantic-crosscheck']['version'] == 'v0.59.0':
+        if cls.catalog['snapshots']['semantic-crosscheck']['version'] in {'v0.59.0', 'v0.60.0'}:
             # pgvector gained a semantic-crosscheck citation, so it is shared.
             cls.counts = cls.counts[:6] + (cls.counts[6] + 1,)
         cls.sources = {s['id']: s for s in cls.catalog['sources']}
