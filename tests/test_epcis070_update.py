@@ -15,6 +15,7 @@ EPCIS_COMMIT_080 = '0573b06e0ca1066c677ff3bbf3b80a75ebc29119'
 PINS = {
     'v0.7.0': (EPCIS_COMMIT, (11, 16, 17, 13, 57, 69, 7), (100, 101), 90),
     'v0.8.0': (EPCIS_COMMIT_080, (12, 18, 17, 13, 60, 72, 10), (109, 110), 99),
+    'v0.9.0': ('63e10cd786a613519a07899ffb3237f61c3765fd', (20, 25, 21, 14, 80, 94, 13), (109, 110), 99),
 }
 
 EPCIS_NEW = [
@@ -99,8 +100,11 @@ class EpcisV070Tests(unittest.TestCase):
     def test_old_epcis_citations_were_repinned(self):
         registry = json.loads((ROOT / 'data/registry.source.json').read_text(encoding='utf8'))
         self.assertNotIn('bdca9861dcf9dbdc18b3ac4f63690df46f5b2496', json.dumps(registry))
-        if self.catalog['snapshots'][EPCIS]['version'] == 'v0.8.0':
+        version = self.catalog['snapshots'][EPCIS]['version']
+        if version in ('v0.8.0', 'v0.9.0'):
             self.assertNotIn(EPCIS_COMMIT, json.dumps(registry))
+        if version == 'v0.9.0':
+            self.assertNotIn(EPCIS_COMMIT_080, json.dumps(registry))
 
 
 if __name__ == '__main__':

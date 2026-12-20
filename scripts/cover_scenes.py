@@ -3596,6 +3596,257 @@ def sculpture(index):
         ball(.98*X+.94*Z, .16, 'ember')
         ring(.98*X+.94*Z, .28, .045, 'coral', Y)
         ball(-1.32*X+.92*Z, .12, 'ice')
+
+    elif index == 772:  # Why not?
+        box(-.18*Z, (4.35, 1.2, .33), 'ink')
+        for j in range(-2, 3):
+            p = j*.81*X
+            disc(p, .355, .13, 'brass', hole=.272)
+            if j:
+                disc(p+.09*Z, .256, .21, 'jade')
+                disc(p+.202*Z, .11, .026, 'mint')
+            else:
+                disc(p, .22, .035, 'carbon')
+                ring(p+.06*Z, .17, .023, 'ember')
+        p = .74*Z
+        ring(p, .67, .112, 'silver', Y)
+        ring(p, .535, .025, 'gold', Y)
+        bar(p+.46*X+.46*Z, p+1.24*X+1.24*Z, .12, 'ink')
+        ball(p+1.24*X+1.24*Z, .139, 'gold')
+
+    elif index == 773:  # IVOA provenance
+        p = -.69*X+.56*Z
+        direction = unit(-X+.52*Z)
+        disc(p, .39, 1.98, 'lapis', direction)
+        for shift in (-.93, -.68, .63, .97):
+            disc(p+shift*direction, .43, .082, 'gold', direction)
+        disc(p+1.03*direction, .33, .07, 'ice', direction)
+        disc(p-1.16*direction, .18, .42, 'carbon', direction)
+        for end in orbit(3, .83):
+            bar(p-.18*Z, p+end-1.57*Z, .059, 'brass')
+        for i in range(3):
+            q = 1.08*X+.05*i*X+(.57-i*.55)*Z
+            box(q, (1.05, .81, .155), 'bone', (0, -10, 5*i))
+            ball(q-.45*Y, .086, 'mint')
+            bar(q-.45*Y, p-1.37*direction, .026, 'silver')
+
+    elif index == 774:  # Object traceability graph
+        disc(-.12*Z, 1.68, .22, 'ink')
+        ring(O, 1.63, .045, 'silver')
+        ticks(O, 1.33, 60, depth=.12)
+        bar(O, -.78*X+.38*Y, .045, 'cream')
+        ball(O, .13, 'brass')
+        route = [1.13*(cos(t)*X+sin(t)*Y)+(.17+i*.21)*Z
+                 for i,t in enumerate(np.linspace(-pi*.8, pi*.75, 6))]
+        chain(route, .041, 'mint')
+        for i,p in enumerate(route):
+            box(p, (.36, .36, .35), ('jade', 'cream', 'coral')[i%3], (0, 0, i*18))
+            if i:
+                bar(p-.18*Z, p-p[2]*Z, .027, 'brass')
+
+    elif index == 775:  # Uncertain RFID
+        box(-1.06*X, (1.24, .23, 1.81), 'cream')
+        p = -1.06*X-.14*Y
+        for r in (.22, .31, .4, .49):
+            outline = [p+r*(x*X+1.35*z*Z) for x,z in ((1,1), (1,-1), (-1,-1), (-1,1), (1,1))]
+            chain(outline, .025, 'bronze')
+        box(p-.03*Y, (.24, .09, .32), 'ink')
+        for r in (.49, .78, 1.07):
+            tube([-.45*X+r*(cos(t)*X+sin(t)*Z) for t in np.linspace(-1., 1., 40)], .047, 'mint', normal=Y)
+        for sign in symmetric:
+            end = 1.5*X+sign*.67*Z
+            bar(.65*X, end, .043, 'gold')
+            ball(end, .22 if sign==1 else .125, 'jade' if sign==1 else 'coral')
+            ring(end, .33, .032, 'silver', Y)
+
+    elif index == 776:  # Bayesian blocks
+        box(-.13*Z, (4.28, 1.12, .21), 'carbon')
+        left = -2.
+        for width, height, m in ((1.04, .62, 'lapis'), (.58, 1.78, 'jade'), (.37, 2.25, 'coral'),
+                                 (.76, 1.12, 'brass'), (1.25, .44, 'lapis')):
+            p = (left+width/2)*X
+            box(p+height/2*Z, (width-.045, .64, height), m)
+            box(p+height*Z, (width-.02, .71, .064), 'silver')
+            left += width
+        for j in range(21):
+            ball((j-10)*.19*X-.47*Y+.051*Z, .047, 'mint')
+        for x,h in ((-.96, 1.95), (-.01, 2.48)):
+            bar(x*X-.39*Y, x*X-.39*Y+h*Z, .024, 'gold')
+            ball(x*X-.39*Y+h*Z, .092, 'ember')
+
+    elif index == 777:  # Gaps in a blazar time series
+        axis = unit(.26*X+Z)
+        ball(O, .31, 'ink')
+        for i,m in enumerate(('gold', 'violet', 'rose', 'violet')):
+            ring(O, .38+i*.105, .041, m, axis)
+        for sign in symmetric:
+            for i in range(7):
+                ball(axis*sign*(.32+.14*i), .139-i*.015, 'ice' if i%2 else 'star')
+            xs = np.linspace(.45, 2.14, 90)*sign
+            tube([x*X-.87*Y+sin(6*x)*.3*Z for x in xs], .046, 'mint', normal=Y)
+            ball(xs[0]*X-.87*Y+sin(6*xs[0])*.3*Z, .079, 'ember')
+
+    elif index == 778:  # Measurement ontologies
+        disc(-.97*Z, .62, .16, 'ink')
+        bar(-.92*Z, .82*Z, .095, 'brass')
+        ball(.85*Z, .153, 'gold')
+        bar(-1.1*X+.85*Z, 1.1*X+.85*Z, .069, 'silver')
+        for sign in symmetric:
+            p = sign*1.1*X
+            disc(p-.52*Z, .51, .078, 'brass')
+            for q in orbit(3, .49):
+                bar(p+.85*Z, p+q-.5*Z, .021, 'cream')
+            if sign==1:
+                box(p-.185*Z, (.56, .56, .6), 'jade')
+                box(p-.185*Z, (.2, .57, .61), 'gold')
+            else:
+                disc(p-.13*Z, .227, .7, 'lapis')
+                for i in range(5):
+                    ring(p+(.16-.115*i)*Z, .232, .016, 'bone')
+
+    elif index == 779:  # OpenLineage
+        for i,z in enumerate((-.67, 0, .67)):
+            chain([-1.8*X+z*Z, -.91*X+z*Z, -.34*X+.26*z*Z, .14*X+.26*z*Z], .092, 'brass')
+            disc(-1.66*X+z*Z, .21, .25, ('lapis', 'jade', 'cream')[i], X)
+            disc(-1.82*X+z*Z, .13, .09, 'gold', X)
+        box(.29*X, (.54, .94, 1.31), 'jade')
+        for z in (-.29, .05, .39):
+            ball(.29*X-.47*Y+z*Z, .066, 'mint')
+        disc(1.1*X, .205, 1.16, 'silver', X)
+        disc(1.75*X, .31, .17, 'ink', X)
+        bar(.29*X+.57*Z, .29*X+1.02*Z, .06, 'brass')
+        ball(.29*X+1.13*Z, .18, 'coral')
+
+    elif index == 780:  # PUG
+        box(-.87*Z, (.65, .37, .65), 'lapis', (0, 45, 0))
+        ball(-.21*Y-.87*Z, .1, 'ice')
+        for sign in symmetric:
+            p = sign*.88*X+.02*Z
+            bar(-.87*Z, p, .064, 'bronze')
+            ball(p, .217, 'gold')
+            for s in symmetric:
+                q = p+.95*Z+s*.43*X
+                bar(p, q, .049, 'brass')
+                if sign==1 and s==1:
+                    ring(q, .235, .074, 'coral', Y)
+                else:
+                    disc(q, .22, .29, 'jade', Y)
+                    disc(q-.16*Y, .135, .058, 'cream', Y)
+
+    elif index == 781:  # OpenTraceability
+        for s in (-1, 0, 1):
+            box(.84*s*X-.83*Z, (.23, 1.98, .21), 'bronze')
+        for y in np.linspace(-.87, .87, 6):
+            box(y*Y-.68*Z, (2.39, .233, .11), 'cream')
+        for i,(x,y) in enumerate(((-1,1), (-1,-1), (1,1), (1,-1))):
+            p = .54*x*X+.44*y*Y+(.62 if i==3 else -.27)*Z
+            box(p, (.98, .8, .7), 'jade' if i==3 else 'brass')
+            box(p, (.174, .812, .715), 'gold' if i==3 else 'bronze')
+            box(p-.416*Y, (.42, .033, .22), 'bone')
+            for j in (-3, -1, 0, 2, 3):
+                box(p+j*.048*X-.44*Y, (.022, .018, .16), 'ink')
+        bar(.1*X-.95*Y+.62*Z, .98*X-.95*Y+.62*Z, .017, 'rose')
+        for j in (-1,1):
+            bar(.54*X+.39*j*X-.44*Y, .54*X+.39*j*X-.44*Y+.22*Z, .023, 'mint')
+
+    elif index == 782:  # Graphlib
+        tri = [-1.15*X-.42*Z, 1.11*X-.42*Z, .06*X+.39*Y+1.13*Z]
+        for i,p in enumerate(tri):
+            q = tri[(i+1)%3]
+            m = ('jade', 'gold', 'coral')[i]
+            ball(p, .263, m)
+            bar(p, q, .088, m)
+            for j,r in enumerate((.166,.127,.087)):
+                disc(.42*p+.58*q+.068*j*unit(q-p), r, .083, 'cream', q-p)
+        end = -.41*X-1.01*Y-1.16*Z
+        bar(tri[0], end, .064, 'brass')
+        ball(end, .209, 'silver')
+        ring(end, .316, .027, 'ice', Z)
+
+    elif index == 783:  # Lightkurve
+        p = .43*Z
+        disc(p, .84, .28, 'gold', Y)
+        disc(p-.15*Y, .74, .079, 'ember', Y)
+        for v in orbit(18, 1., Y):
+            bar(p+.91*v, p+1.06*v, .026, 'brass')
+        ball(p-.42*Y+.31*X, .26, 'ink')
+        ring(p-.42*Y+.31*X, .283, .018, 'ice', Y)
+        path = [x*X-.72*Y-(.72+.39*np.exp(-(x/.48)**4))*Z for x in np.linspace(-1.75, 1.75, 93)]
+        tube(path, .037, 'mint', normal=Y)
+        for pt in path[::6]:
+            ball(pt, .067, 'bone')
+
+    elif index == 784:  # GS1 implementation guideline
+        disc(O, .094, 2.16, 'gold', Y)
+        for s in symmetric:
+            for j,m in enumerate(('jade', 'bone', 'cream')):
+                box(.84*s*X+(.14+j*.074)*Z, (1.67, 2.08-.06*j, .11), m, (0, -12*s, 0))
+            for i in range(4):
+                box(.83*s*X+(.68-.17*i)*Y+.366*Z, (1.11-.12*i, .052, .047), 'bronze', (0, -12*s, 0))
+        points = [x*X-.44*Y+(.235+abs(x)*.206)*Z for x in (-1.21, -.62, .08, .68, 1.23)]
+        chain(points, .049, 'gold')
+        for i,p in enumerate(points):
+            box(p, (.26, .28, .24), ('lapis', 'jade', 'coral', 'ink', 'jade')[i])
+
+    elif index == 785:  # Recommendation 20
+        box(.42*Z, (3.91,.36,.39), 'silver')
+        for j in range(25):
+            z = .24 if j%4==0 else .38
+            bar((j-12)*.145*X-.19*Y+z*Z, (j-12)*.145*X-.19*Y+.57*Z, .015, 'ink')
+        for x,m in ((-1.43,'ink'), (.11,'bronze')):
+            box(x*X+.1*Z, (.31,.49,1.54), m)
+            box(x*X+.48*Z, (.49,.63,.6), m)
+            disc(x*X-.341*Y+.48*Z, .161, .079, 'gold', Y)
+        box(-.66*X-.32*Z, (1.21,1.08,1.08), 'jade')
+        disc(-.66*X-.57*Y-.32*Z, .194, .08, 'brass', Y)
+        ring(-.66*X-.62*Y-.32*Z, .122, .019, 'mint', Y)
+
+    elif index == 786:  # UnitUnity
+        disc(O, .63, .63, 'brass', hole=.24)
+        ring(.33*Z, .42, .04, 'gold')
+        for i,v in enumerate(orbit(3,1.,Z,.11)):
+            disc(.77*v, .277, .44, 'silver', v)
+            disc(1.14*v, .136, .33, 'cream', v)
+            if i==0:
+                ball(1.56*v, .388, 'lapis')
+            elif i==1:
+                disc(1.56*v, .369, .58, 'coral', v)
+                for r in (1.43, 1.69):
+                    ring(r*v, .375, .023, 'gold', v)
+            else:
+                box(1.56*v, (.67,.67,.67), 'jade', (0,0,36))
+            disc(1.95*v, .18, .15, 'gold', v)
+
+    elif index == 787:  # QUDT dimensions
+        ball(O, .21, 'gold')
+        for v in (X,-Y,Z):
+            bar(O, 1.48*v, .044, 'brass')
+        box(.94*X, (1.6,.21,.21), 'bone')
+        for j in range(11):
+            box((.33+j*.126)*X-.12*Y,(.027,.033,.146 if j%5==0 else .081),'ink')
+        disc(-1.31*Y, .46, .62, 'lapis')
+        disc(-1.31*Y+.34*Z, .35, .1, 'gold')
+        ring(-1.31*Y+.51*Z, .132, .043, 'silver', Y)
+        p = 1.53*Z
+        disc(p, .51, .19, 'jade', Y)
+        ring(p-.11*Y, .432, .027, 'gold', Y)
+        ticks(p-.13*Y,.314,12,Y,.048,'bone')
+        for v in (-X,Z):
+            bar(p-.14*Y,p-.14*Y+.245*v,.023,'mint')
+
+    elif index == 788:  # QUDT volt
+        box(O, (2.84,.83,1.97), 'ink', edge=.18)
+        box(.18*Z-.43*Y, (2.49,.073,1.27), 'cream')
+        p = -.24*Z-.49*Y
+        for i,t in enumerate(np.linspace(-1.16, 1.16, 23)):
+            v = sin(t)*X+cos(t)*Z
+            bar(p+(.7 if i%3==0 else .82)*v,p+.96*v,.018,'coral' if i>17 else 'ink')
+        bar(p,p+.42*X+.792*Z,.033,'red')
+        disc(p-.026*Y,.123,.108,'brass',Y)
+        for sign,m in ((-1,'silver'), (1,'coral')):
+            q = sign*.79*X-.74*Z-.54*Y
+            disc(q,.151,.29,m,Y)
+            tube([q+.51*t*t*sign*X-.29*(1-cos(5*t))*Y-.69*t*Z for t in time],.051,m,normal=X)
     return scene
 
 
@@ -4669,4 +4920,55 @@ EDITIONS = {
     771: ("url:https://www.postgresql.org/support/security/CVE-2026-19385", "OVERFULL STACK",
           "A tall stack of silver transform bars rises past a square brass buffer rim, spilling one ember bead over a coral ring to the side.",
           -26, 24, "coral"),
+    772: ("doi:10.1145/1559845.1559901", "EMPTY RESULT",
+          "A brass inspection lens isolates the empty socket between four occupied jade positions on a dark query rail.",
+          -22, 30, "jade"),
+    773: ("arxiv:2007.08615", "OBSERVATION RECORD",
+          "A cobalt telescope on a tripod feeds three cream observation plates linked by an illuminated chain.",
+          25, 24, "lapis"),
+    774: ("doi:10.1016/j.eswa.2020.113287", "TEMPORAL ROUTE",
+          "A notched clock face supports an ascending path of coloured containers, each at a different hour.",
+          28, 41, "jade"),
+    775: ("doi:10.1155/2014/535690", "RFID ECHOES",
+          "A copper tag coil sits beside three radio arcs that divide into two differently weighted receiver beads.",
+          -26, 26, "coral"),
+    776: ("arxiv:1207.5578", "ADAPTIVE BLOCKS",
+          "Variable width steps carry silver interval caps, with two illuminated change points above a row of individual samples.",
+          -18, 22, "lapis"),
+    777: ("arxiv:2510.19610", "INTERRUPTED JET",
+          "A violet accretion disc ejects twin polar jets behind two disconnected sections of a bright wave.",
+          20, 22, "violet"),
+    778: ("doi:10.3233/sw-180310", "UNIT COMPARISON",
+          "A laboratory balance holds a graduated cylinder and a banded cube on separate suspended pans.",
+          -19, 18, "gold"),
+    779: ("github:openlineage/openlineage", "ASSERTION STREAM",
+          "Three brass data pipes feed a jade collection gate and a separate coral status lamp.",
+          26, 28, "jade"),
+    780: ("github:iitdbgroup/pug", "PROOF TREE",
+          "An inverted fork of bronze proof links converges on a diamond-shaped target, with one open premise socket.",
+          -18, 24, "coral"),
+    781: ("github:ift-gftc/opentraceability", "PACKING EVENTS",
+          "Three parcels rest on a slatted pallet while a fourth parcel is suspended over a scanner stripe.",
+          31, 29, "gold"),
+    782: ("github:dagrejs/graphlib", "DIRECTED CYCLE",
+          "A triangular directed loop in three colours is joined by a single descending branch ending at a silver vertex.",
+          20, 29, "violet"),
+    783: ("github:lightkurve/lightkurve", "STELLAR TRANSIT",
+          "A small dark planet crosses a luminous stellar disc above the corresponding dip in a mint brightness curve.",
+          -14, 21, "ice"),
+    784: ("url:https://ref.gs1.org/guidelines/epcis-cbv/2.0.0", "EVENT HANDBOOK",
+          "An open handbook with a brass spine carries a sequence of raised event tabs across two facing pages.",
+          20, 38, "gold"),
+    785: ("url:https://service.unece.org/trade/uncefact/vocabulary/rec20", "MEASURE CODES",
+          "A divided silver caliper closes around a small jade standard with a sliding copper jaw and fine graduation marks.",
+          -24, 27, "ice"),
+    786: ("github:mgh128/unitunity", "UNIT BRIDGE",
+          "Three different plugs approach a central gold adapter from distinct radial sockets, representing aligned unit vocabularies.",
+          24, 39, "jade"),
+    787: ("github:qudt/qudt-public-repo", "DIMENSION FRAME",
+          "Orthogonal axes carry a striped length bar, calibrated mass and a clock with a visible hand.",
+          -28, 25, "violet"),
+    788: ("url:https://qudt.org/vocab/unit/V.html", "VOLT READING",
+          "A red pointer crosses a graduated ivory voltmeter dial above two round terminals with flexible test leads.",
+          19, 17, "coral"),
 }

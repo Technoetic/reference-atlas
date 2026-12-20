@@ -188,6 +188,19 @@ with `python scripts/render_cards.py 761`, then apply the reviewed preview with
 `python scripts/render_cards.py 761 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
 
+To reproduce the EPCIS & CBV v0.9.0 update from the v0.8.0 Atlas snapshot,
+run `python scripts/update_epcis090_references.py --epcis-repo <checkout>`.
+The checkout must contain both public tags. Review the preview before adding
+`--apply`. This repins 77 existing citations, adds 22 citations across five
+existing sources and 17 new ones, and preserves the other plugins' uses.
+The EPCIS axis has 80 sources and 94 citations. The Bayesian Blocks paper
+is classified as background for the time-gap comparison.
+
+Generate the 17 procedural card previews with
+`python scripts/render_cards.py 772 773 774 775 776 777 778 779 780 781 782 783 784 785 786 787 788`.
+Review the previews, repeat the command with `--apply` and run
+`python scripts/release_history.py` with full Atlas history.
+
 To reproduce the Node PG Defense v0.26.0 to v0.27.0 update from the prior
 Atlas snapshot, run `python scripts/update_npd0270_references.py --npd-repo <checkout>`
 with both release tags present. The dry run checks the two public commits,

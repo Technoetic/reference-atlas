@@ -143,7 +143,8 @@ class NpdV0240EpcisV060Tests(unittest.TestCase):
                                         for row in use['evidence']), sid)
         epcis = self.sources['url:https://ref.gs1.org/standards/epcis/2.0.1']
         use = next(u for u in epcis['uses'] if u['plugin'] == EPCIS)
-        self.assertEqual(len(use['evidence']), 3)
+        # The original references survive alongside the v0.9.0 record-time citation.
+        self.assertEqual(sorted(r['line'] for r in use['evidence']), [66, 67, 74, 134])
         self.assertIn('v0.6.0', epcis['note'])
 
     def test_repository_name_queries_resolve_to_the_epcis_collection(self):

@@ -35,7 +35,7 @@ class SxcV0590Tests(unittest.TestCase):
         counts = self.catalog['countsByPlugin'][PLUGIN]
         self.assertEqual((counts['paper'], counts['project'], counts['article'], counts['format'],
                           counts['total'], counts['citations'], counts['shared']),
-                         (65, 65, 41, 15, 186, 360, 44))
+                         (65, 65, 41, 15, 186, 360, 45))  # EPCIS now also cites arXiv:1609.03065.
         for s in self.sources.values():
             for use in s['uses']:
                 if use['plugin'] == PLUGIN:
