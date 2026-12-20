@@ -50,7 +50,9 @@ class NodePgDefenseCoverageTests(unittest.TestCase):
         self.assertEqual(card['generationMode'], 'procedural 3D')
         self.assertEqual(card['generationReferenceUrls'], [SOURCE])
         self.assertEqual(card['currentEvidenceUrls'], [e['url'] for u in self.source['uses'] for e in u['evidence']])
-        self.assertEqual(card['generationEvidenceUrls'], [e['url'] for e in self.source['uses'][0]['evidence']])
+        self.assertTrue(card['generationEvidenceUrls'])
+        self.assertTrue(all('/blob/69d0e858a4cd9dc6f7b60bc6284da9fc139b8c21/' in url
+                            for url in card['generationEvidenceUrls']))
         self.assertEqual(hashlib.sha256((ROOT / card['output']).read_bytes()).hexdigest(), card['sha256'])
         self.assertEqual(sum(a['sha256'] == card['sha256'] for a in self.art), 1)
 

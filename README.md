@@ -188,6 +188,19 @@ with `python scripts/render_cards.py 761`, then apply the reviewed preview with
 `python scripts/render_cards.py 761 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
 
+To reproduce the Node PG Defense v0.26.0 to v0.27.0 update from the prior
+Atlas snapshot, run `python scripts/update_npd0270_references.py --npd-repo <checkout>`
+with both release tags present. The dry run checks the two public commits,
+repins 284 existing citations, appends nine v0.27.0 rows to the BioQ, AstroQ,
+OpenSSL 3.5 advisory, KISA KNVD, brianc/node-postgres and PostgreSQL 18.6
+release sources (adding the BioQ and AstroQ OpenAPI and OpenSSL SecAdv
+2026-11-17/24 keys) and registers four IACR ePrint papers and PostgreSQL
+CVE-2026-19385. Review the report before repeating the command with `--apply`.
+Preview cards 767 768 769 770 771 with
+`python scripts/render_cards.py 767 768 769 770 771`, then apply the reviewed
+previews with `--apply`. Rebuild the release history with
+`python scripts/release_history.py`.
+
 To reproduce the Decision Router v0.16.0 to v0.17.0 and EPCIS & CBV v0.7.0 to
 v0.8.0 update from the prior Atlas snapshot, run
 `python scripts/update_dr0170_epcis080_references.py --dr-repo <checkout> --epcis-repo <checkout>`

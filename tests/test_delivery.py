@@ -102,6 +102,7 @@ EXPECTED_COVERAGE={
     ('v0.82.0','v0.57.0','v0.26.0','v0.17.0','v0.8.0'):(124,83,59,766,1483),
     ('v0.82.0','v0.59.0','v0.26.0','v0.17.0','v0.8.0'):(124,83,59,768,1489),
     ('v0.82.0','v0.59.0','v0.26.0','v0.18.1','v0.8.0'):(124,83,59,769,1491),
+    ('v0.82.0','v0.59.0','v0.27.0','v0.18.1','v0.8.0'):(124,83,59,774,1505),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -190,7 +191,8 @@ class DeliveryTests(unittest.TestCase):
                           'v0.23.0':(32,92,71,195,240,41),  # +43 new (7 paper, 17 project, 12 format, 7 article) + 4 cross-axis shared + v0.20..v0.23 rows
                           'v0.24.0':(38,95,76,209,267,41),  # +14 new (6 paper, 2 project, 1 format, 5 article) + 12 existing-source v0.24.0 rows
                           'v0.25.0':(43,96,82,221,282,41),  # +12 new and 2 existing-source rows
-                          'v0.26.0':(43,97,82,222,284,43 if versions[1]=='v0.59.0' else 42)}  # via-align and two pinned citations
+                          'v0.26.0':(43,97,82,222,284,43 if versions[1]=='v0.59.0' else 42),  # via-align and two pinned citations
+                          'v0.27.0':(47,97,83,227,298,43)}  # +5 new (4 paper, 1 article) + 9 existing-source rows
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage.get(versions[2], (24,61,63,148,167,37 if len(versions)==5 else 36)),
