@@ -159,6 +159,17 @@ report before repeating the command with `--apply`. Preview card 766 with
 `python scripts/render_cards.py 766 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
 
+For the Decision Router v0.18.1 to v0.19.0 update, start from the previous
+Atlas snapshot. With both public tags in the router checkout, preview
+`python scripts/update_dr0190_references.py --dr-repo <checkout>` and add
+`--apply` after checking the relocated citations. Two new sources
+cover Physics First Exam and the Google Cloud comparison. The ASTRA
+specification, SpannerCG and Anthropic's FlashProve article keep their
+original EPCIS cards. All three gain separate Decision Router evidence.
+FlashProve provides background on verification scope. Preview `python scripts/render_cards.py 800 801`,
+review the two sculptures, apply the same command with `--apply` and run
+`python scripts/release_history.py`.
+
 To reproduce the Semantic Crosscheck v0.59.0 to v0.60.0 update from the prior
 Atlas snapshot, run `python scripts/update_sxc0600_references.py --sxc-repo <checkout>`
 with both public tags available. The dry run repins every prior semantic

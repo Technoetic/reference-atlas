@@ -12,7 +12,7 @@ from update_npd0270_references import CURRENT, PLUGIN, prepare
 NPD = 'node-pg-defense'
 COMMIT = '9a9826c72fe29bef9d21c40db973c98dd20ab013'
 NPD_COUNTS = (47, 55, 83, 42, 227, 298, 43)
-CATALOG_COUNTS = (790, 1527)  # EPCIS & CBV v0.10.0 adds 3 sources and 3 citations.
+CATALOG_COUNTS = (792, 1542)  # Decision Router v0.19.0 adds two sources and 15 citations.
 
 NEW = {
     'url:https://eprint.iacr.org/2026/1147': (767, 'HYBRID SPAN', 9),

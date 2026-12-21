@@ -63,7 +63,7 @@ class EpcisV090Tests(unittest.TestCase):
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 27, 22, 14, 83, 13])
+                         [20, 27, 22, 14, 83, 16])
 
     def test_existing_uses_and_canonical_paper_aliases_survive(self):
         for sid, line in PINNED.items():
