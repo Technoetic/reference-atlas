@@ -3968,6 +3968,35 @@ def sculpture(index):
         for p in orbit(8, 1.62, offset=.3):
             ring(p-.35*Z, .13, .035, 'cream', Z)
         bar(O-.35*Z, 1.62*X-.35*Z, .04, 'gold')
+    elif index == 800:  # Pendulum experiment with graduated arc and physical stops
+        box(-1.18*Z, (3.65, 1.32, .22), 'ink')
+        for x in (-1.43, 1.43):
+            bar(x*X+.33*Y-1.09*Z, x*X+.33*Y+1.2*Z, .081, 'silver')
+            disc(x*X+.33*Y-1.03*Z, .22, .18, 'brass')
+        bar(-1.57*X+.33*Y+1.2*Z, 1.57*X+.33*Y+1.2*Z, .09, 'brass')
+        pivot = 1.2*Z-.16*Y
+        disc(pivot+.22*Y, .18, .72, 'jade', Y)
+        ball(pivot-.17*Y, .09, 'ember')
+        def arc(theta, radius):
+            return pivot+radius*(X*sin(theta)-Z*cos(theta))
+        bar(pivot, arc(.41, 1.62), .033, 'gold')
+        ball(arc(.41, 1.62), .28, 'brass')
+        tube([arc(t, 2.08) for t in np.linspace(-.67, .67, 70)], .041, 'silver')
+        for j in range(-10, 11):
+            bar(arc(j*.062, 2.07), arc(j*.062, 1.9 if j%5 == 0 else 1.99), .016, 'cream')
+        for d in (-.67, .67):
+            disc(arc(d, 2.08), .137, .26, 'red', Y)
+    elif index == 801:  # Two rows of counters with a separate hollow setup unit
+        box(-.96*Z, (3.58, 1.12, .2), 'carbon')
+        for d in symmetric:
+            box(d*1.5*X, (.24, .42, 1.89), 'violet')
+            disc(d*1.5*X+.98*Z, .184, .12, 'brass')
+        for z, count, mat in ((.52, 8, 'bronze'), (-.38, 4, 'silver')):
+            bar(-1.5*X+z*Z, 1.5*X+z*Z, .049, 'gold')
+            for j in range(count):
+                disc((-1.18+j*.217)*X+z*Z, .315, .165, mat, X, hole=.062)
+        disc(.8*X-.38*Z, .373, .178, 'gold', X, hole=.24)
+        ring(.8*X-.38*Z, .39, .032, 'ember', X)
     return scene
 
 
@@ -5125,4 +5154,10 @@ EDITIONS = {
     799: ("github:cloudspannerecosystem/spannercg", "BLAST RADIUS",
           "Concentric brass rings spread from a serialised jade core across a dark graph slab, exact inner beads solid and estimated outer lot beads hollow.",
           -23, 26, "coral"),
+    800: ("arxiv:2612.17605", "TRIAL SWING",
+          "A brass pendulum swings from a dark laboratory stand, crossing a curved silver scale between two adjustable red stops.",
+          19, 19, "ice"),
+    801: ("url:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner", "TOKEN TALLY",
+          "Two horizontal abacus rails on a violet frame separate stacks of copper tokens from a short stack of silver counters and a gold setup ring.",
+          -21, 25, "violet"),
 }

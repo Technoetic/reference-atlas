@@ -3,6 +3,21 @@ export const releases = [
   {
     "date": "2026-12-21",
     "versions": {
+      "decision-router": [
+        "v0.18.1",
+        "v0.19.0"
+      ]
+    },
+    "added": [
+      "arxiv:2612.17605",
+      "url:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    ],
+    "removed": 0,
+    "total": 792
+  },
+  {
+    "date": "2026-12-21",
+    "versions": {
       "epcis": [
         "v0.9.0",
         "v0.10.0"
@@ -268,34 +283,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 720
-  },
-  {
-    "date": "2026-12-17",
-    "versions": {
-      "agentic-vault": [
-        "v0.76.0",
-        "v0.80.0"
-      ],
-      "semantic-crosscheck": [
-        "v0.55.0",
-        "v0.56.0"
-      ]
-    },
-    "added": [
-      "arxiv:2503.18813",
-      "arxiv:2606.22030",
-      "arxiv:2607.13071",
-      "arxiv:2608.10866",
-      "arxiv:2608.21230",
-      "arxiv:2609.26779",
-      "arxiv:2609.34603",
-      "arxiv:2610.22984",
-      "arxiv:2611.17338",
-      "arxiv:2611.18642",
-      "github:morph-kgc/morph-kgc",
-      "url:https://bitol.io/odcs"
-    ],
-    "removed": 0,
-    "total": 719
   }
 ];
