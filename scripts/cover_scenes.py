@@ -3997,6 +3997,24 @@ def sculpture(index):
                 disc((-1.18+j*.217)*X+z*Z, .315, .165, mat, X, hole=.062)
         disc(.8*X-.38*Z, .373, .178, 'gold', X, hole=.24)
         ring(.8*X-.38*Z, .39, .032, 'ember', X)
+    elif index == 802:  # Prospective cue window: quiet rail, gold timing arch, aligned jade conditions & mint beacon
+        box(-.96*Z, (3.7, 1.24, .2), 'ink')
+        bar(-1.58*X-.62*Z, 1.58*X-.62*Z, .052, 'silver')
+        for x in (-1.34, -.86, -.38, .38, .86, 1.34):
+            bar(x*X-.86*Z, x*X-.56*Z, .028, 'brass')
+        for x, mat in ((-1.22, 'lapis'), (-.82, 'lapis'), (1.22, 'bronze')):
+            bar(x*X-.86*Z, x*X-.34*Z, .024, 'brass')
+            ball(x*X-.28*Z, .19, mat)
+        ring(-.54*X-.12*Z, .28, .038, 'coral', unit(X+.3*Y+.22*Z))
+        arch_pts = [(.04+.54*cos(a))*X + (-.86+1.72*sin(a))*Z for a in np.linspace(0, pi, 80)]
+        tube(arch_pts, .064, 'gold', normal=Y)
+        for sx in (-1, 1):
+            disc((.04+sx*.54)*X-.82*Z, .14, .12, 'brass')
+        for y in (-.27, .27):
+            disc(.04*X+y*Y-.44*Z, .23, .17, 'jade', Z, hole=.07)
+        bar(.04*X-.86*Z, .04*X+.32*Z, .034, 'silver')
+        ball(.04*X+.38*Z, .23, 'mint')
+        ring(.04*X+.38*Z, .33, .026, 'star', Z)
     return scene
 
 
@@ -5160,4 +5178,7 @@ EDITIONS = {
     801: ("url:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner", "TOKEN TALLY",
           "Two horizontal abacus rails on a violet frame separate stacks of copper tokens from a short stack of silver counters and a gold setup ring.",
           -21, 25, "violet"),
+    802: ("arxiv:2611.05731", "CUE WINDOW",
+          "A silver timeline rail crosses a dark ink plinth past dark waiting beads and a tilted coral premature ring into a gold time-window arch housing twin jade condition discs beneath a luminous mint cue bead.",
+          22, 26, "gold"),
 }

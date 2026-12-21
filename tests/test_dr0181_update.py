@@ -11,7 +11,7 @@ from update_dr0181_references import prepare
 
 DR = 'decision-router'
 DR_COMMIT = '6b79fe7ab6df6e408271f808f5a1a5d14ae1a1aa'
-DR_COUNTS = (78, 29, 15, 2, 124, 208, 23)
+DR_COUNTS = (78, 29, 15, 2, 124, 208, 26)
 VIDEO = 'url:https://www.youtube.com/watch?v=PDHSgAsz_IE'
 
 
@@ -49,7 +49,7 @@ class DecisionRouterV0181Tests(unittest.TestCase):
         source = self.sources[VIDEO]
         self.assertEqual(source['kind'], 'article')
         self.assertEqual([(u['plugin'], u['role']) for u in source['uses']],
-                         [(DR, 'reference')])
+                         [(DR, 'reference'), ('agentic-vault', 'reference')])
         found = {row['file']: row['line'] for row in source['uses'][0]['evidence']}
         self.assertEqual(found, {'docs/references.md': 155, 'docs/deviations.md': 542})
         for row in source['uses'][0]['evidence']:

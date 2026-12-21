@@ -13,7 +13,7 @@ DR = 'decision-router'
 EPCIS = 'epcis'
 DR_COMMIT = '6b79fe7ab6df6e408271f808f5a1a5d14ae1a1aa'  # repinned by v0.19.0 sync
 EPCIS_COMMIT = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'  # repinned by v0.10.0 sync
-DR_COUNTS = (78, 29, 15, 2, 124, 208, 23)
+DR_COUNTS = (78, 29, 15, 2, 124, 208, 26)
 EPCIS_COUNTS = (20, 27, 22, 14, 83, 97, 16)
 
 HYDRA_PDF = 'url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'
@@ -110,7 +110,8 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
     def test_via_align_gains_decision_router_and_epcis_uses(self):
         source = self.sources[VIA_ALIGN]
         self.assertEqual([(u['plugin'], u['role']) for u in source['uses']],
-                         [('node-pg-defense', 'reference'), (DR, 'reference'), (EPCIS, 'reference')])
+                         [('node-pg-defense', 'reference'), (DR, 'reference'),
+                          (EPCIS, 'reference'), ('agentic-vault', 'reference')])
         uses = {u['plugin']: {r['file']: r['line'] for r in u['evidence']} for u in source['uses']}
         self.assertEqual(uses[DR], {'docs/references.md': 149, 'docs/deviations.md': 528})
         self.assertEqual(uses[EPCIS], {'docs/references.md': 41})
