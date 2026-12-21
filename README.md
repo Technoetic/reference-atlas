@@ -191,6 +191,19 @@ Morph-KGC, datacontract-cli and pgvector. Verify the commit, then use
 and review the previews before repeating that command with `--apply`. Rebuild
 the release history with `python scripts/release_history.py`.
 
+To reproduce the Agentic Vault v0.82.0 to v0.83.0 update (covering v0.82.1,
+v0.82.2 and v0.83.0) from the prior Atlas snapshot, run
+`python scripts/update_av0830_references.py --av-repo <checkout>` with both
+public tags available. The dry run repins every prior vault citation (502 active
+rows), adds Agentic Vault uses for six already-registered sources (`via-align`,
+the proactive-agent discussion video with its `&t=1966s` variant key, `astra-spec`,
+`spannercg`, `arXiv:2612.17605`, and the Google Cloud Spanner code-graph post with
+its `?hl=en` variant key), and registers `arXiv:2611.05731` (*Prospective Memory
+for Proactive LLM Agents*). Verify the commit, then use `--apply` to update the
+registry. Run `python scripts/render_cards.py 802` and review the preview before
+repeating that command with `--apply`. Rebuild the release history with
+`python scripts/release_history.py`.
+
 To reproduce the Agentic Vault v0.81.0 to v0.82.0 update from the prior
 Atlas snapshot, run `python scripts/update_av0820_references.py --av-repo <checkout>`
 with both public tags available. The dry run repins every prior vault citation

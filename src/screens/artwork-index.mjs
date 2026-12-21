@@ -801,4 +801,5 @@ export const artworkIndex = Object.freeze({
   "github:cloudspannerecosystem/spannercg": Object.freeze({key: "card-799-blast-radius", src: new URL("../../media/cards/card-799-blast-radius.webp", import.meta.url).href, label: "BLAST RADIUS", word: "BLAST RADIUS"}),
   "arxiv:2612.17605": Object.freeze({key: "card-800-trial-swing", src: new URL("../../media/cards/card-800-trial-swing.webp", import.meta.url).href, label: "TRIAL SWING", word: "TRIAL SWING"}),
   "url:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner": Object.freeze({key: "card-801-token-tally", src: new URL("../../media/cards/card-801-token-tally.webp", import.meta.url).href, label: "TOKEN TALLY", word: "TOKEN TALLY"}),
+  "arxiv:2611.05731": Object.freeze({key: "card-802-cue-window", src: new URL("../../media/cards/card-802-cue-window.webp", import.meta.url).href, label: "CUE WINDOW", word: "CUE WINDOW"}),
 });

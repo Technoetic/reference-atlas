@@ -44,7 +44,8 @@ class DecisionRouterV0190Tests(unittest.TestCase):
                 self.assertEqual(record['currentEvidenceUrls'],
                                  [row['url'] for u in source['uses'] for row in u['evidence']])
                 if index < 800:
-                    self.assertEqual({u['plugin'] for u in source['uses']}, {'epcis', PLUGIN})
+                    expected_plugins = {'epcis', PLUGIN} if index == 798 else {'epcis', PLUGIN, 'agentic-vault'}
+                    self.assertEqual({u['plugin'] for u in source['uses']}, expected_plugins)
                     self.assertIn('v0.10.0', source['note'])
                     self.assertIn('v0.19.0', source['note'])
                 self.assertEqual(record['dimensions'], [960, 640])

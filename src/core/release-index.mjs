@@ -3,6 +3,20 @@ export const releases = [
   {
     "date": "2026-12-21",
     "versions": {
+      "agentic-vault": [
+        "v0.82.0",
+        "v0.83.0"
+      ]
+    },
+    "added": [
+      "arxiv:2611.05731"
+    ],
+    "removed": 0,
+    "total": 793
+  },
+  {
+    "date": "2026-12-21",
+    "versions": {
       "decision-router": [
         "v0.18.1",
         "v0.19.0"
@@ -267,20 +281,6 @@ export const releases = [
       ]
     },
     "added": [],
-    "removed": 0,
-    "total": 720
-  },
-  {
-    "date": "2026-12-17",
-    "versions": {
-      "agentic-vault": [
-        "v0.80.0",
-        "v0.81.0"
-      ]
-    },
-    "added": [
-      "github:pickle-com/credential-enclave"
-    ],
     "removed": 0,
     "total": 720
   }
