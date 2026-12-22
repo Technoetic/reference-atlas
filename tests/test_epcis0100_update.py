@@ -8,12 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 
-SHA = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'
+SHA = '184ca10f59cc76958aa28707d11ec356f4998ac7'  # repinned by v0.12.0 sync
 PREFIX = f'https://github.com/Technoetic/EPCIS-CBV/blob/{SHA}/'
 ADDED = {
-    'github:astra-project/astra-spec': (797, 'SINGLE FAULT'),
-    'url:https://www.anthropic.com/research/progress-on-flashprove': (798, 'SEALED RULES'),
-    'github:cloudspannerecosystem/spannercg': (799, 'BLAST RADIUS'),
+    'github:astra-project/astra-spec': (797, 'SINGLE FAULT', 2),  # second epcis row added by v0.12.0
+    'url:https://www.anthropic.com/research/progress-on-flashprove': (798, 'SEALED RULES', 1),
+    'github:cloudspannerecosystem/spannercg': (799, 'BLAST RADIUS', 1),
 }
 
 
@@ -27,24 +27,25 @@ class EpcisV0100Tests(unittest.TestCase):
 
     def test_pin_and_counts(self):
         snap = self.data['snapshots']['epcis']
-        self.assertEqual((snap['version'], snap['commit']), ('v0.10.0', SHA))
+        self.assertEqual((snap['version'], snap['commit']), ('v0.12.0', SHA))
         rows = [row for s in self.sources.values() for u in s['uses']
                 if u['plugin'] == 'epcis' for row in u['evidence']]
-        self.assertEqual(len(rows), 97)
+        self.assertEqual(len(rows), 101)
         for row in rows:
             self.assertTrue(row['url'].startswith(PREFIX), row['url'])
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 27, 22, 14, 83, 16 + int('bqa' in self.data['snapshots'])])
+                         [20, 28, 24, 14, 86, 18 + int('bqa' in self.data['snapshots'])])
 
     def test_new_sources_have_cards_and_evidence(self):
-        for sid, (index, label) in ADDED.items():
+        for sid, (index, label, evidence_rows) in ADDED.items():
             with self.subTest(sid=sid):
                 source = self.sources[sid]
                 uses = [u for u in source['uses'] if u['plugin'] == 'epcis']
                 self.assertEqual(len(uses), 1)
-                self.assertEqual(len(uses[0]['evidence']), 1)
-                self.assertTrue(uses[0]['evidence'][0]['url'].startswith(PREFIX + 'docs/references.md#L'))
+                self.assertEqual(len(uses[0]['evidence']), evidence_rows)
+                for row in uses[0]['evidence']:
+                    self.assertTrue(row['url'].startswith(PREFIX + 'docs/references.md#L'))
                 self.assertIn('v0.10.0', source['note'])
                 card = self.cards[sid]
                 self.assertEqual((card['index'], card['label']), (index, label))

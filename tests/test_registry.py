@@ -267,7 +267,7 @@ class IdentityTests(unittest.TestCase):
         catalog=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
         for url,sid,expected_plugins in [
             ('https://www.usenix.org/conference/usenixsecurity23/presentation/boucher','url:https://www.usenix.org/conference/usenixsecurity23/presentation/boucher',['agentic-vault','semantic-crosscheck','node-pg-defense']),
-            ('https://github.com/openai/math','github:openai/math',['agentic-vault','semantic-crosscheck','node-pg-defense']),
+            ('https://github.com/openai/math','github:openai/math',['agentic-vault','semantic-crosscheck','node-pg-defense','epcis']),
             ('https://github.com/rhysd/actionlint','github:rhysd/actionlint',['agentic-vault','semantic-crosscheck','node-pg-defense']),
             ('https://www.unicode.org/reports/tr39/','url:https://www.unicode.org/reports/tr39',['agentic-vault','semantic-crosscheck','node-pg-defense','decision-router']),
             ('https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets','url:https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets',['agentic-vault','semantic-crosscheck','node-pg-defense']),

@@ -17,6 +17,7 @@ PINS = {
     'v0.8.0': (EPCIS_COMMIT_080, (12, 18, 17, 13, 60, 72, 10), (109, 110), 99),
     'v0.9.0': ('63e10cd786a613519a07899ffb3237f61c3765fd', (20, 25, 21, 14, 80, 94, 13), (109, 110), 99),
     'v0.10.0': ('5488a86f78fd122c10cfdc77cb3953ff3be71b72', (20, 27, 22, 14, 83, 97, 17), (109, 110), 99),
+    'v0.12.0': ('184ca10f59cc76958aa28707d11ec356f4998ac7', (20, 28, 24, 14, 86, 101, 19), (109, 110), 99),
 }
 
 EPCIS_NEW = [
@@ -102,9 +103,9 @@ class EpcisV070Tests(unittest.TestCase):
         registry = json.loads((ROOT / 'data/registry.source.json').read_text(encoding='utf8'))
         self.assertNotIn('bdca9861dcf9dbdc18b3ac4f63690df46f5b2496', json.dumps(registry))
         version = self.catalog['snapshots'][EPCIS]['version']
-        if version in ('v0.8.0', 'v0.9.0', 'v0.10.0'):
+        if version in ('v0.8.0', 'v0.9.0', 'v0.10.0', 'v0.12.0'):
             self.assertNotIn(EPCIS_COMMIT, json.dumps(registry))
-        if version in ('v0.9.0', 'v0.10.0'):
+        if version in ('v0.9.0', 'v0.10.0', 'v0.12.0'):
             self.assertNotIn(EPCIS_COMMIT_080, json.dumps(registry))
 
 
