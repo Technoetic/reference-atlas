@@ -10,7 +10,7 @@ from reference_identity import find_matches, repository, validate_catalog
 from update_dr0181_references import prepare
 
 DR = 'decision-router'
-DR_COMMIT = '8a87fe38b6fec64220faca23984c5f2c9465dddf'
+DR_COMMIT = '478a600ec16af1cc2cf3994b9384cd22c35446d8'
 DR_COUNTS = (78, 30, 15, 2, 125, 214, 26)
 VIDEO = 'url:https://www.youtube.com/watch?v=PDHSgAsz_IE'
 
@@ -25,7 +25,7 @@ class DecisionRouterV0181Tests(unittest.TestCase):
 
     def test_pin_and_counts(self):
         snap = self.catalog['snapshots'][DR]
-        self.assertEqual((snap['version'], snap['commit']), ('v0.21.0', DR_COMMIT))
+        self.assertEqual((snap['version'], snap['commit']), ('v0.22.0', DR_COMMIT))
         self.assertEqual(repository(DR), 'decision-router')
         self.assertEqual(snap['url'], f'https://github.com/Technoetic/decision-router/tree/{DR_COMMIT}')
         prefix = f'https://github.com/Technoetic/decision-router/blob/{DR_COMMIT}/'
