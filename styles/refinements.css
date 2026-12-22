@@ -5,6 +5,10 @@
   text-transform: uppercase;
 }
 
+.hero-map .map-hub.hub-bqa b {
+  text-transform: none;
+}
+
 .hero-map .hub-sc b,
 .hero-map .hub-pgt b {
   font-size: 12px;
