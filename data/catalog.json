@@ -33,7 +33,7 @@
       "url": "https://github.com/Technoetic/EPCIS-CBV/tree/5488a86f78fd122c10cfdc77cb3953ff3be71b72"
     },
     "bqa": {
-      "name": "BQA",
+      "name": "BarcodeQA",
       "version": "v0.2.0",
       "commit": "e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee",
       "url": "https://github.com/Technoetic/bqa/tree/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee"

@@ -24,13 +24,13 @@ export class SourcesScreen {
         <div id="comparison" hidden>${comparisonOptions(this.catalog.sources)}</div>
         <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">출처 검색</span><input id="source-search" type="search" placeholder="제목, 저장소, 태그, URL, 식별자로 검색" autocomplete="off"></label>
         <div class="filter-row">
-          <label><span>저장소</span><select id="plugin-filter"><option value="all">전체 저장소</option><option value="agentic-vault">Agentic Vault</option><option value="semantic-crosscheck">Semantic Crosscheck</option><option value="node-pg-defense">Node PG Defense</option><option value="decision-router">Decision Router</option><option value="epcis">EPCIS &amp; CBV</option><option value="bqa">BQA</option><option value="shared">공통 참조</option></select></label>
+          <label><span>저장소</span><select id="plugin-filter"><option value="all">전체 저장소</option><option value="agentic-vault">Agentic Vault</option><option value="semantic-crosscheck">Semantic Crosscheck</option><option value="node-pg-defense">Node PG Defense</option><option value="decision-router">Decision Router</option><option value="epcis">EPCIS &amp; CBV</option><option value="bqa">${pluginLabel('bqa')}</option><option value="shared">공통 참조</option></select></label>
           <label><span>종류</span><select id="kind-filter"><option value="all">전체 종류</option><option value="paper">논문</option><option value="project">프로젝트</option><option value="article">공식 문서·기사</option><option value="format">공개 규격</option></select></label>
           <label><span>주제</span><select id="tag-filter"><option value="">전체 주제</option></select></label>
           <label><span>정렬</span><select id="sort-filter"><option value="title">이름 A → Z</option><option value="recent">등록 최신순</option><option value="year-desc">연도 최신순</option><option value="year-asc">연도 오래된순</option><option value="connections">참조 연결순</option></select></label>
         </div>
       </div>
-      <p class="library-footnote" id="bqa-portfolio" hidden><a href="https://technoetic.github.io/ax-portfolio/#sbqa">BQA 포트폴리오 보기 ↗</a><span>디지털 사전 검증은 실물 인쇄 등급 인증과 다릅니다.</span></p>
+      <p class="library-footnote" id="bqa-portfolio" hidden><a href="https://technoetic.github.io/ax-portfolio/#sbqa">${pluginLabel('bqa')} 포트폴리오 보기 ↗</a><span>디지털 사전 검증은 실물 인쇄 등급 인증과 다릅니다.</span></p>
       <div id="source-detail"></div>
       <div class="result-meta" tabindex="-1"><p role="status" aria-atomic="true"><b id="result-count">0</b>건 <span id="result-context"></span></p>
         <button type="button" class="reset-filters">필터 초기화 ↺</button></div>

@@ -4,7 +4,7 @@ export const PLUGINS = {
   'node-pg-defense': { label: 'Node PG Defense', css: 'npd' },
   'decision-router': { label: 'Decision Router', css: 'avdr' },
   'epcis': { label: 'EPCIS & CBV', css: 'pgt' },
-  'bqa': { label: 'BQA', css: 'bqa' },
+  'bqa': { label: 'BarcodeQA', css: 'bqa' },
 };
 
 // Public GitHub repository slug for a plugin whose repository was renamed.
@@ -24,6 +24,6 @@ export function canonicalPlugin(value) {
   ) return 'decision-router';
   if (value === 'pg-traceability' || value === 'pg traceability' || value === 'EPCIS') return 'epcis';
   if (value === 'epcis-cbv' || value === 'epcis & cbv') return 'epcis';
-  if (['mes-barcode-bqa', 'mes barcode bqa', 'barcode-bqa', 'barcode bqa'].includes(value)) return 'bqa';
+  if (['BarcodeQA', 'barcodeqa', 'mes-barcode-bqa', 'mes barcode bqa', 'barcode-bqa', 'barcode bqa'].includes(value)) return 'bqa';
   return value;
 }
