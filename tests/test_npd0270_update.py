@@ -12,7 +12,7 @@ from update_npd0270_references import CURRENT, PLUGIN, prepare
 NPD = 'node-pg-defense'
 COMMIT = '9a9826c72fe29bef9d21c40db973c98dd20ab013'
 NPD_COUNTS = (47, 55, 83, 42, 227, 298, 43)
-CATALOG_COUNTS = (793, 1559)  # Agentic Vault v0.83.0 adds one source and 17 citations.
+CATALOG_COUNTS = (795, 1567)  # Agentic Vault v0.84.0 adds two sources and 8 citations.
 
 NEW = {
     'url:https://eprint.iacr.org/2026/1147': (767, 'HYBRID SPAN', 9),
