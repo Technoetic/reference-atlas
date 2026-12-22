@@ -33,7 +33,7 @@ class TraceabilityTests(unittest.TestCase):
 
     def test_public_snapshot_and_release_evidence(self):
         self.assertEqual(set(self.catalog["snapshots"]), PLUGINS)
-        self.assertEqual(self.pin["url"], f'{URL}/tree/{self.pin["commit"]}')
+        self.assertEqual(self.pin["url"].lower(), f'{URL}/tree/{self.pin["commit"]}'.lower())
         self.assertEqual(self.pin, self.registry["snapshots"][PLUGIN])
         if self.pin["version"] != VERSION:
             return

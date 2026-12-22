@@ -5,7 +5,8 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck),
 [Node PG Defense](https://github.com/Technoetic/node-pg-defense),
 [Decision Router](https://github.com/Technoetic/decision-router) and
-[EPCIS & CBV](https://github.com/Technoetic/EPCIS-CBV).
+[EPCIS & CBV](https://github.com/Technoetic/epcis-cbv),
+and [BQA](https://github.com/Technoetic/bqa).
 
 **Live:** https://technoetic.github.io/reference-atlas/
 
@@ -21,8 +22,8 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 - [Shared references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=shared) compare the citations for any pair of repositories. Search, topic, type, page and open details survive reloads.
 - [Semantic Crosscheck](https://technoetic.github.io/reference-atlas/?view=sources&plugin=semantic-crosscheck) links the [v0.60.0 references](https://github.com/Technoetic/semantic-crosscheck/blob/v0.60.0/docs/references.md) to checks for pgvector tail recall and boundary invariants, truncation and build provenance, missing contract declarations, stale results, duplicate keys and RDF graph equality.
 - The [Decision Router source library](https://technoetic.github.io/reference-atlas/?view=sources&plugin=decision-router) traces decision model routing, tool search and host hooks back to the plugin's published design and documentation.
-- [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/EPCIS-CBV/blob/0573b06e0ca1066c677ff3bbf3b80a75ebc29119/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
-- Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/EPCIS-CBV` (or its former name `epcis`), opens the corresponding collection. The identity checker only looks up sources.
+- [EPCIS](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis) connects manufacturing genealogy, shipment-time queries, recall, GS1 and PostgreSQL to [its release references](https://github.com/Technoetic/epcis-cbv/blob/0573b06e0ca1066c677ff3bbf3b80a75ebc29119/docs/references.md). [Compare its PostgreSQL references with Node PG Defense](https://technoetic.github.io/reference-atlas/?view=sources&plugin=node-pg-defense&compare=epcis).
+- Search by a repository's name or slug to browse what it cites. For a GitHub URL, an exact source match takes precedence. For example, `agentic-vault` opens its collection, while `https://github.com/Technoetic/agentic-vault` finds the project cited by Decision Router. A URL with no such record, including `https://github.com/Technoetic/epcis-cbv` (or its former name `epcis`), opens the corresponding collection. The identity checker only looks up sources.
 - Downloadable [JSON](data/catalog.json) and [CSV](data/catalog.csv) registries.
 - A responsive, reduced-motion-aware interface; no framework, CDN or runtime dependency.
 
@@ -289,3 +290,7 @@ The first artwork iteration is preserved in [the archive](docs/artwork-v1-media/
 
 MIT for this site's original code. Source titles and citation metadata identify
 their respective authors/projects; follow each upstream's license for its code or text.
+
+### BQA axis
+
+[Browse BQA references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa) · [Portfolio](https://technoetic.github.io/ax-portfolio/#sbqa). This initial axis curates 15 background references from the [v0.2.0 bibliography](https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md), including GS1/ISO guidance, printer documentation, decoding research and open-source tools. Digital pre-print checks are not certified physical print grading. Existing source identities and artwork are reused only for the same source; new sources use the text fallback.

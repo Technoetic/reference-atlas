@@ -35,9 +35,13 @@
 .legend-pgt, .evidence-dot.pgt { background: var(--rose); }
 .system-pgt { background: var(--rose); color: var(--ink); }
 
-/* Give the five systems and their featured references the same footprint. */
+.hub-bqa, .plugin-badge.bqa { color: var(--gold); }
+.legend-bqa, .evidence-dot.bqa { background: var(--gold); }
+.system-bqa { background: var(--gold); color: var(--ink); }
+
+/* Align the six systems and featured sources on desktop and mobile. */
 .system-grid, .featured-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(12px, 1vw, 16px);
 }
 .system-panel {
@@ -78,12 +82,9 @@
   .system-panel { padding: 24px; }
   .system-grid, .featured-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   :is(.system-grid, .featured-grid) > * { grid-column: span 2; }
-  :is(.system-grid, .featured-grid) > :nth-child(4) { grid-column: 2 / span 2; }
 }
 @media (max-width: 925px) {
   .system-grid, .featured-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  :is(.system-grid, .featured-grid) > :nth-child(4) { grid-column: span 2; }
-  :is(.system-grid, .featured-grid) > :nth-child(5) { grid-column: 2 / span 2; }
 }
 @media (max-width: 620px) {
   .system-grid, .featured-grid { grid-template-columns: 1fr; }

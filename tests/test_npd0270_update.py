@@ -62,8 +62,9 @@ class NodePgDefenseV0270Tests(unittest.TestCase):
              got['total'], got['citations'], got['shared']),
             NPD_COUNTS,
         )
-        self.assertEqual((self.catalog['counts']['total'], self.catalog['counts']['citations']),
-                         CATALOG_COUNTS)
+        legacy = [row for row in self.catalog['sources'] if any(use['plugin'] != 'bqa' for use in row['uses'])]
+        citations = sum(len(use['evidence']) for row in legacy for use in row['uses'] if use['plugin'] != 'bqa')
+        self.assertEqual((len(legacy), citations), CATALOG_COUNTS)
 
     def test_new_sources_have_cited_evidence_and_dedicated_procedural_artwork(self):
         self.assertEqual(len(NEW), 5)

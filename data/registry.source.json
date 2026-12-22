@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T02:30:03.398845+00:00",
+  "updatedAt": "2026-12-22T01:49:50.803407+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -31,6 +31,12 @@
       "version": "v0.10.0",
       "commit": "5488a86f78fd122c10cfdc77cb3953ff3be71b72",
       "url": "https://github.com/Technoetic/EPCIS-CBV/tree/5488a86f78fd122c10cfdc77cb3953ff3be71b72"
+    },
+    "bqa": {
+      "name": "BQA",
+      "version": "v0.2.0",
+      "commit": "e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee",
+      "url": "https://github.com/Technoetic/bqa/tree/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee"
     }
   },
   "method": {
@@ -23395,6 +23401,18 @@
               "excerpt": "- **GS1 General Specifications** — Application Identifiers (AI 01/10/11/17/21, FNC1/GS, `DD=00` month-end rule & 50-year pivot): <https://ref.gs1.org/standards/genspecs/>"
             }
           ]
+        },
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L9",
+              "excerpt": "4. **GS1 General Specifications Release 26.0** (2026-01; §§1.4.2, 2, 3, 5.12.3 SST, 7.8 Table 7-6) — https://ref.gs1.org/standards/genspecs/"
+            }
+          ]
         }
       ]
     },
@@ -32131,6 +32149,426 @@
               "line": 10,
               "url": "https://github.com/Technoetic/agentic-vault/blob/0f04fa3aa92ed5a81daf3720f8ad4aab998dd4f2/scripts/evaluate_prospective_memory.py#L10",
               "excerpt": "SCHEMA = \"agentic-vault/prospective-memory-evaluation/v1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.iso.org/committee/45332/x/catalogue",
+      "kind": "format",
+      "title": "ISO/IEC JTC 1/SC 31 Catalogue",
+      "url": "https://www.iso.org/committee/45332/x/catalogue",
+      "year": null,
+      "keys": [
+        "url:https://www.iso.org/committee/45332/x/catalogue"
+      ],
+      "aliases": [
+        "https://www.iso.org/committee/45332/x/catalogue/"
+      ],
+      "tags": [
+        "바코드 품질",
+        "인쇄 품질"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 6,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L6",
+              "excerpt": "1. **ISO/IEC JTC 1/SC 31 Catalogue** (ISO/IEC 15416:2025, 15415:2024, 15426-1:2006, 15426-2:2023, 15417:2007/Amd 1:2026, 16388:2023, 18004:2024, 16022:2024, 15438:2015, 29158:2025) — https://www.iso.org/committee/45332/…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.iso.org/standard/78819.html",
+      "kind": "format",
+      "title": "ISO/IEC 24458:2022 · Barcode printer and reader testing",
+      "url": "https://www.iso.org/standard/78819.html",
+      "year": 2022,
+      "keys": [
+        "url:https://www.iso.org/standard/78819.html"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "인쇄 품질"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L7",
+              "excerpt": "2. **ISO/IEC 24458:2022** (*Bar code printer and bar code reader performance testing specifications*) — https://www.iso.org/standard/78819.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://ref.gs1.org/guidelines/barcode-verification/1D",
+      "kind": "article",
+      "title": "GS1 1D Barcode Verification Guideline",
+      "url": "https://ref.gs1.org/guidelines/barcode-verification/1D",
+      "year": null,
+      "keys": [
+        "url:https://ref.gs1.org/guidelines/barcode-verification/1D"
+      ],
+      "aliases": [
+        "https://ref.gs1.org/guidelines/barcode-verification/1D/"
+      ],
+      "tags": [
+        "바코드 품질",
+        "인쇄 품질"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 10,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L10",
+              "excerpt": "5. **GS1 1D Barcode Verification Guideline** — https://ref.gs1.org/guidelines/barcode-verification/1D/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://ref.gs1.org/guidelines/barcode-verification/2D",
+      "kind": "article",
+      "title": "GS1 2D Barcode Verification Guideline",
+      "url": "https://ref.gs1.org/guidelines/barcode-verification/2D",
+      "year": null,
+      "keys": [
+        "url:https://ref.gs1.org/guidelines/barcode-verification/2D"
+      ],
+      "aliases": [
+        "https://ref.gs1.org/guidelines/barcode-verification/2D/"
+      ],
+      "tags": [
+        "바코드 품질",
+        "인쇄 품질"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 11,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L11",
+              "excerpt": "6. **GS1 2D Barcode Verification Guideline** — https://ref.gs1.org/guidelines/barcode-verification/2D/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf",
+      "kind": "format",
+      "title": "GS1 GSCN-23-112 · X-Dimension and printer dots",
+      "url": "https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf",
+      "year": null,
+      "keys": [
+        "url:https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "인쇄 품질"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 12,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L12",
+              "excerpt": "7. **GS1 GSCN-23-112** (*Magnification Factors / X-Dimension & Printer Dot Tables*) — https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp",
+      "kind": "article",
+      "title": "Keyence · 1D Barcode Verification Guide",
+      "url": "https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp",
+      "year": 2025,
+      "keys": [
+        "url:https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "인쇄 품질"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 17,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L17",
+              "excerpt": "10. **Keyence (2025)**, *1D Barcode Verification: ISO/IEC 15416 Grading Guide* — https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.mdpi.com/1424-8220/22/19/7230",
+      "kind": "paper",
+      "title": "Performance of QR Code Detectors near Nyquist Limits",
+      "url": "https://www.mdpi.com/1424-8220/22/19/7230",
+      "year": 2022,
+      "keys": [
+        "url:https://www.mdpi.com/1424-8220/22/19/7230"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "판독·열화"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L31",
+              "excerpt": "22. **MDPI Sensors (2022, 22(19):7230)**, *Performance of QR Code Detectors near Nyquist Limits* — https://www.mdpi.com/1424-8220/22/19/7230"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2610.34788",
+      "kind": "paper",
+      "title": "Decoding Motion-Blurred QR Codes",
+      "url": "https://arxiv.org/abs/2610.34788",
+      "year": 2026,
+      "keys": [
+        "arxiv:2610.34788"
+      ],
+      "aliases": [
+        "https://arxiv.org/html/2610.34788v2"
+      ],
+      "tags": [
+        "바코드 품질",
+        "판독·열화"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L33",
+              "excerpt": "24. **Zeng et al. (arXiv:2610.34788v2, 2026)**, *Decoding Motion-Blurred QR Codes: Motion-Parameter Error Tolerance and Model-Based Recovery* — https://arxiv.org/html/2610.34788v2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1145/3632410.3632461",
+      "kind": "paper",
+      "title": "BARGAIN: A Super-Resolution Technique to Gain High-Resolution Images for Barcodes",
+      "url": "https://doi.org/10.1145/3632410.3632461",
+      "year": 2024,
+      "keys": [
+        "doi:10.1145/3632410.3632461"
+      ],
+      "aliases": [
+        "https://dl.acm.org/doi/10.1145/3632410.3632461"
+      ],
+      "tags": [
+        "바코드 품질",
+        "판독·열화"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L34",
+              "excerpt": "25. **ACM (2024)**, *BARGAIN: A Super-Resolution Technique to Gain High-Resolution Images for Barcodes* — https://dl.acm.org/doi/10.1145/3632410.3632461"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
+      "kind": "paper",
+      "title": "A Bayesian Algorithm for Reading 1D Barcodes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
+      "year": 2009,
+      "keys": [
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730"
+      ],
+      "aliases": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730/"
+      ],
+      "tags": [
+        "바코드 품질",
+        "판독·열화"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 39,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L39",
+              "excerpt": "30. **Tekin & Coughlan (PMC2859730, 2009)**, *A Bayesian Algorithm for Reading 1D Barcodes* — https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:metafloor/bwip-js",
+      "kind": "project",
+      "title": "bwip-js",
+      "url": "https://github.com/metafloor/bwip-js",
+      "year": null,
+      "keys": [
+        "github:metafloor/bwip-js"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "라벨 생성"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 52,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L52",
+              "excerpt": "41. **bwip-js** (MIT) — https://github.com/metafloor/bwip-js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:zint/zint",
+      "kind": "project",
+      "title": "Zint",
+      "url": "https://github.com/zint/zint",
+      "year": null,
+      "keys": [
+        "github:zint/zint"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "라벨 생성"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 54,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L54",
+              "excerpt": "43. **Zint** (BSD-3-Clause core / GPL-3.0+ CLI) — https://github.com/zint/zint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:zxing-cpp/zxing-cpp",
+      "kind": "project",
+      "title": "ZXing-C++",
+      "url": "https://github.com/zxing-cpp/zxing-cpp",
+      "year": null,
+      "keys": [
+        "github:zxing-cpp/zxing-cpp"
+      ],
+      "aliases": [
+        "https://github.com/zxing-cpp/zxing-cpp/tree/16f1d281f280700abb73ea14b16f6af197a98a09"
+      ],
+      "tags": [
+        "바코드 품질",
+        "판독·열화"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 56,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L56",
+              "excerpt": "45. **ZXing-C++** ([Apache-2.0](https://github.com/zxing-cpp/zxing-cpp/tree/16f1d281f280700abb73ea14b16f6af197a98a09)) and **zxing-wasm** ([MIT](https://github.com/Sec-ant/zxing-wasm/tree/2c002980a06a7159f30965837ad8fe9…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:dmtx/libdmtx",
+      "kind": "project",
+      "title": "libdmtx",
+      "url": "https://github.com/dmtx/libdmtx",
+      "year": null,
+      "keys": [
+        "github:dmtx/libdmtx"
+      ],
+      "aliases": [],
+      "tags": [
+        "바코드 품질",
+        "판독·열화"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "background",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 59,
+              "url": "https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md#L59",
+              "excerpt": "48. **libdmtx** (Simplified BSD) — https://github.com/dmtx/libdmtx"
             }
           ]
         }

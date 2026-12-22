@@ -40,12 +40,13 @@
   width: 108px;
   height: 108px;
 }
-/* A pentagon leaves the centre free for sources shared by several hubs. */
-.map-stage .hub-av { left: 50%; top: 19%; }
-.map-stage .hub-sc { left: 78%; top: 42%; }
-.map-stage .hub-npd { left: 67%; top: 76%; }
-.map-stage .hub-avdr { left: 22%; top: 42%; }
-.map-stage .hub-pgt { left: 33%; top: 76%; }
+/* A hexagon leaves the centre free for sources shared by several hubs. */
+.map-stage .hub-av { left: 29%; top: 18%; }
+.map-stage .hub-sc { left: 71%; top: 18%; }
+.map-stage .hub-npd { left: 81%; top: 48%; }
+.map-stage .hub-avdr { left: 19%; top: 48%; }
+.map-stage .hub-pgt { left: 29%; top: 78%; }
+.map-stage .hub-bqa { left: 71%; top: 78%; }
 .map-stage .map-hub[data-muted] { opacity: .58; }
 .map-stage .map-hub[data-connected] b { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -103,9 +104,6 @@
 }
 @container (max-width: 310px) {
   .map-stage .map-hub { width: 82px; height: 82px; }
-  .map-stage .hub-av { top: 17%; }
-  .map-stage .hub-avdr { left: 19%; top: 44%; }
-  .map-stage .hub-sc { left: 81%; top: 44%; }
   .map-legend a { font-size: 11px; }
 }
 @media (max-width: 720px) {

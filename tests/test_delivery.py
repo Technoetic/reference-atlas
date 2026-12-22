@@ -153,7 +153,9 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(av['project']+av['format'],expected[1])
         self.assertEqual(av.get('article',0),expected[2])
         # Historical coverage includes the name-only rows retained in the audit registry.
-        self.assertEqual((len(audited), metrics(audited)['citations']), expected[3:])
+        legacy = [{**row, 'uses': [use for use in row['uses'] if use['plugin'] != 'bqa']}
+                  for row in audited if any(use['plugin'] != 'bqa' for use in row['uses'])]
+        self.assertEqual((len(legacy), metrics(legacy)['citations']), expected[3:])
         sxc=coverage('semantic-crosscheck')
         sxc_coverage={'v0.19.1':(13,26,41,3),'v0.20.0':(13,28,45,5),
                       'v0.21.0':(14,34,58,5),'v0.21.1':(14,34,58,5),
@@ -183,7 +185,7 @@ class DeliveryTests(unittest.TestCase):
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
-        audit_shared = catalog['counts']['shared'] + metrics(withheld)['shared'] + metrics(retired)['shared']
+        audit_shared = metrics(legacy)['shared']
         self.assertEqual((sxc['paper'], sxc['total'] + len(sxc_withheld),
                           sxc['citations'] + sxc_withheld_rows, audit_shared), sxc_coverage.get(versions[1], (51,151,278,55)))
         if has_npd:
@@ -285,7 +287,9 @@ class DeliveryTests(unittest.TestCase):
                         pin=previous['commit']
                         self.assertNotEqual(pin,snapshot['commit'])
                     expected=f"https://github.com/Technoetic/{repository(use['plugin'])}/blob/{pin}/{evidence['file']}#L{evidence['line']}"
-                    self.assertEqual(evidence['url'],expected)
+                    prefix=f"https://github.com/Technoetic/{repository(use['plugin'])}/"
+                    self.assertEqual(evidence['url'][:len(prefix)].lower(),prefix.lower())
+                    self.assertEqual(evidence['url'][len(prefix):],expected[len(prefix):])
                     self.assertGreater(evidence['line'],0)
                     self.assertLessEqual(len(evidence['excerpt']),220)
 

@@ -5,6 +5,7 @@ export const TONES = {
   'node-pg-defense': '#ffbf83',
   'decision-router': '#79d8e5',
   'epcis': '#ff9eb2',
+  'bqa': '#f5df93',
 };
 const WHITE = '#f5f8ee';
 const TAU = Math.PI * 2;

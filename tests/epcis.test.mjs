@@ -18,9 +18,9 @@ const paper = 'doi:10.1016/s0268-4012(03)00066-5';
 const items = filterSources(catalog, { plugin });
 const current = catalog.snapshots[plugin].version === 'v0.7.0';
 
-test('the five map hubs, colours, legend links and registry agree', () => {
+test('the six map hubs, colours, legend links and registry agree', () => {
   const axes = Object.keys(PLUGINS);
-  assert.equal(axes.length, 5);
+  assert.equal(axes.length, 6);
   assert.deepEqual(Object.keys(catalog.snapshots), axes);
   assert.deepEqual(Object.keys(TONES), axes);
   assert.equal(new Set(Object.values(TONES)).size, axes.length);
@@ -33,7 +33,7 @@ test('the five map hubs, colours, legend links and registry agree', () => {
   // Even when more shared sources exist than there are slots on a phone,
   // each axis with non-shared sources keeps its own colour in the sample.
   const select = cap => Constellation.prototype.selectSources.call(Constellation.prototype, catalog.sources, cap);
-  for (const cap of [5, 30, 300]) {
+  for (const cap of [6, 30, 300]) {
     const sample = select(cap);
     assert.equal(new Set(sample.map(s => s.id)).size, cap);
     for (const id of axes) assert.ok(sample.some(s => s.uses.length === 1 && s.uses[0].plugin === id));
@@ -93,9 +93,9 @@ test('pinned projects, encoded DOI and dated additions retain their actual ident
   }
 });
 
-test('all ten comparisons exist, including a zero intersection and a three-way comparison', () => {
+test('all fifteen comparisons exist, including a zero intersection and a three-way comparison', () => {
   const html = comparisonOptions(catalog.sources);
-  assert.equal(new Set([...html.matchAll(/data-pair="([^"]+)"/g)].map(match => match[1])).size, 10);
+  assert.equal(new Set([...html.matchAll(/data-pair="([^"]+)"/g)].map(match => match[1])).size, 15);
   const npdShared = catalog.snapshots['node-pg-defense'].version === 'v0.19.0' ? 4 : 5;
   const sxcShared = catalog.snapshots['semantic-crosscheck'].version === 'v0.52.0' ? 4 : 5;
   const counts = { 'agentic-vault': 1, 'semantic-crosscheck': sxcShared, 'node-pg-defense': npdShared, 'decision-router': 0 };

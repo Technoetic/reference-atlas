@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { AtlasScreen, mapMarkup } from '../src/screens/atlas.mjs';
 import { Constellation, orbitSlots } from '../src/visuals/constellation.mjs';
 
-const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis'];
+const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis', 'bqa'];
 const sources = Array.from({ length: 420 }, (_, i) => ({
   id: `id${i}`, title: `Source ${i}`, tags: i === 419 ? ['A & B'] : ['SQL'],
   uses: (i === 419 ? plugins.slice(0, 2) : [plugins[i % plugins.length]]).map(plugin => ({ plugin })),
 }));
 
 function hubs(width, height) {
-  const positions = [[.50,.19], [.78,.42], [.67,.76], [.22,.42], [.33,.76]];
+  const positions = [[.29,.18], [.71,.18], [.81,.48], [.19,.48], [.29,.78], [.71,.78]];
   return plugins.map((plugin, i) => ({
     plugin, x: width * positions[i][0], y: height * positions[i][1], radius: width > 450 ? 54 : 44,
   }));
@@ -110,13 +110,13 @@ function setup(t, { canvas = true, reduced = false } = {}) {
     visible: yes => observer([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }]) };
 }
 
-test('the map has five labeled hubs, keyboard guidance and a library fallback without the old control panels', () => {
+test('the map has six labeled hubs, keyboard guidance and a library fallback without the old control panels', () => {
   const markup = mapMarkup(sources);
   assert.doesNotMatch(markup, /\bmap-(toolbar|summary|reader|topic|zoom)\b|\bdata-map\b|<select\b/);
   assert.doesNotMatch(markup, /<button\b|\brole=["']button["']|\borbit-motion\b/i);
   assert.match(markup, /<canvas\b/);
   assert.match(markup, /class="map-legend"/);
-  assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 5);
+  assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 6);
   for (const plugin of plugins) assert.ok(markup.includes(`data-plugin="${plugin}"`));
   const stage = markup.match(/<[^>]*class="map-stage"[^>]*>/)?.[0] ?? '';
   for (const attr of ['role="slider"', 'tabindex="0"', 'aria-describedby="map-help"']) assert.ok(stage.includes(attr), attr);
@@ -148,7 +148,7 @@ test('shared topic URLs filter before sampling and history restores the unfilter
   frame();
   assert.equal(stage['aria-valuenow'], '1');
   assert.match(stage['aria-valuetext'], /Source 419/);
-  assert.deepEqual(labels.map(label => Boolean(label['data-connected'])), [true, true, false, false, false]);
+  assert.deepEqual(labels.map(label => Boolean(label['data-connected'])), [true, true, false, false, false, false]);
   stage.send('keydown', { key: 'Enter' });
   assert.deepEqual(opened, ['id419']);
   AtlasScreen.prototype.update.call({ graph }, { tag: '' });
