@@ -206,13 +206,13 @@ test('the five Semantic Crosscheck v0.40.0 sources retain their original release
   }
 });
 
-test('commissioned sources keep dedicated art; new BQA sources use a text fallback',()=>{
+test('commissioned sources keep dedicated art; new BQA and EPCIS sources use a text fallback',()=>{
   const released=manifest.assets.filter(asset=>!unpublishedSources.has(asset.sourceId)&&!asset.archivedAliasOf);
   const commissioned=new Set(released.map(asset=>asset.sourceId));
   const pending=catalog.sources.filter(s=>!commissioned.has(s.id));
   assert.ok(pending.length>0);
   for (const source of pending) {
-    assert.deepEqual(source.uses.map(use=>use.plugin),['bqa']);
+    assert.ok(source.uses.every(use=>['bqa','epcis'].includes(use.plugin)));
     assert.match(artworkCover(source),/is-art-fallback/);
     assert.doesNotMatch(artworkCover(source),/<img /);
   }

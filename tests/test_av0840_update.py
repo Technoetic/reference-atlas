@@ -11,7 +11,12 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import canonical_key, find_matches, repository, validate_catalog
 from update_av0840_references import ADDITIONS, AFTER, BEFORE, PLUGIN, prepare
 
-AV_COUNTS = (126, 81, 61, 6, 274, 594, 51)
+AV_COUNTS = (126, 81, 61, 6, 274, 594, 52)  # shared +1: EPCIS v0.12.0 cites the Lean exports source
+# EPCIS v0.12.0 also cites the Lean exports source, after its agentic-vault use.
+EXPECTED_PLUGINS = {
+    'url:https://math.mit.edu/~drew/openai-bsd': [PLUGIN, 'epcis'],
+    'github:meta-models/muse-inference': [PLUGIN],
+}
 CARD_INDEX = {
     'url:https://math.mit.edu/~drew/openai-bsd': (803, 'MUTATION PROBE', 'media/cards/card-803-mutation-probe.webp'),
     'github:meta-models/muse-inference': (804, 'READBACK LOCK', 'media/cards/card-804-readback-lock.webp'),
@@ -62,7 +67,7 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                 self.assertEqual(source['kind'], spec['kind'])
                 self.assertEqual(source['year'], 2026)
                 self.assertEqual(find_matches(self.catalog, spec['url'])['status'], 'known')
-                self.assertEqual([u['plugin'] for u in source['uses']], [PLUGIN])
+                self.assertEqual([u['plugin'] for u in source['uses']], EXPECTED_PLUGINS[sid])
                 use = source['uses'][0]
                 self.assertEqual(use['role'], spec['role'])
                 self.assertEqual(len(use['evidence']), len(spec['citations']))
@@ -80,7 +85,16 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                 self.assertEqual(card['dimensions'], [960, 640])
                 self.assertEqual(card['generationMode'], 'procedural 3D')
                 self.assertEqual(card['generationReferenceUrls'], [source['url']])
-                self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
+                if sid == 'url:https://math.mit.edu/~drew/openai-bsd':
+                    # Commissioned on the agentic-vault evidence; EPCIS v0.12.0 appended its row.
+                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'][:4])
+                    self.assertEqual(
+                        card['currentEvidenceUrls'][4],
+                        'https://github.com/Technoetic/EPCIS-CBV/blob/'
+                        '184ca10f59cc76958aa28707d11ec356f4998ac7/docs/references.md#L160',
+                    )
+                else:
+                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
                 self.assertEqual(
                     card['currentEvidenceUrls'],
                     [row['url'] for u in source['uses'] for row in u['evidence']],

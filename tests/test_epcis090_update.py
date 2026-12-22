@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 import update_epcis090_references as update
 
-SHA = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'  # repinned by v0.10.0 sync
+SHA = '184ca10f59cc76958aa28707d11ec356f4998ac7'  # repinned by v0.12.0 sync
 PREFIX = f'https://github.com/Technoetic/EPCIS-CBV/blob/{SHA}/'
 PINNED = {
     'arxiv:1609.03065': 123,
@@ -55,15 +55,15 @@ class EpcisV090Tests(unittest.TestCase):
 
     def test_all_sources_and_citations_are_pinned(self):
         snap = self.data['snapshots']['epcis']
-        self.assertEqual((snap['version'], snap['commit']), ('v0.10.0', SHA))
+        self.assertEqual((snap['version'], snap['commit']), ('v0.12.0', SHA))
         rows = [row for s in self.sources.values() for u in s['uses']
                 if u['plugin'] == 'epcis' for row in u['evidence']]
-        self.assertEqual(len(rows), 97)
+        self.assertEqual(len(rows), 101)
         for row in rows:
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 27, 22, 14, 83, 16 + int('bqa' in self.data['snapshots'])])
+                         [20, 28, 24, 14, 86, 18 + int('bqa' in self.data['snapshots'])])
 
     def test_existing_uses_and_canonical_paper_aliases_survive(self):
         for sid, line in PINNED.items():
