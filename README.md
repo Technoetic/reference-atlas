@@ -160,6 +160,13 @@ report before repeating the command with `--apply`. Preview card 766 with
 `python scripts/render_cards.py 766 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
 
+For the Decision Router v0.19.0 to v0.20.0 update, start from the previous
+Atlas snapshot. With both public tags in the router checkout, preview
+`python scripts/update_dr0200_references.py --dr-repo <checkout>` and add
+`--apply` after checking the relocated citations. ExecuTorch is the one new
+source. Preview `python scripts/render_cards.py 805`, review the sculpture,
+apply the same command with `--apply` and run `python scripts/release_history.py`.
+
 For the Decision Router v0.18.1 to v0.19.0 update, start from the previous
 Atlas snapshot. With both public tags in the router checkout, preview
 `python scripts/update_dr0190_references.py --dr-repo <checkout>` and add

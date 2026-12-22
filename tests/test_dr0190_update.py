@@ -9,7 +9,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
-from update_dr0190_references import ADDITIONS, AFTER, PLUGIN, prepare
+from update_dr0190_references import ADDITIONS, PLUGIN, prepare
+from update_dr0200_references import AFTER as CURRENT  # citations follow the newest sync
 
 
 class DecisionRouterV0190Tests(unittest.TestCase):
@@ -22,8 +23,8 @@ class DecisionRouterV0190Tests(unittest.TestCase):
 
     def test_sources_resolve_and_uses_are_scoped(self):
         self.assertEqual(len(ADDITIONS), 5)
-        self.assertEqual(AFTER, (self.catalog['snapshots'][PLUGIN]['version'],
-                                 self.catalog['snapshots'][PLUGIN]['commit']))
+        self.assertEqual(CURRENT, (self.catalog['snapshots'][PLUGIN]['version'],
+                                   self.catalog['snapshots'][PLUGIN]['commit']))
         for index, spec in zip((800, 797, 799, 801, 798), ADDITIONS):
             with self.subTest(index=index):
                 record = self.art[index]
@@ -37,7 +38,7 @@ class DecisionRouterV0190Tests(unittest.TestCase):
                 self.assertEqual(len(evidence), 3)
                 self.assertEqual({e['file'] for e in evidence}, {path for path, _ in spec['citations']})
                 for row in evidence:
-                    self.assertEqual(row['url'], f'https://github.com/Technoetic/{PLUGIN}/blob/{AFTER[1]}/'
+                    self.assertEqual(row['url'], f'https://github.com/Technoetic/{PLUGIN}/blob/{CURRENT[1]}/'
                                      f'{row["file"]}#L{row["line"]}')
                 self.assertIn('v0.19.0', source['note'])
                 self.assertEqual(record['generationReferenceUrls'], [source['url']])
@@ -61,7 +62,7 @@ class DecisionRouterV0190Tests(unittest.TestCase):
         self.assertIn('github:cloudspannerecosystem/spannercg', self.sources)
         self.assertIn('github:astra-project/astra-spec', self.sources)
         self.assertEqual(find_matches(self.catalog, 'https://arxiv.org/pdf/2612.17605')['status'], 'known')
-        self.assertEqual(self.catalog['countsByPlugin'][PLUGIN]['citations'], 208)
+        self.assertEqual(self.catalog['countsByPlugin'][PLUGIN]['citations'], 212)
 
 
 if __name__ == '__main__':
