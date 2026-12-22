@@ -28,3 +28,10 @@ test('BarcodeQA links the named public collection to pinned bibliography evidenc
   assert.match(mapMarkup(),/class="map-hub hub-bqa" data-plugin="bqa"[^>]*><b>BarcodeQA<\/b>/);
   assert.match(mapMarkup(),/view=sources&plugin=bqa/);
 });
+
+test('only the BarcodeQA map hub preserves brand capitalization', async () => {
+  const styles = await readFile(new URL('../styles/refinements.css', import.meta.url), 'utf8');
+  assert.match(styles, /\.hero-map \.map-hub b\s*\{[^}]*text-transform:\s*uppercase;/);
+  assert.match(styles, /\.hero-map \.map-hub\.hub-bqa b\s*\{[^}]*text-transform:\s*none;/);
+  assert.match(mapMarkup(), /class="map-hub hub-bqa" data-plugin="bqa"[^>]*><b>BarcodeQA<\/b>/);
+});
