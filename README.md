@@ -192,6 +192,17 @@ Morph-KGC, datacontract-cli and pgvector. Verify the commit, then use
 and review the previews before repeating that command with `--apply`. Rebuild
 the release history with `python scripts/release_history.py`.
 
+To reproduce the Agentic Vault v0.83.0 to v0.84.0 update from the prior Atlas
+snapshot, run `python scripts/update_av0840_references.py --av-repo <checkout>`
+with both public tags available. The dry run repins every prior vault citation
+(519 active rows), registers Andrew Sutherland's MIT independent Lean
+verification protocol (`math.mit.edu/~drew/openai-bsd/`) and
+`meta-models/muse-inference` (Apache-2.0) with four line-pinned citations each.
+Verify the commit, then use `--apply` to update the registry. Run
+`python scripts/render_cards.py 803 804` and review the previews before
+repeating that command with `--apply`. Rebuild the release history with
+`python scripts/release_history.py`.
+
 To reproduce the Agentic Vault v0.82.0 to v0.83.0 update (covering v0.82.1,
 v0.82.2 and v0.83.0) from the prior Atlas snapshot, run
 `python scripts/update_av0830_references.py --av-repo <checkout>` with both

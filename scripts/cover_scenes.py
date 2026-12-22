@@ -4015,6 +4015,33 @@ def sculpture(index):
         bar(.04*X-.86*Z, .04*X+.32*Z, .034, 'silver')
         ball(.04*X+.38*Z, .23, 'mint')
         ring(.04*X+.38*Z, .33, .026, 'star', Z)
+    elif index == 803:  # Mutation probe: four T1-T4 silver audit rings, jade axis & gold detector arm catching an offset coral defect
+        disc(-1.02*Z, 1.48, .18, 'carbon', Z)
+        bar(-1.02*Z, 1.24*Z, .07, 'jade')
+        for i, (z, r) in enumerate(((-.62, 1.18), (-.16, 1.02), (.30, .86), (.76, .70))):
+            ring(z*Z, r, .046, 'silver' if i % 2 == 0 else 'brass', Z)
+            for p in orbit(4, r, Z, offset=pi/4 + i*pi/8):
+                ball(p + z*Z, .095, 'jade')
+        ball(1.32*Z, .20, 'gold')
+        defect = 1.28*X + .34*Y + .18*Z
+        ball(defect, .26, 'coral')
+        ring(defect, .39, .036, 'mint', unit(X - .3*Y + .4*Z))
+        bar(.18*Z, defect, .038, 'gold')
+        tube([(.72*cos(a))*X + (.72*sin(a))*Y + (.30 + .22*sin(2*a))*Z for a in np.linspace(-.3, 1.1, 60)], .03, 'star')
+    elif index == 804:  # Readback lock: twin brass & silver artifact columns bridged by three glowing ice readback beams & gold provenance lock
+        box(-1.04*Z, (3.6, 1.4, .22), 'ink')
+        for sx, mat in ((-1.02, 'brass'), (1.02, 'silver')):
+            box(sx*X - .14*Z, (.72, .84, 1.56), mat)
+            for z in (-.58, -.10, .38):
+                disc(sx*X + z*Z, .26, .08, 'ink', X, hole=.11)
+                ring(sx*X + z*Z, .28, .026, 'gold', X)
+        for z, mat in ((-.58, 'ice'), (-.10, 'star'), (.38, 'mint')):
+            bar(-.64*X + z*Z, .64*X + z*Z, .038, mat)
+            ball(z*Z, .13, mat)
+        arch = [(1.02*cos(a))*X + (.66 + .62*sin(a))*Z for a in np.linspace(0, pi, 80)]
+        tube(arch, .062, 'gold', normal=Y)
+        disc(1.28*Z, .30, .14, 'jade', Y, hole=.12)
+        ring(1.28*Z, .34, .03, 'ember', Y)
     return scene
 
 
@@ -5181,4 +5208,10 @@ EDITIONS = {
     802: ("arxiv:2611.05731", "CUE WINDOW",
           "A silver timeline rail crosses a dark ink plinth past dark waiting beads and a tilted coral premature ring into a gold time-window arch housing twin jade condition discs beneath a luminous mint cue bead.",
           22, 26, "gold"),
+    803: ("url:https://math.mit.edu/~drew/openai-bsd", "MUTATION PROBE",
+          "Four stacked silver and brass verification rings surround a central jade axis on a dark carbon disc while a gold arm and tilted mint catch ring intercept an offset coral defect sphere.",
+          -24, 27, "jade"),
+    804: ("github:meta-models/muse-inference", "READBACK LOCK",
+          "Twin brass and silver artifact columns stand on a dark ink plinth linked across an inspection gap by three luminous ice, star and mint readback beams under a gold provenance arch.",
+          26, 24, "ice"),
 }

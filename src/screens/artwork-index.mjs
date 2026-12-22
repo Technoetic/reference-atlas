@@ -802,4 +802,6 @@ export const artworkIndex = Object.freeze({
   "arxiv:2612.17605": Object.freeze({key: "card-800-trial-swing", src: new URL("../../media/cards/card-800-trial-swing.webp", import.meta.url).href, label: "TRIAL SWING", word: "TRIAL SWING"}),
   "url:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner": Object.freeze({key: "card-801-token-tally", src: new URL("../../media/cards/card-801-token-tally.webp", import.meta.url).href, label: "TOKEN TALLY", word: "TOKEN TALLY"}),
   "arxiv:2611.05731": Object.freeze({key: "card-802-cue-window", src: new URL("../../media/cards/card-802-cue-window.webp", import.meta.url).href, label: "CUE WINDOW", word: "CUE WINDOW"}),
+  "url:https://math.mit.edu/~drew/openai-bsd": Object.freeze({key: "card-803-mutation-probe", src: new URL("../../media/cards/card-803-mutation-probe.webp", import.meta.url).href, label: "MUTATION PROBE", word: "MUTATION PROBE"}),
+  "github:meta-models/muse-inference": Object.freeze({key: "card-804-readback-lock", src: new URL("../../media/cards/card-804-readback-lock.webp", import.meta.url).href, label: "READBACK LOCK", word: "READBACK LOCK"}),
 });
