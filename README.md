@@ -160,6 +160,13 @@ report before repeating the command with `--apply`. Preview card 766 with
 `python scripts/render_cards.py 766 --apply`. Rebuild the release history with
 `python scripts/release_history.py`.
 
+For the Decision Router v0.20.0 to v0.21.0 update, start from the previous
+Atlas snapshot. With both public tags in the router checkout, preview
+`python scripts/update_dr0210_references.py --dr-repo <checkout>` and add
+`--apply` after checking the relocated citations. There is no new source or
+card. ExecuTorch gains two citations for the functions that extend its rule.
+Then run `python scripts/release_history.py`.
+
 For the Decision Router v0.19.0 to v0.20.0 update, start from the previous
 Atlas snapshot. With both public tags in the router checkout, preview
 `python scripts/update_dr0200_references.py --dr-repo <checkout>` and add

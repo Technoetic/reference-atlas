@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 from update_dr0190_references import ADDITIONS, PLUGIN, prepare
-from update_dr0200_references import AFTER as CURRENT  # citations follow the newest sync
+from update_dr0210_references import AFTER as CURRENT  # citations follow the newest sync
 
 
 class DecisionRouterV0190Tests(unittest.TestCase):
@@ -62,7 +62,7 @@ class DecisionRouterV0190Tests(unittest.TestCase):
         self.assertIn('github:cloudspannerecosystem/spannercg', self.sources)
         self.assertIn('github:astra-project/astra-spec', self.sources)
         self.assertEqual(find_matches(self.catalog, 'https://arxiv.org/pdf/2612.17605')['status'], 'known')
-        self.assertEqual(self.catalog['countsByPlugin'][PLUGIN]['citations'], 212)
+        self.assertEqual(self.catalog['countsByPlugin'][PLUGIN]['citations'], 214)
 
 
 if __name__ == '__main__':
