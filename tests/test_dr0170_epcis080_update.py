@@ -11,7 +11,7 @@ from update_dr0170_epcis080_references import prepare
 
 DR = 'decision-router'
 EPCIS = 'epcis'
-DR_COMMIT = '8a87fe38b6fec64220faca23984c5f2c9465dddf'  # repinned by v0.21.0 sync
+DR_COMMIT = '478a600ec16af1cc2cf3994b9384cd22c35446d8'  # repinned by v0.22.0 sync
 EPCIS_COMMIT = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'  # repinned by v0.10.0 sync
 DR_COUNTS = (78, 30, 15, 2, 125, 214, 26)
 EPCIS_COUNTS = (20, 27, 22, 14, 83, 97, 17)
@@ -42,7 +42,7 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
 
     def test_pins_and_counts(self):
         for plugin, version, commit, repo, counts in (
-            (DR, 'v0.21.0', DR_COMMIT, 'decision-router', DR_COUNTS),
+            (DR, 'v0.22.0', DR_COMMIT, 'decision-router', DR_COUNTS),
             (EPCIS, 'v0.10.0', EPCIS_COMMIT, 'epcis-cbv', EPCIS_COUNTS),
         ):
             with self.subTest(plugin=plugin):

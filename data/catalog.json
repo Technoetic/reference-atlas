@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T05:57:00.622451+00:00",
+  "updatedAt": "2026-12-22T07:37:08.097917+00:00",
   "snapshots": {
     "agentic-vault": {
       "name": "Agentic Vault",
@@ -22,9 +22,9 @@
     },
     "decision-router": {
       "name": "Decision Router",
-      "version": "v0.21.0",
-      "commit": "8a87fe38b6fec64220faca23984c5f2c9465dddf",
-      "url": "https://github.com/Technoetic/decision-router/tree/8a87fe38b6fec64220faca23984c5f2c9465dddf"
+      "version": "v0.22.0",
+      "commit": "478a600ec16af1cc2cf3994b9384cd22c35446d8",
+      "url": "https://github.com/Technoetic/decision-router/tree/478a600ec16af1cc2cf3994b9384cd22c35446d8"
     },
     "epcis": {
       "name": "EPCIS",
@@ -231,62 +231,62 @@
             {
               "file": "docs/references.md",
               "line": 126,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L126",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L126",
               "excerpt": "| [AstroQ API documentation: object, new and lightcurve routes (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-object) | Partial adoption (per-part status and milliseconds so that a partial failure is visible, a co…"
             },
             {
               "file": "docs/references.md",
               "line": 127,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L127",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L127",
               "excerpt": "| [AstroQ API documentation: periodogram route (AstroQ, astroq.us/docs#post-periodogram)](https://astroq.us/docs#post-periodogram) | Design background (a result labels the basis of its confidence and an over-limit reque…"
             },
             {
               "file": "docs/references.md",
               "line": 128,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L128",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L128",
               "excerpt": "| [AstroQ API documentation: query route (AstroQ, astroq.us/docs#post-query)](https://astroq.us/docs#post-query) | Design background (a truncated answer names the cap that cut it; applied as the opt-in suggestion footno…"
             },
             {
               "file": "docs/deviations.md",
               "line": 354,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L354",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L354",
               "excerpt": "### [AstroQ API documentation: object, new and lightcurve routes (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-object)"
             },
             {
               "file": "docs/references.md",
               "line": 136,
               "excerpt": "| [AstroQ API documentation: controls/sample route (AstroQ, astroq.us/docs)](https://astroq.us/docs#post-controls-sample) | Partial adoption (covariate `balance` and `shortfall` reporting across strength bins between ma…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L136"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L136"
             },
             {
               "file": "docs/references.md",
               "line": 137,
               "excerpt": "| [AstroQ API documentation: revisit and object/anomalies routes (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-revisit) | Partial adoption (alert triage checking ordinary operational causes before flagging an une…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L137"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L137"
             },
             {
               "file": "docs/references.md",
               "line": 138,
               "excerpt": "| [AstroQ API documentation: ready route and LayerInfo (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-ready) | Partial adoption (offline pre-flight readiness check separating declared `facts` from `measured` local…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L138"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L138"
             },
             {
               "file": "docs/deviations.md",
               "line": 454,
               "excerpt": "### [AstroQ API documentation: controls/sample route (AstroQ, astroq.us/docs)](https://astroq.us/docs#post-controls-sample)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L454"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L454"
             },
             {
               "file": "docs/deviations.md",
               "line": 460,
               "excerpt": "### [AstroQ API documentation: revisit and object/anomalies routes (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-revisit)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L460"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L460"
             },
             {
               "file": "docs/deviations.md",
               "line": 466,
               "excerpt": "### [AstroQ API documentation: ready route and LayerInfo (AstroQ, astroq.us/docs)](https://astroq.us/docs#get-ready)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L466"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L466"
             }
           ]
         },
@@ -512,50 +512,50 @@
             {
               "file": "docs/references.md",
               "line": 129,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L129",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L129",
               "excerpt": "| [BioQ documentation: structure layer and 404 bodies (BioQ, bioq.bio/docs#ep-structure)](https://bioq.bio/docs#ep-structure) | Design background (a miss says what was searched and is not proof of absence; applied to th…"
             },
             {
               "file": "docs/references.md",
               "line": 131,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L131",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L131",
               "excerpt": "| [BioQ documentation: semantic_search ranking rule (BioQ, bioq.bio/docs#ep-semantic_search)](https://bioq.bio/docs#ep-semantic_search) | Design background (an answer carries the rule its ranking follows; applied as the…"
             },
             {
               "file": "docs/references.md",
               "line": 130,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L130",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L130",
               "excerpt": "| [BioQ MCP notes: sequence privacy (BioQ, bioq.bio/mcp.md)](https://bioq.bio/mcp.md) | Design background (the paragraph on pasted sequences: summarise sensitive content by its size and never show it; applied as the opt…"
             },
             {
               "file": "docs/references.md",
               "line": 132,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L132",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L132",
               "excerpt": "| [BioQ MCP notes: dependency tool, lineage selectivity rule (BioQ, bioq.bio/mcp.md)](https://bioq.bio/mcp.md) | Design background (the description the connector serves for its `dependency` tool, read on 2026-12-14, say…"
             },
             {
               "file": "docs/references.md",
               "line": 139,
               "excerpt": "| [BioQ API specification: 3-bucket quota, engine integrity, and independent-run guard (BioQ, bioq.bio/llms-full.txt)](https://bioq.bio/llms-full.txt) | Partial adoption (3-bucket daily call caps `cheap`/`escalation`/`r…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L139"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L139"
             },
             {
               "file": "docs/deviations.md",
               "line": 472,
               "excerpt": "### [BioQ API specification: 3-bucket quota, engine integrity, and independent-run guard (BioQ, bioq.bio/llms-full.txt)](https://bioq.bio/llms-full.txt)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L472"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L472"
             },
             {
               "file": "docs/references.md",
               "line": 140,
               "excerpt": "| [BioQ API documentation: `potency_model` familiarity stratification and `cell_neighbour` permutation null (convention reference, no calls)](https://bioq.bio/docs) | Design background (reads the BioQ convention notes;…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L140"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L140"
             },
             {
               "file": "docs/deviations.md",
               "line": 512,
               "excerpt": "### BioQ API documentation: `potency_model` familiarity stratification and `cell_neighbour` permutation null",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L512"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L512"
             }
           ]
         },
@@ -609,19 +609,19 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "README.md",
               "line": 371,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/README.md#L371",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/README.md#L371",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone) · [Perplexity Decider v1.3](https://huggingface.co/perplex…"
             },
             {
               "file": "docs/references.md",
               "line": 141,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L141",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L141",
               "excerpt": "| [Perplexity: `pplx-decider-v1.3` model card (Apache-2.0)](https://huggingface.co/perplexity-ai/pplx-decider-v1.3) · [BizRouter Decisions API](https://bizrouter.ai/docs/decisions) | Model family & provider reference (6…"
             }
           ]
@@ -652,7 +652,7 @@
             {
               "file": "README.md",
               "line": 371,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/README.md#L371",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/README.md#L371",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone) · [Perplexity Decider v1.3](https://huggingface.co/perplex…"
             }
           ]
@@ -684,13 +684,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "README.md",
               "line": 371,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/README.md#L371",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/README.md#L371",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone) · [Perplexity Decider v1.3](https://huggingface.co/perplex…"
             }
           ]
@@ -775,13 +775,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "docs/installation.md",
-              "line": 49,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/installation.md#L49",
+              "line": 51,
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/installation.md#L51",
               "excerpt": "마지막 명령의 `Hooks (1)`에 `UserPromptSubmit`이 보이면 새 세션을 열고 “회의 공지문을 써 줘”처럼 일반 문장을 제출하세요. 로컬 체크아웃을 쓰려면 첫 명령의 GitHub 저장소 이름을 체크아웃의 절대 경로로 바꾸세요. 제거하려면 `claude plugin uninstall decision-router@decision-router`를 실행합니다. [Claude Co…"
             }
           ]
@@ -885,19 +885,19 @@
             {
               "file": "docs/references.md",
               "line": 164,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L164",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L164",
               "excerpt": "| [Google Cloud code graph comparison](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner) | Compare calls and tokens on matched tasks, with separate setup and r…"
             },
             {
               "file": "docs/deviations.md",
               "line": 576,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L576",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L576",
               "excerpt": "### Google Cloud task comparisons"
             },
             {
               "file": "decision_router/evidence.py",
               "line": 226,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/evidence.py#L226",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/evidence.py#L226",
               "excerpt": "def task_costs(rows):"
             }
           ]
@@ -2810,8 +2810,8 @@
           "evidence": [
             {
               "file": "docs/installation.md",
-              "line": 96,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/installation.md#L96",
+              "line": 98,
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/installation.md#L98",
               "excerpt": "제거 명령은 `agy plugin uninstall decision-router`입니다. [Antigravity 플러그인 구성](https://antigravity.google/docs/build-plugins/)"
             }
           ]
@@ -2957,13 +2957,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "docs/installation.md",
-              "line": 92,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/installation.md#L92",
+              "line": 94,
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/installation.md#L94",
               "excerpt": "v0.6.0부터 턴이 닫힌 후 같은 대화에서 시작 단계 수가 재사용돼도 새 문장이면 처리합니다. [Antigravity 훅](https://antigravity.google/docs/hooks/)의 기본 입력에는 전용 제출 ID가 없어 대화 식별자, 시작 단계 수, 입력 문장의 조합을 구분합니다. 로컬 SQLite에 키와 HMAC 지문을 보관하며 중복 확인용 기록은 30일이 지나면 다음 처…"
             }
           ]
@@ -4374,13 +4374,13 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             },
             {
               "file": "docs/installation.md",
-              "line": 67,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/installation.md#L67",
+              "line": 69,
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/installation.md#L69",
               "excerpt": "목록에서 `installed`와 `enabled`가 모두 `true`인지 확인하세요. 신뢰하는 작업 공간에서 새 세션을 시작하고 `/hooks`를 열어 이 플러그인의 `UserPromptSubmit` 명령을 검토하고 신뢰하세요. 명령은 설치 폴더의 `hook.py`를 `codex` 인자로 실행합니다. 플러그인 갱신 후 재검토를 요구하면 변경된 정의와 스크립트를 확인하세요. 로컬 체크아웃 설…"
             }
           ]
@@ -7548,19 +7548,19 @@
             {
               "file": "docs/references.md",
               "line": 165,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L165",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L165",
               "excerpt": "| [Anthropic on FlashProve](https://www.anthropic.com/research/progress-on-flashprove) | Background on the scope of inference verification. The plugin identifies which checks it actually performs. | `decision_router/pro…"
             },
             {
               "file": "docs/deviations.md",
               "line": 580,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L580",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L580",
               "excerpt": "### FlashProve verification scope"
             },
             {
               "file": "decision_router/router.py",
               "line": 1611,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/router.py#L1611",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/router.py#L1611",
               "excerpt": "def _verification_line(policy, client, meta):"
             }
           ]
@@ -7704,7 +7704,7 @@
             {
               "file": "docs/references.md",
               "line": 99,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L99",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L99",
               "excerpt": "| [random — Generate pseudo-random numbers: Notes on Reproducibility (Python documentation)](https://docs.python.org/3/library/random.html#notes-on-reproducibility) | Design background (most of the module's algorithms a…"
             }
           ]
@@ -7845,13 +7845,13 @@
               "file": "docs/references.md",
               "line": 28,
               "excerpt": "| [scikit-learn calibration (BSD-3-Clause)](https://scikit-learn.org/1.8/modules/calibration.html) | Partial adoption (candidate calibration families compared on held-out data with proper scoring rules; Platt/sigmoid, t…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L28"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L28"
             },
             {
               "file": "docs/deviations.md",
               "line": 201,
               "excerpt": "### [scikit-learn calibration (BSD-3-Clause)](https://scikit-learn.org/1.8/modules/calibration.html)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L201"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L201"
             }
           ]
         }
@@ -8034,7 +8034,7 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             }
           ]
@@ -8072,13 +8072,13 @@
             {
               "file": "docs/references.md",
               "line": 155,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L155",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L155",
               "excerpt": "| Proactive-agent design discussion (티타임즈TV, 강수진 박사, 2026-12-18, https://www.youtube.com/watch?v=PDHSgAsz_IE) | Design background / partial adoption (intervention timing failure modes — too early, too late, too often —…"
             },
             {
               "file": "docs/deviations.md",
               "line": 542,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L542",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L542",
               "excerpt": "### Proactive-agent design discussion (티타임즈TV, 2026-12-18)"
             }
           ]
@@ -9665,13 +9665,13 @@
             {
               "file": "docs/references.md",
               "line": 93,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L93",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L93",
               "excerpt": "| [PEP 578 – Python Runtime Audit Hooks](https://peps.python.org/pep-0578/) | Partial adoption (an audit hook in the gate's clean child interpreter records the modules imported with the specification and every audited e…"
             },
             {
               "file": "docs/deviations.md",
               "line": 107,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L107",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L107",
               "excerpt": "### [PEP 578 – Python Runtime Audit Hooks](https://peps.python.org/pep-0578/)"
             }
           ]
@@ -10852,7 +10852,7 @@
             {
               "file": "docs/references.md",
               "line": 79,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L79",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L79",
               "excerpt": "| [Unicode Technical Standard #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) | Adopted security baseline (Revision 34, Version 18.0.0: the `Default_Ignorable_Code_Point` set that `internalSkele…"
             }
           ]
@@ -11349,19 +11349,19 @@
             {
               "file": "docs/references.md",
               "line": 91,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L91",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L91",
               "excerpt": "| [google-research/symmetric-q-stability-lean (Apache-2.0)](https://github.com/google-research/symmetric-q-stability-lean) · [paper (Javanmard, Mirrokni & Woodruff, arXiv:2612.11578)](https://arxiv.org/abs/2612.11578) |…"
             },
             {
               "file": "docs/deviations.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L13",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L13",
               "excerpt": "- Of arXiv:2612.11578, only the abstract was read. The verification practices were taken from the accompanying repository's own documents."
             },
             {
               "file": "docs/deviations.md",
               "line": 82,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L82",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L82",
               "excerpt": "The repository accompanies [arXiv:2612.11578](https://arxiv.org/abs/2612.11578), a Lean 4 proof about Boolean functions. Its mathematics has no bearing on routing. Four working practices were taken from it."
             }
           ]
@@ -11623,7 +11623,7 @@
             {
               "file": "docs/references.md",
               "line": 12,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L12",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L12",
               "excerpt": "| [A Unified Approach to Routing and Cascading for LLMs (Dekoninck et al., arXiv:2410.10347)](https://arxiv.org/abs/2410.10347) | Design background (unifying single-choice routing and sequential cascading) | `decision_r…"
             }
           ]
@@ -11694,7 +11694,7 @@
               "file": "docs/references.md",
               "line": 104,
               "excerpt": "| [Adaptive Conformal Inference Under Distribution Shift (Gibbs & Candès, arXiv:2106.00170)](https://arxiv.org/abs/2106.00170) | Design background (adaptive conformal monitoring under shift; automatic online updates are…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L104"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L104"
             }
           ]
         }
@@ -11723,7 +11723,7 @@
             {
               "file": "docs/references.md",
               "line": 31,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L31",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L31",
               "excerpt": "| [Adaptive LLM Routing under Budget Constraints (Panda et al., EMNLP 2025 Findings, arXiv:2508.21141)](https://arxiv.org/abs/2508.21141) | Design background (contextual bandit routing with an offline prior; not impleme…"
             }
           ]
@@ -12061,7 +12061,7 @@
             {
               "file": "docs/references.md",
               "line": 14,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L14",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L14",
               "excerpt": "| [Agreement-Based Cascading for Efficient Inference (arXiv:2407.02348)](https://arxiv.org/abs/2407.02348) | Adopted pattern (explicit `[agreed]` / `[conflict]` cascade reporting) | `decision_router/calibration.py` (`an…"
             }
           ]
@@ -12222,13 +12222,13 @@
               "file": "docs/references.md",
               "line": 97,
               "excerpt": "| [Always Valid Inference: Continuous Monitoring of A/B Tests (Howard et al., doi:10.1287/opre.2021.2135)](https://doi.org/10.1287/opre.2021.2135) | Partial adoption (anytime-valid confidence sequences so repeated looks…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L97"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L97"
             },
             {
               "file": "docs/deviations.md",
               "line": 139,
               "excerpt": "### [Always Valid Inference: Continuous Monitoring of A/B Tests (Howard et al., doi:10.1287/opre.2021.2135)](https://doi.org/10.1287/opre.2021.2135)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L139"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L139"
             }
           ]
         }
@@ -12259,13 +12259,13 @@
             {
               "file": "docs/references.md",
               "line": 60,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L60",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L60",
               "excerpt": "| [An Analysis of Fusion Functions for Hybrid Retrieval (Bruch, Gai & Ingber, arXiv:2210.11934)](https://arxiv.org/abs/2210.11934) | Adopted pattern (opt-in convex combination of min-max-scaled dense and BM25 scores; RR…"
             },
             {
               "file": "docs/deviations.md",
               "line": 246,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L246",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L246",
               "excerpt": "### [An Analysis of Fusion Functions for Hybrid Retrieval (arXiv:2210.11934)](https://arxiv.org/abs/2210.11934)"
             }
           ]
@@ -12452,13 +12452,13 @@
               "file": "docs/references.md",
               "line": 109,
               "excerpt": "| [Anytime-valid off-policy inference for contextual bandits (Waudby-Smith et al., ACM/IMS JDS 2024, arXiv:2210.10768)](https://arxiv.org/abs/2210.10768) | Partial adoption (causal online predictable reward model `_onli…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L109"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L109"
             },
             {
               "file": "docs/deviations.md",
               "line": 448,
               "excerpt": "### [Anytime-valid off-policy inference for contextual bandits (Waudby-Smith et al., ACM/IMS JDS 2024, arXiv:2210.10768)](https://arxiv.org/abs/2210.10768)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L448"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L448"
             }
           ]
         }
@@ -12871,7 +12871,7 @@
             {
               "file": "docs/references.md",
               "line": 17,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L17",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L17",
               "excerpt": "| [AutoMix: Automatically Mixing Language Models (Madaan et al., NeurIPS 2024, arXiv:2310.12963)](https://arxiv.org/abs/2310.12963) | Adopted pattern (meta-verification of noisy cascade signals: margin + entropy re-chec…"
             }
           ]
@@ -13079,7 +13079,7 @@
             {
               "file": "docs/references.md",
               "line": 85,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L85",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L85",
               "excerpt": "| [Beyond Direct Identifiers: Probabilistic Privacy Risk Estimation for Privacy-Conscious LLM Query Delegation (Li, Yu & Hirschberg, arXiv:2608.09140)](https://arxiv.org/abs/2608.09140) | Documented limitation (removing…"
             }
           ]
@@ -13175,13 +13175,13 @@
               "file": "docs/references.md",
               "line": 69,
               "excerpt": "| [Beyond Single-Shot: Multi-step Tool Retrieval via Query Planning (Fang & Glass, arXiv:2601.07782)](https://arxiv.org/abs/2601.07782) | Partial adoption (opt-in `fusion: \"peak\"` orders candidates by each tool's best r…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L69"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L69"
             },
             {
               "file": "docs/deviations.md",
               "line": 500,
               "excerpt": "### [Beyond Single-Shot: Multi-step Tool Retrieval via Query Planning (Fang & Glass, arXiv:2601.07782)](https://arxiv.org/abs/2601.07782)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L500"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L500"
             }
           ]
         }
@@ -13282,13 +13282,13 @@
               "file": "docs/references.md",
               "line": 44,
               "excerpt": "| [C3PO: Optimized Large Language Model Cascades with Probabilistic Cost Constraints for Reasoning (Valkanas et al., arXiv:2511.07396)](https://arxiv.org/abs/2511.07396) | Partial adoption (opt-in `certify --unlabeled-b…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L44"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L44"
             },
             {
               "file": "docs/deviations.md",
               "line": 488,
               "excerpt": "### [C3PO: Optimized Large Language Model Cascades with Probabilistic Cost Constraints for Reasoning (Valkanas et al., arXiv:2511.07396)](https://arxiv.org/abs/2511.07396)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L488"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L488"
             }
           ]
         }
@@ -13317,7 +13317,7 @@
             {
               "file": "docs/references.md",
               "line": 22,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L22",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L22",
               "excerpt": "| [Calibrating gravitational-wave search algorithms with conformal prediction (Ashton et al., arXiv:2402.19313)](https://arxiv.org/abs/2402.19313) | Design background (analogue from another field, found through the Astr…"
             }
           ]
@@ -13350,7 +13350,7 @@
             {
               "file": "docs/references.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L10",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L10",
               "excerpt": "| [Calibration-Aware Uncertainty Cascades for Efficient Heterogeneous Model Collaboration (Zhang et al., arXiv:2609.11446)](https://arxiv.org/abs/2609.11446) | Adopted pattern (post-hoc per-model reliability scale & cas…"
             }
           ]
@@ -13431,13 +13431,13 @@
             {
               "file": "docs/references.md",
               "line": 92,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L92",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L92",
               "excerpt": "| [Certifying algorithms (McConnell, Mehlhorn, Näher & Schweitzer, doi:10.1016/j.cosrev.2010.09.009)](https://doi.org/10.1016/j.cosrev.2010.09.009) | Adopted pattern (a witness checked apart from the program that produc…"
             },
             {
               "file": "docs/deviations.md",
               "line": 99,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L99",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L99",
               "excerpt": "### [Certifying algorithms (doi:10.1016/j.cosrev.2010.09.009)](https://doi.org/10.1016/j.cosrev.2010.09.009)"
             }
           ]
@@ -13851,13 +13851,13 @@
               "file": "docs/references.md",
               "line": 43,
               "excerpt": "| [Conformal Arbitrage: Risk-Controlled Balancing of Competing Objectives in Language Models (Overman & Bayati, arXiv:2506.00911)](https://arxiv.org/abs/2506.00911) | Partial adoption (opt-in `calibration.arbitrage_gate…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L43"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L43"
             },
             {
               "file": "docs/deviations.md",
               "line": 482,
               "excerpt": "### [Conformal Arbitrage: Risk-Controlled Balancing of Competing Objectives in Language Models (Overman & Bayati, arXiv:2506.00911)](https://arxiv.org/abs/2506.00911)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L482"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L482"
             }
           ]
         }
@@ -13889,7 +13889,7 @@
               "file": "docs/references.md",
               "line": 103,
               "excerpt": "| [Conformal PID Control for Time Series Prediction (Angelopoulos, Candès & Tibshirani, arXiv:2307.16895)](https://arxiv.org/abs/2307.16895) | Design background (online non-stationary calibration framing; automatic PID…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L103"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L103"
             }
           ]
         }
@@ -14057,7 +14057,7 @@
             {
               "file": "docs/references.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L13",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L13",
               "excerpt": "| [CP-Router: An Uncertainty-Aware Router Between LLM and LRM (arXiv:2505.19970)](https://arxiv.org/abs/2505.19970) | Design background (entropy and training-free uncertainty routing) | `decision_router/calibration.py`…"
             }
           ]
@@ -14092,13 +14092,13 @@
               "file": "docs/references.md",
               "line": 66,
               "excerpt": "| [Cross Modal Retrieval with Querybank Normalisation (Bogolin et al., CVPR 2022, arXiv:2112.12777)](https://arxiv.org/abs/2112.12777) | Partial adoption (opt-in Dynamic Inverted Softmax / QB-Norm score normalization ov…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L66"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L66"
             },
             {
               "file": "docs/deviations.md",
               "line": 412,
               "excerpt": "### [Cross Modal Retrieval with Querybank Normalisation (Bogolin et al., CVPR 2022, arXiv:2112.12777)](https://arxiv.org/abs/2112.12777)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L412"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L412"
             }
           ]
         }
@@ -14378,7 +14378,7 @@
             {
               "file": "docs/references.md",
               "line": 82,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L82",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L82",
               "excerpt": "| [Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines et al., arXiv:2403.14720)](https://arxiv.org/abs/2403.14720) | Adopted security baseline (delimiter spoof rejection & data-only prompt fram…"
             }
           ]
@@ -14477,7 +14477,7 @@
             {
               "file": "docs/references.md",
               "line": 83,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L83",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L83",
               "excerpt": "| [Design Patterns for Securing LLM Agents against Prompt Injections (Beurer-Kellner et al., arXiv:2506.08837)](https://arxiv.org/abs/2506.08837) | Design background (action-selector pattern: a model reply can only sele…"
             }
           ]
@@ -14783,7 +14783,7 @@
               "file": "docs/references.md",
               "line": 102,
               "excerpt": "| [Drifting Features: Detection and evaluation in the context of automatic RRLs identification in VVV (arXiv:2105.01714)](https://arxiv.org/abs/2105.01714) | Design background (label-free input-feature drift check found…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L102"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L102"
             }
           ]
         }
@@ -14816,13 +14816,13 @@
               "file": "docs/references.md",
               "line": 101,
               "excerpt": "| [E-detectors: a nonparametric framework for sequential change detection (Shin, Ramdas & Rinaldo, arXiv:2203.03532)](https://arxiv.org/abs/2203.03532) | Partial adoption (discrete-mixture betting Shiryaev-Roberts and C…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L101"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L101"
             },
             {
               "file": "docs/deviations.md",
               "line": 424,
               "excerpt": "### [E-detectors: a nonparametric framework for sequential change detection (Shin, Ramdas & Rinaldo, arXiv:2203.03532)](https://arxiv.org/abs/2203.03532)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L424"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L424"
             }
           ]
         }
@@ -15006,7 +15006,7 @@
             {
               "file": "docs/references.md",
               "line": 11,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L11",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L11",
               "excerpt": "| [Evaluating Escalation Signals for LLM Routing: Targets, Controls, and Five Ways to Fool Yourself (Pishehvar et al., arXiv:2610.07354)](https://arxiv.org/abs/2610.07354) | Evaluation control protocol (surface-difficul…"
             }
           ]
@@ -15116,13 +15116,13 @@
             {
               "file": "docs/references.md",
               "line": 64,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L64",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L64",
               "excerpt": "| [Evidence-Unit Fairness and the Limits of Query-Adaptive Sparse-Dense Fusion in Financial Document Retrieval (Wu & Lin, arXiv:2608.00183)](https://arxiv.org/abs/2608.00183) | Partial adoption (a fusion change is teste…"
             },
             {
               "file": "docs/deviations.md",
               "line": 256,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L256",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L256",
               "excerpt": "### [Evidence-Unit Fairness and the Limits of Query-Adaptive Sparse-Dense Fusion in Financial Document Retrieval (arXiv:2608.00183)](https://arxiv.org/abs/2608.00183)"
             }
           ]
@@ -15436,7 +15436,7 @@
             {
               "file": "docs/references.md",
               "line": 25,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L25",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L25",
               "excerpt": "| [First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab (CDMS Collaboration, arXiv:astro-ph/0405033)](https://arxiv.org/abs/astro-ph/0405033) | Caveat (analogue from another field, found thr…"
             }
           ]
@@ -15468,7 +15468,7 @@
             {
               "file": "docs/references.md",
               "line": 15,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L15",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L15",
               "excerpt": "| [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen, Zaharia & Zou, arXiv:2305.05176)](https://arxiv.org/abs/2305.05176) | Adopted pattern (cheap-first model ladder, confid…"
             }
           ]
@@ -15537,13 +15537,13 @@
               "file": "docs/references.md",
               "line": 45,
               "excerpt": "| [Galaxy Morphology Classification: Uncertainty Modeling and Out of Distribution Detection (Prakash, Desai & Srijith, arXiv:2608.16654)](https://arxiv.org/abs/2608.16654) | Partial adoption (k-NN cosine density `d_knn`…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L45"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L45"
             },
             {
               "file": "docs/deviations.md",
               "line": 506,
               "excerpt": "### [Galaxy Morphology Classification: Uncertainty Modeling and Out of Distribution Detection (Prakash, Desai & Srijith, arXiv:2608.16654)](https://arxiv.org/abs/2608.16654)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L506"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L506"
             }
           ]
         }
@@ -15622,13 +15622,13 @@
               "file": "docs/references.md",
               "line": 98,
               "excerpt": "| [Game-Theoretic Statistics and Safe Anytime-Valid Inference (Ramdas et al., doi:10.1214/23-STS894)](https://doi.org/10.1214/23-STS894) | Partial adoption (test-martingale wealth and Ville's inequality as the validity…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L98"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L98"
             },
             {
               "file": "docs/deviations.md",
               "line": 145,
               "excerpt": "### [Game-Theoretic Statistics and Safe Anytime-Valid Inference (Ramdas et al., doi:10.1214/23-STS894)](https://doi.org/10.1214/23-STS894)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L145"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L145"
             }
           ]
         }
@@ -16131,7 +16131,7 @@
             {
               "file": "docs/references.md",
               "line": 18,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L18",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L18",
               "excerpt": "| [Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing (Ding et al., ICLR 2024, arXiv:2404.14618)](https://arxiv.org/abs/2404.14618) | Adopted pattern (quality dial: one runtime posture moving threshold and escal…"
             }
           ]
@@ -16166,13 +16166,13 @@
             {
               "file": "docs/references.md",
               "line": 147,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L147",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L147",
               "excerpt": "| [Hydra: Scaling Multi-Agent Reinforcement Learning for Research (Gudibande et al., Perplexity Frontier Research, PDF)](https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf) | Partial adoption (opt-in `bandit.re…"
             },
             {
               "file": "docs/deviations.md",
               "line": 522,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L522",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L522",
               "excerpt": "### [Hydra: Scaling Multi-Agent Reinforcement Learning for Research (Gudibande et al., Perplexity Frontier Research, PDF)](https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf)"
             }
           ]
@@ -16215,13 +16215,13 @@
             {
               "file": "docs/references.md",
               "line": 94,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L94",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L94",
               "excerpt": "| [Hypothesis: A new approach to property-based testing (MacIver, Hatfield-Dodds et al., doi:10.21105/joss.01891)](https://doi.org/10.21105/joss.01891) | Adopted pattern (properties checked on seeded random inputs, with…"
             },
             {
               "file": "docs/deviations.md",
               "line": 115,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L115",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L115",
               "excerpt": "### [Hypothesis: A new approach to property-based testing (doi:10.21105/joss.01891)](https://doi.org/10.21105/joss.01891)"
             }
           ]
@@ -16368,7 +16368,7 @@
             {
               "file": "docs/references.md",
               "line": 54,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L54",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L54",
               "excerpt": "| [Instinct-Reranker: From Ranking to Decisions in Retrieval (arXiv:2612.00868)](https://arxiv.org/abs/2612.00868) | Design background (distinguishing candidate ordering from keep/abstain thresholds) | `decision_router/…"
             }
           ]
@@ -16580,13 +16580,13 @@
               "file": "docs/references.md",
               "line": 34,
               "excerpt": "| [Large-scale probabilistic predictors with and without guarantees of validity (Vovk et al., NeurIPS 2015, arXiv:1511.00213)](https://arxiv.org/abs/1511.00213) | Partial adoption (inductive Venn-Abers split-calibration…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L34"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L34"
             },
             {
               "file": "docs/deviations.md",
               "line": 382,
               "excerpt": "### [Large-scale probabilistic predictors with and without guarantees of validity (Vovk et al., NeurIPS 2015, arXiv:1511.00213)](https://arxiv.org/abs/1511.00213)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L382"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L382"
             }
           ]
         }
@@ -16669,13 +16669,13 @@
               "file": "docs/references.md",
               "line": 40,
               "excerpt": "| [Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control (Angelopoulos et al., arXiv:2110.01052)](https://arxiv.org/abs/2110.01052) | Partial adoption (opt-in 2D multi-risk threshold certification v…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L40"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L40"
             },
             {
               "file": "docs/deviations.md",
               "line": 400,
               "excerpt": "### [Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control (Angelopoulos et al., arXiv:2110.01052)](https://arxiv.org/abs/2110.01052)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L400"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L400"
             }
           ]
         }
@@ -16742,7 +16742,7 @@
             {
               "file": "docs/references.md",
               "line": 122,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L122",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L122",
               "excerpt": "| [LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing (Li et al., arXiv:2601.07206)](https://arxiv.org/abs/2601.07206) | Evaluation reference (compare a router against simple baselines before repo…"
             }
           ]
@@ -17075,7 +17075,7 @@
             {
               "file": "docs/references.md",
               "line": 57,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L57",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L57",
               "excerpt": "| [MCP-Zero: Active Tool Discovery for Autonomous LLM Agents (arXiv:2506.01056)](https://arxiv.org/abs/2506.01056) | Design background (bounded on-demand tool discovery architecture) | `decision_router/router.py` (`_too…"
             }
           ]
@@ -17416,7 +17416,7 @@
             {
               "file": "docs/references.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L16",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L16",
               "excerpt": "| [MetaLLM: Let the Language Models (Meta-LLM) Choose (Nguyen et al., arXiv:2407.10834)](https://arxiv.org/abs/2407.10834) | Adopted pattern (multi-armed bandit online model selection; rewards come from user-confirmed f…"
             }
           ]
@@ -17448,13 +17448,13 @@
             {
               "file": "docs/references.md",
               "line": 95,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L95",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L95",
               "excerpt": "| [Metamorphic Testing: A Review of Challenges and Opportunities (Chen et al., doi:10.1145/3143561)](https://doi.org/10.1145/3143561) | Adopted pattern (two metamorphic relations: reordering the records, and one order-p…"
             },
             {
               "file": "docs/deviations.md",
               "line": 123,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L123",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L123",
               "excerpt": "### [Metamorphic Testing: A Review of Challenges and Opportunities (doi:10.1145/3143561)](https://doi.org/10.1145/3143561)"
             }
           ]
@@ -17590,7 +17590,7 @@
             {
               "file": "docs/references.md",
               "line": 77,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L77",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L77",
               "excerpt": "| [Minim: Privacy-Aware Minimal View for Agents via Trusted Local Sanitization (Zhang et al., arXiv:2606.13949)](https://arxiv.org/abs/2606.13949) | Adopted pattern (opt-in 3-tier local sanitization: keep / abstract PII…"
             }
           ]
@@ -17961,7 +17961,7 @@
             {
               "file": "docs/references.md",
               "line": 124,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L124",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L124",
               "excerpt": "| [Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration (Mai et al., arXiv:2611.34112)](https://arxiv.org/abs/2611.34112) | Evaluation reference (report variation across resa…"
             }
           ]
@@ -18063,13 +18063,13 @@
               "file": "docs/references.md",
               "line": 108,
               "excerpt": "| [Off-policy Confidence Sequences (Karampatziakis, Mineiro & Ramdas, ICML 2021, arXiv:2102.09540)](https://arxiv.org/abs/2102.09540) | Partial adoption (anytime-valid betting confidence sequence on bounded per-row off-…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L108"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L108"
             },
             {
               "file": "docs/deviations.md",
               "line": 442,
               "excerpt": "### [Off-policy Confidence Sequences (Karampatziakis, Mineiro & Ramdas, ICML 2021, arXiv:2102.09540)](https://arxiv.org/abs/2102.09540)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L442"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L442"
             }
           ]
         }
@@ -18203,13 +18203,13 @@
               "file": "docs/references.md",
               "line": 107,
               "excerpt": "| [Optimal and Adaptive Off-policy Evaluation in Contextual Bandits (Wang, Agarwal & Dudík, ICML 2017, arXiv:1612.01205)](https://arxiv.org/abs/1612.01205) | Partial adoption (SWITCH-DR estimator switching rows with imp…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L107"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L107"
             },
             {
               "file": "docs/deviations.md",
               "line": 436,
               "excerpt": "### [Optimal and Adaptive Off-policy Evaluation in Contextual Bandits (Wang, Agarwal & Dudík, ICML 2017, arXiv:1612.01205)](https://arxiv.org/abs/1612.01205)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L436"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L436"
             }
           ]
         }
@@ -18241,7 +18241,7 @@
               "file": "docs/references.md",
               "line": 39,
               "excerpt": "| [Optimally Pacing Budget Spending and Learning (arXiv:2610.11074)](https://arxiv.org/abs/2610.11074) | Design background (joint pacing and learning under non-stationary demand; only the opt-in dual pacing threshold ad…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L39"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L39"
             }
           ]
         }
@@ -18307,13 +18307,13 @@
               "file": "docs/references.md",
               "line": 106,
               "excerpt": "| [Pareto Smoothed Importance Sampling (Vehtari et al., JMLR 2024, arXiv:1507.02646)](https://arxiv.org/abs/1507.02646) | Partial adoption (pure-stdlib Zhang-Stephens empirical Bayes GPD tail fit, `k_hat` reliability di…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L106"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L106"
             },
             {
               "file": "docs/deviations.md",
               "line": 430,
               "excerpt": "### [Pareto Smoothed Importance Sampling (Vehtari et al., JMLR 2024, arXiv:1507.02646)](https://arxiv.org/abs/1507.02646)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L430"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L430"
             }
           ]
         }
@@ -18343,13 +18343,13 @@
             {
               "file": "docs/references.md",
               "line": 27,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L27",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L27",
               "excerpt": "| [ParetoBandit: Budget-Paced Adaptive Routing for Non-Stationary LLM Serving (Taberner-Miller, arXiv:2604.00136)](https://arxiv.org/abs/2604.00136) | Adopted pattern (geometric forgetting on per-arm sufficient statisti…"
             },
             {
               "file": "docs/deviations.md",
               "line": 195,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L195",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L195",
               "excerpt": "### [ParetoBandit: Budget-Paced Adaptive Routing for Non-Stationary LLM Serving (arXiv:2604.00136)](https://arxiv.org/abs/2604.00136)"
             }
           ]
@@ -18432,13 +18432,13 @@
               "file": "docs/references.md",
               "line": 38,
               "excerpt": "| [Pathwise-Budgeted LLM Routing: Online Allocation with K-Bit Tail-Cost Learning (arXiv:2611.05835)](https://arxiv.org/abs/2611.05835) | Partial adoption (empirical high-quantile escalation cost tracking and opt-in `ta…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L38"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L38"
             },
             {
               "file": "docs/deviations.md",
               "line": 394,
               "excerpt": "### [Pathwise-Budgeted LLM Routing: Online Allocation with K-Bit Tail-Cost Learning (arXiv:2611.05835)](https://arxiv.org/abs/2611.05835)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L394"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L394"
             }
           ]
         }
@@ -18576,19 +18576,19 @@
             {
               "file": "docs/references.md",
               "line": 161,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L161",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L161",
               "excerpt": "| [Physics First Exam](https://arxiv.org/abs/2612.17605) | Fixed budgets, independent outcome checks and explicit termination reasons inspired the public offline sweep. | `decision_router/evidence.py` (`budget_sweep`),…"
             },
             {
               "file": "docs/deviations.md",
               "line": 564,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L564",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L564",
               "excerpt": "### Physics First Exam budget protocol"
             },
             {
               "file": "decision_router/evidence.py",
               "line": 112,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/evidence.py#L112",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/evidence.py#L112",
               "excerpt": "def budget_sweep(cases, settings, run_case, budgets=DEFAULT_BUDGETS):"
             }
           ]
@@ -18730,7 +18730,7 @@
             {
               "file": "docs/references.md",
               "line": 100,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L100",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L100",
               "excerpt": "| [Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints (Bowyer, Aitchison & Ivanova, ICML 2025, arXiv:2503.01747)](https://arxiv.org/abs/2503.01747) | Evaluation reference (with few datapoi…"
             }
           ]
@@ -19037,7 +19037,7 @@
             {
               "file": "docs/references.md",
               "line": 78,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L78",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L78",
               "excerpt": "| [PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (arXiv:2610.16778)](https://arxiv.org/abs/2610.16778) | Design background (device-side PII redaction before remote calls) | `decision_router/…"
             }
           ]
@@ -19193,7 +19193,7 @@
             {
               "file": "docs/references.md",
               "line": 63,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L63",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L63",
               "excerpt": "| [Prompt Injection Attack to Tool Selection in LLM Agents (ToolHijacker; Shi et al., arXiv:2504.19793)](https://arxiv.org/abs/2504.19793) | Threat model (injected tool documents steer selection; the paper reports that…"
             }
           ]
@@ -19478,7 +19478,7 @@
             {
               "file": "docs/references.md",
               "line": 55,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L55",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L55",
               "excerpt": "| [RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation (arXiv:2505.03275)](https://arxiv.org/abs/2505.03275) | Design background (external retrieval and top-k tool injection) | `dec…"
             }
           ]
@@ -19514,13 +19514,13 @@
               "file": "docs/references.md",
               "line": 68,
               "excerpt": "| [Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Saha, Arulmozhi & Manoharan, arXiv:2612.06553)](https://arxiv.org/abs/2612.06553) | Partia…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L68"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L68"
             },
             {
               "file": "docs/deviations.md",
               "line": 494,
               "excerpt": "### [Ranking Beyond Retrieval: Bounded Personalization, LLM Reranking and Exact-Name Resolution for Enterprise MCP Tool Discovery (Saha, Arulmozhi & Manoharan, arXiv:2612.06553)](https://arxiv.org/abs/2612.06553)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L494"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L494"
             }
           ]
         }
@@ -19620,7 +19620,7 @@
             {
               "file": "docs/references.md",
               "line": 51,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L51",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L51",
               "excerpt": "| [Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods (Cormack et al., SIGIR 2009, doi:10.1145/1571941.1572114)](https://doi.org/10.1145/1571941.1572114) | Adopted algorithm (BM25 + dense…"
             }
           ]
@@ -19691,7 +19691,7 @@
             {
               "file": "docs/references.md",
               "line": 26,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L26",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L26",
               "excerpt": "| [Reducing Inference Cost of Coding Agents with Timeout Cascades (Zhou et al., arXiv:2611.24324)](https://arxiv.org/abs/2611.24324) | Design background (a time-limited first attempt before a fallback; the paper studies…"
             }
           ]
@@ -19831,7 +19831,7 @@
             {
               "file": "docs/references.md",
               "line": 56,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L56",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L56",
               "excerpt": "| [Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models (ToolRet, arXiv:2503.01763)](https://arxiv.org/abs/2503.01763) | Evaluation background (hybrid exact-slug and Korean/English t…"
             }
           ]
@@ -19896,7 +19896,7 @@
             {
               "file": "docs/references.md",
               "line": 119,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L119",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L119",
               "excerpt": "| [lm-sys/RouteLLM (arXiv:2406.18665)](https://github.com/lm-sys/RouteLLM) · [paper](https://arxiv.org/abs/2406.18665) | Evaluation reference (strong/weak routing accuracy vs strong-model call rate) | `decision_router/e…"
             }
           ]
@@ -19928,13 +19928,13 @@
             {
               "file": "docs/references.md",
               "line": 123,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L123",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L123",
               "excerpt": "| [RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers (Lu et al., arXiv:2510.00202)](https://arxiv.org/abs/2510.00202) · [RouteWorks/RouterArena (Apache-2.0)](https://github.com/RouteWorks/RouterA…"
             },
             {
               "file": "docs/deviations.md",
               "line": 344,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L344",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L344",
               "excerpt": "### [RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers (arXiv:2510.00202)](https://arxiv.org/abs/2510.00202)"
             }
           ]
@@ -19966,7 +19966,7 @@
             {
               "file": "docs/references.md",
               "line": 120,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L120",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L120",
               "excerpt": "| [withmartian/routerbench (arXiv:2403.12031)](https://github.com/withmartian/routerbench) · [paper](https://arxiv.org/abs/2403.12031) | Evaluation reference (multi-model cost-quality evaluation framing) | `decision_rou…"
             }
           ]
@@ -20098,13 +20098,13 @@
             {
               "file": "docs/references.md",
               "line": 20,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L20",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L20",
               "excerpt": "| [Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration (Kim & Kang, arXiv:2605.27752)](https://arxiv.org/abs/2605.27752) | Partial adoption (a certificate names the protocol its strengt…"
             },
             {
               "file": "docs/deviations.md",
               "line": 66,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L66",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L66",
               "excerpt": "### [Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration (arXiv:2605.27752)](https://arxiv.org/abs/2605.27752)"
             }
           ]
@@ -20138,7 +20138,7 @@
             {
               "file": "docs/references.md",
               "line": 53,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L53",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L53",
               "excerpt": "| [ScaleMCP: Dynamic and Auto-Synchronizing Model Context Protocol Tools for LLM Agents (arXiv:2505.06416)](https://arxiv.org/abs/2505.06416) | Adopted pattern (Tool Document Weighted Average multi-view tool embedding)…"
             }
           ]
@@ -20195,7 +20195,7 @@
             {
               "file": "docs/references.md",
               "line": 58,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L58",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L58",
               "excerpt": "| [Search Engines Never Say No: How Frozen Agents React When the Retrieval Tool Refuses (arXiv:2610.05348)](https://arxiv.org/abs/2610.05348) | Adopted pattern (explicit abstention guidance to prevent hallucinated tool…"
             }
           ]
@@ -20268,7 +20268,7 @@
             {
               "file": "docs/references.md",
               "line": 76,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L76",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L76",
               "excerpt": "| [Semantic Caches for LLM Web Services Leave Their Error Budget Unspent (Surplus, Cui et al., arXiv:2611.02498)](https://arxiv.org/abs/2611.02498) | Adopted pattern (realized error ledger & automatic eviction on error-…"
             }
           ]
@@ -20598,13 +20598,13 @@
             {
               "file": "docs/references.md",
               "line": 61,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L61",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L61",
               "excerpt": "| [SkillRouter: Skill Routing for LLM Agents at Scale (Zheng et al., arXiv:2603.22455)](https://arxiv.org/abs/2603.22455) | Partial adoption (an entry's body feeds the local BM25 index only; it is not embedded, reranked…"
             },
             {
               "file": "docs/deviations.md",
               "line": 251,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L251",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L251",
               "excerpt": "### [SkillRouter: Skill Routing for LLM Agents at Scale (arXiv:2603.22455)](https://arxiv.org/abs/2603.22455)"
             }
           ]
@@ -20785,7 +20785,7 @@
             {
               "file": "docs/references.md",
               "line": 21,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L21",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L21",
               "excerpt": "| [Stability-Compensated Threshold Calibration for Selection-Conditioned Risk Control in Large Language Models (Wang et al., arXiv:2611.21384)](https://arxiv.org/abs/2611.21384) | Caveat (heuristic confidence thresholds…"
             }
           ]
@@ -20852,7 +20852,7 @@
             {
               "file": "docs/references.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L24",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L24",
               "excerpt": "| [Statistical isotropy of the universe and the look-elsewhere effect (Guth & Namjoo, arXiv:2602.10178)](https://arxiv.org/abs/2602.10178) | Caveat (analogue from another field, found through the AstroQ literature index…"
             }
           ]
@@ -21254,19 +21254,19 @@
             {
               "file": "docs/references.md",
               "line": 84,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L84",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L84",
               "excerpt": "| [The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections (Nasr et al., arXiv:2510.09023)](https://arxiv.org/abs/2510.09023) | Caveat (adaptive attacks bypassed…"
             },
             {
               "file": "docs/deviations.md",
               "line": 331,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L331",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L331",
               "excerpt": "- **Differs**: of the source's three variants, only delimiting has a counterpart, and the source calls it the weakest because an attacker who knows the delimiter can include it. The router adds a step the source does no…"
             },
             {
               "file": "README.md",
               "line": 119,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/README.md#L119",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/README.md#L119",
               "excerpt": "> 이 성질은 응답 구조에서 나옵니다. 모델은 정해진 선택지 안에서 틀린 답을 고르거나 후보 순서와 점수를 잘못 매길 수 있습니다. `catalog_lint`, `<route-input>` 구분자 위조 검사, 비밀키·민감 정보 패턴, 숨은 유니코드 검사는 알려진 형태를 찾는 검사이며 적응형 공격에 견고하다고 주장하지 않습니다. 공개된 방어 12가지를 적응형 공격이 대부분 90%를 넘는 성공…"
             }
           ]
@@ -21300,13 +21300,13 @@
               "file": "docs/references.md",
               "line": 37,
               "excerpt": "| [The Best of Many Worlds: Dual Mirror Descent for Online Allocation Problems (Balseiro, Lu & Mirrokni, arXiv:2011.10124)](https://arxiv.org/abs/2011.10124) | Partial adoption (opt-in projected dual multiplier updated…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L37"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L37"
             },
             {
               "file": "docs/deviations.md",
               "line": 388,
               "excerpt": "### [The Best of Many Worlds: Dual Mirror Descent for Online Allocation Problems (Balseiro, Lu & Mirrokni, arXiv:2011.10124)](https://arxiv.org/abs/2011.10124)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L388"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L388"
             }
           ]
         }
@@ -21549,7 +21549,7 @@
             {
               "file": "docs/references.md",
               "line": 62,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L62",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L62",
               "excerpt": "| [ToolTweak: An Attack on Tool Selection in LLM-based Agents (Sneh et al., arXiv:2510.02554)](https://arxiv.org/abs/2510.02554) | Threat model (edits to a tool's name and description shift selection; the lint here is a…"
             }
           ]
@@ -21651,7 +21651,7 @@
             {
               "file": "docs/references.md",
               "line": 52,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L52",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L52",
               "excerpt": "| [Towards Trustworthy Reranking: A Simple yet Effective Abstention Mechanism (arXiv:2402.12997)](https://arxiv.org/abs/2402.12997) | Adopted pattern (black-box API reranker score cutoff & abstention) | `decision_router…"
             }
           ]
@@ -21801,13 +21801,13 @@
             {
               "file": "docs/references.md",
               "line": 19,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L19",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L19",
               "excerpt": "| [Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement (Jung, Brahman & Choi, arXiv:2407.18370)](https://arxiv.org/abs/2407.18370) | Adopted pattern (fixed-sequence testing down a threshold grid f…"
             },
             {
               "file": "docs/deviations.md",
               "line": 23,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L23",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L23",
               "excerpt": "### [Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement (arXiv:2407.18370)](https://arxiv.org/abs/2407.18370)"
             }
           ]
@@ -21875,7 +21875,7 @@
             {
               "file": "docs/references.md",
               "line": 9,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L9",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L9",
               "excerpt": "| [UCCI: Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing (Kotte, arXiv:2605.18796)](https://arxiv.org/abs/2605.18796) | Adopted pattern (stdlib PAVA isotonic calibration & margin uncertainty) | `decision_rou…"
             }
           ]
@@ -22143,13 +22143,13 @@
             {
               "file": "docs/references.md",
               "line": 96,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L96",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L96",
               "excerpt": "| [Using simulation studies to evaluate statistical methods (Morris, White & Crowther, doi:10.1002/sim.8086)](https://doi.org/10.1002/sim.8086) · [arXiv:1712.03198](https://arxiv.org/abs/1712.03198) | Adopted pattern (t…"
             },
             {
               "file": "docs/deviations.md",
               "line": 131,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L131",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L131",
               "excerpt": "### [Using simulation studies to evaluate statistical methods (doi:10.1002/sim.8086)](https://doi.org/10.1002/sim.8086)"
             }
           ]
@@ -22262,7 +22262,7 @@
             {
               "file": "docs/references.md",
               "line": 75,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L75",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L75",
               "excerpt": "| [vCache: Verified Semantic Prompt Caching (Schroeder et al., arXiv:2502.03771)](https://arxiv.org/abs/2502.03771) | Adopted pattern (opt-in local decision cache with per-entry error bound `delta`) | `decision_router/c…"
             }
           ]
@@ -22296,13 +22296,13 @@
               "file": "docs/references.md",
               "line": 33,
               "excerpt": "| [Venn-Abers predictors (Vovk & Petej, UAI 2014, arXiv:1211.0025)](https://arxiv.org/abs/1211.0025) | Partial adoption (inductive multiprobability intervals `[p0, p1]` via exact isotonic regression with virtual labels…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L33"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L33"
             },
             {
               "file": "docs/deviations.md",
               "line": 376,
               "excerpt": "### [Venn-Abers predictors (Vovk & Petej, UAI 2014, arXiv:1211.0025)](https://arxiv.org/abs/1211.0025)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L376"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L376"
             }
           ]
         }
@@ -22940,7 +22940,7 @@
             {
               "file": "docs/references.md",
               "line": 32,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L32",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L32",
               "excerpt": "| [Who Pays for Efficient Inference? Confidence-Based Small-to-Large LLM Routing Across Tasks and Languages (Hossen et al., arXiv:2610.23249)](https://arxiv.org/abs/2610.23249) | Measurement motivation (escalation rates…"
             }
           ]
@@ -23005,13 +23005,13 @@
             {
               "file": "docs/references.md",
               "line": 23,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L23",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L23",
               "excerpt": "| [Why Language Models Hallucinate (Kalai et al., arXiv:2509.04664)](https://arxiv.org/abs/2509.04664) | Caveat (with a confidence target t, answering only above t maximizes the expected score when a correct answer earn…"
             },
             {
               "file": "README.md",
               "line": 200,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/README.md#L200",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/README.md#L200",
               "excerpt": "- 기준 0.8은 채점 규칙으로 읽을 수 있습니다. 판단 강도가 정답일 확률과 같다면, 강도가 기준 t 이상일 때만 첫 판단을 유지하는 규칙은 ‘맞으면 +1점, 틀리면 −t/(1−t)점, 재평가하면 0점’으로 채점할 때 기대 점수가 가장 높습니다([Kalai 외, arXiv:2509.04664](https://arxiv.org/abs/2509.04664)). t = 0.8이면 틀린 판단 하…"
             }
           ]
@@ -23080,13 +23080,13 @@
               "file": "docs/references.md",
               "line": 65,
               "excerpt": "| [Word Translation Without Parallel Data (Conneau et al., ICLR 2018, arXiv:1710.04087)](https://arxiv.org/abs/1710.04087) | Partial adoption (opt-in CSLS hubness normalization `2 * cos(q, d) - r_T(d)` over peer catalog…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L65"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L65"
             },
             {
               "file": "docs/deviations.md",
               "line": 406,
               "excerpt": "### [Word Translation Without Parallel Data (Conneau et al., ICLR 2018, arXiv:1710.04087)](https://arxiv.org/abs/1710.04087)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L406"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L406"
             }
           ]
         }
@@ -23193,7 +23193,7 @@
               "file": "docs/references.md",
               "line": 41,
               "excerpt": "| [aangelopoulos/ltt (MIT)](https://github.com/aangelopoulos/ltt) | Design background (Learn then Test reference repository; no code copied or depended on) | `decision_router/certify.py` (`certify_multi_risk`) |",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L41"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L41"
             }
           ]
         }
@@ -23271,7 +23271,7 @@
             {
               "file": "docs/superpowers/specs/2026-12-10-prompt-routing-design.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/superpowers/specs/2026-12-10-prompt-routing-design.md#L47",
               "excerpt": "모델 입력과 출력은 [BizRouter 임베딩·리랭킹](https://bizrouter.ai/docs/embeddings), [BizRouter Decisions](https://bizrouter.ai/docs/decisions), [TypeSafe 모델과 별칭](https://docs.typesafe.ai/models#aliases)을 따른다. 훅 이벤트는 [Codex](https://l…"
             }
           ]
@@ -23427,7 +23427,7 @@
             {
               "file": "docs/references.md",
               "line": 59,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L59",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L59",
               "excerpt": "| [ai3inc/opentoolsearch](https://github.com/ai3inc/opentoolsearch) | Model family & retrieval reference (0.6B embed/rerank ecosystem) | `decision_router/providers.py` (`EMBED`, `RERANK`), `decision_router/catalog.py` |"
             }
           ]
@@ -23811,19 +23811,19 @@
             {
               "file": "docs/references.md",
               "line": 162,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L162",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L162",
               "excerpt": "| [ASTRA specification](https://github.com/astra-project/astra-spec/tree/24ff3ce55a44a746696a36d26e2aa5cdd6d0930a) | Record the compared conditions, explicit exclusions and the evidence for a finding. | `decision_router…"
             },
             {
               "file": "docs/deviations.md",
               "line": 568,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L568",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L568",
               "excerpt": "### ASTRA evidence and alternatives"
             },
             {
               "file": "decision_router/evidence.py",
               "line": 30,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/evidence.py#L30",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/evidence.py#L30",
               "excerpt": "def compare_inputs(before, after):"
             }
           ]
@@ -23957,7 +23957,7 @@
             {
               "file": "docs/references.md",
               "line": 118,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L118",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L118",
               "excerpt": "| [aurelio-labs/semantic-router](https://github.com/aurelio-labs/semantic-router) | Design reference (lightweight local route matching & threshold calibration) | `decision_router/calibration.py`, `decision_router/inputs…"
             }
           ]
@@ -24092,7 +24092,7 @@
             {
               "file": "docs/references.md",
               "line": 133,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L133",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L133",
               "excerpt": "| [BerriAI/litellm (MIT)](https://github.com/BerriAI/litellm) | Adopted pattern only (ordered model fallback, `allowed_fails` + cooldown circuit, per-model cost telemetry) — no runtime dependency; the router stays stdli…"
             }
           ]
@@ -24125,13 +24125,13 @@
               "file": "docs/references.md",
               "line": 29,
               "excerpt": "| [betacal/python (MIT)](https://github.com/betacal/python) | Partial adoption (the three-parameter beta calibration map, which contains the identity and is fitted here with a deterministic Nelder-Mead search under mono…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L29"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L29"
             },
             {
               "file": "docs/deviations.md",
               "line": 207,
               "excerpt": "### [betacal/python (MIT)](https://github.com/betacal/python)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L207"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L207"
             }
           ]
         }
@@ -24860,13 +24860,13 @@
               "file": "docs/references.md",
               "line": 30,
               "excerpt": "| [dcurves (Apache-2.0)](https://pypi.org/project/dcurves/0.0.3/) | Partial adoption (decision-curve net benefit at an acceptance threshold, with accept-all and accept-none references; reported on the held-out rows only…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L30"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L30"
             },
             {
               "file": "docs/deviations.md",
               "line": 213,
               "excerpt": "### [dcurves (Apache-2.0)](https://pypi.org/project/dcurves/0.0.3/)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L213"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L213"
             }
           ]
         }
@@ -25455,19 +25455,19 @@
             {
               "file": "docs/references.md",
               "line": 80,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L80",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L80",
               "excerpt": "| [gitleaks/gitleaks (MIT)](https://github.com/gitleaks/gitleaks) | Partial adoption (nine prefix-anchored token rules of the default configuration, for GitLab and Square formats that can be shorter than the 30-characte…"
             },
             {
               "file": "docs/deviations.md",
               "line": 303,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L303",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L303",
               "excerpt": "### [gitleaks/gitleaks (MIT)](https://github.com/gitleaks/gitleaks)"
             },
             {
               "file": "THIRD_PARTY_NOTICES.md",
               "line": 5,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/THIRD_PARTY_NOTICES.md#L5",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/THIRD_PARTY_NOTICES.md#L5",
               "excerpt": "## gitleaks"
             }
           ]
@@ -25651,13 +25651,13 @@
             {
               "file": "docs/references.md",
               "line": 91,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L91",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L91",
               "excerpt": "| [google-research/symmetric-q-stability-lean (Apache-2.0)](https://github.com/google-research/symmetric-q-stability-lean) · [paper (Javanmard, Mirrokni & Woodruff, arXiv:2612.11578)](https://arxiv.org/abs/2612.11578) |…"
             },
             {
               "file": "docs/deviations.md",
               "line": 80,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L80",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L80",
               "excerpt": "### [google-research/symmetric-q-stability-lean (Apache-2.0)](https://github.com/google-research/symmetric-q-stability-lean)"
             }
           ]
@@ -25742,13 +25742,13 @@
               "file": "docs/references.md",
               "line": 135,
               "excerpt": "| [gostevehoward/confseq (MIT)](https://github.com/gostevehoward/confseq) | Partial adoption (the betting confidence-sequence pattern only; the C++/numpy implementation is not used and the sequence here is standard-libr…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L135"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L135"
             },
             {
               "file": "docs/deviations.md",
               "line": 368,
               "excerpt": "### [gostevehoward/confseq (MIT)](https://github.com/gostevehoward/confseq)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L368"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L368"
             }
           ]
         }
@@ -26101,7 +26101,7 @@
               "file": "docs/references.md",
               "line": 35,
               "excerpt": "| [ip200/venn-abers (MIT)](https://github.com/ip200/venn-abers) | Design background (Python inductive Venn-Abers API reference; no code or dependency used) | `decision_router/fit_profile.py` (`venn_abers_intervals`) |",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L35"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L35"
             }
           ]
         }
@@ -26346,7 +26346,7 @@
             {
               "file": "docs/references.md",
               "line": 121,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L121",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L121",
               "excerpt": "| [langchain-ai/langgraph-bigtool](https://github.com/langchain-ai/langgraph-bigtool) | Architectural reference (persistent tool catalog indexing & dynamic retrieval) | `decision_router/catalog.py`, `decision_router/ind…"
             }
           ]
@@ -26600,7 +26600,7 @@
             {
               "file": "docs/references.md",
               "line": 119,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L119",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L119",
               "excerpt": "| [lm-sys/RouteLLM (arXiv:2406.18665)](https://github.com/lm-sys/RouteLLM) · [paper](https://arxiv.org/abs/2406.18665) | Evaluation reference (strong/weak routing accuracy vs strong-model call rate) | `decision_router/e…"
             }
           ]
@@ -27735,7 +27735,7 @@
               "file": "docs/references.md",
               "line": 105,
               "excerpt": "| [online-ml/river (BSD-3-Clause)](https://github.com/online-ml/river) | Design background (streaming drift detector framing; no code or dependency used) | `decision_router/monitor.py` |",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L105"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L105"
             }
           ]
         }
@@ -28700,13 +28700,13 @@
             {
               "file": "docs/references.md",
               "line": 141,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L141",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L141",
               "excerpt": "| [Perplexity: `pplx-decider-v1.3` model card (Apache-2.0)](https://huggingface.co/perplexity-ai/pplx-decider-v1.3) · [BizRouter Decisions API](https://bizrouter.ai/docs/decisions) | Model family & provider reference (6…"
             },
             {
               "file": "README.md",
               "line": 371,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/README.md#L371",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/README.md#L371",
               "excerpt": "**공급자 문서** [검색·재정렬 API](https://bizrouter.ai/docs/embeddings) · [판단 API](https://bizrouter.ai/docs/decisions) · [Jev 모델 지정](https://bizrouter.ai/docs/systemone) · [Perplexity Decider v1.3](https://huggingface.co/perplex…"
             }
           ]
@@ -28741,7 +28741,7 @@
             {
               "file": "docs/references.md",
               "line": 148,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L148",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L148",
               "excerpt": "| [perplexityai/hydra (Apache-2.0)](https://github.com/perplexityai/hydra) · [`src/step_budget.rs`](https://github.com/perplexityai/hydra/blob/main/src/step_budget.rs) | Design background (the 50/75/90/95% `StepBudget`…"
             }
           ]
@@ -29482,7 +29482,7 @@
               "file": "docs/references.md",
               "line": 36,
               "excerpt": "| [ptocca/VennABERS (MIT)](https://github.com/ptocca/VennABERS) | Design background (Venn-Abers reference implementation; no code or dependency used) | `decision_router/fit_profile.py` (`venn_abers_intervals`) |",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L36"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L36"
             }
           ]
         }
@@ -29697,37 +29697,37 @@
             {
               "file": "docs/references.md",
               "line": 171,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L171",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L171",
               "excerpt": "| [ExecuTorch LLM server, `serving_chat.py` (BSD-3-Clause)](https://github.com/pytorch/executorch/blob/3c0b0e2a0cee5d5915c3f3c3ab3261b74d01d574/examples/llm_server/python/serving_chat.py) | Partial adoption (say which i…"
             },
             {
               "file": "docs/deviations.md",
               "line": 588,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L588",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L588",
               "excerpt": "### [ExecuTorch LLM server, `serving_chat.py` (BSD-3-Clause)](https://github.com/pytorch/executorch/blob/3c0b0e2a0cee5d5915c3f3c3ab3261b74d01d574/examples/llm_server/python/serving_chat.py)"
             },
             {
               "file": "decision_router/doctor.py",
               "line": 37,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/doctor.py#L37",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/doctor.py#L37",
               "excerpt": "def _unknown_settings(settings: dict) -> dict:"
             },
             {
               "file": "decision_router/router.py",
               "line": 237,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/router.py#L237",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/router.py#L237",
               "excerpt": "SETTINGS_KEYS = frozenset({"
             },
             {
               "file": "decision_router/doctor.py",
               "line": 48,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/doctor.py#L48",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/doctor.py#L48",
               "excerpt": "def _unknown_models(cal: calibration.CalibrationConfig) -> dict:"
             },
             {
               "file": "decision_router/doctor.py",
-              "line": 81,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/doctor.py#L81",
+              "line": 88,
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/doctor.py#L88",
               "excerpt": "def _config_file() -> str:"
             }
           ]
@@ -30006,13 +30006,13 @@
             {
               "file": "docs/references.md",
               "line": 123,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L123",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L123",
               "excerpt": "| [RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers (Lu et al., arXiv:2510.00202)](https://arxiv.org/abs/2510.00202) · [RouteWorks/RouterArena (Apache-2.0)](https://github.com/RouteWorks/RouterA…"
             },
             {
               "file": "docs/deviations.md",
               "line": 346,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L346",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L346",
               "excerpt": "Read through the page-fetch tool: the arXiv abstract page and the README of [RouteWorks/RouterArena (Apache-2.0)](https://github.com/RouteWorks/RouterArena). The abstract does not describe the robustness metric. The REA…"
             }
           ]
@@ -30265,7 +30265,7 @@
               "file": "docs/references.md",
               "line": 42,
               "excerpt": "| [scikit-learn-contrib/MAPIE (BSD-3-Clause)](https://github.com/scikit-learn-contrib/MAPIE) | Design background (multi-risk Learn then Test API reference; no code or dependency used) | `decision_router/certify.py` (`ce…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L42"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L42"
             }
           ]
         }
@@ -30769,19 +30769,19 @@
             {
               "file": "docs/references.md",
               "line": 163,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L163",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L163",
               "excerpt": "| [Spanner Code Graph](https://github.com/cloudspannerecosystem/spannercg/tree/b4f30132ff1c80596efc96154861bfd3c344b17d) | Code relation vocabulary, a generic explore tool and index freshness informed the opt-in local a…"
             },
             {
               "file": "docs/deviations.md",
               "line": 572,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L572",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L572",
               "excerpt": "### SpannerCG navigation"
             },
             {
               "file": "decision_router/code_search.py",
               "line": 64,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/decision_router/code_search.py#L64",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/decision_router/code_search.py#L64",
               "excerpt": "def match(item, mapping, records):"
             }
           ]
@@ -31041,13 +31041,13 @@
               "file": "docs/references.md",
               "line": 134,
               "excerpt": "| [st-tech/zr-obp: Open Bandit Pipeline (Apache-2.0)](https://github.com/st-tech/zr-obp/) | Partial adoption (logged actions with propensities, then IPS, SNIPS and doubly robust off-policy estimators; the reward model i…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L134"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L134"
             },
             {
               "file": "docs/deviations.md",
               "line": 362,
               "excerpt": "### [st-tech/zr-obp: Open Bandit Pipeline (Apache-2.0)](https://github.com/st-tech/zr-obp/)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L362"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L362"
             }
           ]
         }
@@ -31597,7 +31597,7 @@
             {
               "file": "docs/references.md",
               "line": 117,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L117",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L117",
               "excerpt": "| [ulab-uiuc/LLMRouter](https://github.com/ulab-uiuc/LLMRouter) | Evaluation reference (unified offline router benchmark structure) | `decision_router/evaluate.py` |"
             }
           ]
@@ -31699,13 +31699,13 @@
               "file": "docs/references.md",
               "line": 67,
               "excerpt": "| [VarIr/scikit-hubness (BSD-3-Clause)](https://github.com/VarIr/scikit-hubness) | Partial adoption (offline k-occurrence skewness and Robin Hood hubness index diagnostics over cached catalog vectors; no code or depende…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L67"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L67"
             },
             {
               "file": "docs/deviations.md",
               "line": 418,
               "excerpt": "### [VarIr/scikit-hubness (BSD-3-Clause)](https://github.com/VarIr/scikit-hubness)",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L418"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L418"
             }
           ]
         }
@@ -31794,13 +31794,13 @@
             {
               "file": "docs/references.md",
               "line": 149,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L149",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L149",
               "excerpt": "| [anthropics/via-align (Apache-2.0)](https://github.com/anthropics/via-align) · [`METHODS.md`](https://github.com/anthropics/via-align/blob/main/METHODS.md) | Partial adoption (opt-in `score_axes` reports relevance `sc…"
             },
             {
               "file": "docs/deviations.md",
               "line": 528,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L528",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L528",
               "excerpt": "### [anthropics/via-align (Apache-2.0)](https://github.com/anthropics/via-align)"
             }
           ]
@@ -31863,7 +31863,7 @@
             {
               "file": "docs/references.md",
               "line": 116,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L116",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L116",
               "excerpt": "| [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | Architectural reference (signal pipeline, circuit breaker, structured telemetry) | `decision_router/cache.py` (`circuit_*`, `record_tel…"
             }
           ]
@@ -31896,7 +31896,7 @@
               "file": "docs/references.md",
               "line": 110,
               "excerpt": "| [VowpalWabbit/estimators (BSD-3-Clause)](https://github.com/VowpalWabbit/estimators) | Design background (off-policy confidence-interval reference; no code or dependency used) | `decision_router/shadow.py` (`off_polic…",
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L110"
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L110"
             }
           ]
         }
@@ -31990,7 +31990,7 @@
             {
               "file": "docs/references.md",
               "line": 120,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L120",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L120",
               "excerpt": "| [withmartian/routerbench (arXiv:2403.12031)](https://github.com/withmartian/routerbench) · [paper](https://arxiv.org/abs/2403.12031) | Evaluation reference (multi-model cost-quality evaluation framing) | `decision_rou…"
             }
           ]
@@ -32167,19 +32167,19 @@
             {
               "file": "docs/references.md",
               "line": 81,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/references.md#L81",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/references.md#L81",
               "excerpt": "| [Yelp/detect-secrets (Apache-2.0)](https://github.com/Yelp/detect-secrets) | Partial adoption (the idea of the `BasicAuthDetector` plugin: credentials between `://` and `@` in any scheme; written anew without copying,…"
             },
             {
               "file": "docs/deviations.md",
               "line": 317,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/docs/deviations.md#L317",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/docs/deviations.md#L317",
               "excerpt": "### [Yelp/detect-secrets (Apache-2.0)](https://github.com/Yelp/detect-secrets)"
             },
             {
               "file": "THIRD_PARTY_NOTICES.md",
               "line": 33,
-              "url": "https://github.com/Technoetic/decision-router/blob/8a87fe38b6fec64220faca23984c5f2c9465dddf/THIRD_PARTY_NOTICES.md#L33",
+              "url": "https://github.com/Technoetic/decision-router/blob/478a600ec16af1cc2cf3994b9384cd22c35446d8/THIRD_PARTY_NOTICES.md#L33",
               "excerpt": "## detect-secrets"
             }
           ]

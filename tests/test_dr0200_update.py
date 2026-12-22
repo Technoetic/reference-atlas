@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 from update_dr0200_references import ADDITION, BEFORE, PLUGIN, prepare
-from update_dr0210_references import AFTER as CURRENT  # citations follow the newest sync
+from update_dr0220_references import AFTER as CURRENT  # citations follow the newest sync
 
 SOURCE = 'github:pytorch/executorch'
 

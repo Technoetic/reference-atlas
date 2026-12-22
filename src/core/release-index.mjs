@@ -4,6 +4,18 @@ export const releases = [
     "date": "2026-12-22",
     "versions": {
       "decision-router": [
+        "v0.21.0",
+        "v0.22.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 810
+  },
+  {
+    "date": "2026-12-22",
+    "versions": {
+      "decision-router": [
         "v0.20.0",
         "v0.21.0"
       ]
@@ -261,28 +273,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 751
-  },
-  {
-    "date": "2026-12-18",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.56.0",
-        "v0.57.0"
-      ]
-    },
-    "added": [
-      "arxiv:1502.00996",
-      "arxiv:1609.03065",
-      "arxiv:2206.15447",
-      "arxiv:2412.09721",
-      "arxiv:2609.08695",
-      "arxiv:2612.02792",
-      "github:argoproj/argo-rollouts",
-      "github:lsst/faro",
-      "github:lsst/felis",
-      "github:pandas-dev/pandas"
-    ],
-    "removed": 0,
-    "total": 746
   }
 ];
