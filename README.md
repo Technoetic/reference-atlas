@@ -6,7 +6,7 @@ referenced by [Agentic Vault](https://github.com/Technoetic/agentic-vault),
 [Node PG Defense](https://github.com/Technoetic/node-pg-defense),
 [Decision Router](https://github.com/Technoetic/decision-router) and
 [EPCIS & CBV](https://github.com/Technoetic/epcis-cbv),
-and [BQA](https://github.com/Technoetic/bqa).
+and [BarcodeQA](https://github.com/Technoetic/bqa).
 
 **Live:** https://technoetic.github.io/reference-atlas/
 
@@ -291,6 +291,6 @@ The first artwork iteration is preserved in [the archive](docs/artwork-v1-media/
 MIT for this site's original code. Source titles and citation metadata identify
 their respective authors/projects; follow each upstream's license for its code or text.
 
-### BQA axis
+### BarcodeQA axis
 
-[Browse BQA references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa) · [Portfolio](https://technoetic.github.io/ax-portfolio/#sbqa). This initial axis curates 15 background references from the [v0.2.0 bibliography](https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md), including GS1/ISO guidance, printer documentation, decoding research and open-source tools. Digital pre-print checks are not certified physical print grading. Existing source identities and artwork are reused only for the same source; new sources use the text fallback.
+[Browse BarcodeQA references](https://technoetic.github.io/reference-atlas/?view=sources&plugin=bqa) · [Portfolio](https://technoetic.github.io/ax-portfolio/#sbqa). This initial axis curates 15 background references from the [v0.2.0 bibliography](https://github.com/Technoetic/bqa/blob/e3680f7b54b0fdf41c0a8cefeb237aa6a18384ee/docs/references.md), including GS1/ISO guidance, printer documentation, decoding research and open-source tools. Digital pre-print checks are not certified physical print grading. Existing source identities and artwork are reused only for the same source; new sources use the text fallback.

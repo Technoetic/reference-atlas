@@ -25,7 +25,7 @@ const SYSTEMS = [
     description: '다섯 유형의 사건을 연결해<br>출하 당시 구성을 재현합니다.',
   },
   {
-    id: 'bqa', heading: 'BQA', eyebrow: 'BARCODE QUALITY ASSURANCE',
+    id: 'bqa', heading: pluginLabel('bqa'), eyebrow: 'BARCODE QUALITY ASSURANCE',
     description: '제조 라벨의 인쇄 전 검증과<br>바코드 판독 품질을 점검합니다.',
   },
 ];
