@@ -4,6 +4,18 @@ export const releases = [
     "date": "2026-12-22",
     "versions": {
       "decision-router": [
+        "v0.20.0",
+        "v0.21.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 810
+  },
+  {
+    "date": "2026-12-22",
+    "versions": {
+      "decision-router": [
         "v0.19.0",
         "v0.20.0"
       ]
@@ -272,19 +284,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 746
-  },
-  {
-    "date": "2026-12-18",
-    "versions": {
-      "decision-router": [
-        "v0.15.0",
-        "v0.16.0"
-      ]
-    },
-    "added": [
-      "url:https://huggingface.co/perplexity-ai/pplx-decider-v1.3"
-    ],
-    "removed": 0,
-    "total": 736
   }
 ];

@@ -9,7 +9,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
-from update_dr0200_references import ADDITION, AFTER, BEFORE, PLUGIN, prepare
+from update_dr0200_references import ADDITION, BEFORE, PLUGIN, prepare
+from update_dr0210_references import AFTER as CURRENT  # citations follow the newest sync
 
 SOURCE = 'github:pytorch/executorch'
 
@@ -23,9 +24,9 @@ class DecisionRouterV0200Tests(unittest.TestCase):
 
     def test_snapshot_is_pinned_to_the_release_commit(self):
         snap = self.catalog['snapshots'][PLUGIN]
-        self.assertEqual((snap['version'], snap['commit']), AFTER)
-        self.assertEqual(snap['url'], f'https://github.com/Technoetic/{PLUGIN}/tree/{AFTER[1]}')
-        self.assertEqual(self.catalog['countsByPlugin'][PLUGIN]['citations'], 212)
+        self.assertEqual((snap['version'], snap['commit']), CURRENT)
+        self.assertEqual(snap['url'], f'https://github.com/Technoetic/{PLUGIN}/tree/{CURRENT[1]}')
+        self.assertEqual(self.catalog['countsByPlugin'][PLUGIN]['citations'], 214)
 
     def test_the_source_has_scoped_evidence(self):
         self.assertEqual((self.source['kind'], self.source['url']), ('project', ADDITION['url']))
@@ -34,9 +35,9 @@ class DecisionRouterV0200Tests(unittest.TestCase):
             self.assertEqual(find_matches(self.catalog, url)['status'], 'known')
         use, = self.source['uses']
         self.assertEqual((use['plugin'], use['role']), (PLUGIN, 'reference'))
-        self.assertEqual([e['file'] for e in use['evidence']], [path for path, _ in ADDITION['citations']])
+        self.assertEqual([e['file'] for e in use['evidence']][:4], [path for path, _ in ADDITION['citations']])
         for row in use['evidence']:
-            self.assertEqual(row['url'], f'https://github.com/Technoetic/{PLUGIN}/blob/{AFTER[1]}/'
+            self.assertEqual(row['url'], f'https://github.com/Technoetic/{PLUGIN}/blob/{CURRENT[1]}/'
                                          f'{row["file"]}#L{row["line"]}')
         self.assertIn('does not reject', self.source['note'])
 
