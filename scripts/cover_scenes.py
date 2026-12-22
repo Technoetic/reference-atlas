@@ -4042,6 +4042,26 @@ def sculpture(index):
         tube(arch, .062, 'gold', normal=Y)
         disc(1.28*Z, .30, .14, 'jade', Y, hole=.12)
         ring(1.28*Z, .34, .03, 'ember', Y)
+    elif index == 805:  # Odd key: four brass keys seated on a silver rail, one coral key with a foreign bit held out by a gold ring
+        box(-1.22*Z, (3.7, 1.7, .2), 'carbon')
+        for sx in (-1.62, 1.62):
+            bar(sx*X + .34*Y - 1.12*Z, sx*X + .34*Y + 1.12*Z, .07, 'ink')
+        bar(-1.72*X + .34*Y + 1.12*Z, 1.72*X + .34*Y + 1.12*Z, .055, 'silver')
+        for x, mat in ((-1.2, 'brass'), (-.6, 'gold'), (.6, 'brass'), (1.2, 'gold')):
+            top = x*X + .34*Y
+            ring(top + .84*Z, .24, .06, mat, Y)
+            bar(top + .60*Z, top - .62*Z, .055, mat)
+            for z in (-.34, -.52):
+                box(top + .14*X + z*Z, (.24, .09, .09), mat)
+        ring(.34*Y + 1.02*Z, .1, .026, 'ice', Y)
+        odd = -.62*Y
+        lean = unit(.34*X + Z)
+        ring(odd + .62*lean, .27, .07, 'coral', Y)
+        bar(odd + .35*lean, odd - .98*lean, .062, 'coral')
+        for step in (-.42, -.62, -.82):
+            ball(odd + step*lean - .15*X, .085, 'ember')
+        ring(odd - .60*lean, .42, .034, 'gold', lean)
+        ball(odd + 1.12*lean, .1, 'mint')
     return scene
 
 
@@ -5214,4 +5234,7 @@ EDITIONS = {
     804: ("github:meta-models/muse-inference", "READBACK LOCK",
           "Twin brass and silver artifact columns stand on a dark ink plinth linked across an inspection gap by three luminous ice, star and mint readback beams under a gold provenance arch.",
           26, 24, "ice"),
+    805: ("github:pytorch/executorch", "ODD KEY",
+          "Four brass and gold keys hang from a silver rail on a dark rack while a coral key with round foreign teeth leans out of the empty place in front, circled by a gold ring below a mint signal bead.",
+          -17, 20, "coral"),
 }

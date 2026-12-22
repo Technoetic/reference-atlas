@@ -3,6 +3,20 @@ export const releases = [
   {
     "date": "2026-12-22",
     "versions": {
+      "decision-router": [
+        "v0.19.0",
+        "v0.20.0"
+      ]
+    },
+    "added": [
+      "github:pytorch/executorch"
+    ],
+    "removed": 0,
+    "total": 810
+  },
+  {
+    "date": "2026-12-22",
+    "versions": {
       "agentic-vault": [
         "v0.83.0",
         "v0.84.0"
@@ -272,21 +286,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 736
-  },
-  {
-    "date": "2026-12-18",
-    "versions": {
-      "epcis": [
-        "v0.6.0",
-        "v0.7.0"
-      ]
-    },
-    "added": [
-      "github:thedatumorg/tsb-uad",
-      "url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html",
-      "url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf"
-    ],
-    "removed": 0,
-    "total": 735
   }
 ];

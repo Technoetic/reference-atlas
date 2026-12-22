@@ -804,4 +804,5 @@ export const artworkIndex = Object.freeze({
   "arxiv:2611.05731": Object.freeze({key: "card-802-cue-window", src: new URL("../../media/cards/card-802-cue-window.webp", import.meta.url).href, label: "CUE WINDOW", word: "CUE WINDOW"}),
   "url:https://math.mit.edu/~drew/openai-bsd": Object.freeze({key: "card-803-mutation-probe", src: new URL("../../media/cards/card-803-mutation-probe.webp", import.meta.url).href, label: "MUTATION PROBE", word: "MUTATION PROBE"}),
   "github:meta-models/muse-inference": Object.freeze({key: "card-804-readback-lock", src: new URL("../../media/cards/card-804-readback-lock.webp", import.meta.url).href, label: "READBACK LOCK", word: "READBACK LOCK"}),
+  "github:pytorch/executorch": Object.freeze({key: "card-805-odd-key", src: new URL("../../media/cards/card-805-odd-key.webp", import.meta.url).href, label: "ODD KEY", word: "ODD KEY"}),
 });
