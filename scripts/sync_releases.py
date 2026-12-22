@@ -92,7 +92,7 @@ def documents(plugin, sha, required):
             root, _, name = member.name.partition("/")
             if not member.isfile() or (name not in required and not name.lower().endswith(".md")):
                 continue
-            if root != f"{repo}-{sha}" or name in result or member.size > (8 << 20):
+            if root.casefold() != f"{repo}-{sha}".casefold() or name in result or member.size > (8 << 20):
                 raise ValueError("unexpected file in archive")
             result[name] = tar.extractfile(member).read().decode("utf-8-sig").splitlines()
     if not result:

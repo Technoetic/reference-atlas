@@ -206,12 +206,20 @@ test('the five Semantic Crosscheck v0.40.0 sources retain their original release
   }
 });
 
-test('every current catalog source renders its dedicated image in the gallery and detail view',()=>{
+test('commissioned sources keep dedicated art; new BQA sources use a text fallback',()=>{
   const released=manifest.assets.filter(asset=>!unpublishedSources.has(asset.sourceId)&&!asset.archivedAliasOf);
-  assert.deepEqual(new Set(released.map(asset=>asset.sourceId)),new Set(catalog.sources.map(s=>s.id)));
+  const commissioned=new Set(released.map(asset=>asset.sourceId));
+  const pending=catalog.sources.filter(s=>!commissioned.has(s.id));
+  assert.ok(pending.length>0);
+  for (const source of pending) {
+    assert.deepEqual(source.uses.map(use=>use.plugin),['bqa']);
+    assert.match(artworkCover(source),/is-art-fallback/);
+    assert.doesNotMatch(artworkCover(source),/<img /);
+  }
   const images=new Set();
   for(const source of catalog.sources){
     const art=sourceArtwork(source);
+    if (!commissioned.has(source.id)) continue;
     assert.ok(art.src,'Missing dedicated artwork for '+source.id);
     assert.ok(!images.has(art.src),'Repeated artwork for '+source.id);
     images.add(art.src);
@@ -222,7 +230,7 @@ test('every current catalog source renders its dedicated image in the gallery an
       assert.ok(html.includes(art.src));
     }
   }
-  assert.equal(images.size,catalog.sources.length);
+  assert.equal(images.size,commissioned.size);
 });
 
 test('procedural originals have distinct RGB masters and full-size delivery files',async()=>{

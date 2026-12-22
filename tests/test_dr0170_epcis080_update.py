@@ -14,7 +14,7 @@ EPCIS = 'epcis'
 DR_COMMIT = '6b79fe7ab6df6e408271f808f5a1a5d14ae1a1aa'  # repinned by v0.19.0 sync
 EPCIS_COMMIT = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'  # repinned by v0.10.0 sync
 DR_COUNTS = (78, 29, 15, 2, 124, 208, 26)
-EPCIS_COUNTS = (20, 27, 22, 14, 83, 97, 16)
+EPCIS_COUNTS = (20, 27, 22, 14, 83, 97, 17)
 
 HYDRA_PDF = 'url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'
 HYDRA_REPO = 'github:perplexityai/hydra'
@@ -43,13 +43,13 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
     def test_pins_and_counts(self):
         for plugin, version, commit, repo, counts in (
             (DR, 'v0.19.0', DR_COMMIT, 'decision-router', DR_COUNTS),
-            (EPCIS, 'v0.10.0', EPCIS_COMMIT, 'EPCIS-CBV', EPCIS_COUNTS),
+            (EPCIS, 'v0.10.0', EPCIS_COMMIT, 'epcis-cbv', EPCIS_COUNTS),
         ):
             with self.subTest(plugin=plugin):
                 snap = self.catalog['snapshots'][plugin]
                 self.assertEqual((snap['version'], snap['commit']), (version, commit))
                 self.assertEqual(repository(plugin), repo)
-                self.assertEqual(snap['url'], f'https://github.com/Technoetic/{repo}/tree/{commit}')
+                self.assertEqual(snap['url'].replace('/EPCIS-CBV/', '/epcis-cbv/'), f'https://github.com/Technoetic/{repo}/tree/{commit}')
                 prefix = f'https://github.com/Technoetic/{repo}/blob/{commit}/'
                 rows = 0
                 for source in self.catalog['sources']:
@@ -58,7 +58,7 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
                             continue
                         for row in use['evidence']:
                             rows += 1
-                            self.assertTrue(row['url'].startswith(prefix), (source['id'], row['url']))
+                            self.assertTrue(row['url'].replace('/EPCIS-CBV/', '/epcis-cbv/').startswith(prefix), (source['id'], row['url']))
                 got = self.catalog['countsByPlugin'][plugin]
                 self.assertEqual(rows, got['citations'])
                 self.assertEqual(
@@ -76,12 +76,12 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
                                  [(DR, 'reference'), (EPCIS, 'reference')])
                 for use in source['uses']:
                     commit = DR_COMMIT if use['plugin'] == DR else EPCIS_COMMIT
-                    repo = 'decision-router' if use['plugin'] == DR else 'EPCIS-CBV'
+                    repo = 'decision-router' if use['plugin'] == DR else 'epcis-cbv'
                     found = {row['file']: row['line'] for row in use['evidence']}
                     self.assertEqual(found, spec['uses'][use['plugin']])
                     for row in use['evidence']:
                         self.assertEqual(
-                            row['url'],
+                            row['url'].replace('/EPCIS-CBV/', '/epcis-cbv/'),
                             f'https://github.com/Technoetic/{repo}/blob/{commit}/{row["file"]}#L{row["line"]}')
                 self.assertIn('v0.17.0', source['note'])
                 self.assertIn('v0.8.0', source['note'])

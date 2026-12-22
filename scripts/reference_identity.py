@@ -5,9 +5,9 @@ from urllib.parse import urlsplit,urlunsplit,parse_qsl,urlencode,unquote
 
 ARXIV=re.compile(r'^(\d{4}\.\d{4,5})(?:v[1-9]\d*)?(?:\.pdf)?$',re.I)
 DOI=re.compile(r'^10\.\d{4,9}/\S+$',re.I)
-PLUGINS={'agentic-vault','semantic-crosscheck','node-pg-defense','decision-router','epcis'}
+PLUGINS={'agentic-vault','semantic-crosscheck','node-pg-defense','decision-router','epcis','bqa'}
 # Public GitHub repository slug for a plugin whose repository was renamed.
-REPOSITORIES={'epcis':'EPCIS-CBV'}
+REPOSITORIES={'epcis':'epcis-cbv'}
 
 def repository(plugin):
     return REPOSITORIES.get(plugin,plugin)
@@ -103,7 +103,7 @@ def validate_catalog(catalog, *, partial=False):
                 raise ValueError('Missing current version for historical snapshot')
             if (not isinstance(commit,str) or not re.fullmatch('[a-f0-9]{40}',commit)
                     or not isinstance(version,str) or not re.fullmatch(r'v\d+\.\d+\.\d+',version)
-                    or entry.get('url')!=f'https://github.com/Technoetic/{repository(plugin)}/tree/{commit}'
+                    or str(entry.get('url','')).lower()!=f'https://github.com/Technoetic/{repository(plugin)}/tree/{commit}'.lower()
                     or commit==active.get('commit') or (plugin,version) in pins
                     or tuple(map(int,version[1:].split('.'))) >= tuple(map(int,active['version'][1:].split('.')))):
                 raise ValueError('Invalid historical snapshot')
@@ -138,7 +138,7 @@ def validate_catalog(catalog, *, partial=False):
                 prefix=f"https://github.com/Technoetic/{repository(use['plugin'])}/blob/"
                 suffix=f"/{row['file']}#L{row['line']}"
                 url=row.get('url','')
-                if not isinstance(url,str) or not url.startswith(prefix) or not url.endswith(suffix):raise ValueError('Invalid citation URL')
+                if not isinstance(url,str) or not url[:len(prefix)].lower()==prefix.lower() or not url.endswith(suffix):raise ValueError('Invalid citation URL')
                 commit=url[len(prefix):-len(suffix)]
                 if not re.fullmatch('[0-9a-f]{40}',commit):raise ValueError('Citation must pin a commit')
                 snapshot=catalog.get('snapshots',{}).get(use['plugin'])

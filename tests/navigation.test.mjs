@@ -94,7 +94,7 @@ test('public header and home expose research exploration without the removed che
   const descriptions = header.match(/<meta (?:name|property)="(?:og:|twitter:)?description"[^>]*>/g);
   assert.equal(descriptions.length, 3);
   for (const description of descriptions) assert.match(description, /EPCIS/);
-  assert.match(element.innerHTML, /FIVE SYSTEMS\. ONE KNOWLEDGE GRAPH\./);
+  assert.match(element.innerHTML, /SIX SYSTEMS\. ONE KNOWLEDGE GRAPH\./);
   assert.match(element.innerHTML, /hero-map/);
   assert.match(element.innerHTML, /hub-npd/);
   assert.match(element.innerHTML, /system-npd/);
@@ -102,9 +102,9 @@ test('public header and home expose research exploration without the removed che
   assert.match(header, /href="https:\/\/github\.com\/Technoetic\/decision-router"/);
   assert.match(element.innerHTML, /class="map-hub hub-avdr" data-plugin="decision-router"/);
   assert.match(element.innerHTML, /class="system-panel system-avdr" href="\?view=sources&plugin=decision-router"/);
-  assert.equal((element.innerHTML.match(/class="map-hub /g) || []).length, 5);
-  assert.equal((element.innerHTML.match(/class="system-panel /g) || []).length, 5);
-  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/EPCIS-CBV"/);
+  assert.equal((element.innerHTML.match(/class="map-hub /g) || []).length, 6);
+  assert.equal((element.innerHTML.match(/class="system-panel /g) || []).length, 6);
+  assert.match(header, /href="https:\/\/github\.com\/Technoetic\/epcis-cbv"/);
   assert.match(element.innerHTML, /class="map-hub hub-pgt" data-plugin="epcis"/);
   assert.match(element.innerHTML, /class="system-panel system-pgt" href="\?view=sources&plugin=epcis"/);
   assert.match(element.innerHTML, /id="systems"/);

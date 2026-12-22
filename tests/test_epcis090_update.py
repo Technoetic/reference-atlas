@@ -63,7 +63,7 @@ class EpcisV090Tests(unittest.TestCase):
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 27, 22, 14, 83, 16])
+                         [20, 27, 22, 14, 83, 16 + int('bqa' in self.data['snapshots'])])
 
     def test_existing_uses_and_canonical_paper_aliases_survive(self):
         for sid, line in PINNED.items():
@@ -71,7 +71,7 @@ class EpcisV090Tests(unittest.TestCase):
             self.assertIn(f'{PREFIX}docs/references.md#L{line}', urls)
             self.assertIn('v0.9.0', self.sources[sid]['note'])
         for key in ('url:https://bioq.bio/docs', 'url:https://astroq.ai3discovery.com/docs'):
-            self.assertEqual({u['plugin'] for u in self.sources[key]['uses']}, set(self.data['snapshots']))
+            self.assertEqual({u['plugin'] for u in self.sources[key]['uses']}, set(self.data['snapshots']) - {'bqa'})
         self.assertEqual({u['plugin'] for u in self.sources['arxiv:1609.03065']['uses']},
                          {'epcis', 'semantic-crosscheck'})
         for url in ('https://doi.org/10.1088/0004-637X/764/2/167', 'https://arxiv.org/abs/1207.5578v2',
