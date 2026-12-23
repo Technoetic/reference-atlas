@@ -4062,6 +4062,177 @@ def sculpture(index):
             ball(odd + step*lean - .15*X, .085, 'ember')
         ring(odd - .60*lean, .42, .034, 'gold', lean)
         ball(odd + 1.12*lean, .1, 'mint')
+    elif index == 806:  # Native key interfaces
+        disc(-.12*Z, .77, 1.04, 'brass', hole=.53)
+        disc(.20*Z, .47, .99, 'jade')
+        disc(.73*Z, .34, .08, 'ink')
+        for offset in (-.04, .21, .41):
+            ring(offset*Z, .76, .035, 'gold')
+        for i, mat in enumerate(('gold', 'mint', 'coral')):
+            x = (i-1)*1.36
+            target = x*X - .86*Y - 1.07*Z
+            tube([x*(3*t*t-2*t**3)*X - .86*t*t*Y - (.37 + .70*t)*Z for t in time], .069, 'silver')
+            if i == 1:
+                ball(target, .23, mat)
+            elif i == 2:
+                box(target, (.39, .39, .39), mat)
+            else:
+                disc(target, .25, .24, mat, Y, hole=.12)
+        for v in orbit(6, .25):
+            bar(v + .74*Z, v + 1.1*Z, .04, 'gold')
+    elif index == 807:  # A typed envelope with a single seal
+        box(O, (3.4, .38, 2.25), 'cream', edge=.14)
+        for sign in symmetric:
+            chain([sign*1.58*X - .23*Y + Z, -.34*Y - .19*Z,
+                   sign*1.58*X - .23*Y - Z], .069, 'brass')
+        for j in range(9):
+            box((.94-.11*j)*Z - .2*Y, (2.56-j*.26, .1, .14), 'lapis')
+        disc(-.4*Y-.17*Z, .48, .23, 'coral', Y)
+        ring(-.52*Y-.17*Z, .36, .034, 'gold', Y)
+        ball(-.54*Y-.17*Z, .13, 'ember')
+    elif index == 808:  # Byte count
+        for z, metal in ((-.88, 'brass'), (.88, 'silver')):
+            box(z*Z, (4.1, .40, .18), metal)
+            for i in range(21):
+                x = (i-10)*.19
+                box(x*X + z*Z - .09*Y + .10*Z, (.026, .38 if i%5 == 0 else .19, .023), 'ink')
+        bar(-2*X, 2*X, .075, 'silver')
+        for x, r, width, mat in ((-1.52, .32, .44, 'gold'), (-.77, .46, .83, 'lapis'),
+                                (.055, .27, .43, 'brass'), (1.03, .57, 1.2, 'jade')):
+            disc(x*X, r, width, mat, X)
+            disc((x+width/2)*X, r+.03, .052, 'silver', X)
+    elif index == 809:  # A witness magnifier
+        box(-.42*Z, (3.56, 2.56, .24), 'ink', angles=(0, 0, -.14), edge=.13)
+        for i, t in enumerate(np.linspace(-1.44, 1.44, 23)):
+            p = t*X + (.44*sin(t*5)-.13*t)*Y - .25*Z
+            ball(p, .14 if i == 11 else .061, 'mint' if i == 11 else 'silver')
+        normal = unit(Z - .51*Y)
+        axis = unit(X - .62*Y - .316*Z)
+        center = .29*Z-.08*X
+        for offset in (-.06, .06):
+            ring(center+offset*normal, .77, .062, 'gold', normal)
+        bar(center+.78*axis, center+1.9*axis, .091, 'silver')
+        bar(center+1.02*axis, center+1.84*axis, .145, 'jade')
+        ball(center+1.89*axis, .151, 'gold')
+    elif index == 810:  # Transfer station
+        for y in (-.54, .54):
+            box(y*Y-.69*Z, (4.36, .14, .29), 'brass')
+        for x in np.linspace(-1.97, 1.97, 15):
+            bar(x*X-.59*Y-.61*Z, x*X+.59*Y-.61*Z, .114, 'silver')
+        box(-1.42*X-.09*Z, (.79, .68, .81), 'lapis')
+        disc(-.1*Z, .38, .8, 'jade')
+        ball(1.44*X-.06*Z, .44, 'cream')
+        for x in (-1.42, 0, 1.44):
+            disc(x*X+.38*Z, .15, .14, 'gold')
+        for y in (-.81, .81):
+            bar(y*Y-.9*Z, y*Y+.69*Z, .082, 'silver')
+            ball(y*Y+.71*Z, .14, 'mint')
+        tube([.81*cos(a)*Y+(.69+.63*sin(a))*Z for a in np.linspace(0, pi, 60)], .088, 'silver', normal=X)
+    elif index == 811:  # Artifact identity tags
+        tube([1.65*cos(a)*X+(.75+.92*sin(a))*Z for a in np.linspace(.02, pi-.02, 60)], .041, 'gold')
+        bar(-1.65*X+.75*Z, 1.65*X+.75*Z, .042, 'gold')
+        for x, size, metal in ((-.64, 1., 'silver'), (.76, .78, 'lapis')):
+            top = x*X+.45*Z
+            ring(top+.18*Z, .23, .047, 'gold', X)
+            box(top-.84*size*Z, (1.25*size, .25, 1.78*size), metal, edge=.13)
+            disc(top-.16*Z-.14*Y, .16, .07, 'brass', Y, hole=.079)
+            for i, w in enumerate((.85, .64, .85, .38, .61)):
+                box(top-.138*Y-(.53+.195*i)*size*Z, (w*size, .065, .091), 'jade' if x<0 else 'cream')
+    elif index == 812:  # One ticket through a turnstile
+        disc(-1.04*Z, .95, .22, 'carbon')
+        disc(-.54*Z, .5, .94, 'jade')
+        for z in np.linspace(-.92, -.18, 6):
+            ring(z*Z, .50, .028, 'brass')
+        disc(-.05*Z, .63, .19, 'gold')
+        for v in orbit(3, 1.42, offset=.32):
+            bar(O, v, .081, 'brass')
+            bar(v-.04*Z, v+.34*Z, .071, 'gold')
+        ball(.08*Z, .24, 'silver')
+        for dh in (-.11, .11):
+            bar(-1.85*X+(1+dh)*Y+Z, 1.84*X+(1+dh)*Y-.1*Z, .024, 'silver')
+        ball(-.88*X+Y+.92*Z, .22, 'cream')
+        box(-.56*X+Y+.85*Z, (.09, .6, .54), 'coral')
+        ball(1.14*X+Y+.32*Z, .23, 'mint')
+    elif index == 813:  # Retire and replace
+        box(-1.07*Z, (2.44, .95, .17), 'ink')
+        for x in (-.50, .50):
+            bar(x*X-.98*Z, O, .122, 'brass')
+        disc(O, .28, .44, 'gold', Y)
+        for sign, metal in ((-1, 'coral'), (1, 'jade')):
+            p = sign*(1.49*X+.41*Z)
+            bar(O, p, .053, 'gold')
+            box(p, (1.18, .72, .10), 'silver')
+            start = p+.15*Z
+            ring(start+.69*Z, .22, .057, metal, Y)
+            if sign == 1:
+                bar(start+.47*Z, start, .061, metal)
+                box(start+.13*X, (.3, .13, .13), metal)
+            else:
+                bar(start+.47*Z, start+.31*Z, .061, metal)
+                bar(start-.27*X, start+.25*X, .059, metal)
+    elif index == 814:  # Expiration
+        disc(O, 1.31, .51, 'ink', Y)
+        disc(-.28*Y, 1.16, .1, 'lapis', Y)
+        ring(-.34*Y, 1.2, .062, 'brass', Y)
+        ticks(-.35*Y, .91, 36, Y, depth=.095)
+        for v in (.34*X+.81*Z, -.59*X-.09*Z):
+            bar(-.41*Y, v-.41*Y, .046, 'gold')
+        ball(-.44*Y, .115, 'mint')
+        for sign, mat in ((-1, 'silver'), (1, 'jade')):
+            for i in range(6):
+                tube([sign*(1.45*cos(a)+.09*i)*X+1.44*sin(a)*Z for a in np.linspace(-1.05,1.05,42)],
+                     .069, mat, normal=Y)
+        box(1.67*X-.08*Y, (.57, .26, .38), 'coral')
+    elif index == 815:  # A page in a local store
+        box(-.42*X-1.09*Z, (2.44, 2.42, .22), 'carbon')
+        for i in range(7):
+            page = -.42*X + (.26*i-.84)*Z
+            box(page, (2, 1.87, .20), 'silver' if i%2 else 'jade', angles=(0, 0, .065*(i-3)))
+        for y in (-.65, .65):
+            bar(.61*X+y*Y+.1*Z, 2.09*X+y*Y+.1*Z, .044, 'brass')
+        box(1.34*X+.19*Z, (1.42, 1.43, .105), 'gold')
+        for x in (1, 1.23, 1.46, 1.69):
+            box(x*X+.257*Z, (.10, .98, .027), 'ink')
+        disc(-.42*X+.81*Z, .5, .12, 'silver', hole=.34)
+    elif index == 816:  # Two writers, one pending request
+        for sign, mat in ((-1, 'brass'), (1, 'silver')):
+            for dy in (-.145, .145):
+                tube([(-2+2.42*t)*X+(sign*(1.15*(1-3*t*t+2*t**3)) + dy)*Y+.12*Z for t in time],
+                     .069, mat, normal=Z)
+        for dy in (-.145, .145):
+            bar(.42*X+dy*Y+.12*Z, 2.11*X+dy*Y+.12*Z, .07, 'gold')
+        for x in (.38, .69):
+            disc(x*X+.34*Z, .58, .23, 'jade', X, hole=.39)
+        ball(1.58*X+.37*Z, .27, 'mint')
+        ball(-1.52*X-1.02*Y+.37*Z, .27, 'coral')
+        ball(-1.71*X+1.09*Y+.37*Z, .27, 'cream')
+    elif index == 817:  # One durable outcome
+        box(-1.12*Z, (3.68, 1.45, .27), 'ink')
+        for x in (-1.45, 1.45):
+            bar(x*X-Z, x*X+1.21*Z, .116, 'silver')
+            for z in (-.9, .92):
+                disc(x*X+z*Z, .237, .17, 'brass')
+        box(1.08*Z,(3.56, .81, .24), 'carbon')
+        disc(.72*Z, .28, .84, 'gold')
+        disc(.19*Z, .72, .23, 'brass')
+        for z in (.13, .25):
+            ring(z*Z, .73, .029, 'gold')
+        box(-.82*Z,(1.62, 1.17, .22), 'jade')
+        box(.31*X-.48*Y-.49*Z,(1.21, 1.02, .11), 'bronze', angles=(0, 0, -.25))
+        ball(.12*X-.82*Y-.35*Z, .094, 'ember')
+    elif index == 818:  # Skip links and collective observers
+        bar(-1.8*X-.74*Z, 1.8*X-.74*Z, .063, 'ink')
+        for i in range(5):
+            station = (i-2)*.88*X-.74*Z
+            disc(station, .36, .38, 'lapis' if i%2 else 'brass')
+            disc(station+.2*Z, .074, .08, 'ice')
+        for offset, radius, mat in ((-.44, 1.32, 'gold'), (.44, 1.32, 'silver')):
+            tube([(offset+radius*cos(a))*X+(-.52+radius*sin(a))*Z+.24*offset*Y for a in np.linspace(0,pi,80)],
+                 .055, mat, normal=Y)
+        for i, mat in enumerate(('mint','star','ice')):
+            p = (i-1)*.56*X+1.31*Z
+            ring(p, .23, .03, 'brass', Y)
+            ball(p, .115, mat)
     return scene
 
 
@@ -5237,4 +5408,43 @@ EDITIONS = {
     805: ("github:pytorch/executorch", "ODD KEY",
           "Four brass and gold keys hang from a silver rail on a dark rack while a coral key with round foreign teeth leans out of the empty place in front, circled by a gold ring below a mint signal bead.",
           -17, 20, "coral"),
+    806: ("url:https://nodejs.org/api/crypto.html", "SPLIT SOCKET",
+          "An upright brass socket encloses a jade core and fans out through three silver flex leads to differently shaped gold, mint and coral terminals.",
+          -22, 21, "jade"),
+    807: ("github:dsse-lf/dsse", "FOLDED SEAL",
+          "Two diagonal brass folds cross an ivory upright envelope with a lapis flap and circular coral seal on the front.",
+          19, 20, "gold"),
+    808: ("github:secure-systems-lab/go-securesystemslib", "LENGTH FRAME",
+          "Two parallel measuring rules with contrasting tick marks bracket a stepped train of blue and brass cylinders, split by silver spacers.",
+          -24, 28, "ice"),
+    809: ("github:sigstore/sigstore-js", "WITNESS LENS",
+          "A tilted gold magnifier with a jade grip isolates a mint dot on an ink tile bearing a dotted signature trail.",
+          23, 36, "jade"),
+    810: ("url:https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias", "HANDOFF CHAIN",
+          "A tapered brass conveyor carries three differently shaped sealed miniatures past a tall silver arch and two green inspection lights.",
+          -23, 23, "gold"),
+    811: ("github:in-toto/attestation", "SUBJECT TAG",
+          "A rounded silver identity tag with a brass eyelet and jade stripes hangs from a curved golden wire beside a smaller blue tag.",
+          25, 18, "ice"),
+    812: ("url:https://pages.nist.gov/800-63-4/sp800-63b.html", "ONE TURN",
+          "A three-armed brass turnstile on a ribbed jade pedestal admits a single luminous token from a descending rail while a coral stop holds the next token.",
+          -32, 29, "jade"),
+    813: ("url:https://theupdateframework.github.io/papers/survivable-key-compromise-ccs2010.pdf", "REPLACEMENT",
+          "A balance pivots over a wedge of brass, lifting a bright jade key while a cut coral shaft rests on the opposite silver tray.",
+          18, 21, "gold"),
+    814: ("url:https://theupdateframework.io/docs/security", "TIME SHUTTER",
+          "A deep blue clock housing with a gold minute hand sits between curved metallic shutters, one open and one marked by a coral stop.",
+          -25, 17, "ice"),
+    815: ("url:https://nodejs.org/api/sqlite.html", "PAGE STACK",
+          "A short column of offset silver and jade database pages rises from a carbon square while a single page is extracted along brass guides.",
+          24, 31, "jade"),
+    816: ("url:https://www.sqlite.org/lang_transaction.html", "MERGE GATE",
+          "Two sweeping parallel lanes of brass and silver converge at a narrow jade throat where a mint sphere leads and a coral sphere waits.",
+          -15, 46, "gold"),
+    817: ("url:https://www.sqlite.org/atomiccommit.html", "COMMIT PRESS",
+          "A mechanical press with twin silver columns holds a gold punch directly above a jade record and a separate copper journal plate.",
+          25, 22, "coral"),
+    818: ("url:https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/nikitin", "SKIP BRIDGE",
+          "Five alternating brass and lapis stations form a low chain beneath two overlapping gold and silver arches and a floating group of three luminous observer beads.",
+          -20, 22, "ice"),
 }

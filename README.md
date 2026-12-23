@@ -278,6 +278,19 @@ Generate the 17 procedural card previews with
 Review the previews, repeat the command with `--apply` and run
 `python scripts/release_history.py` with full Atlas history.
 
+To reproduce the Node PG Defense v0.27.0 to v0.30.0 update, start from the
+previous Atlas snapshot with both published release tags available
+in the plugin checkout. Preview
+`python scripts/update_npd0300_references.py --npd-repo <checkout>` and add
+`--apply` after checking the report. The update checks 298 citations, moves
+294 to new line numbers and adds 27 citations across 8 existing and 13 newly cataloged sources.
+It covers run comparisons, file verification and single-use admission.
+CHAINIAC documents the scope of independent verification as background.
+Existing artwork retains its original generation evidence.
+Preview `python scripts/render_cards.py 806 807 808 809 810 811 812 813 814 815 816 817 818`.
+After visual review rerun the same command with `--apply` and regenerate the
+release history using `python scripts/release_history.py`.
+
 To reproduce the Node PG Defense v0.26.0 to v0.27.0 update from the prior
 Atlas snapshot, run `python scripts/update_npd0270_references.py --npd-repo <checkout>`
 with both release tags present. The dry run checks the two public commits,

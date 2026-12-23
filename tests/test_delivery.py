@@ -113,6 +113,7 @@ EXPECTED_COVERAGE={
     ('v0.84.0','v0.60.0','v0.27.0','v0.21.0','v0.10.0'):(126,87,62,808,1586),
     ('v0.84.0','v0.60.0','v0.27.0','v0.22.0','v0.10.0'):(126,87,62,808,1586),
     ('v0.84.0','v0.60.0','v0.27.0','v0.22.0','v0.12.0'):(126,87,62,809,1590),
+    ('v0.84.0','v0.60.0','v0.30.0','v0.22.0','v0.12.0'):(126,87,62,822,1617),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -205,7 +206,8 @@ class DeliveryTests(unittest.TestCase):
                           'v0.24.0':(38,95,76,209,267,41),  # +14 new (6 paper, 2 project, 1 format, 5 article) + 12 existing-source v0.24.0 rows
                           'v0.25.0':(43,96,82,221,282,41),  # +12 new and 2 existing-source rows
                           'v0.26.0':(43,97,82,222,284,43 if versions[1]=='v0.59.0' else 42),  # via-align and two pinned citations
-                          'v0.27.0':(47,97,83,227,298,43)}  # +5 new (4 paper, 1 article) + 9 existing-source rows
+                          'v0.27.0':(47,97,83,227,298,43),
+                          'v0.30.0':(51,103,90,244,325,47)}
             self.assertEqual(
                 (npd['paper'], npd['project']+npd['format'], npd['article'], npd['total'], npd['citations'], npd['shared']),
                 npd_coverage.get(versions[2], (24,61,63,148,167,37 if len(versions)==5 else 36)),
@@ -468,7 +470,14 @@ class DeliveryTests(unittest.TestCase):
                 self.assertEqual(entry['kind'], kind)
                 use = next(u for u in entry['uses'] if u['plugin'] == 'node-pg-defense')
                 self.assertEqual(use['role'], role)
-                self.assertTrue(all(ev['url'].startswith(f"https://github.com/Technoetic/node-pg-defense/blob/{snap['commit']}/docs/references.md#L") for ev in use['evidence']))
+                files = {'docs/references.md'}
+                if sid in {'url:https://csrc.nist.gov/publications/detail/fips/204/final',
+                           'url:https://www.rfc-editor.org/info/rfc9881'}:
+                    files.add('docs/evidence-file-verification.md')
+                self.assertEqual({ev['file'] for ev in use['evidence']}, files)
+                for ev in use['evidence']:
+                    self.assertEqual(ev['url'], f"https://github.com/Technoetic/node-pg-defense/blob/"
+                                                f"{snap['commit']}/{ev['file']}#L{ev['line']}")
         knvd = sources['url:https://knvd.krcert.or.kr/info/cve']
         knvd_use = next(u for u in knvd['uses'] if u['plugin'] == 'node-pg-defense')
         self.assertGreaterEqual(len(knvd_use['evidence']), 4)

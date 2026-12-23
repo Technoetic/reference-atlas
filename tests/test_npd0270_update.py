@@ -7,12 +7,14 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, repository, validate_catalog
-from update_npd0270_references import CURRENT, PLUGIN, prepare
+from update_npd0270_references import PLUGIN, prepare
+from update_npd0300_references import AFTER as CURRENT
 
 NPD = 'node-pg-defense'
-COMMIT = '9a9826c72fe29bef9d21c40db973c98dd20ab013'
-NPD_COUNTS = (47, 55, 83, 42, 227, 298, 43)
-CATALOG_COUNTS = (797, 1577)  # EPCIS v0.12.0 adds 1 source and 4 citations.
+COMMIT = '7bbb17b50ec08d6c8cf1fda53f72e74cd0b3c77a'
+NPD_COUNTS = (51, 60, 90, 43, 244, 325, 47)
+CATALOG_COUNTS = (810, 1604)
+REFERENCE_SHIFT = 18  # New evidence guidance precedes the unchanged v0.27 section.
 
 NEW = {
     'url:https://eprint.iacr.org/2026/1147': (767, 'HYBRID SPAN', 9),
@@ -75,7 +77,7 @@ class NodePgDefenseV0270Tests(unittest.TestCase):
                                  [(NPD, 'reference')])
                 rows = source['uses'][0]['evidence']
                 self.assertEqual([(r['file'], r['line']) for r in rows],
-                                 [('docs/references.md', line)])
+                                 [('docs/references.md', line + REFERENCE_SHIFT)])
                 self.assertIn('v0.27.0', source['note'])
                 self.assertEqual(find_matches(self.catalog, source['url'])['status'], 'known')
                 card = self.art[sid]
@@ -98,7 +100,7 @@ class NodePgDefenseV0270Tests(unittest.TestCase):
                 use = next(u for u in self.sources[sid]['uses'] if u['plugin'] == NPD)
                 found = {(r['file'], r['line']) for r in use['evidence']}
                 for line in lines:
-                    self.assertIn(('docs/references.md', line), found)
+                    self.assertIn(('docs/references.md', line + REFERENCE_SHIFT), found)
                 self.assertIn('v0.27.0', self.sources[sid]['note'])
         for url in ('https://bioq.bio/static/openapi.json', 'https://astroq.us/openapi.json',
                     'https://openssl-library.org/news/secadv/20261117.txt',

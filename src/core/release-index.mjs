@@ -3,6 +3,32 @@ export const releases = [
   {
     "date": "2026-12-23",
     "versions": {
+      "node-pg-defense": [
+        "v0.27.0",
+        "v0.30.0"
+      ]
+    },
+    "added": [
+      "github:dsse-lf/dsse",
+      "github:in-toto/attestation",
+      "github:secure-systems-lab/go-securesystemslib",
+      "github:sigstore/sigstore-js",
+      "url:https://nodejs.org/api/crypto.html",
+      "url:https://nodejs.org/api/sqlite.html",
+      "url:https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "url:https://theupdateframework.github.io/papers/survivable-key-compromise-ccs2010.pdf",
+      "url:https://theupdateframework.io/docs/security",
+      "url:https://www.sqlite.org/atomiccommit.html",
+      "url:https://www.sqlite.org/lang_transaction.html",
+      "url:https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/nikitin",
+      "url:https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias"
+    ],
+    "removed": 0,
+    "total": 824
+  },
+  {
+    "date": "2026-12-23",
+    "versions": {
       "epcis": [
         "v0.10.0",
         "v0.12.0"
@@ -255,19 +281,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 754
-  },
-  {
-    "date": "2026-12-19",
-    "versions": {
-      "node-pg-defense": [
-        "v0.25.0",
-        "v0.26.0"
-      ]
-    },
-    "added": [
-      "github:anthropics/via-align"
-    ],
-    "removed": 0,
-    "total": 752
   }
 ];

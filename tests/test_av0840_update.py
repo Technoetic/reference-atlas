@@ -14,7 +14,7 @@ from update_av0840_references import ADDITIONS, AFTER, BEFORE, PLUGIN, prepare
 AV_COUNTS = (126, 81, 61, 6, 274, 594, 52)  # shared +1: EPCIS v0.12.0 cites the Lean exports source
 # EPCIS v0.12.0 also cites the Lean exports source, after its agentic-vault use.
 EXPECTED_PLUGINS = {
-    'url:https://math.mit.edu/~drew/openai-bsd': [PLUGIN, 'epcis'],
+    'url:https://math.mit.edu/~drew/openai-bsd': [PLUGIN, 'epcis', 'node-pg-defense'],
     'github:meta-models/muse-inference': [PLUGIN],
 }
 CARD_INDEX = {
@@ -93,6 +93,8 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                         'https://github.com/Technoetic/EPCIS-CBV/blob/'
                         '184ca10f59cc76958aa28707d11ec356f4998ac7/docs/references.md#L160',
                     )
+                    self.assertEqual(card['currentEvidenceUrls'][5],
+                                     source['uses'][2]['evidence'][0]['url'])
                 else:
                     self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
                 self.assertEqual(
