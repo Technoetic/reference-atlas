@@ -114,6 +114,7 @@ EXPECTED_COVERAGE={
     ('v0.84.0','v0.60.0','v0.27.0','v0.22.0','v0.10.0'):(126,87,62,808,1586),
     ('v0.84.0','v0.60.0','v0.27.0','v0.22.0','v0.12.0'):(126,87,62,809,1590),
     ('v0.84.0','v0.60.0','v0.30.0','v0.22.0','v0.12.0'):(126,87,62,822,1617),
+    ('v0.84.0','v0.60.0','v0.30.0','v0.22.0','v0.13.0'):(126,87,62,823,1618),
 }
 
 class DeliveryTests(unittest.TestCase):
@@ -187,7 +188,7 @@ class DeliveryTests(unittest.TestCase):
                       'v0.55.0':(59,173,333,63),
                       'v0.56.0':(59,175,340,63),
                       'v0.57.0':(65,185,356,66),'v0.59.0':(65,188,362,68 if versions[-1]=='v0.9.0' else 67),
-                      'v0.60.0':(71,196,372,75 if versions[-1]=='v0.12.0' else 74 if versions[0] in ('v0.83.0','v0.84.0') else 71 if versions[3:]==('v0.19.0','v0.10.0') else 68)}
+                      'v0.60.0':(71,196,372,75 if versions[-1] in ('v0.12.0','v0.13.0') else 74 if versions[0] in ('v0.83.0','v0.84.0') else 71 if versions[3:]==('v0.19.0','v0.10.0') else 68)}
         sxc_withheld = [s for s in withheld if any(u['plugin'] == 'semantic-crosscheck' for u in s['uses'])]
         sxc_withheld_rows = sum(len(u['evidence']) for s in sxc_withheld for u in s['uses']
                                 if u['plugin'] == 'semantic-crosscheck')
