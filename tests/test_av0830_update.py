@@ -85,9 +85,10 @@ class AgenticVaultV0830Tests(unittest.TestCase):
                         f'{row["file"]}#L{row["line"]}',
                     )
                 if sid in SHARED_EXPECTED_PRIOR:
+                    more = ['node-pg-defense'] if sid in {'github:astra-project/astra-spec', 'arxiv:2612.17605'} else []
                     self.assertEqual(
                         [u['plugin'] for u in source['uses']],
-                        [*SHARED_EXPECTED_PRIOR[sid], PLUGIN],
+                        [*SHARED_EXPECTED_PRIOR[sid], PLUGIN, *more],
                     )
                 else:
                     self.assertEqual([u['plugin'] for u in source['uses']], [PLUGIN])
