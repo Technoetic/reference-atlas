@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 import update_epcis0120_references as update
 
-SHA = '184ca10f59cc76958aa28707d11ec356f4998ac7'
+SHA = '7ee3667c3e3603af1e9d9d3623c64fab82a69e7f'  # repinned by v0.13.0 sync
 PRIOR_SHA = '5488a86f78fd122c10cfdc77cb3953ff3be71b72'
 PREFIX = f'https://github.com/Technoetic/EPCIS-CBV/blob/{SHA}/'
 NEW_SOURCE = 'url:https://untp.unece.org/docs/design-patterns/ChainOfCustody'
@@ -21,9 +21,9 @@ ADDED_USES = {
 }
 # The only repinned citations whose line moved, both in docs/cbv.md.
 MOVED = {
-    'url:https://ref.gs1.org/standards/tds/2.3.0': [('docs/references.md', 49), ('docs/cbv.md', 198)],
+    'url:https://ref.gs1.org/standards/tds/2.3.0': [('docs/references.md', 49), ('docs/cbv.md', 219)],
     'url:https://semiceu.github.io/Core-Business-Vocabulary/releases/2.3.0':
-        [('docs/references.md', 68), ('docs/cbv.md', 240)],
+        [('docs/references.md', 68), ('docs/cbv.md', 261)],
 }
 
 
@@ -40,16 +40,16 @@ class EpcisV0120Tests(unittest.TestCase):
 
     def test_pin_and_counts(self):
         snap = self.data['snapshots']['epcis']
-        self.assertEqual((snap['version'], snap['commit']), ('v0.12.0', SHA))
+        self.assertEqual((snap['version'], snap['commit']), ('v0.13.0', SHA))
         self.assertEqual(snap['url'], f'https://github.com/Technoetic/EPCIS-CBV/tree/{SHA}')
         rows = [row for s in self.sources.values() for u in s['uses']
                 if u['plugin'] == 'epcis' for row in u['evidence']]
-        self.assertEqual(len(rows), 101)
+        self.assertEqual(len(rows), 102)
         for row in rows:
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 28, 24, 14, 86, 18 + int('bqa' in self.data['snapshots'])])
+                          [20, 29, 24, 14, 87, 18 + int('bqa' in self.data['snapshots'])])
 
     def test_new_source_has_cited_evidence(self):
         source = self.sources[NEW_SOURCE]
