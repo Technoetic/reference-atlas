@@ -3,6 +3,38 @@ export const releases = [
   {
     "date": "2026-12-24",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.60.0",
+        "v0.64.0"
+      ]
+    },
+    "added": [
+      "arxiv:2507.12286",
+      "arxiv:2607.07272",
+      "arxiv:2607.08044",
+      "arxiv:2609.00095",
+      "arxiv:2609.06301",
+      "arxiv:2610.22442",
+      "arxiv:2611.17052",
+      "arxiv:2611.28516",
+      "arxiv:2612.04426",
+      "doi:10.14778/3749646.3749727",
+      "doi:10.24963/kr.2026/19",
+      "github:apache/ossie",
+      "github:apache/ossie-converters",
+      "github:eyereasoner/eyeleng",
+      "github:haoran-ding/sqlution",
+      "github:wanteatfruit/sqlwitness",
+      "url:https://dev.meta.ai/docs/muse-glimmer",
+      "url:https://www.w3.org/TR/shacl12-profiling",
+      "url:https://www.w3.org/TR/sparql12-rl"
+    ],
+    "removed": 0,
+    "total": 844
+  },
+  {
+    "date": "2026-12-24",
+    "versions": {
       "epcis": [
         "v0.12.0",
         "v0.13.0"
@@ -261,20 +293,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 757
-  },
-  {
-    "date": "2026-12-19",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.57.0",
-        "v0.59.0"
-      ]
-    },
-    "added": [
-      "github:blackcat-informatics/purrdf",
-      "url:http://w3id.org/rml"
-    ],
-    "removed": 0,
-    "total": 756
   }
 ];

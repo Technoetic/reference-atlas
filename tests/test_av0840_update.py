@@ -11,11 +11,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import canonical_key, find_matches, repository, validate_catalog
 from update_av0840_references import ADDITIONS, AFTER, BEFORE, PLUGIN, prepare
 
-AV_COUNTS = (126, 81, 61, 6, 274, 594, 52)  # shared +1: EPCIS v0.12.0 cites the Lean exports source
+AV_COUNTS = (126, 81, 61, 6, 274, 594, 53)  # shared +1: semantic v0.64.0 cites muse-inference  # shared +1: EPCIS v0.12.0 cites the Lean exports source
 # EPCIS v0.12.0 also cites the Lean exports source, after its agentic-vault use.
 EXPECTED_PLUGINS = {
-    'url:https://math.mit.edu/~drew/openai-bsd': [PLUGIN, 'epcis', 'node-pg-defense'],
-    'github:meta-models/muse-inference': [PLUGIN],
+    'url:https://math.mit.edu/~drew/openai-bsd': [PLUGIN, 'epcis', 'node-pg-defense', 'semantic-crosscheck'],
+    'github:meta-models/muse-inference': [PLUGIN, 'semantic-crosscheck'],
 }
 CARD_INDEX = {
     'url:https://math.mit.edu/~drew/openai-bsd': (803, 'MUTATION PROBE', 'media/cards/card-803-mutation-probe.webp'),
@@ -96,7 +96,8 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                     self.assertEqual(card['currentEvidenceUrls'][5],
                                      source['uses'][2]['evidence'][0]['url'])
                 else:
-                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
+                    # Commissioned on the agentic-vault evidence; semantic v0.64.0 appended its row.
+                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'][:-1])
                 self.assertEqual(
                     card['currentEvidenceUrls'],
                     [row['url'] for u in source['uses'] for row in u['evidence']],

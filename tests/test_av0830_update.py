@@ -85,7 +85,7 @@ class AgenticVaultV0830Tests(unittest.TestCase):
                         f'{row["file"]}#L{row["line"]}',
                     )
                 if sid in SHARED_EXPECTED_PRIOR:
-                    more = ['node-pg-defense'] if sid in {'github:astra-project/astra-spec', 'arxiv:2612.17605'} else []
+                    more = (['node-pg-defense'] if sid in {'github:astra-project/astra-spec', 'arxiv:2612.17605'} else []) + (['semantic-crosscheck'] if sid in {'github:astra-project/astra-spec', 'github:cloudspannerecosystem/spannercg', 'arxiv:2612.17605', 'url:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner'} else [])  # semantic v0.61.0 cites these four
                     self.assertEqual(
                         [u['plugin'] for u in source['uses']],
                         [*SHARED_EXPECTED_PRIOR[sid], PLUGIN, *more],
