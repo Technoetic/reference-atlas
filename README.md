@@ -212,6 +212,18 @@ Morph-KGC, datacontract-cli and pgvector. Verify the commit, then use
 and review the previews before repeating that command with `--apply`. Rebuild
 the release history with `python scripts/release_history.py`.
 
+To reproduce the Agentic Vault v0.84.0 to v0.85.0 update (covering v0.84.1 and
+v0.85.0) from the prior Atlas snapshot, run
+`python scripts/update_av0850_references.py --av-repo <checkout>` with both
+public tags available. The dry run repins every prior vault citation (527 active
+rows: 501 unchanged, 26 moved), registers Anthropic's *Contextual Retrieval*
+article cited in v0.84.1, and appends five Agentic Vault v0.85.0 citations to
+the already-registered `bsafdi/axionMultiPhysics` project. Verify the commit,
+then use `--apply` to update the registry. Run
+`python scripts/render_cards.py 819 820` and review the previews before
+repeating that command with `--apply`. Rebuild the release history with
+`python scripts/release_history.py`.
+
 To reproduce the Agentic Vault v0.83.0 to v0.84.0 update from the prior Atlas
 snapshot, run `python scripts/update_av0840_references.py --av-repo <checkout>`
 with both public tags available. The dry run repins every prior vault citation

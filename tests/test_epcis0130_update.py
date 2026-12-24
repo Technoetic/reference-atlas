@@ -38,7 +38,8 @@ class EpcisV0130Tests(unittest.TestCase):
         self.assertEqual(source['kind'], 'project')
         self.assertEqual(source['title'], 'axionMultiPhysics')
         self.assertEqual([(u['plugin'], u['role']) for u in source['uses']],
-                         [('epcis', 'reference'), ('semantic-crosscheck', 'reference')])  # semantic v0.64.0 also cites it
+                         [('epcis', 'reference'), ('semantic-crosscheck', 'reference'),
+                          ('agentic-vault', 'reference')])  # semantic v0.64.0 & av v0.85.0 also cite it
         rows = source['uses'][0]['evidence']
         self.assertEqual([(r['file'], r['line']) for r in rows],
                          [('docs/references.md', 182)])

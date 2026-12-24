@@ -33,6 +33,8 @@ class AgenticVaultV0840Tests(unittest.TestCase):
 
     def test_snapshot_pin_and_plugin_counts(self):
         snap = self.catalog['snapshots'][PLUGIN]
+        if snap['version'] != AFTER[0]:
+            self.skipTest('The v0.84.0 pin check applies when agentic-vault is pinned at v0.84.0.')
         self.assertEqual((snap['version'], snap['commit']), AFTER)
         self.assertEqual(repository(PLUGIN), 'agentic-vault')
         self.assertEqual(snap['url'], f'https://github.com/Technoetic/agentic-vault/tree/{AFTER[1]}')
@@ -73,10 +75,11 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                 self.assertEqual(len(use['evidence']), len(spec['citations']))
                 self.assertEqual({e['file'] for e in use['evidence']},
                                  {path for path, _ in spec['citations']})
+                active_sha = self.catalog['snapshots'][PLUGIN]['commit']
                 for row in use['evidence']:
                     self.assertEqual(
                         row['url'],
-                        f'https://github.com/Technoetic/agentic-vault/blob/{AFTER[1]}/'
+                        f'https://github.com/Technoetic/agentic-vault/blob/{active_sha}/'
                         f'{row["file"]}#L{row["line"]}',
                     )
                 card = self.art[index]
@@ -86,8 +89,9 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                 self.assertEqual(card['generationMode'], 'procedural 3D')
                 self.assertEqual(card['generationReferenceUrls'], [source['url']])
                 if sid == 'url:https://math.mit.edu/~drew/openai-bsd':
-                    # Commissioned on the agentic-vault evidence; EPCIS v0.12.0 appended its row.
-                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'][:4])
+                    # Commissioned on the agentic-vault v0.84.0 evidence; EPCIS, NPD and SXC appended rows.
+                    self.assertEqual(len(card['generationEvidenceUrls']), 4)
+                    self.assertTrue(all(AFTER[1] in url for url in card['generationEvidenceUrls']))
                     self.assertEqual(
                         card['currentEvidenceUrls'][4],
                         'https://github.com/Technoetic/EPCIS-CBV/blob/'
@@ -96,8 +100,9 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                     self.assertEqual(card['currentEvidenceUrls'][5],
                                      source['uses'][2]['evidence'][0]['url'])
                 else:
-                    # Commissioned on the agentic-vault evidence; semantic v0.64.0 appended its row.
-                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'][:-1])
+                    # Commissioned on the agentic-vault v0.84.0 evidence; semantic v0.64.0 appended its row.
+                    self.assertEqual(len(card['generationEvidenceUrls']), 4)
+                    self.assertTrue(all(AFTER[1] in url for url in card['generationEvidenceUrls']))
                 self.assertEqual(
                     card['currentEvidenceUrls'],
                     [row['url'] for u in source['uses'] for row in u['evidence']],
