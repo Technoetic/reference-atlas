@@ -35,7 +35,7 @@ class EpcisV0100Tests(unittest.TestCase):
             self.assertTrue(row['url'].startswith(PREFIX), row['url'])
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 29, 24, 14, 87, 18 + int('bqa' in self.data['snapshots'])])
+                         [20, 29, 24, 14, 87, 19 + int('bqa' in self.data['snapshots'])])
 
     def test_new_sources_have_cards_and_evidence(self):
         for sid, (index, label, evidence_rows) in ADDED.items():

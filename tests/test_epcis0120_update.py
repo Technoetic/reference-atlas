@@ -49,7 +49,7 @@ class EpcisV0120Tests(unittest.TestCase):
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                          [20, 29, 24, 14, 87, 18 + int('bqa' in self.data['snapshots'])])
+                          [20, 29, 24, 14, 87, 19 + int('bqa' in self.data['snapshots'])])
 
     def test_new_source_has_cited_evidence(self):
         source = self.sources[NEW_SOURCE]

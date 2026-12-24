@@ -48,6 +48,7 @@ class DecisionRouterV0190Tests(unittest.TestCase):
                     expected_plugins = {'epcis', PLUGIN} if index == 798 else {'epcis', PLUGIN, 'agentic-vault'}
                     if index in (797, 798):
                         expected_plugins.add('node-pg-defense')
+                    expected_plugins.add('semantic-crosscheck')  # semantic v0.61.0 cites these sources
                     self.assertEqual({u['plugin'] for u in source['uses']}, expected_plugins)
                     self.assertIn('v0.10.0', source['note'])
                     self.assertIn('v0.19.0', source['note'])

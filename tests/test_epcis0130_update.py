@@ -31,14 +31,14 @@ class EpcisV0130Tests(unittest.TestCase):
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 29, 24, 14, 87, 19])
+                         [20, 29, 24, 14, 87, 20])  # shared +1: semantic v0.64.0
 
     def test_new_source_has_cited_evidence(self):
         source = self.sources[NEW_SOURCE]
         self.assertEqual(source['kind'], 'project')
         self.assertEqual(source['title'], 'axionMultiPhysics')
         self.assertEqual([(u['plugin'], u['role']) for u in source['uses']],
-                         [('epcis', 'reference')])
+                         [('epcis', 'reference'), ('semantic-crosscheck', 'reference')])  # semantic v0.64.0 also cites it
         rows = source['uses'][0]['evidence']
         self.assertEqual([(r['file'], r['line']) for r in rows],
                          [('docs/references.md', 182)])
