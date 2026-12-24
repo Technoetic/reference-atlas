@@ -3,6 +3,20 @@ export const releases = [
   {
     "date": "2026-12-24",
     "versions": {
+      "agentic-vault": [
+        "v0.84.0",
+        "v0.85.0"
+      ]
+    },
+    "added": [
+      "url:https://www.anthropic.com/research/contextual-retrieval"
+    ],
+    "removed": 0,
+    "total": 845
+  },
+  {
+    "date": "2026-12-24",
+    "versions": {
       "semantic-crosscheck": [
         "v0.60.0",
         "v0.64.0"
@@ -279,19 +293,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 762
-  },
-  {
-    "date": "2026-12-20",
-    "versions": {
-      "decision-router": [
-        "v0.17.0",
-        "v0.18.1"
-      ]
-    },
-    "added": [
-      "url:https://www.youtube.com/watch?v=PDHSgAsz_IE"
-    ],
-    "removed": 0,
-    "total": 757
   }
 ];

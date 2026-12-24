@@ -4233,6 +4233,28 @@ def sculpture(index):
             p = (i-1)*.56*X+1.31*Z
             ring(p, .23, .03, 'brass', Y)
             ball(p, .115, mat)
+    elif index == 819:  # Enclosing heading context for cited line selection
+        box(-.86*Z, (3.85, 2.25, .24), 'ink')
+        for i, mat in enumerate(('lapis', 'jade', 'brass')):
+            x = (i - 1) * 1.18
+            box(x*X - .56*Z, (.86, 1.56, .26), 'cream')
+            box(x*X + .68*Z, (.92, 1.06, .34), mat)
+            for dy in (-.34, .34):
+                bar(x*X + dy*Y - .44*Z, x*X + dy*Y + .56*Z, .048, 'silver')
+        ring(-.34*Z, .62, .078, 'gold')
+        ball(1.16*Z, .24, 'mint')
+        bar(.0*X + .84*Z, .0*X + 1.02*Z, .052, 'gold')
+    elif index == 820:  # Provenance tags, doc/code parity rails and skip stop
+        box(-.96*Z, (4.1, 2.1, .24), 'carbon')
+        for i, (h, mat) in enumerate(((1.18, 'brass'), (1.58, 'silver'), (1.98, 'lapis'))):
+            p = (-1.38 + i*.72)*X - .84*Z
+            disc(p + .5*h*Z, .28, h, mat)
+            ring(p + h*Z, .32, .045, 'gold')
+        for dz in (-.30, .14):
+            bar(-1.52*X + dz*Z, 1.48*X + dz*Z, .052, 'gold')
+        disc(.72*X - .08*Z, .72, .26, 'jade', X, hole=.46)
+        ball(1.56*X + .14*Z, .27, 'mint')
+        box(1.54*X - .62*Y - .44*Z, (.34, .66, .58), 'coral', angles=(0, .42, -.28))
     return scene
 
 
@@ -5447,4 +5469,10 @@ EDITIONS = {
     818: ("url:https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/nikitin", "SKIP BRIDGE",
           "Five alternating brass and lapis stations form a low chain beneath two overlapping gold and silver arches and a floating group of three luminous observer beads.",
           -20, 22, "ice"),
+    819: ("url:https://www.anthropic.com/research/contextual-retrieval", "HEADING CONTEXT",
+          "Three parallel cream passage slabs lie on a dark plinth under tall lapis, jade and brass section headers connected by vertical silver context pins, while a gold pointer ring selects the jade passage crowned by a luminous mint bead.",
+          -22, 26, "jade"),
+    820: ("github:bsafdi/axionmultiphysics", "PROVENANCE TAGS",
+          "Three graduated brass, silver and lapis provenance columns rise from a dark verification slab linked by twin gold parity rails through a hollow jade diagnostic gate toward a luminous mint verdict bead and an upright coral skip stop.",
+          23, 27, "gold"),
 }

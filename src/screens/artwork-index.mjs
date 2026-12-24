@@ -818,4 +818,6 @@ export const artworkIndex = Object.freeze({
   "url:https://www.sqlite.org/lang_transaction.html": Object.freeze({key: "card-816-merge-gate", src: new URL("../../media/cards/card-816-merge-gate.webp", import.meta.url).href, label: "MERGE GATE", word: "MERGE GATE"}),
   "url:https://www.sqlite.org/atomiccommit.html": Object.freeze({key: "card-817-commit-press", src: new URL("../../media/cards/card-817-commit-press.webp", import.meta.url).href, label: "COMMIT PRESS", word: "COMMIT PRESS"}),
   "url:https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/nikitin": Object.freeze({key: "card-818-skip-bridge", src: new URL("../../media/cards/card-818-skip-bridge.webp", import.meta.url).href, label: "SKIP BRIDGE", word: "SKIP BRIDGE"}),
+  "url:https://www.anthropic.com/research/contextual-retrieval": Object.freeze({key: "card-819-heading-context", src: new URL("../../media/cards/card-819-heading-context.webp", import.meta.url).href, label: "HEADING CONTEXT", word: "HEADING CONTEXT"}),
+  "github:bsafdi/axionmultiphysics": Object.freeze({key: "card-820-provenance-tags", src: new URL("../../media/cards/card-820-provenance-tags.webp", import.meta.url).href, label: "PROVENANCE TAGS", word: "PROVENANCE TAGS"}),
 });

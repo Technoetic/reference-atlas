@@ -38,7 +38,8 @@ class SemanticV0640Tests(unittest.TestCase):
     def test_axion_gained_semantic_use(self):
         source = self.sources[AXION]
         self.assertEqual([(u['plugin'], u['role']) for u in source['uses']],
-                         [('epcis', 'reference'), ('semantic-crosscheck', 'reference')])
+                         [('epcis', 'reference'), ('semantic-crosscheck', 'reference'),
+                          ('agentic-vault', 'reference')])
         rows = source['uses'][1]['evidence']
         self.assertEqual([(r['file'], r['line']) for r in rows],
                          [('docs/references.md', 266)])
