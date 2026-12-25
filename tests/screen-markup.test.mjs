@@ -55,9 +55,9 @@ test('an address gets a yes-or-no answer, a plain search does not', () => {
   const cases = {
     'https://arxiv.org/abs/2502.12110v2': ['known', '이미 참고한 자료입니다'],
     'https://www.rfc-editor.org/rfc/rfc1': ['not_found', '이 목록에는 없습니다'],
-    'https://github.com/example/tool': ['cited', '카드는 없지만 저장소 문서에 나온 주소입니다'],
+    'https://github.com/example/tool': ['cited', '카드는 없지만 저장소에 나온 주소입니다'],
     'Xu et al. 2025, arXiv:2502.12110': ['possible', '글에 든 주소나 번호는 이미 참고한 자료입니다'],
-    'the tool at https://github.com/example/tool': ['cited', '카드는 없지만 글에 든 주소나 번호가 저장소 문서에 나옵니다'],
+    'the tool at https://github.com/example/tool': ['cited', '카드는 없지만 글에 든 주소나 번호가 저장소에 나옵니다'],
     'javascript:alert(1)': ['invalid', '알아볼 수 없는 주소입니다'],
   };
   for (const [query, expected] of Object.entries(cases)) {
@@ -78,8 +78,8 @@ test('a name gets an answer too, and a word that only stands in names does not',
     amem: ['possible', NAMED],
     'a mem': ['possible', NAMED],
     'wujiangxu/a-mem': ['known', '이미 참고한 자료입니다'],
-    'Example Tool': ['cited', '카드는 없지만 저장소 문서에 나온 자료입니다'],
-    'Example Tool: A Longer Title': ['cited', '카드는 없지만 저장소 문서에 나온 자료입니다'],
+    'Example Tool': ['cited', '카드는 없지만 저장소에 나온 자료입니다'],
+    'Example Tool: A Longer Title': ['cited', '카드는 없지만 저장소에 나온 자료입니다'],
   };
   for (const [query, expected] of Object.entries(cases)) {
     const answer = answerFor(catalog, query);
@@ -279,7 +279,7 @@ test('a name that stands in a document is answered above the cards and not repea
   const withTool = sampleCatalog();
   for (const source of withTool.sources.slice(2, 6)) source.summary = 'Tool for tests';
   const page = await openApp(t, { path: '?view=sources&q=Example Tool', catalog: withTool });
-  assert.match(page.inside('#answer').innerHTML, /저장소 문서에 나온 자료입니다[^]*Example Tool/);
+  assert.match(page.inside('#answer').innerHTML, /저장소에 나온 자료입니다[^]*Example Tool/);
   assert.equal(page.inside('#cited-group').innerHTML, '');
   // A plain search still lists such rows below the cards.
   page.app.screen.change({ q: 'Tool' });
@@ -298,12 +298,12 @@ test('a round of additions that is no longer kept says so and leads to the last 
 
 test('an address that only stands in a document is not followed by "nothing fits"', async t => {
   const page = await openApp(t, { path: '?view=sources&q=https://github.com/example/tool', catalog });
-  assert.match(page.inside('#answer').innerHTML, /저장소 문서에 나온 주소입니다/);
+  assert.match(page.inside('#answer').innerHTML, /저장소에 나온 주소입니다/);
   assert.match(page.inside('#source-results').innerHTML, /카드로 만든 자료는 없습니다/);
 });
 
 test('the about page says what has no card, how much of it there is, and that it can be looked up', () => {
-  inOrder(aboutMarkup(catalog), '카드 없이 문서에만 나온 주소', '취약점 번호', '이제 열리지 않는 주소', '이름만 적힌 자료 1건은 카드를 만들지 않았습니다', '몇째 줄', '이 기준을 정하기 전에');
+  inOrder(aboutMarkup(catalog), '카드 없이 나온 곳만 적은 주소와 번호', '취약점 번호', '이제 열리지 않는 주소', '이름만 적힌 자료 1건은 카드를 만들지 않았습니다', '몇째 줄', '이 기준을 정하기 전에');
   inOrder(aboutMarkup(catalog), 'AI 모델이 저장소의 인용 줄과 자료 소개를 읽고 썼습니다.', '그림의 이름입니다.');
 });
 

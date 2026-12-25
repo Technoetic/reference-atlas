@@ -7,7 +7,7 @@ The atlas is a static site and one data file. [README.md](README.md) says what i
 1. **Public facts only.** Entries come from the public documents of the six repositories in `src/core/repositories.mjs`. No company data, secrets, personal details or paths of a local computer, in data, code or commit messages.
 2. **Leave the six repositories alone.** If one of their documents is wrong, write a `caution` on the entry and tell the repository's owner. Do not edit it as part of work here.
 3. **Every quotation points to a fixed commit** and stands in that document word for word.
-4. **One source, one entry.** Sources are the same when an identifier or address is the same. A similar title is not enough. A paper and its code, or a project and an article about it, are two entries joined by `related`.
+4. **One source, one entry.** Sources are the same when an identifier or address is the same. A similar title is not enough. The `keys` of an entry are addresses of that one source, so two documents never share an entry. A paper and its code, or a paper and the draft standard made from it, are two entries joined by `related`. A page or a single notice that belongs to an entry is a row in `cited`. An issue or a file counts as its code repository.
 5. **Say only what the quoted lines and the original say.** A citation is not proof that code was copied or a result reproduced. Leave out a year, author or number that nobody gives.
 6. **"Not found" is not "new".** It means that this catalogue does not have the source.
 7. **Every public entry has its own picture.** Never reuse one for another entry: [docs/art-studio.md](docs/art-studio.md).
@@ -25,7 +25,7 @@ git fetch origin
 python -X utf8 scripts/registry.py scan --out sheet.json
 ```
 
-`git fetch` matters: the list of updates is counted from `origin/main`, and an old one makes a different file. `scan` reads the documents of the pinned releases and drafts a card for every address that has no entry yet. Titles, years and authors come from the publisher's records, quotations from the documents. A paper gets both of its official numbers, arXiv and DOI, when both carry the same title. What becomes a card:
+`git fetch` matters: the list of updates is counted from `origin/main`, and an old one makes a different file. It needs the whole history, so in a shallow clone the tools stop before they write anything; `git fetch --unshallow` gets the rest. `scan` reads the documents of the pinned releases and drafts a card for every address that has no entry yet, and for every standard and vulnerability number that stands only in the code. Titles, years and authors come from the publisher's records, quotations from the documents. A paper gets both of its official numbers, arXiv and DOI, when both carry the same title. What becomes a card:
 
 | In the document | Card |
 |---|---|
@@ -34,6 +34,8 @@ python -X utf8 scripts/registry.py scan --out sheet.json
 | A standard that is only named | no, `reason` is `mentioned` |
 | A tool cited as a reference, or used in the repository's tests | yes |
 | A vulnerability number | no, `reason` is `vulnerability`. Cards of this kind are from before this rule |
+| A standard that is named only in the code | no, `reason` is `mentioned` |
+| A page, an API reference or a single notice that belongs to a source with an entry | no, `reason` is `part`, and `see` names the entry |
 | A tool that appears only in install or run instructions | no, `reason` is `tool` |
 | The address of a service | no, `reason` is `service` |
 | The front page of a site | no, `reason` is `front`, and `see` names the entry of the page that was read |
@@ -63,7 +65,7 @@ A new release of a cited repository needs no hand work: the daily job moves its 
 python -X utf8 scripts/registry.py open arxiv:2502.12110 --out sheet.json
 ```
 
-Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card. That is slow, because every host gets a pause between two questions. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
+Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card. That is slow, because every host gets a pause between two questions. `check --facts --since origin/main` asks only about the cards you changed; the pull request does the same and writes the answers into the summary of its run. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
 
 ## When `main` moved while you worked
 
@@ -103,7 +105,7 @@ python -X utf8 scripts/registry.py check --quotations
 node scripts/build.mjs
 ```
 
-The pull request runs the same checks, the Python tests also on Windows, and makes the public files again to compare them. Send every change as a pull request and merge it with a merge commit or a squash. GitHub itself asks for less: `main` accepts any commit on which the required checks passed (`build`, and from the next release on also `windows`). Nobody can force a push or delete the branch, administrators included. The daily job uses this: it moves `main` to its own commit after both checks passed there.
+The pull request runs the same checks, the Python tests also on Windows, and makes the public files again to compare them. Send every change as a pull request and merge it with a merge commit or a squash. GitHub itself asks for less: `main` accepts any commit on which the required checks `build` and `windows` passed. Nobody can force a push or delete the branch, administrators included. The daily job uses this: it moves `main` to its own commit after both checks passed there.
 
 After a deployment, `scripts/check_site.py` compares the published site with the build. A red run named "live" means that readers see something else than what was built. The daily job reports the last failed deployment in the issue.
 

@@ -19,7 +19,7 @@ The app and its descriptions are in Korean. Titles and quoted lines stay in thei
 
 ## Look something up
 
-Put a web address, an arXiv number, a DOI, a GitHub address, an RFC, ISO or CVE number, or a title into the search box. Different addresses of the same paper lead to the same entry. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
+Put a web address, an arXiv number, a DOI, a GitHub address, an RFC, ISO or CVE number, or a title into the search box. The arXiv, DOI, conference and PubMed addresses of a paper lead to one entry when they are known to be the same paper; if an address finds nothing, try the title. The name of one of the six repositories, such as `EPCIS`, lists what it cites. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
 
 From a terminal you need Git and Python 3.10 or later, and nothing else. If `python` is not found, type `python3`. This downloads the scripts without the pictures:
 
@@ -38,13 +38,13 @@ The answers are in Korean and start with one of these words, as in `[known]`:
 |---|---|
 | `known` | The address or number belongs to an entry. |
 | `possible` | Something close exists: a similar name, another version, a page about the same work or standard, or a known address inside a longer text. Open it and compare. |
-| `cited` | There is no entry, but a repository's document mentions it or another version of it. The answer names the line. |
+| `cited` | There is no entry, but a repository's document or code mentions it or another version of it. The answer names the line. |
 | `not_found` | It is not in this catalogue. That does not prove the source is new. |
 | `invalid` | The input could not be read as a source. |
 
 The exit code is `0` when everything was answered, `2` when the catalogue could not be read, and `4` when an input was `invalid`. With `--fail-on-known` it is `3` as soon as one source is `known`, even if another input was `invalid`.
 
-For a program, add `--json`: the answers and the error messages are then JSON. Output is UTF-8; `--ascii` writes the JSON without any Korean letters.
+For a program, add `--json`: the answers and the error messages are then JSON. Output is UTF-8. Windows PowerShell 5.1 garbles Korean when it passes output on to another command: add `--ascii`, which writes the JSON without any Korean letters.
 
 ## What an entry tells you
 
@@ -54,7 +54,7 @@ For a program, add `--json`: the answers and the error messages are then JSON. O
 
 ## What it does not tell you
 
-- It only knows what the six repositories wrote in their public documents. Something that was read but never written down is not here.
+- It knows the sources and numbers in the public documents of the six repositories, and the standards and vulnerability numbers in their code. Something that was read but never written down is not here.
 - A citation is not proof that code was copied or that a result was reproduced.
 - The Korean sentences were written by an AI model from the quoted lines and checked by other AI runs and by tests. No author of a source reviewed them, and they can be wrong. The quoted lines are exact copies, so trust those first.
 - The picture on a card is an illustration, not a figure from the source.

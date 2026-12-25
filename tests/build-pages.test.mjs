@@ -36,7 +36,7 @@ test('a source page says what the source is, where it was used and how to get on
     '틀린 내용 알리기',
     '>앱에서 보기</a>',
     '<p>요약과 쓰임 설명은 AI 모델이 썼고 틀릴 수 있으니 인용문과 원문을 먼저 믿으세요. 요약, 쓰임 설명, 그림은 MIT 조건으로',
-    'href="https://github.com/Technoetic/reference-atlas/blob/main/LICENSE"',
+    'href="https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms"',
   ]) assert.ok(html.includes(expected), expected);
 });
 

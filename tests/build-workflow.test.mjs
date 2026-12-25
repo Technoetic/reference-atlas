@@ -8,7 +8,7 @@ const jobs = Object.fromEntries(workflow.split('\njobs:\n')[1].split(/^ {2}(?=[a
   .map(text => [text.slice(0, text.indexOf(':')), text]));
 
 test('nothing is published or promoted unless both test jobs pass', () => {
-  assert.deepEqual(Object.keys(jobs), ['build', 'windows', 'promote', 'deploy', 'live']);
+  assert.deepEqual(Object.keys(jobs), ['build', 'windows', 'facts', 'promote', 'deploy', 'live']);
   assert.match(jobs.promote, /^ {4}needs: \[build, windows\]$/m);
   assert.match(jobs.deploy, /^ {4}needs: \[build, windows\]$/m);
 });
@@ -52,7 +52,7 @@ test('actions are pinned to commits and only two jobs may write', () => {
   assert.ok(actions.length >= 6);
   for (const action of actions) assert.match(action, /@[a-f0-9]{40}$/);
   assert.match(workflow, /^permissions:\n {2}contents: read$/m);
-  for (const name of ['build', 'windows', 'live']) assert.doesNotMatch(jobs[name], /: write/);
+  for (const name of ['build', 'windows', 'facts', 'live']) assert.doesNotMatch(jobs[name], /: write/);
 });
 
 test('a refresh branch may change only generated data', () => {

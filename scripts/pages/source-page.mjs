@@ -151,7 +151,7 @@ export function sourcePage(source, { catalog, byID, image, stylesheet }) {
     names(source),
     `    <footer>
       <p>${webLink(reportURL(source), '틀린 내용 알리기')} · <a href="../">모든 자료 목록</a></p>
-      <p>${AI_NOTE} 요약, 쓰임 설명, 그림은 MIT 조건으로 쓸 수 있습니다. 제목과 인용문은 원저작자의 것입니다. ${webLink(`${REPOSITORY}/blob/main/LICENSE`, '이용 조건')}</p>
+      <p>${AI_NOTE} 요약, 쓰임 설명, 그림은 MIT 조건으로 쓸 수 있습니다. 제목과 인용문은 원저작자의 것입니다. ${webLink(`${REPOSITORY}/blob/main/docs/data.md#terms`, '이용 조건')}</p>
     </footer>`,
   ].filter(Boolean).join('\n');
   return page({

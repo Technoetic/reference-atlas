@@ -112,7 +112,7 @@ def release_blocks(report):
     return [
         Block('릴리스를 따라가지 못한 저장소', '각 줄 끝에 적은 일을 합니다.', releases),
         Block('문서와 더는 맞지 않는 인용문', f'문서를 열어 지금 문장을 확인합니다. 줄 끝의 명령으로 카드를 꺼내 sheet.json의 인용문과 줄 번호를 고치고 {CHANGE}으로 넣습니다.', quotations),
-        Block('문서에는 있는데 목록에 없는 주소', f'나온 곳을 열어 자료인지 봅니다. `{TOOL} scan --out sheet.json`으로 초안을 만들어 채우고 {CHANGE}으로 넣습니다. '
+        Block('저장소에는 있는데 목록에 없는 주소와 번호', f'나온 곳을 열어 자료인지 봅니다. `{TOOL} scan --out sheet.json`으로 초안을 만들어 채우고 {CHANGE}으로 넣습니다. '
               '카드로 둘 자료가 아니면 작업표에 reason만 적습니다.', addresses, SHOWN_ADDRESSES),
     ]
 

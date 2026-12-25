@@ -25,7 +25,7 @@ WORDS = read_table('words.mjs')
 ANSWERS = {
     'known': '이미 참고한 자료',
     'possible': '비슷한 자료가 있음 - 같은 것인지 확인 필요',
-    'cited': '카드는 없지만 저장소 문서에 나옴',
+    'cited': '카드는 없지만 저장소에 나옴',
     'not_found': '이 목록에 없음',
     'invalid': '알아볼 수 없는 입력',
 }

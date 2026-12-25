@@ -33,10 +33,10 @@ const POSSIBLE = {
   mentioned: '글에 든 주소나 번호는 이미 참고한 자료입니다',
 };
 const CITED = {
-  identifier: '카드는 없지만 저장소 문서에 나온 주소입니다',
-  version: '카드는 없지만 같은 문서의 다른 판이 저장소 문서에 나옵니다',
-  related: '카드는 없지만 관련 주소가 저장소 문서에 나옵니다',
-  mentioned: '카드는 없지만 글에 든 주소나 번호가 저장소 문서에 나옵니다',
+  identifier: '카드는 없지만 저장소에 나온 주소입니다',
+  version: '카드는 없지만 같은 문서의 다른 판이 저장소에 나옵니다',
+  related: '카드는 없지만 관련 주소가 저장소에 나옵니다',
+  mentioned: '카드는 없지만 글에 든 주소나 번호가 저장소에 나옵니다',
 };
 
 /** What the list under the box holds when the words name one of the six repositories. */
@@ -50,7 +50,7 @@ function words(catalog, query, found, note) {
   switch (status) {
     case 'known': return ['이미 참고한 자료입니다', cards];
     case 'possible': return [POSSIBLE[basis] ?? '비슷한 자료가 있습니다 — 같은 것인지 확인하세요', cards];
-    case 'cited': return [CITED[basis] ?? '카드는 없지만 저장소 문서에 나온 자료입니다', `<ul class="cited-list">${cited.map(row => citedRow(catalog, row)).join('')}</ul>`];
+    case 'cited': return [CITED[basis] ?? '카드는 없지만 저장소에 나온 자료입니다', `<ul class="cited-list">${cited.map(row => citedRow(catalog, row)).join('')}</ul>`];
     case 'invalid': return ['알아볼 수 없는 주소입니다', `<p>이런 꼴로 넣어 주세요: ${EXAMPLES.map(text =>
       `<a href="${esc(link({ view: 'sources', q: text }))}" data-nav>${esc(text)}</a>`).join(' · ')}</p>`];
     default: return ['이 목록에는 없습니다', '<p>새로운 자료라는 증거는 아닙니다. 제목의 일부로도 찾아보세요.</p>'];

@@ -227,7 +227,7 @@ export class SourcesScreen {
     this.$('.source-pages').innerHTML = pagination(page, pages);
     this.$('.source-pages').hidden = pages < 2;
     this.$('#cited-group').innerHTML = cited.length
-      ? `<h2>카드는 없지만 저장소 문서에 나온 것 ${cited.length}건</h2><ul class="cited-list">${cited.map(row => citedRow(catalog, row)).join('')}</ul>` : '';
+      ? `<h2>카드는 없지만 저장소에 나온 것 ${cited.length}건</h2><ul class="cited-list">${cited.map(row => citedRow(catalog, row)).join('')}</ul>` : '';
     this.$('#cited-group').hidden = !cited.length;
     if (focused) this.focusSource(focused);
     const missed = partial && answer?.status === 'not_found';
