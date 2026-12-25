@@ -37,7 +37,7 @@ REGISTRY, GONE = 'data/registry.source.json', 'data/excluded-sources.json'
 FIELDS = ('id', 'kind', 'title', 'url', 'year', 'yearBasis', 'firstAuthor', 'authorCount', 'summary', 'tags', 'keys', 'aliases', 'related', 'uses')
 OPTIONAL = {'yearBasis', 'firstAuthor', 'authorCount', 'related'}
 FACTS = ('title', 'url', 'year', 'firstAuthor', 'authorCount', 'kind', 'keys')
-KIND = {'arxiv': 'paper', 'doi': 'paper', 'github': 'project'}
+KIND = {'arxiv': 'paper', 'doi': 'paper', 'github': 'project', 'iso': 'format'}
 QUOTATIONS = 3
 
 
@@ -190,7 +190,8 @@ def merge(registry, cards):
                 if key in record.get('related', []):
                     record['related'] = [see if other == key else other for other in record['related']]
         else:
-            records[key] = {name: card.get(name) for name in FIELDS if name not in OPTIONAL or card.get(name)}
+            optional = OPTIONAL | {'summary'} if card.get('kind') == 'research-name' else OPTIONAL  # Nobody explains a bare name.
+            records[key] = {name: card.get(name) for name in FIELDS if name not in optional or card.get(name)}
     result['sources'] = list(records.values())
     return result
 

@@ -313,6 +313,19 @@ class Existing(Case):
         expected = registry()['sources'][0] | {'summary': SUMMARY}
         self.assertEqual(self.read('data/registry.source.json')['sources'], [expected])
 
+    def test_a_bare_name_gets_the_number_it_is_known_by(self):
+        data = registry()
+        name = {'id': 'name:other study', 'kind': 'research-name', 'title': 'Other Study', 'url': None, 'year': None, 'tags': ['기타'], 'keys': ['name:other study'], 'aliases': [],
+                'uses': [{'plugin': 'epcis', 'role': 'unresolved', 'evidence': [quoted('epcis', 'README.md', 5)]}]}
+        data['sources'].append(name)
+        self.write('data/registry.source.json', data)
+        cards = self.cards('open', name['id'])
+        cards[name['id']]['keys'].append('arxiv:2603.00056')
+        code, said = self.apply(*cards.values())
+        self.assertEqual(code, 0, said)
+        self.assertEqual(self.read('data/registry.source.json')['sources'][1], {**name, 'keys': ['name:other study', 'arxiv:2603.00056']})
+        self.assertEqual(find_matches(self.read('data/catalog.json'), 'arXiv:2603.00056')['status'], 'cited')
+
     def test_changed_facts_are_printed(self):
         card = self.cards('open', 'https://arxiv.org/pdf/2601.00012v3')[OLD]
         self.assertNotIn('이미 있던 카드에서', self.apply(card)[1])

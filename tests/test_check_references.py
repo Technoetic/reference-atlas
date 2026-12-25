@@ -249,7 +249,7 @@ class AnswerTests(CommandCase):
             self.assertIn(f'[{status}] {phrase}: {asked}\n', text)
         first, row = SMALL['sources'][0], SMALL['cited'][0]
         for part in (f"{first['title']} ({first['year']})", first['summary'], first['url'], A_MEM_PAGE,
-                     f"agentic-vault [반영] {first['uses'][0]['purpose']}", f"{row['title']} - 취약점 번호라", row['uses'][0]['evidence'][0]['url'].replace('#', '?plain=1#')):
+                     f"agentic-vault [반영] {first['uses'][0]['purpose']}", f"{row['title']} - 취약점 번호는 새 카드로 만들지 않고", row['uses'][0]['evidence'][0]['url'].replace('#', '?plain=1#')):
             self.assertIn(part, text)
         self.assertTrue(text.rstrip().endswith(check_references.NOTICE))
         self.assertNotIn('None', text)

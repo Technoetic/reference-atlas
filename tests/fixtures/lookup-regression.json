@@ -8,7 +8,10 @@
     {"input": "name:an evaluation of exhaustive testing for data structures", "before": "possible name:an evaluation of exhaustive testing for data structures", "status": "possible", "card": "url:https://www.cs.columbia.edu/~andoni/papers/TR921.pdf", "why": "the report was found, so its card has an address instead of a name"},
     {"input": "https://github.com/Technoetic/semantic-crosscheck/blob/39452e6974a2fd014e7154ccda34c353fc45f8ff/docs/design.md#L1489", "before": "possible name:an evaluation of exhaustive testing for data structures", "status": "not_found", "card": null, "why": "an address inside a citing repository names that repository, not a work it cites"},
     {"input": "https://www.keepalived.org/manpage.html", "before": "not_found", "status": "cited", "card": null, "why": "addresses that occur in a repository without a card are now told apart from unknown ones"},
-    {"input": "openai/math", "before": "possible github:openai/math", "status": "known", "card": "github:openai/math", "why": "owner/repository counts as an identifier when the catalogue knows it"}
+    {"input": "openai/math", "before": "possible github:openai/math", "status": "known", "card": "github:openai/math", "why": "owner/repository counts as an identifier when the catalogue knows it"},
+    {"input": "url:https://cyclonedx.org/", "before": "known url:https://cyclonedx.org/docs/1.6/json", "status": "cited", "card": "url:https://cyclonedx.org/docs/1.6/json", "why": "the front page of a site is not the page that was read; the answer names it and leads on to the card"},
+    {"input": "url:https://openssl-library.org/", "before": "known url:https://openssl-library.org/news/vulnerabilities-3.5", "status": "cited", "card": "url:https://openssl-library.org/news/vulnerabilities-3.5", "why": "the front page of a site is not the page that was read; the answer names it and leads on to the card"},
+    {"input": "url:https://www.nis.go.kr/", "before": "known url:https://www.ncsc.go.kr/", "status": "cited", "card": "url:https://www.ncsc.go.kr/", "why": "the front page of a site is not the page that was read; the answer names it and leads on to the card"}
   ],
   "possible": {
     "Dominator Mutants": ["doi:10.1145/2950290.2950322"],
@@ -194,7 +197,6 @@
     "url:https://csrc.nist.gov/publications/detail/fips/204/final": ["doi:10.6028/nist.fips.204", "url:https://csrc.nist.gov/pubs/fips/204/final", "https://csrc.nist.gov/pubs/fips/204/final"],
     "url:https://csrc.nist.gov/publications/detail/fips/205/final": ["doi:10.6028/nist.fips.205"],
     "url:https://csrc.nist.gov/publications/detail/sp/800-227/final": ["doi:10.6028/nist.sp.800-227", "url:https://csrc.nist.gov/pubs/sp/800/227/draft", "url:https://csrc.nist.gov/pubs/sp/800/227/final"],
-    "url:https://cyclonedx.org/docs/1.6/json": ["url:https://cyclonedx.org/"],
     "url:https://datatracker.ietf.org/doc/draft-ietf-tls-esni": ["url:https://www.rfc-editor.org/info/rfc9849"],
     "url:https://deploymentsafety.openai.com/gpt-6-3-astra": ["url:https://deploymentsafety.openai.com/gpt-6-3-astra/alignment", "url:https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"],
     "url:https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets": ["https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"],
@@ -221,7 +223,7 @@
     "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases": ["url:https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"],
     "url:https://now-next.nl/en/insights/pgbouncer-row-level-security-tenant-context": ["https://now-next.nl/en/insights/pgbouncer-row-level-security-tenant-context/"],
     "url:https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf": ["url:https://csrc.nist.gov/pubs/ir/8547/final"],
-    "url:https://openssl-library.org/news/vulnerabilities-3.5": ["url:https://openssl-library.org/news/secadv/20261110.txt", "url:https://openssl-library.org/news/secadv/20261201.txt", "url:https://openssl-library.org/", "url:https://openssl-library.org/news/secadv/20261117.txt", "url:https://openssl-library.org/news/secadv/20261124.txt", "https://openssl-library.org/news/secadv/20261117.txt", "https://openssl-library.org/news/secadv/20261124.txt"],
+    "url:https://openssl-library.org/news/vulnerabilities-3.5": ["url:https://openssl-library.org/news/secadv/20261110.txt", "url:https://openssl-library.org/news/secadv/20261201.txt", "url:https://openssl-library.org/news/secadv/20261117.txt", "url:https://openssl-library.org/news/secadv/20261124.txt", "https://openssl-library.org/news/secadv/20261117.txt", "https://openssl-library.org/news/secadv/20261124.txt"],
     "url:https://pages.nist.gov/800-63-4/sp800-63b.html": ["url:https://csrc.nist.gov/pubs/sp/800/63/b/4/final", "doi:10.6028/nist.sp.800-63b-4", "https://doi.org/10.6028/NIST.SP.800-63B-4", "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"],
     "url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html": ["https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html"],
     "url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf": ["https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf"],
@@ -246,7 +248,6 @@
     "url:https://www.cve.org/CVERecord?id=CVE-2026-126837": ["https://www.cve.org/CVERecord?id=CVE-2026-126837"],
     "url:https://www.cve.org/cverecord?id=CVE-2026-143941": ["https://www.cve.org/cverecord?id=CVE-2026-143941"],
     "url:https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.2003270/full": ["https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.2003270/full"],
-    "url:https://www.ncsc.go.kr/": ["url:https://www.nis.go.kr/"],
     "url:https://www.npmjs.com/package/pg": ["url:https://www.npmjs.com/package/pg?activeTab=versions", "https://www.npmjs.com/package/pg"],
     "url:https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365": ["https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365/"],
     "url:https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442": ["https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/"],

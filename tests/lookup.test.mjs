@@ -165,8 +165,12 @@ test('a word that JavaScript knows itself is no name of a topic or an order', ()
     assert.equal(canonicalTag({}, word), word);
     assert.deepEqual(filterSources(catalog, { sort: word }), filterSources(catalog), word);
   }
-  const [[former, now]] = Object.entries(tagAliases);
-  assert.equal(canonicalTag({ tagAliases }, former), now);
+});
+
+test('a link with a former topic name still leads to a topic', async () => {
+  const { names } = JSON.parse(await readFile(new URL('fixtures/former-topics.json', import.meta.url), 'utf8'));
+  const topics = new Set(catalog.topics.map(topic => topic.name));
+  assert.deepEqual(names.filter(name => !topics.has(canonicalTag(catalog, name))), []);
 });
 
 test('one letter is forgiven in a word, not two, and not in short words', () => {
@@ -312,7 +316,7 @@ test('every answer of the previous version still leads to the same card', () => 
 
 test('answers that changed on purpose are the ones written down', () => {
   const wrong = old.changed.map(row => ({ ...row, answer: findMatches(catalog, row.input) }))
-    .filter(({ status, card, answer }) => answer.status !== status || (answer.matches[0]?.id ?? null) !== card);
+    .filter(({ status, card, answer }) => answer.status !== status || (answer.matches[0]?.id ?? answer.cited[0]?.see ?? null) !== card);
   allRight(wrong.map(({ input, status, card, answer }) => `${input} -> ${show(answer)}, not ${status} ${card ?? ''}`), old.changed.length);
 });
 

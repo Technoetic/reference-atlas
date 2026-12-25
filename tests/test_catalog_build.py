@@ -71,6 +71,14 @@ class Cards(unittest.TestCase):
             found = find_matches(self.catalog, text)
             self.assertEqual((found['status'], [row['reason'] for row in found['cited']]), ('cited', [reason]))
 
+    def test_a_mere_name_answers_for_the_number_it_is_known_by(self):
+        records = registry()
+        next(source for source in records['sources'] if source['id'] == NAME)['keys'].append('arxiv:2601.99999')
+        catalog = publish(records, {LOST: lost()})
+        self.assertEqual([row['keys'] for row in catalog['cited'] if row['reason'] == 'named'], [[NAME, 'arxiv:2601.99999']])
+        found = find_matches(catalog, 'https://arxiv.org/abs/2601.99999')
+        self.assertEqual((found['status'], found['basis'], [row['title'] for row in found['cited']]), ('cited', 'identifier', ['A study somewhere']))
+
     def test_nothing_points_at_a_record_without_a_card(self):
         self.assertEqual(self.cards[PAPER]['related'], [CODE])
         self.assertEqual([row['see'] for row in self.catalog['cited'][:2]], [None, CODE])

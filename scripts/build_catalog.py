@@ -37,8 +37,8 @@ def exclusions(root=ROOT):
 
 
 def _without_card(source, reason):
-    """The `cited` row for a record that has no public card."""
-    keys = [key for key in dict.fromkeys([*source['keys'], source['id']]) if key.startswith('name:') == (reason == 'named')]
+    """The `cited` row for a record that has no public card. A name keeps the number that others would ask for."""
+    keys = [key for key in dict.fromkeys([source['id'], *source['keys']]) if reason == 'named' or not key.startswith('name:')]
     uses = [{'plugin': use['plugin'], 'evidence': [{name: value for name, value in row.items() if name != 'excerpt'} for row in use['evidence']]}
             for use in source['uses']]
     return {'keys': keys, 'title': source['title'], 'reason': reason, 'see': None, 'uses': uses}

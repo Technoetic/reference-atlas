@@ -319,7 +319,7 @@ class PreviousVersionTests(LookupCase):
         wrong = []
         for row in OLD['changed']:
             answer = ask(row['input'])
-            first = answer['matches'][0]['id'] if answer['matches'] else None
+            first = answer['matches'][0]['id'] if answer['matches'] else answer['cited'][0]['see'] if answer['cited'] else None
             if (answer['status'], first) != (row['status'], row['card']):
                 wrong.append(f"{row['input']} -> {show(answer)}, not {row['status']} {row['card']}")
         self.all_right(wrong, len(OLD['changed']))
