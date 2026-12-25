@@ -27,13 +27,12 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
-def exclusions(root=ROOT):
-    """{id: entry} for the records whose original address is gone."""
-    entries = read_json(root / 'data/excluded-sources.json')['sources']
-    for entry in entries:
+def exclusions(gone):
+    """{id: entry} for the records whose original address is gone, from what data/excluded-sources.json holds."""
+    for entry in gone['sources']:
         if entry.get('reason') not in GONE or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(entry.get('checkedAt'))):
             raise CatalogError(f"{entry.get('id')}: 내린 까닭(http-404, http-410)과 날짜가 있어야 합니다")
-    return {entry['id']: entry for entry in entries}
+    return {entry['id']: entry for entry in gone['sources']}
 
 
 def _without_card(source, reason):
@@ -60,7 +59,7 @@ def publish(registry, gone):
     records = {source['id']: source for source in registry['sources']}
     for key, entry in gone.items():
         if key not in records or (entry.get('url'), entry.get('title')) != (records[key]['url'], records[key]['title']):
-            raise CatalogError(f'{key}: 내린 카드의 주소나 제목이 대장과 다릅니다')
+            raise CatalogError(f'{key}: 내린 카드의 주소나 제목이 대장과 다릅니다(registry.py back으로 되돌려 고친 뒤 다시 내리십시오)')
     named = {key for key, source in records.items() if source['kind'] == 'research-name'}
     hidden = named | set(gone)
     sources = []
@@ -99,7 +98,7 @@ def to_csv(catalog):
 
 
 def build(root=ROOT):
-    catalog = publish(read_json(root / 'data/registry.source.json'), exclusions(root))
+    catalog = publish(read_json(root / 'data/registry.source.json'), exclusions(read_json(root / 'data/excluded-sources.json')))
     write_json(root / 'data/catalog.json', catalog)
     (root / 'data/catalog.csv').write_text(to_csv(catalog), encoding='utf-8-sig', newline='')
     return catalog

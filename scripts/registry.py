@@ -207,12 +207,18 @@ def changes(before, after):
     return rows
 
 
-def save(root, registry):
+def save(root, registry, gone=None):
+    """Write the registry, and the list of lost pages if it is given. Whatever could stop build() stops here, before any file changes."""
+    release_history.commits(root)
+    build_catalog.publish(registry, build_catalog.exclusions(gone or read_json(root / GONE)))
+    if gone:
+        write_json(root / GONE, gone)
     write_json(root / REGISTRY, {**registry, 'updatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds')})
 
 
 def build(root=ROOT):
     """Everything that is made from the registry: (the public catalogue, the cards without a picture)."""
+    release_history.commits(root)
     catalog = build_catalog.build(root)
     release_history.write(root)
     render_cards.write_index(root)
@@ -348,8 +354,7 @@ def run(args, root, get):
     else:
         excluded = read_json(root / GONE)
         excluded['sources'] = set_gone(registry, excluded['sources'], args.id, getattr(args, 'code', None))
-        write_json(root / GONE, excluded)
-        save(root, registry)
+        save(root, registry, excluded)
         _print_built(root)
     return 0
 

@@ -84,7 +84,7 @@ class Files(unittest.TestCase):
         (self.root / history.CATALOG).write_text(json.dumps(data), encoding='utf-8')
         self.working = data
 
-    def write(self, branch=(), main=(), has_main=True):
+    def write(self, branch=(), main=(), has_main=True, shallow=False):
         """Write the list on a branch with these commits that left main, whose commits come after it."""
         commits = {f'{line}{number}': data for line, rows in (('branch', branch), ('main', main)) for number, data in enumerate(rows)}
 
@@ -93,6 +93,8 @@ class Files(unittest.TestCase):
                 if not has_main:
                     raise ValueError('no origin/main')
                 return b'fork\n'
+            if command == 'rev-parse':
+                return b'true\n' if shallow else b'false\n'
             if command == 'rev-list':
                 self.assertIn('--first-parent', words)
                 return '\n'.join(name for name in commits if words[1] == 'HEAD' or name.startswith('main')).encode()
@@ -136,7 +138,9 @@ class Files(unittest.TestCase):
         self.list.write_text('as it was', encoding='utf-8')
         with self.assertRaises(ValueError):
             self.write()
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, '--unshallow'):
+            self.write(main=[self.published], shallow=True)  # its one commit would make a list of one row
+        with self.assertRaisesRegex(ValueError, 'git rev-parse: '):
             history.write(self.root)  # asks the real git about a folder without a repository
         self.assertEqual(self.list.read_text(encoding='utf-8'), 'as it was')
 

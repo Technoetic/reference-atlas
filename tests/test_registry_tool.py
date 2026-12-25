@@ -78,7 +78,7 @@ class Case(unittest.TestCase):
         self.write('data/registry.source.json', registry())
         self.write('data/excluded-sources.json', {'schemaVersion': 1, 'policy': 'test', 'sources': []})
         self.write('docs/artwork.json', {'covers': [{'number': 1, 'source': OLD, 'caption': 'MEMORY', 'file': 'media/cards/card-1-memory.webp'}]})
-        for name, stand_in in (('Documents', Documents), ('release_history.write', lambda root: self.lists.append(root))):
+        for name, stand_in in (('Documents', Documents), ('release_history.write', lambda root: self.lists.append(root)), ('release_history.commits', lambda root: ['a' * 40])):
             target = patch(f'registry.{name}', stand_in)
             target.start()
             self.addCleanup(target.stop)
@@ -362,6 +362,29 @@ class Existing(Case):
         self.assertEqual(self.read('data/excluded-sources.json')['sources'], [])
         self.assertEqual(len(self.read('data/catalog.json')['sources']), 1)
         self.assertEqual(self.run_tool('gone', NEW, 404)[0], 2)
+
+    def files(self):
+        return {str(path.relative_to(self.root)): path.read_bytes() for path in sorted(self.root.rglob('*')) if path.is_file() and path != self.sheet}
+
+    def test_without_the_history_of_git_no_file_changes(self):
+        card = self.cards('open', OLD)[OLD]
+        self.write('sheet.json', {'cards': [card | {'aliases': ['Exmem', 'Example Recall']}]})
+        before = self.files()
+        with patch('registry.release_history.commits', side_effect=ValueError('갱신 이력을 셀 git 이력이 없습니다')):
+            for words in (('apply', self.sheet), ('gone', OLD, 404), ('back', OLD), ('build',)):
+                with self.subTest(words[0]):
+                    code, said = self.run_tool(*words)
+                    self.assertEqual((code, self.files()), (2, before))
+                    self.assertIn('git 이력이 없습니다', said)
+
+    def test_a_card_that_was_taken_down_is_put_back_before_its_title_changes(self):
+        self.run_tool('gone', OLD, 404)
+        card, before = self.cards('open', OLD)[OLD] | {'title': 'Another Memory'}, self.files()
+        code, said = self.apply(card)
+        self.assertEqual((code, self.files()), (2, before))
+        self.assertIn('registry.py back', said)
+        self.run_tool('back', OLD)
+        self.assertEqual(self.apply(card)[0], 0)
 
     def test_check_names_the_problem(self):
         data = registry()

@@ -108,13 +108,9 @@ class Exclusions(unittest.TestCase):
                 publish(registry(), {key: entry})
 
     def test_one_needs_a_lost_address_and_a_day(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            (root / 'data').mkdir()
-            for change in ({'reason': 'http-403'}, {'reason': None}, {'checkedAt': None}, {'checkedAt': '1 December'}):
-                write_json(root / 'data/excluded-sources.json', {'sources': [lost(**change)]})
-                with self.subTest(change), self.assertRaisesRegex(CatalogError, re.escape(LOST)):
-                    exclusions(root)
+        for change in ({'reason': 'http-403'}, {'reason': None}, {'checkedAt': None}, {'checkedAt': '1 December'}):
+            with self.subTest(change), self.assertRaisesRegex(CatalogError, re.escape(LOST)):
+                exclusions({'sources': [lost(**change)]})
 
 
 class Spreadsheet(unittest.TestCase):
