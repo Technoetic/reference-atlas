@@ -89,6 +89,7 @@ export const releases = [
       "url:https://code.claude.com/docs/en/tools-reference",
       "url:https://comcomponent.com/en/blog/qr-decoded-value-validation",
       "url:https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf",
+      "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem",
       "url:https://developers.openai.com/plugins/build/plugins",
       "url:https://docs.cognex.com/is_651/web/EN/ise/Content/Reference/iso-iec-15416.htm",
       "url:https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
@@ -112,6 +113,7 @@ export const releases = [
       "url:https://medium.com/@limousyf/reconstructing-blurred-barcodes-with-generative-models-what-14-architectures-and-a-pile-of-07caa72734fb",
       "url:https://node-postgres.com/features/native",
       "url:https://nodejs.org/en/blog/release/v24.7.0",
+      "url:https://nodejs.org/en/blog/release/v24.8.0",
       "url:https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
       "url:https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
       "url:https://pip.pypa.io/en/stable/topics/secure-installs",
@@ -178,7 +180,7 @@ export const releases = [
       "url:https://zeroday.cloud/blog/postgresql-cve-2026-2005-deep-dive"
     ],
     "removed": 2,
-    "total": 1010
+    "total": 1012
   },
   {
     "date": "2026-12-25",

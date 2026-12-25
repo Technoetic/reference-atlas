@@ -108,11 +108,15 @@
         "https://www.ietf.org/archive/id/draft-ietf-tls-mlkem-05.html",
         "https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/05/",
         "draft-ietf-tls-mlkem-05"
+      ],
+      "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem": [
+        "https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/",
+        "https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11",
+        "draft-connolly-cfrg-xwing-kem-10"
       ]
     },
     "found": {
-      "doi:10.17487/rfc8446": ["RFC 8446 section 4.2", "RFC 8446에 따르면", "TLS 1.3 (RFC 8446)"],
-      "url:https://eprint.iacr.org/2024/039": ["https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/"]
+      "doi:10.17487/rfc8446": ["RFC 8446 section 4.2", "RFC 8446에 따르면", "TLS 1.3 (RFC 8446)"]
     }
   },
   {

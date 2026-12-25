@@ -28,7 +28,7 @@ On 25 December 2026 three fields went away:
 | `topics` | The topics in use, each with a `name` and a `text` that says what belongs there |
 | `tagAliases` | Topic names of earlier versions and the topic each one leads to now, so that old links keep working |
 | `counts`, `countsByPlugin` | Sources by kind, `total`, `shared` (used by more than one repository) and `citations` (quotations) |
-| `cited` | Addresses and names that appear in the documents but have no entry of their own |
+| `cited` | Addresses, numbers and names in the documents, and standards and vulnerability numbers in the code, that have no entry of their own |
 | `sources` | The entries |
 
 ### A source
@@ -37,14 +37,14 @@ On 25 December 2026 three fields went away:
 |---|---|
 | `id` | Stable name such as `arxiv:2502.12110`, `doi:10.1145/…`, `github:owner/repo` or `url:https://…` |
 | `kind` | `paper`, `project`, `article` or `format` (a standard or specification) |
-| `title` | Title in the original language |
+| `title` | Title in the original language. A vulnerability has the title of its CVE record or of the project's own notice. Where neither gives one, the atlas uses a short name of its own |
 | `url` | Address of the original |
 | `year` | A number, or `null` when it is unknown or the document keeps changing |
 | `yearBasis` | What the year stands for; present whenever `year` is a number |
 | `firstAuthor`, `authorCount` | From the publisher's record; not every source has them |
 | `summary` | One Korean sentence that says what the source is |
 | `tags` | One to three names from `topics` |
-| `keys` | Every identifier that leads here. No key belongs to two entries. An ISO or IEC standard is `iso:` and its number without the year, such as `iso:15415` or `iso:8601-2` |
+| `keys` | Every identifier that leads here, such as the arXiv, DOI, conference and PubMed addresses of one paper. No key belongs to two entries. An ISO or IEC standard is `iso:` and its number without the year, such as `iso:15415` or `iso:8601-2` |
 | `aliases` | Other names the documents use |
 | `related` | Entries that belong together, such as a paper and its code |
 | `uses` | One item per repository that cites it |
@@ -87,6 +87,7 @@ When the text is no longer in the current release, the quotation has `historical
 | `service` | The address of a service |
 | `identifier` | An address used as a name, not as something to read |
 | `code` | The code of a paper that has an entry |
+| `part` | A page or a single notice that belongs to an entry. `see` leads to that entry |
 | `convention` | Where a writing or working convention comes from |
 | `terms` | Terms of use |
 | `mentioned` | A standard that is only named: the document does not say what was taken from it |

@@ -141,7 +141,8 @@ def document_problems(registry, documents, history=False):
         keys = [fold_key(key) for key in entry['keys']]
         for use in entry['uses']:
             for row in use['evidence']:
-                if not row.get('historical') and not any((row['file'], row['line']) in written[use['plugin']].get(key, ()) for key in keys):
+                lines = range(row['line'], row.get('lineEnd', row['line']) + 1)
+                if not row.get('historical') and not any((row['file'], line) in written[use['plugin']].get(key, ()) for key in keys for line in lines):
                     found.append((entry['keys'][0], f"{row['file']}:{row['line']}", '이 줄에 그 주소가 없습니다'))
     for plugin, files in pinned.items():
         found += [(row['key'], f"{plugin} {row['file']}:{row['line']}", '카드도, cited 행도, 뺀 까닭도 없습니다' if row['reason'] == 'unregistered' else '카드에 이 저장소의 쓰임이 없습니다')

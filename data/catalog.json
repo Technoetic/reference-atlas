@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T08:45:11+00:00",
+  "updatedAt": "2026-12-25T11:13:39+00:00",
   "terms": {
     "license": "MIT",
-    "url": "https://github.com/Technoetic/reference-atlas/blob/main/LICENSE",
+    "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
     "text": "코드와 한국어 설명, 카드 그림은 MIT 조건으로 쓸 수 있습니다. 자료의 제목과 인용문은 각 원저작자의 것입니다."
   },
   "snapshots": {
@@ -54,8 +54,8 @@
     ]
   },
   "method": {
-    "identity": "논문 번호(arXiv·DOI), 저장소 주소, 규격 번호, 정리한 주소가 같으면 한 자료로 봅니다. 제목이 비슷하다는 이유만으로 합치지 않습니다.",
-    "scope": "여섯 저장소의 공개 문서와 코드가 참고했다고 적은 자료입니다. 시험이나 대조에 실제로 돌린 도구도 카드로 두고, 설치하고 실행하는 방법에만 나오는 프로그램은 카드로 만들지 않고 따로 적습니다. 참고했다는 말은 코드를 베꼈거나 연구 결과를 재현했다는 뜻이 아닙니다.",
+    "identity": "논문 번호(arXiv·DOI), 저장소 주소, 규격 번호, 정리한 주소가 같으면 한 자료로 봅니다. 제목이 비슷하다는 이유만으로 합치지 않습니다. 카드 하나에는 한 자료의 주소만 두고, 딸린 쪽이나 개별 공지는 카드 없이 따로 적습니다. 저장소의 이슈와 파일은 그 저장소로 봅니다.",
+    "scope": "여섯 저장소의 문서에 적힌 자료와, 코드에 적힌 규격·취약점 번호입니다. 참고했다고 적은 자료는 카드로 둡니다. 시험이나 대조에 실제로 돌린 도구도 카드로 두고, 설치하고 실행하는 방법에만 나오는 프로그램이나 이름만 나온 번호는 카드 없이 따로 적습니다. 참고했다는 말은 코드를 베꼈거나 연구 결과를 재현했다는 뜻이 아닙니다.",
     "year": "논문은 첫 판이 나온 해 또는 발행된 해, 규격과 글은 발행된 해, 저장소는 만든 해입니다. 어느 해인지는 카드마다 적습니다. 계속 바뀌는 문서에는 연도를 적지 않습니다.",
     "absence": "이 목록에 없다고 해서 새로운 연구이거나 검토한 적이 없다는 뜻은 아닙니다.",
     "delta": "이미 있는 자료라도 새 판이나 새로운 쓰임이 있으면 차이를 적고 다시 검토할 수 있습니다.",
@@ -226,21 +226,21 @@
   "counts": {
     "paper": 358,
     "project": 268,
-    "article": 270,
-    "format": 114,
-    "total": 1010,
-    "shared": 93,
-    "citations": 1899
+    "article": 271,
+    "format": 115,
+    "total": 1012,
+    "shared": 94,
+    "citations": 1904
   },
   "countsByPlugin": {
     "agentic-vault": {
       "paper": 126,
       "project": 86,
       "article": 85,
-      "format": 12,
-      "total": 309,
-      "shared": 56,
-      "citations": 641
+      "format": 14,
+      "total": 311,
+      "shared": 58,
+      "citations": 643
     },
     "semantic-crosscheck": {
       "paper": 91,
@@ -248,17 +248,17 @@
       "article": 45,
       "format": 18,
       "total": 234,
-      "shared": 55,
+      "shared": 56,
       "citations": 416
     },
     "node-pg-defense": {
       "paper": 50,
       "project": 66,
-      "article": 118,
-      "format": 56,
-      "total": 290,
+      "article": 119,
+      "format": 57,
+      "total": 292,
       "shared": 50,
-      "citations": 391
+      "citations": 394
     },
     "decision-router": {
       "paper": 82,
@@ -1365,7 +1365,7 @@
       ],
       "title": "CVE-2026-145678",
       "reason": "vulnerability",
-      "see": null,
+      "see": "github:pgbouncer/pgbouncer",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -1395,7 +1395,7 @@
       ],
       "title": "CVE-2026-145682",
       "reason": "vulnerability",
-      "see": null,
+      "see": "github:pgbouncer/pgbouncer",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -1420,7 +1420,7 @@
       ],
       "title": "CVE-2026-145683",
       "reason": "vulnerability",
-      "see": null,
+      "see": "github:pgbouncer/pgbouncer",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -1664,7 +1664,7 @@
       ],
       "title": "CVE-2026-6460",
       "reason": "vulnerability",
-      "see": null,
+      "see": "url:https://www.postgresql.org/support/security",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -2163,6 +2163,7 @@
     },
     {
       "keys": [
+        "iso:15426",
         "iso:15426-1",
         "iso:15426-2",
         "url:https://iso.org/standard/43643",
@@ -2179,6 +2180,16 @@
               "file": "docs/verification.md",
               "line": 94,
               "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L94"
+            },
+            {
+              "file": "benchmarks/cases/standard_13axis_stress.json",
+              "line": 4,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/benchmarks/cases/standard_13axis_stress.json#L4"
+            },
+            {
+              "file": "lib/core/diagnose.mjs",
+              "line": 242,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/diagnose.mjs#L242"
             }
           ]
         }
@@ -2254,6 +2265,1347 @@
               "file": "docs/references.md",
               "line": 122,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L122"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "github:oeg-upm/oops"
+      ],
+      "title": "oeg-upm/OOPS",
+      "reason": "code",
+      "see": "doi:10.4018/ijswis.2014040102",
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "docs/oops.md",
+              "line": 64,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/oops.md#L64"
+            },
+            {
+              "file": "docs/releases/note-v0.48.0-DRAFT.md",
+              "line": 58,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/note-v0.48.0-DRAFT.md#L58"
+            },
+            {
+              "file": "docs/releases/v0.48.0.md",
+              "line": 137,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.48.0.md#L137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://oops.linkeddata.es/",
+        "url:https://oops.linkeddata.es/catalogue.jsp",
+        "url:https://oops.linkeddata.es/rest",
+        "url:https://oops.linkeddata.es/webservice.html"
+      ],
+      "title": "OOPS! — OntOlogy Pitfall Scanner!",
+      "reason": "service",
+      "see": "doi:10.4018/ijswis.2014040102",
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "docs/oops.md",
+              "line": 3,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/oops.md#L3"
+            },
+            {
+              "file": "docs/releases/v0.48.0.md",
+              "line": 154,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.48.0.md#L154"
+            },
+            {
+              "file": "docs/oops.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/oops.md#L7"
+            },
+            {
+              "file": "docs/releases/v0.48.0.md",
+              "line": 155,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.48.0.md#L155"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 192,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/CHANGELOG.md#L192"
+            },
+            {
+              "file": "docs/oops.md",
+              "line": 16,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/oops.md#L16"
+            },
+            {
+              "file": "docs/releases/v0.48.0.md",
+              "line": 122,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.48.0.md#L122"
+            },
+            {
+              "file": "docs/releases/v0.48.0.md",
+              "line": 156,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.48.0.md#L156"
+            },
+            {
+              "file": "docs/oops.md",
+              "line": 28,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/oops.md#L28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://docs.aws.amazon.com/kms/latest/APIReference/API_Encapsulate.html"
+      ],
+      "title": "AWS KMS API Reference — Encapsulate",
+      "reason": "part",
+      "see": "url:https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 203,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html"
+      ],
+      "title": "AWS KMS API Reference — Decapsulate",
+      "reason": "part",
+      "see": "url:https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 203,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b0fcbadfb29608ce113ce04"
+      ],
+      "title": "KNVD 보안 공지 — OpenSSL (2026-12-02)",
+      "reason": "part",
+      "see": "url:https://knvd.krcert.or.kr/info/cve",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L34"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 182,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L182"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6af58766a124d35fb9f3d21f"
+      ],
+      "title": "KNVD 보안 공지 — Node.js (2026-11-12)",
+      "reason": "part",
+      "see": "url:https://knvd.krcert.or.kr/info/cve",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 183,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L183"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6afbef23fb29608ce1131e77"
+      ],
+      "title": "KNVD 보안 공지 — PostgreSQL (2026-11-17)",
+      "reason": "part",
+      "see": "url:https://knvd.krcert.or.kr/info/cve",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 183,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L183"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24f0d798358ed962f5a6ea"
+      ],
+      "title": "KNVD 보안 공지 — Node.js (2026-12-18)",
+      "reason": "part",
+      "see": "url:https://knvd.krcert.or.kr/info/cve",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 366,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L366"
+            },
+            {
+              "file": "docs/releases/v0.30.1.md",
+              "line": 3,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.30.1.md#L3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://openssl-library.org/news/secadv/20261110.txt"
+      ],
+      "title": "OpenSSL Security Advisory [10th November 2026]",
+      "reason": "part",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L34"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 182,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L182"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://openssl-library.org/news/secadv/20261117.txt"
+      ],
+      "title": "OpenSSL Security Advisory [17th November 2026]",
+      "reason": "part",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L34"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://openssl-library.org/news/secadv/20261124.txt"
+      ],
+      "title": "OpenSSL Security Advisory [24th November 2026]",
+      "reason": "part",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L34"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://openssl-library.org/news/secadv/20261201.txt"
+      ],
+      "title": "OpenSSL Security Advisory [1st December 2026]",
+      "reason": "part",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L34"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 130,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L130"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 182,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L182"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://cli.github.com/manual/gh_attestation_verify"
+      ],
+      "title": "GitHub CLI manual — gh attestation verify",
+      "reason": "part",
+      "see": "url:https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/release-signing.md",
+              "line": 39,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/release-signing.md#L39"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/prevent-release-changes",
+        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/preventing-changes-to-your-releases"
+      ],
+      "title": "GitHub Docs — Preventing changes to your releases",
+      "reason": "part",
+      "see": "url:https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases",
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "evidence": [
+            {
+              "file": "docs/release-integrity.md",
+              "line": 46,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/release-integrity.md#L46"
+            },
+            {
+              "file": "docs/release-integrity.md",
+              "line": 553,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/release-integrity.md#L553"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity",
+        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verifying-the-integrity-of-a-release"
+      ],
+      "title": "GitHub Docs — Verifying the integrity of a release",
+      "reason": "part",
+      "see": "url:https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases",
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "evidence": [
+            {
+              "file": "docs/release-integrity.md",
+              "line": 555,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/release-integrity.md#L555"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://knexjs.org/guide/query-builder.html"
+      ],
+      "title": "Knex Query Builder",
+      "reason": "part",
+      "see": "url:https://knexjs.org/guide/raw.html",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 300,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L300"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://vitaly-t.github.io/pg-promise/Database.html"
+      ],
+      "title": "pg-promise API — Database",
+      "reason": "part",
+      "see": "url:https://vitaly-t.github.io/pg-promise/formatting.html",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 301,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L301"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://www.toshibatec.com/products_overseas/bar_code/b-fv4"
+      ],
+      "title": "Toshiba Tec — B-FV4 series",
+      "reason": "gone",
+      "see": "url:https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_Spec_2nd.pdf",
+      "uses": [
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 16,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5586.pdf"
+      ],
+      "title": "CMVP #5586 Security Policy",
+      "reason": "part",
+      "see": "url:https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 204,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L204"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+      ],
+      "title": "Node.js Blog — Wednesday, October 21, 2026 Security Releases",
+      "reason": "part",
+      "see": "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 183,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L183"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-103484"
+      ],
+      "title": "CVE-2026-103484",
+      "reason": "vulnerability",
+      "see": "github:pgvector/pgvector",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 92,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L92"
+            },
+            {
+              "file": "docs/releases/v0.22.0.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.22.0.md#L13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-3172"
+      ],
+      "title": "CVE-2026-3172",
+      "reason": "vulnerability",
+      "see": "github:pgvector/pgvector",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L82"
+            },
+            {
+              "file": "docs/releases/v0.23.0.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.23.0.md#L25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-142190"
+      ],
+      "title": "CVE-2026-142190",
+      "reason": "vulnerability",
+      "see": "github:knex/knex",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L25"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L82"
+            },
+            {
+              "file": "docs/releases/v0.23.0.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.23.0.md#L23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145783"
+      ],
+      "title": "CVE-2026-145783",
+      "reason": "vulnerability",
+      "see": "url:https://www.pgadmin.org/",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 92,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L92"
+            },
+            {
+              "file": "docs/releases/v0.22.0.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.22.0.md#L13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-136498"
+      ],
+      "title": "CVE-2026-136498",
+      "reason": "vulnerability",
+      "see": "url:https://gitlab.com/dalibo/postgresql_anonymizer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 35,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L35"
+            },
+            {
+              "file": "docs/releases/v0.23.0.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.23.0.md#L25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-136493"
+      ],
+      "title": "CVE-2026-136493",
+      "reason": "vulnerability",
+      "see": "url:https://gitlab.com/dalibo/postgresql_anonymizer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 89,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L89"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L82"
+            },
+            {
+              "file": "docs/releases/v0.23.0.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.23.0.md#L25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-116489"
+      ],
+      "title": "CVE-2026-116489",
+      "reason": "vulnerability",
+      "see": "github:timescale/pgvectorscale",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 89,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L89"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L82"
+            },
+            {
+              "file": "docs/releases/v0.23.0.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.23.0.md#L25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-10097"
+      ],
+      "title": "CVE-2026-10097",
+      "reason": "vulnerability",
+      "see": "url:https://www.wolfssl.com/",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/README.md#L112"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 86,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L86"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 105,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L105"
+            },
+            {
+              "file": "docs/releases/v0.21.0.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.21.0.md#L7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-6330"
+      ],
+      "title": "CVE-2026-6330",
+      "reason": "vulnerability",
+      "see": "url:https://www.wolfssl.com/",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 86,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L86"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 105,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L105"
+            },
+            {
+              "file": "docs/releases/v0.21.0.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.21.0.md#L7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-69240"
+      ],
+      "title": "CVE-2026-69240",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 101,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L101",
+              "lineEnd": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-123864"
+      ],
+      "title": "CVE-2026-123864",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 264,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L264",
+              "lineEnd": 266
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 122,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L122"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-123872"
+      ],
+      "title": "CVE-2026-123872",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 264,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L264",
+              "lineEnd": 267
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 123,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L123"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-123867"
+      ],
+      "title": "CVE-2026-123867",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 265,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L265",
+              "lineEnd": 267
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 124,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L124"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-123863"
+      ],
+      "title": "CVE-2026-123863",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 265,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L265",
+              "lineEnd": 267
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 125,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L125"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-111497"
+      ],
+      "title": "CVE-2026-111497",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 265,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L265",
+              "lineEnd": 267
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 129,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L129"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-116317"
+      ],
+      "title": "CVE-2026-116317",
+      "reason": "vulnerability",
+      "see": "url:https://www.postgresql.org/support/security",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 407,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L407"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-116318"
+      ],
+      "title": "CVE-2026-116318",
+      "reason": "vulnerability",
+      "see": "url:https://www.postgresql.org/support/security",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 407,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L407"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145679"
+      ],
+      "title": "CVE-2026-145679",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145680"
+      ],
+      "title": "CVE-2026-145680",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145681"
+      ],
+      "title": "CVE-2026-145681",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145684"
+      ],
+      "title": "CVE-2026-145684",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145685"
+      ],
+      "title": "CVE-2026-145685",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145686"
+      ],
+      "title": "CVE-2026-145686",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-145687"
+      ],
+      "title": "CVE-2026-145687",
+      "reason": "vulnerability",
+      "see": "github:pgbouncer/pgbouncer",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 431,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L431"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-106072"
+      ],
+      "title": "CVE-2026-106072",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/js-scan.cjs",
+              "line": 402,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/js-scan.cjs#L402"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.6028/nist.sp.800-56c"
+      ],
+      "title": "NIST SP 800-56C: Recommendation for Key-Derivation Methods in Key-Establishment Schemes",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/pqc-scan.cjs",
+              "line": 3000,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-scan.cjs#L3000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.17487/rfc6265"
+      ],
+      "title": "RFC 6265: HTTP State Management Mechanism",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/pqc-scan.cjs",
+              "line": 3055,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-scan.cjs#L3055"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.17487/rfc6979"
+      ],
+      "title": "RFC 6979: Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/pqc-transition-evidence.cjs",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-transition-evidence.cjs#L49"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.17487/rfc7292"
+      ],
+      "title": "RFC 7292: PKCS #12: Personal Information Exchange Syntax v1.1",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "scripts/verify-pqc.cjs",
+              "line": 543,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/scripts/verify-pqc.cjs#L543",
+              "lineEnd": 546
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-61781"
+      ],
+      "title": "CVE-2026-61781",
+      "reason": "vulnerability",
+      "see": "github:pgpartman/pg_partman",
+      "uses": [
+        {
+          "plugin": "epcis",
+          "evidence": [
+            {
+              "file": "kits/full/sql/02_partitions_partman.sql",
+              "line": 2,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/kits/full/sql/02_partitions_partman.sql#L2",
+              "lineEnd": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.17487/rfc3161"
+      ],
+      "title": "RFC 3161: Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "epcis",
+          "evidence": [
+            {
+              "file": "kits/full/sql/04_audit_ledger.sql",
+              "line": 6,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/kits/full/sql/04_audit_ledger.sql#L6",
+              "lineEnd": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2021-42574"
+      ],
+      "title": "CVE-2021-42574",
+      "reason": "vulnerability",
+      "see": "url:https://www.usenix.org/conference/usenixsecurity23/presentation/boucher",
+      "uses": [
+        {
+          "plugin": "epcis",
+          "evidence": [
+            {
+              "file": "lib/unicode.cjs",
+              "line": 3,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/lib/unicode.cjs#L3",
+              "lineEnd": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.6028/nist.fips.180-4"
+      ],
+      "title": "FIPS 180-4: Secure Hash Standard",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "lib/core/approve.mjs",
+              "line": 38,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/approve.mjs#L38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.17487/rfc1950"
+      ],
+      "title": "RFC 1950: ZLIB Compressed Data Format Specification version 3.3",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "lib/core/png1bit.mjs",
+              "line": 7,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/png1bit.mjs#L7",
+              "lineEnd": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "iso:15420"
+      ],
+      "title": "ISO/IEC 15420 — EAN/UPC bar code symbology specification",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "lib/core/symbologies.mjs",
+              "line": 111,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/symbologies.mjs#L111"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.17487/rfc1918"
+      ],
+      "title": "RFC 1918: Address Allocation for Private Internets",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "scripts/check-doc-parity.mjs",
+              "line": 253,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/scripts/check-doc-parity.mjs#L253"
             }
           ]
         }
@@ -2933,13 +4285,9 @@
         "암호·통신 규약"
       ],
       "keys": [
-        "url:https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum",
-        "url:https://docs.aws.amazon.com/kms/latest/APIReference/API_Encapsulate.html",
-        "url:https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html"
+        "url:https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum"
       ],
       "aliases": [
-        "AWS KMS Encapsulate API",
-        "AWS KMS Decapsulate API",
         "AWS KMS — ML-KEM key encapsulation",
         "AWS Key Management Service now supports ML-KEM for post-quantum key encapsulation - AWS"
       ],
@@ -4270,7 +5618,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-32711",
       "kind": "article",
-      "title": "CVE-2025-32711 — Microsoft 365 Copilot EchoLeak Zero-Click Markdown Image Exfiltration",
+      "title": "CVE-2025-32711 — M365 Copilot Information Disclosure Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32711",
       "year": 2025,
       "yearBasis": "published",
@@ -4282,6 +5630,7 @@
         "cve:CVE-2025-32711"
       ],
       "aliases": [
+        "Microsoft 365 Copilot EchoLeak Zero-Click Markdown Image Exfiltration",
         "EchoLeak",
         "M365 Copilot EchoLeak"
       ],
@@ -4313,7 +5662,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-48384",
       "kind": "article",
-      "title": "CVE-2025-48384 — Git .gitmodules Carriage-Return Quoting Arbitrary File Write & Hook RCE",
+      "title": "CVE-2025-48384 — Git allows arbitrary code execution through broken config quoting",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48384",
       "year": 2025,
       "yearBasis": "published",
@@ -4326,6 +5675,7 @@
         "cve:CVE-2025-48384"
       ],
       "aliases": [
+        "Git .gitmodules Carriage-Return Quoting Arbitrary File Write & Hook RCE",
         "Git .gitmodules CR RCE"
       ],
       "uses": [
@@ -4362,11 +5712,11 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-48757",
       "kind": "article",
-      "title": "CVE-2025-48757 — Broken Access Control via Missing or Permissive PostgreSQL RLS Policies",
+      "title": "CVE-2025-48757 — Insufficient database Row-Level Security policy in Lovable",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48757",
       "year": 2025,
       "yearBasis": "published",
-      "summary": "행 수준 보안 정책이 없거나 느슨해 무단 접근이 가능하던 취약점을 적은 미국 취약점 목록(NVD) 기록",
+      "summary": "앱 제작 서비스 Lovable로 만든 사이트의 표를 누구나 읽고 쓸 수 있다는 취약점 기록(공급자는 이의를 제기함)",
       "tags": [
         "데이터베이스 보안"
       ],
@@ -4374,6 +5724,7 @@
         "cve:CVE-2025-48757"
       ],
       "aliases": [
+        "Broken Access Control via Missing or Permissive PostgreSQL RLS Policies",
         "RLS missing policy broken access control"
       ],
       "uses": [
@@ -4396,7 +5747,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-53773",
       "kind": "article",
-      "title": "CVE-2025-53773 — GitHub Copilot / VS Code .vscode/settings.json Auto-Approve Command Injection",
+      "title": "CVE-2025-53773 — GitHub Copilot and Visual Studio Remote Code Execution Vulnerability",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53773",
       "year": 2025,
       "yearBasis": "published",
@@ -4408,6 +5759,7 @@
         "cve:CVE-2025-53773"
       ],
       "aliases": [
+        "GitHub Copilot / VS Code .vscode/settings.json Auto-Approve Command Injection",
         "VS Code chat.tools.autoApprove RCE"
       ],
       "uses": [
@@ -4444,7 +5796,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-54135",
       "kind": "article",
-      "title": "CVE-2025-54135 — Cursor Workspace .cursor/mcp.json Unauthorized Execution (CurXecute)",
+      "title": "CVE-2025-54135 — Cursor Agent is vulnerable to prompt injection via MCP Special Files",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54135",
       "year": 2025,
       "yearBasis": "published",
@@ -4456,6 +5808,7 @@
         "cve:CVE-2025-54135"
       ],
       "aliases": [
+        "Cursor Workspace .cursor/mcp.json Unauthorized Execution (CurXecute)",
         "CurXecute",
         "Cursor mcp.json RCE"
       ],
@@ -4493,7 +5846,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-54136",
       "kind": "article",
-      "title": "CVE-2025-54136 (MCPoison) — Post-Trust .mcp.json Modification Bypassing Re-Approval",
+      "title": "CVE-2025-54136 — Cursor's Modification of MCP Server Definitions Bypasses Manual Re-approvals",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54136",
       "year": 2025,
       "yearBasis": "published",
@@ -4505,6 +5858,7 @@
         "cve:CVE-2025-54136"
       ],
       "aliases": [
+        "Post-Trust .mcp.json Modification Bypassing Re-Approval",
         "MCPoison"
       ],
       "uses": [
@@ -4541,7 +5895,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-58160",
       "kind": "article",
-      "title": "CVE-2025-58160 — tracing-subscriber ANSI Terminal Escape Sequence Injection",
+      "title": "CVE-2025-58160 — Tracing logging user input may result in poisoning logs with ANSI escape sequences",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58160",
       "year": 2025,
       "yearBasis": "published",
@@ -4554,6 +5908,7 @@
         "cve:CVE-2025-58160"
       ],
       "aliases": [
+        "tracing-subscriber ANSI Terminal Escape Sequence Injection",
         "tracing-subscriber ANSI escape injection"
       ],
       "uses": [
@@ -4584,7 +5939,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-59536",
       "kind": "article",
-      "title": "CVE-2025-59536 — Pre-Trust Command and Hook Execution via Project Settings in Coding Agents",
+      "title": "CVE-2025-59536 — Claude Code's startup trust dialog could lead to Command Execution attack",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59536",
       "year": 2025,
       "yearBasis": "published",
@@ -4596,6 +5951,7 @@
         "cve:CVE-2025-59536"
       ],
       "aliases": [
+        "Pre-Trust Command and Hook Execution via Project Settings in Coding Agents",
         "Claude Code pre-trust hooks and settings RCE"
       ],
       "uses": [
@@ -4632,7 +5988,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-59828",
       "kind": "article",
-      "title": "CVE-2025-59828 — Claude Code Yarn v2+ .yarnrc.yml Plugin Autoloading RCE",
+      "title": "CVE-2025-59828 — Claude Code Vulnerable to Arbitrary Code Execution via Plugin Autoloading with Specific Yarn Versions",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59828",
       "year": 2025,
       "yearBasis": "published",
@@ -4645,6 +6001,7 @@
         "cve:CVE-2025-59828"
       ],
       "aliases": [
+        "Claude Code Yarn v2+ .yarnrc.yml Plugin Autoloading RCE",
         "Claude Code Yarn plugin RCE"
       ],
       "uses": [
@@ -4729,7 +6086,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-64755",
       "kind": "article",
-      "title": "CVE-2025-64755 — Claude Code sed Command Validation Bypass Arbitrary File Write",
+      "title": "CVE-2025-64755 — @anthropic-ai/claude-code has Sed Command Validation Bypass that Allows Arbitrary File Writes",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64755",
       "year": 2025,
       "yearBasis": "published",
@@ -4741,6 +6098,7 @@
         "cve:CVE-2025-64755"
       ],
       "aliases": [
+        "Claude Code sed Command Validation Bypass Arbitrary File Write",
         "Claude Code sed arbitrary file write"
       ],
       "uses": [
@@ -4777,7 +6135,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2025-6514",
       "kind": "article",
-      "title": "CVE-2025-6514 — mcp-remote Untrusted OAuth Bridge OS Command Injection",
+      "title": "CVE-2025-6514 — OS command injection in mcp-remote when connecting to untrusted MCP servers",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6514",
       "year": 2025,
       "yearBasis": "published",
@@ -4789,6 +6147,7 @@
         "cve:CVE-2025-6514"
       ],
       "aliases": [
+        "mcp-remote Untrusted OAuth Bridge OS Command Injection",
         "mcp-remote OS command injection"
       ],
       "uses": [
@@ -4895,7 +6254,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-104872",
       "kind": "article",
-      "title": "CVE-2026-104872 — OpenTelemetry Knex Instrumentation Database Username Exposure in Spans",
+      "title": "CVE-2026-104872 — Multiple @opentelemetry/instrumentation-* packages expose database username via unconditional db.user span attribute",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104872",
       "year": 2026,
       "yearBasis": "published",
@@ -4907,6 +6266,7 @@
         "cve:CVE-2026-104872"
       ],
       "aliases": [
+        "OpenTelemetry Knex Instrumentation Database Username Exposure in Spans",
         "OpenTelemetry Knex db.user exposure"
       ],
       "uses": [
@@ -4935,7 +6295,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-107350",
       "kind": "article",
-      "title": "CVE-2026-107350 — PgBouncer SCRAM Authentication Bypass via Second StartupMessage",
+      "title": "CVE-2026-107350 — Authentication bypass via second StartupMessage during SCRAM authentication in PgBouncer",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107350",
       "year": 2026,
       "yearBasis": "published",
@@ -4947,6 +6307,7 @@
         "cve:CVE-2026-107350"
       ],
       "aliases": [
+        "PgBouncer SCRAM Authentication Bypass via Second StartupMessage",
         "PgBouncer CVE-2026-107350"
       ],
       "uses": [
@@ -4983,7 +6344,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-115791",
       "kind": "article",
-      "title": "CVE-2026-115791 — Python tarfile and zipfile CLI: extracted scripts can shadow the standard library",
+      "title": "CVE-2026-115791 — Prevent shadowing stdlib in gzip/tarfile/zipfile CLI during extraction",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115791",
       "year": 2026,
       "yearBasis": "published",
@@ -4995,6 +6356,7 @@
         "cve:CVE-2026-115791"
       ],
       "aliases": [
+        "Python tarfile and zipfile CLI: extracted scripts can shadow the standard library",
         "NVD CVE-2026-115791"
       ],
       "uses": [
@@ -5122,7 +6484,7 @@
     {
       "id": "url:https://www.cve.org/CVERecord?id=CVE-2026-126837",
       "kind": "article",
-      "title": "CVE-2026-126837 — MongoDB Node.js driver DNS SRV host validation flaw",
+      "title": "CVE-2026-126837 — Attacker able to redirect a client's database traffic to a host they control via special characters in an SRV target, bypassing the SRV parent-domain guard",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-126837",
       "year": 2026,
       "yearBasis": "published",
@@ -5135,6 +6497,7 @@
         "cve:CVE-2026-126837"
       ],
       "aliases": [
+        "MongoDB Node.js driver DNS SRV host validation flaw",
         "CVE-2026-126837 — MongoDB Node.js driver DNS SRV host validation flaw (CWE-180)"
       ],
       "uses": [
@@ -5157,7 +6520,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-142201",
       "kind": "article",
-      "title": "CVE-2026-142201 — pg-protocol startup NUL byte server parameter injection",
+      "title": "CVE-2026-142201 — pg-protocol through 1.16.1 NUL Byte Injection via StartupMessage Parameters",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142201",
       "year": 2026,
       "yearBasis": "published",
@@ -5169,6 +6532,7 @@
         "cve:CVE-2026-142201"
       ],
       "aliases": [
+        "pg-protocol startup NUL byte server parameter injection",
         "pg-protocol NUL",
         "NVD — CVE-2026-142201 (pg-protocol startup NUL-byte server parameter injection)"
       ],
@@ -5192,7 +6556,7 @@
     {
       "id": "url:https://www.cve.org/cverecord?id=CVE-2026-143941",
       "kind": "article",
-      "title": "CVE-2026-143941 — Node.js HTTP/2 respondWithFD use-after-free",
+      "title": "CVE-2026-143941 — Node.js is vulnerable to a use-after-free in HTTP/2 respondWithFD() via a stream reset during an in-flight file read",
       "url": "https://www.cve.org/cverecord?id=CVE-2026-143941",
       "year": 2026,
       "yearBasis": "published",
@@ -5204,6 +6568,7 @@
         "cve:CVE-2026-143941"
       ],
       "aliases": [
+        "Node.js HTTP/2 respondWithFD use-after-free",
         "CVE-2026-143941 — Node.js HTTP/2 respondWithFD use-after-free (CWE-416, CVSS 7.5)"
       ],
       "uses": [
@@ -5436,7 +6801,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-21852",
       "kind": "article",
-      "title": "CVE-2026-21852 — API Key Exfiltration via Malicious Project env Overrides (ANTHROPIC_BASE_URL)",
+      "title": "CVE-2026-21852 — Claude Code Leaks Data via Malicious Environment Configuration Before Trust Confirmation",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21852",
       "year": 2026,
       "yearBasis": "published",
@@ -5448,6 +6813,7 @@
         "cve:CVE-2026-21852"
       ],
       "aliases": [
+        "API Key Exfiltration via Malicious Project env Overrides (ANTHROPIC_BASE_URL)",
         "ANTHROPIC_BASE_URL exfiltration"
       ],
       "uses": [
@@ -5484,7 +6850,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-22708",
       "kind": "article",
-      "title": "CVE-2026-22708 — Cursor Terminal Tool Allowlist Bypass via Environment Variables",
+      "title": "CVE-2026-22708 — Cursor has a Terminal Tool Allowlist Bypass via Environment Variables",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22708",
       "year": 2026,
       "yearBasis": "published",
@@ -5496,6 +6862,7 @@
         "cve:CVE-2026-22708"
       ],
       "aliases": [
+        "Cursor Terminal Tool Allowlist Bypass via Environment Variables",
         "Cursor terminal allowlist bypass via environment variables"
       ],
       "uses": [
@@ -5538,7 +6905,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-26268",
       "kind": "article",
-      "title": "CVE-2026-26268 — Cursor .git Configuration & Hook Manipulation Sandbox Escape RCE",
+      "title": "CVE-2026-26268 — Cursor sandbox escape via Git hooks",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26268",
       "year": 2026,
       "yearBasis": "published",
@@ -5550,6 +6917,7 @@
         "cve:CVE-2026-26268"
       ],
       "aliases": [
+        "Cursor .git Configuration & Hook Manipulation Sandbox Escape RCE",
         "Cursor .git config RCE"
       ],
       "uses": [
@@ -5646,7 +7014,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-30951",
       "kind": "article",
-      "title": "CVE-2026-30951 — Sequelize v6 JSON/JSONB Cast-Type SQL Injection",
+      "title": "CVE-2026-30951 — Sequelize v6 Vulnerable to SQL Injection via JSON Column Cast Type",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-30951",
       "year": 2026,
       "yearBasis": "published",
@@ -5658,6 +7026,7 @@
         "cve:CVE-2026-30951"
       ],
       "aliases": [
+        "Sequelize v6 JSON/JSONB Cast-Type SQL Injection",
         "sequelize CVE-2026-30951"
       ],
       "uses": [
@@ -5680,7 +7049,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-34220",
       "kind": "article",
-      "title": "CVE-2026-34220 — MikroORM SQL Injection via Crafted Raw Query Fragment Objects",
+      "title": "CVE-2026-34220 — MikroORM is vulnerable to SQL Injection via specially crafted object",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34220",
       "year": 2026,
       "yearBasis": "published",
@@ -5692,6 +7061,7 @@
         "cve:CVE-2026-34220"
       ],
       "aliases": [
+        "MikroORM SQL Injection via Crafted Raw Query Fragment Objects",
         "MikroORM CVE-2026-34220"
       ],
       "uses": [
@@ -5714,7 +7084,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-34742",
       "kind": "article",
-      "title": "CVE-2026-34742 — MCP Go SDK Localhost HTTP/SSE DNS Rebinding Protection Disabled by Default",
+      "title": "CVE-2026-34742 — Model Context Protocol Go SDK: DNS Rebinding Protection Disabled by Default for Servers Running on Localhost",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34742",
       "year": 2026,
       "yearBasis": "published",
@@ -5726,6 +7096,7 @@
         "cve:CVE-2026-34742"
       ],
       "aliases": [
+        "MCP Go SDK Localhost HTTP/SSE DNS Rebinding Protection Disabled by Default",
         "MCP Go SDK localhost HTTP/SSE DNS rebinding"
       ],
       "uses": [
@@ -5768,7 +7139,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-39356",
       "kind": "article",
-      "title": "CVE-2026-39356 — Drizzle ORM escapeName() SQL Identifier Injection",
+      "title": "CVE-2026-39356 — SQL Injection via escapeName() in all Drizzle ORM SQL dialects",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39356",
       "year": 2026,
       "yearBasis": "published",
@@ -5780,6 +7151,7 @@
         "cve:CVE-2026-39356"
       ],
       "aliases": [
+        "Drizzle ORM escapeName() SQL Identifier Injection",
         "drizzle-orm CVE-2026-39356"
       ],
       "uses": [
@@ -5802,7 +7174,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-39861",
       "kind": "article",
-      "title": "CVE-2026-39861 — Claude Code Sandbox Escape via Symlink Following Arbitrary File Write",
+      "title": "CVE-2026-39861 — Claude Code: Sandbox Escape via Symlink Following Allows Arbitrary File Write Outside Workspace",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39861",
       "year": 2026,
       "yearBasis": "published",
@@ -5814,6 +7186,7 @@
         "cve:CVE-2026-39861"
       ],
       "aliases": [
+        "Claude Code Sandbox Escape via Symlink Following Arbitrary File Write",
         "Claude Code symlink following arbitrary file write"
       ],
       "uses": [
@@ -5856,7 +7229,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-42856",
       "kind": "article",
-      "title": "CVE-2026-42856 — Network-AI Missing Authentication on MCP HTTP 0.0.0.0 Endpoint",
+      "title": "CVE-2026-42856 — Network-AI: Missing authentication on MCP HTTP endpoint allows unauthenticated privileged tool calls",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42856",
       "year": 2026,
       "yearBasis": "published",
@@ -5868,6 +7241,7 @@
         "cve:CVE-2026-42856"
       ],
       "aliases": [
+        "Network-AI Missing Authentication on MCP HTTP 0.0.0.0 Endpoint",
         "Network-AI unauthenticated MCP HTTP 0.0.0.0 bind"
       ],
       "uses": [
@@ -5910,7 +7284,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-44680",
       "kind": "article",
-      "title": "CVE-2026-44680 — MikroORM/Knex Runtime-Controlled Identifier and JSON Path SQL Injection",
+      "title": "CVE-2026-44680 — MikroORM: SQL injection via runtime-controlled identifiers and JSON-path keys",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44680",
       "year": 2026,
       "yearBasis": "published",
@@ -5922,6 +7296,7 @@
         "cve:CVE-2026-44680"
       ],
       "aliases": [
+        "MikroORM/Knex Runtime-Controlled Identifier and JSON Path SQL Injection",
         "MikroORM CVE-2026-44680"
       ],
       "uses": [
@@ -5998,7 +7373,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-55607",
       "kind": "article",
-      "title": "CVE-2026-55607 — Claude Code Sandbox Escape via Git Worktree Path Confusion",
+      "title": "CVE-2026-55607 — Claude Code: Sandbox Escape via Git Worktree Path Confusion Allows Unsandboxed Code Execution",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55607",
       "year": 2026,
       "yearBasis": "published",
@@ -6010,6 +7385,7 @@
         "cve:CVE-2026-55607"
       ],
       "aliases": [
+        "Claude Code Sandbox Escape via Git Worktree Path Confusion",
         "Claude Code Git worktree path confusion sandbox escape"
       ],
       "uses": [
@@ -6052,7 +7428,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-63093",
       "kind": "article",
-      "title": "CVE-2026-63093 — Cursor for Windows RCE via Malicious git.exe in Workspace",
+      "title": "CVE-2026-63093 — Cursor for Windows 3.2.16 RCE via Malicious git.exe in Workspace",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63093",
       "year": 2026,
       "yearBasis": "published",
@@ -6064,6 +7440,7 @@
         "cve:CVE-2026-63093"
       ],
       "aliases": [
+        "Cursor for Windows RCE via Malicious git.exe in Workspace",
         "Cursor for Windows malicious git.exe binary planting RCE"
       ],
       "uses": [
@@ -6182,7 +7559,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-75130",
       "kind": "article",
-      "title": "CVE-2026-75130 — Context7 Prompt Injection via Custom AI Instructions",
+      "title": "CVE-2026-75130 — Context7 2.1.2 Prompt Injection via Custom AI Instructions",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75130",
       "year": 2026,
       "yearBasis": "published",
@@ -6194,6 +7571,7 @@
         "cve:CVE-2026-75130"
       ],
       "aliases": [
+        "Context7 Prompt Injection via Custom AI Instructions",
         "Context7 custom AI instructions prompt injection"
       ],
       "uses": [
@@ -6236,7 +7614,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-84993",
       "kind": "article",
-      "title": "CVE-2026-84993 — MikroORM SQL Injection via Unvalidated orderBy Sort Direction",
+      "title": "CVE-2026-84993 — MikroORM: SQL injection via unvalidated order direction in orderBy",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84993",
       "year": 2026,
       "yearBasis": "published",
@@ -6248,6 +7626,7 @@
         "cve:CVE-2026-84993"
       ],
       "aliases": [
+        "MikroORM SQL Injection via Unvalidated orderBy Sort Direction",
         "MikroORM CVE-2026-84993"
       ],
       "uses": [
@@ -6270,7 +7649,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-86063",
       "kind": "article",
-      "title": "CVE-2026-86063 — Claude Code Plugin Hash Pin Bypass",
+      "title": "CVE-2026-86063 — Claude Code: Plugin Hash Pin Bypass Allows Bypass of Hash Pinning",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86063",
       "year": 2026,
       "yearBasis": "published",
@@ -6283,7 +7662,7 @@
         "cve:CVE-2026-86063"
       ],
       "aliases": [
-        "Claude Code plugin hash pin bypass"
+        "Claude Code Plugin Hash Pin Bypass"
       ],
       "uses": [
         {
@@ -6325,7 +7704,7 @@
     {
       "id": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-88066",
       "kind": "article",
-      "title": "CVE-2026-88066 — Claude Desktop on Windows runs git.exe from the opened project folder",
+      "title": "CVE-2026-88066 — Claude Desktop: Uncontrolled Search Path Enables Arbitrary Code Execution via Malicious Git Executable",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88066",
       "year": 2026,
       "yearBasis": "published",
@@ -6338,6 +7717,7 @@
         "ghsa:GHSA-4P2J-QJ3C-6X84"
       ],
       "aliases": [
+        "Claude Desktop on Windows runs git.exe from the opened project folder",
         "NVD CVE-2026-88066"
       ],
       "uses": [
@@ -6771,11 +8151,7 @@
         "공급망·배포 무결성"
       ],
       "keys": [
-        "url:https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases",
-        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/preventing-changes-to-your-releases",
-        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verifying-the-integrity-of-a-release",
-        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/prevent-release-changes",
-        "url:https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity"
+        "url:https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases"
       ],
       "aliases": [
         "Immutable releases - GitHub Docs"
@@ -6816,11 +8192,9 @@
         "공급망·배포 무결성"
       ],
       "keys": [
-        "url:https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
-        "url:https://cli.github.com/manual/gh_attestation_verify"
+        "url:https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
       ],
       "aliases": [
-        "gh attestation verify",
         "Using artifact attestations to establish provenance for builds - GitHub Docs"
       ],
       "uses": [
@@ -8006,11 +9380,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "url:https://knvd.krcert.or.kr/info/cve",
-        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b0fcbadfb29608ce113ce04",
-        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6af58766a124d35fb9f3d21f",
-        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6afbef23fb29608ce1131e77",
-        "url:https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24f0d798358ed962f5a6ea"
+        "url:https://knvd.krcert.or.kr/info/cve"
       ],
       "aliases": [
         "KISA KNVD",
@@ -8106,8 +9476,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "url:https://knexjs.org/guide/raw.html",
-        "url:https://knexjs.org/guide/query-builder.html"
+        "url:https://knexjs.org/guide/raw.html"
       ],
       "aliases": [
         "Raw | Knex.js"
@@ -8737,17 +10106,15 @@
       "url": "https://nodejs.org/en/blog/release/v24.7.0",
       "year": 2025,
       "yearBasis": "published",
-      "summary": "Node.js 24.7.0과 24.8.0에서 바뀐 점을 알린 공식 배포 공지",
+      "summary": "Node.js 24.7.0에서 바뀐 점과 내장 암호 기능에 더해진 양자내성 방식을 알린 공식 배포 공지",
       "tags": [
         "양자내성암호",
         "암호·통신 규약"
       ],
       "keys": [
-        "url:https://nodejs.org/en/blog/release/v24.7.0",
-        "url:https://nodejs.org/en/blog/release/v24.8.0"
+        "url:https://nodejs.org/en/blog/release/v24.7.0"
       ],
       "aliases": [
-        "Node.js 24.7.0 · 24.8.0 release notes",
         "Node.js — Node.js 24.7.0 (Current)"
       ],
       "uses": [
@@ -8756,6 +10123,41 @@
           "role": "reference",
           "status": "applied",
           "purpose": "Node.js 내장 양자내성 키 교환·서명 기능과 협상된 키 정보 조회를 확인하는 검증 기준으로 삼았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 200,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L200",
+              "excerpt": "| 39, 41, 43, 45 | [Node.js Crypto API](https://nodejs.org/api/crypto.html) · [Node.js TLS API](https://nodejs.org/api/tls.html) · [v24.7.0](https://nodejs.org/en/blog/release/v24.7.0) · [v24.8.0](https://nodejs.org/en/blog/release/v24.8.0) | 네이티브 `encapsulate`/`decapsulate`, `raw-seed`/`raw-public`(`asymmetricKeyType`), `sign(null, { context })`, `ecdhCurve` 및 `socket.getEphemeralKeyInfo()` 검증 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nodejs.org/en/blog/release/v24.8.0",
+      "kind": "article",
+      "title": "Node.js Blog — Node.js 24.8.0 (Current)",
+      "url": "https://nodejs.org/en/blog/release/v24.8.0",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "Node.js 24.8.0에서 바뀐 점과 양자내성 서명에 더해진 기능을 알린 공식 배포 공지",
+      "tags": [
+        "양자내성암호",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "url:https://nodejs.org/en/blog/release/v24.8.0"
+      ],
+      "aliases": [
+        "Node.js — Node.js 24.8.0 (Current)"
+      ],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "서명할 때 용도를 구분하는 값(context)을 넣는 기능을 확인하는 검증 기준으로 삼았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -8904,13 +10306,11 @@
       ],
       "keys": [
         "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
-        "url:https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
         "cve:CVE-2026-105482",
         "cve:CVE-2026-106069"
       ],
       "aliases": [
         "Node.js November 2026 Security Releases",
-        "Node.js October 2026 Security Releases",
         "Node.js October & November 2026 Security Releases (22.23.5 / 24.22.3 / 26.13.1)",
         "Node.js — Wednesday, November 11, 2026 Security Releases"
       ],
@@ -9397,11 +10797,9 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
-        "url:https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5586.pdf"
+        "url:https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html"
       ],
       "aliases": [
-        "CMVP #5586 Security Policy",
         "OpenSSL FIPS Provider 3.5.9 (CMVP #5586)"
       ],
       "uses": [
@@ -9434,10 +10832,6 @@
       ],
       "keys": [
         "url:https://openssl-library.org/news/vulnerabilities-3.5",
-        "url:https://openssl-library.org/news/secadv/20261110.txt",
-        "url:https://openssl-library.org/news/secadv/20261201.txt",
-        "url:https://openssl-library.org/news/secadv/20261117.txt",
-        "url:https://openssl-library.org/news/secadv/20261124.txt",
         "cve:CVE-2026-2673",
         "cve:CVE-2026-34182",
         "cve:CVE-2026-88823",
@@ -9447,8 +10841,6 @@
       ],
       "aliases": [
         "OpenSSL 3.5 Vulnerabilities",
-        "OpenSSL SecAdv 2026-11-17",
-        "OpenSSL SecAdv 2026-11-24",
         "OpenSSL 3.5 Security Advisories (CVE-2026-2673, 34182, 88823, 35190, 120665)",
         "Vulnerabilities 3.5 | OpenSSL Library"
       ],
@@ -9807,8 +11199,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "url:https://vitaly-t.github.io/pg-promise/formatting.html",
-        "url:https://vitaly-t.github.io/pg-promise/Database.html"
+        "url:https://vitaly-t.github.io/pg-promise/formatting.html"
       ],
       "aliases": [],
       "uses": [
@@ -13586,7 +14977,7 @@
       "id": "url:https://www.postgresql.org/list/pgsql-hackers/since/202607270000",
       "kind": "article",
       "title": "timestamp vs. timestamptz comparisons inconsistently ordered under DST",
-      "url": "https://www.postgresql.org/list/pgsql-hackers/since/202607270000/",
+      "url": "https://www.postgresql.org/message-id/CA%2BCOZaDmCuOds-MnMoDZwMVjxxby%3DW4W7_S0mxqS2ZNOYq0iJA%40mail.gmail.com",
       "year": 2026,
       "yearBasis": "published",
       "summary": "서머타임 전후에 시간대 있는 시각과 없는 시각의 비교가 엇갈리는 문제를 다룬 PostgreSQL 개발자 메일",
@@ -13595,7 +14986,8 @@
         "데이터베이스 운영"
       ],
       "keys": [
-        "url:https://www.postgresql.org/list/pgsql-hackers/since/202607270000"
+        "url:https://www.postgresql.org/list/pgsql-hackers/since/202607270000",
+        "url:https://www.postgresql.org/message-id/CA%2BCOZaDmCuOds-MnMoDZwMVjxxby%3DW4W7_S0mxqS2ZNOYq0iJA%40mail.gmail.com"
       ],
       "aliases": [
         "pgsql-hackers list archive from 2026-07-27"
@@ -13629,7 +15021,6 @@
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://www.toshibatec.com/products_overseas/bar_code/b-fv4",
         "url:https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_spec_2nd.pdf"
       ],
       "aliases": [
@@ -14276,6 +15667,50 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "id": "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem",
+      "kind": "format",
+      "title": "draft-connolly-cfrg-xwing-kem — X-Wing: general-purpose hybrid post-quantum KEM",
+      "url": "https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/",
+      "year": null,
+      "summary": "기존 방식 X25519와 양자내성 방식 ML-KEM-768을 묶는 순서와 시험값을 정한 IETF 개인 초안",
+      "tags": [
+        "양자내성암호",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem",
+        "github:dconnolly/draft-connolly-cfrg-xwing-kem"
+      ],
+      "aliases": [
+        "X-Wing"
+      ],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "초안 11판이 정한 결합 순서를 검증기에 적용해 공개된 시험값과 대조합니다. 이 방식을 TLS 설정과 혼동한 구성도 찾아냅니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 189,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L189",
+              "excerpt": "- **하이브리드 KEM 연구**. X-Wing 논문은 X25519와 ML-KEM-768의 결합 방법과 보안 분석을 제공합니다. 검증기는 초안 11판의 결합 순서와 도메인 구분자를 적용해 저자가 공개한 키 생성·역캡슐화 결과와 대조합니다. [X-Wing 논문](https://eprint.iacr.org/2024/039) · [초안 11판 부록 C](https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11#appendix-C)"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L99",
+              "excerpt": "| 41, 47 · X-Wing 혼동 방지 | [draft-connolly-cfrg-xwing-kem-11](https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem-11/) · [X-Wing 논문 (ePrint 2024/039)](https://eprint.iacr.org/2024/039) | X-Wing은 CFRG RG 채택이 아닌 개별 draft이며 TLS 그룹이 아니다. HPKE 식별자·라벨·입력 순서를 TLS 그룹 협상과 혼동하는 구성을 탐지한다(`lib/pqc-scan.cjs`) |"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "url:https://eprint.iacr.org/2024/039"
       ]
     },
     {
@@ -16378,6 +17813,20 @@
               "excerpt": "- The offset grammar bounds the minute field and upstream parser tests exercise invalid offsets. [RFC 3339 §5.6](https://www.rfc-editor.org/rfc/rfc3339#section-5.6) · [dateutil boundary tests](https://github.com/dateutil/dateutil/blob/a78cbd81d5d03b5f126eb36edb92bca78972c804/tests/test_isoparser.py#L258)"
             }
           ]
+        },
+        {
+          "plugin": "agentic-vault",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "설정 파일(TOML)을 읽을 때 날짜와 시각 사이를 빈칸으로 띄운 표기도 받아들이는 코드에 이 규격의 이름을 적었습니다.",
+          "evidence": [
+            {
+              "file": "skills/agentic-vault/scripts/vault_policy_drift.py",
+              "line": 525,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/skills/agentic-vault/scripts/vault_policy_drift.py#L525",
+              "excerpt": "# Support RFC 3339 space-separated date-time (e.g. 2026-11-30 12:00:00Z)"
+            }
+          ]
         }
       ]
     },
@@ -16424,6 +17873,20 @@
               "line": 323,
               "url": "https://github.com/Technoetic/decision-router/blob/185919741e487f9dc541a5bd202d1e9ac4b666d5/docs/deviations.md#L323",
               "excerpt": "- The source also excludes the other reserved characters and the sub-delimiters of RFC 3986 from both parts and requires a non-empty user. …"
+            }
+          ]
+        },
+        {
+          "plugin": "agentic-vault",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "설정에 적힌 주소가 이 컴퓨터 안을 가리키는지 판정할 때, 이 규격과 브라우저 규격(WHATWG)의 두 방식으로 읽어 봅니다.",
+          "evidence": [
+            {
+              "file": "skills/agentic-vault/scripts/vault_policy_drift.py",
+              "line": 1849,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/skills/agentic-vault/scripts/vault_policy_drift.py#L1849",
+              "excerpt": "\"\"\"Classify an endpoint URL under BOTH RFC-3986 and WHATWG URL semantics."
             }
           ]
         }
@@ -18882,7 +20345,8 @@
       ],
       "keys": [
         "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
-        "doi:10.1109/crv.2009.31"
+        "doi:10.1109/crv.2009.31",
+        "url:https://pubmed.ncbi.nlm.nih.gov/20428491"
       ],
       "aliases": [],
       "uses": [
@@ -19445,7 +20909,8 @@
       "aliases": [
         "SPES",
         "SPES paper",
-        "SPES: A Symbolic Approach to Proving Query Equivalence Under Bag Semantics"
+        "SPES: A Symbolic Approach to Proving Query Equivalence Under Bag Semantics",
+        "SPES: A Two-Stage Query Equivalence Verifier"
       ],
       "uses": [
         {
@@ -19564,7 +21029,8 @@
       "keys": [
         "arxiv:2502.12110",
         "url:https://openreview.net/forum?id=FiM0M8gcct",
-        "doi:10.52202/085713-0593"
+        "doi:10.52202/085713-0593",
+        "url:https://papers.neurips.cc/paper/19909c36f51abc4856b4560aff3d36d6"
       ],
       "aliases": [
         "A-MEM 논문"
@@ -19768,7 +21234,8 @@
         "doi:10.52202/079017-2636"
       ],
       "aliases": [
-        "AgentDojo"
+        "AgentDojo",
+        "AgentDojo: A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents"
       ],
       "related": [
         "github:ethz-spylab/agentdojo"
@@ -20614,7 +22081,8 @@
         "모델 평가"
       ],
       "keys": [
-        "doi:10.1162/089976698300017197"
+        "doi:10.1162/089976698300017197",
+        "url:https://pubmed.ncbi.nlm.nih.gov/9744903"
       ],
       "aliases": [
         "Dietterich (1998)"
@@ -21381,7 +22849,8 @@
         "arxiv:2511.07396",
         "url:https://openreview.net/forum?id=h6sgrnEQdL",
         "url:https://openreview.net/forum?id=e4IlBqhbTO",
-        "doi:10.52202/085713-2832"
+        "doi:10.52202/085713-2832",
+        "url:https://papers.neurips.cc/paper/79f03e5d0a6a4e34b38ddcc7dd204897"
       ],
       "aliases": [
         "C3PO",
@@ -22305,7 +23774,8 @@
       "keys": [
         "arxiv:2506.00911",
         "url:https://openreview.net/forum?id=dX2BTCD02T",
-        "doi:10.52202/085713-2364"
+        "doi:10.52202/085713-2364",
+        "url:https://papers.neurips.cc/paper/65a655c5a267f678fd3e897e4137ef53"
       ],
       "aliases": [
         "Conformal Arbitrage"
@@ -22574,7 +24044,8 @@
       "keys": [
         "arxiv:2505.19970",
         "url:https://openreview.net/forum?id=RN6PyrmNKL",
-        "doi:10.1609/aaai.v40i39.40589"
+        "doi:10.1609/aaai.v40i39.40589",
+        "url:https://ojs.aaai.org/index.php/AAAI/article/view/40589"
       ],
       "aliases": [
         "CP-Router"
@@ -22612,7 +24083,8 @@
       "keys": [
         "arxiv:2112.12777",
         "doi:10.1109/cvpr52688.2022.00513",
-        "url:https://openreview.net/forum?id=4FuyTrVFAU"
+        "url:https://openreview.net/forum?id=4FuyTrVFAU",
+        "url:https://openaccess.thecvf.com/content/CVPR2022/Bogolin_Cross_Modal_Retrieval_With_Querybank_Normalisation_CVPR_2022_paper"
       ],
       "aliases": [
         "QB-Norm",
@@ -23089,7 +24561,8 @@
       ],
       "keys": [
         "arxiv:2403.14720",
-        "url:https://openreview.net/forum?id=SFuu7IxPvO"
+        "url:https://openreview.net/forum?id=SFuu7IxPvO",
+        "url:https://ceur-ws.org/Vol-3920/paper03.pdf"
       ],
       "aliases": [
         "Spotlighting"
@@ -24030,7 +25503,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:2509.06805"
+        "arxiv:2509.06805",
+        "doi:10.1051/0004-6361/202557143"
       ],
       "aliases": [
         "Euclid XCI"
@@ -24158,7 +25632,8 @@
       "keys": [
         "arxiv:2507.05257",
         "url:https://openreview.net/forum?id=DT7JyQC3MR",
-        "url:https://openreview.net/forum?id=ZgQ0t3zYTQ"
+        "url:https://openreview.net/forum?id=ZgQ0t3zYTQ",
+        "url:https://proceedings.iclr.cc/paper/fd1eff9dd295df50a41f2521942fa31d"
       ],
       "aliases": [
         "MemoryAgentBench"
@@ -24426,7 +25901,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2110.08205"
+        "arxiv:2110.08205",
+        "url:https://jmlr.org/papers/v24/21-1230"
       ],
       "aliases": [
         "FOCuS",
@@ -24633,7 +26109,8 @@
       ],
       "keys": [
         "doi:10.1103/physrevlett.93.211301",
-        "arxiv:astro-ph/0405033"
+        "arxiv:astro-ph/0405033",
+        "url:https://pubmed.ncbi.nlm.nih.gov/15600991"
       ],
       "aliases": [
         "First Results from the Cryogenic Dark Matter Search in the Soudan Underground Lab"
@@ -25422,7 +26899,8 @@
         "doi:10.1145/3779116",
         "doi:10.31234/osf.io/nea5u_v3",
         "doi:10.31234/osf.io/nea5u_v2",
-        "doi:10.31234/osf.io/nea5u_v1"
+        "doi:10.31234/osf.io/nea5u_v1",
+        "url:https://osf.io/nea5u"
       ],
       "aliases": [
         "Hidden Prompts in Manuscripts"
@@ -25666,7 +27144,8 @@
       "keys": [
         "arxiv:2404.14618",
         "url:https://openreview.net/forum?id=ynk65iw3vu",
-        "url:https://openreview.net/forum?id=02f3mUtqnM"
+        "url:https://openreview.net/forum?id=02f3mUtqnM",
+        "url:https://proceedings.iclr.cc/paper/b47d93c99fa22ac0b377578af0a1f63a"
       ],
       "aliases": [
         "Hybrid LLM"
@@ -25895,7 +27374,8 @@
       ],
       "keys": [
         "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.0.co;2-c",
-        "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.3.co;2-3"
+        "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.3.co;2-3",
+        "url:https://pubmed.ncbi.nlm.nih.gov/9839354"
       ],
       "aliases": [
         "Newcombe (1998)",
@@ -26351,7 +27831,8 @@
       ],
       "keys": [
         "arxiv:1511.00213",
-        "url:https://papers.neurips.cc/paper/a9a1d5317a33ae8cef33961c34144f84"
+        "url:https://papers.neurips.cc/paper/a9a1d5317a33ae8cef33961c34144f84",
+        "url:https://papers.nips.cc/paper/5805"
       ],
       "aliases": [
         "Inductive Venn-Abers"
@@ -26844,7 +28325,8 @@
       "keys": [
         "arxiv:2410.10813",
         "url:https://openreview.net/forum?id=pZiyCaVuti",
-        "url:https://openreview.net/forum?id=wIonk5yTDq"
+        "url:https://openreview.net/forum?id=wIonk5yTDq",
+        "url:https://proceedings.iclr.cc/paper/d813d324dbf0598bbdc9c8e79740ed01"
       ],
       "aliases": [
         "LongMemEval"
@@ -27040,7 +28522,9 @@
       ],
       "keys": [
         "doi:10.1007/s11334-015-0266-2",
-        "url:https://openreview.net/forum?id=o8t0VaT0dP"
+        "url:https://openreview.net/forum?id=o8t0VaT0dP",
+        "url:https://pubmed.ncbi.nlm.nih.gov/28133442",
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC5267492"
       ],
       "aliases": [
         "Kuhn, Kacker and Lei — measuring combinatorial coverage"
@@ -27132,7 +28616,8 @@
         "arxiv:2503.03704",
         "doi:10.52202/085713-1554",
         "url:https://openreview.net/forum?id=QINnsnppv8",
-        "url:https://openreview.net/forum?id=i7J62t2wtV"
+        "url:https://openreview.net/forum?id=i7J62t2wtV",
+        "url:https://papers.neurips.cc/paper/42a97bbd9844d2bf68596730af80bcdf"
       ],
       "aliases": [
         "MINJA 논문"
@@ -27935,12 +29420,7 @@
         "온톨로지·규칙 검증"
       ],
       "keys": [
-        "doi:10.4018/ijswis.2014040102",
-        "github:oeg-upm/oops",
-        "url:https://oops.linkeddata.es/",
-        "url:https://oops.linkeddata.es/catalogue.jsp",
-        "url:https://oops.linkeddata.es/rest",
-        "url:https://oops.linkeddata.es/webservice.html"
+        "doi:10.4018/ijswis.2014040102"
       ],
       "aliases": [
         "OOPS!",
@@ -28096,7 +29576,8 @@
       ],
       "keys": [
         "arxiv:1507.02646",
-        "url:https://openreview.net/forum?id=3bBqvPNzv0"
+        "url:https://openreview.net/forum?id=3bBqvPNzv0",
+        "url:https://jmlr.org/papers/v25/19-556"
       ],
       "aliases": [
         "PSIS"
@@ -28313,7 +29794,8 @@
       ],
       "keys": [
         "url:https://researchgate.net/publication/45629690",
-        "doi:10.1373/clinchem.2010.150094"
+        "doi:10.1373/clinchem.2010.150094",
+        "url:https://pubmed.ncbi.nlm.nih.gov/20702784"
       ],
       "aliases": [],
       "uses": [
@@ -28397,7 +29879,9 @@
       "keys": [
         "url:https://www.mdpi.com/1424-8220/22/19/7230",
         "url:https://openreview.net/forum?id=x9JbZUIrL7",
-        "doi:10.3390/s22197230"
+        "doi:10.3390/s22197230",
+        "url:https://pubmed.ncbi.nlm.nih.gov/36236331",
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC9572759"
       ],
       "aliases": [],
       "uses": [
@@ -28830,7 +30314,8 @@
         "arxiv:2601.18777",
         "url:https://openreview.net/forum?id=XYt1jy0vy4",
         "url:https://openreview.net/forum?id=QZpGa5wkXC",
-        "doi:10.1609/aaai.v40i47.41427"
+        "doi:10.1609/aaai.v40i47.41427",
+        "url:https://ojs.aaai.org/index.php/AAAI/article/view/41427"
       ],
       "aliases": [
         "PRECISE"
@@ -28875,7 +30360,8 @@
       ],
       "keys": [
         "url:https://papers.neurips.cc/paper/8f468c873a32bb0619eaeb2050ba45d1",
-        "arxiv:1803.03639"
+        "arxiv:1803.03639",
+        "url:https://papers.nips.cc/paper/7462"
       ],
       "aliases": [
         "Tatbul et al. 2018",
@@ -28914,7 +30400,8 @@
       "keys": [
         "doi:10.1126/science.adi6000",
         "arxiv:2301.09633",
-        "url:https://openreview.net/forum?id=zQJSBlpLKo"
+        "url:https://openreview.net/forum?id=zQJSBlpLKo",
+        "url:https://pubmed.ncbi.nlm.nih.gov/37943906"
       ],
       "aliases": [
         "PPI (Science 2023)"
@@ -29103,7 +30590,9 @@
         "제조 이력 추적"
       ],
       "keys": [
-        "doi:10.1155/2014/535690"
+        "doi:10.1155/2014/535690",
+        "url:https://pubmed.ncbi.nlm.nih.gov/24737978",
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC3967727"
       ],
       "aliases": [
         "Uncertain RFID data in supply chains",
@@ -29847,7 +31336,8 @@
       ],
       "keys": [
         "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC12192636",
-        "doi:10.7717/peerj-cs.2841"
+        "doi:10.7717/peerj-cs.2841",
+        "url:https://pubmed.ncbi.nlm.nih.gov/40567753"
       ],
       "aliases": [
         "Reconstructing unreadable QR codes: a deep learning based super-resolution approach"
@@ -30265,10 +31755,13 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2406.18665"
+        "arxiv:2406.18665",
+        "url:https://proceedings.iclr.cc/paper/5503a7c69d48a2f86fc00b3dc09de686",
+        "url:https://openreview.net/forum?id=8sSqNntaMr"
       ],
       "aliases": [
-        "RouteLLM paper"
+        "RouteLLM paper",
+        "RouteLLM: Learning to Route LLMs from Preference Data"
       ],
       "related": [
         "github:lm-sys/routellm"
@@ -30306,7 +31799,8 @@
       ],
       "keys": [
         "arxiv:2510.00202",
-        "url:https://openreview.net/forum?id=9HsaIi4ngF"
+        "url:https://openreview.net/forum?id=9HsaIi4ngF",
+        "url:https://proceedings.iclr.cc/paper/4987bb24bc53c198785922d1bd9e18cf"
       ],
       "aliases": [
         "RouterArena paper"
@@ -31525,7 +33019,9 @@
         "doi:10.21203/rs.2.18218/v2",
         "doi:10.21203/rs.2.18218/v1",
         "doi:10.34657/9283",
-        "url:https://openreview.net/forum?id=i3a02BVu3W"
+        "url:https://openreview.net/forum?id=i3a02BVu3W",
+        "url:https://pubmed.ncbi.nlm.nih.gov/33248464",
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC7700715"
       ],
       "aliases": [
         "Robust Statistical Stopping Criteria for Automated Screening in Systematic Reviews"
@@ -31615,7 +33111,8 @@
       ],
       "keys": [
         "arxiv:2411.06037",
-        "url:https://openreview.net/forum?id=Jjr2Odj8DJ"
+        "url:https://openreview.net/forum?id=Jjr2Odj8DJ",
+        "url:https://proceedings.iclr.cc/paper/33dffa2e3d2ab74a783d1a8c292f66d9"
       ],
       "aliases": [
         "Sufficient Context"
@@ -32213,7 +33710,9 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "doi:10.1186/1471-2288-13-91"
+        "doi:10.1186/1471-2288-13-91",
+        "url:https://pubmed.ncbi.nlm.nih.gov/23848987",
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC3716987"
       ],
       "aliases": [
         "Fagerland et al. (2013)",
@@ -32657,7 +34156,8 @@
       "keys": [
         "arxiv:2407.18370",
         "url:https://openreview.net/forum?id=e4tpo98WdG",
-        "url:https://openreview.net/forum?id=UHPnqSTBPO"
+        "url:https://openreview.net/forum?id=UHPnqSTBPO",
+        "url:https://proceedings.iclr.cc/paper/08dabd5345b37fffcbe335bd578b15a0"
       ],
       "aliases": [
         "Trust or Escalate"
@@ -33117,7 +34617,9 @@
       ],
       "keys": [
         "doi:10.1002/sim.8086",
-        "arxiv:1712.03198"
+        "arxiv:1712.03198",
+        "url:https://pubmed.ncbi.nlm.nih.gov/30652356",
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC6492164"
       ],
       "aliases": [
         "Morris, White & Crowther simulation tutorial",
@@ -33250,7 +34752,8 @@
       ],
       "keys": [
         "arxiv:2502.03771",
-        "url:https://openreview.net/forum?id=zF0A0xw3HZ"
+        "url:https://openreview.net/forum?id=zF0A0xw3HZ",
+        "url:https://proceedings.iclr.cc/paper/9559cd2116de7a8f5672eac3fcd232cc"
       ],
       "aliases": [
         "vCache"
@@ -34310,7 +35813,8 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:1710.04087"
+        "arxiv:1710.04087",
+        "url:https://openreview.net/forum?id=H196sainb"
       ],
       "aliases": [
         "CSLS",
@@ -34354,20 +35858,17 @@
         "암호·통신 규약"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2024/039",
-        "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem",
-        "github:dconnolly/draft-connolly-cfrg-xwing-kem"
+        "url:https://eprint.iacr.org/2024/039"
       ],
       "aliases": [
-        "X-Wing",
         "X-Wing: The Hybrid KEM You've Been Looking For (Barbosa et al., IACR ePrint 2024/039)"
       ],
       "uses": [
         {
           "plugin": "node-pg-defense",
           "role": "reference",
-          "status": "applied",
-          "purpose": "두 방식을 묶는 순서를 검증기에 적용해 공개된 시험값과 대조합니다. 이 방식을 TLS 설정과 혼동한 구성도 찾아냅니다.",
+          "status": "background",
+          "purpose": "두 방식을 묶는 방법과 안전성 분석의 근거로 들었습니다. 검증기가 따르는 순서와 시험값은 이 논문이 아니라 IETF 초안의 것입니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -34383,6 +35884,9 @@
             }
           ]
         }
+      ],
+      "related": [
+        "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem"
       ]
     },
     {
@@ -36682,9 +38186,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "url:https://gitlab.com/dalibo/postgresql_anonymizer",
-        "cve:CVE-2026-136498",
-        "cve:CVE-2026-136493"
+        "url:https://gitlab.com/dalibo/postgresql_anonymizer"
       ],
       "aliases": [
         "PostgreSQL Anonymizer",
@@ -38822,8 +40324,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "github:knex/knex",
-        "cve:CVE-2026-142190"
+        "github:knex/knex"
       ],
       "aliases": [
         "Knex.js"
@@ -41853,8 +43354,7 @@
         "데이터베이스 운영"
       ],
       "keys": [
-        "url:https://www.pgadmin.org/",
-        "cve:CVE-2026-145783"
+        "url:https://www.pgadmin.org/"
       ],
       "aliases": [
         "pgAdmin",
@@ -42081,9 +43581,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "github:pgvector/pgvector",
-        "cve:CVE-2026-103484",
-        "cve:CVE-2026-3172"
+        "github:pgvector/pgvector"
       ],
       "aliases": [
         "pgvector"
@@ -44696,8 +46194,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "github:timescale/pgvectorscale",
-        "cve:CVE-2026-116489"
+        "github:timescale/pgvectorscale"
       ],
       "aliases": [
         "pgvectorscale"
@@ -45580,9 +47077,7 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://www.wolfssl.com/",
-        "cve:CVE-2026-10097",
-        "cve:CVE-2026-6330"
+        "url:https://www.wolfssl.com/"
       ],
       "aliases": [
         "wolfSSL",
