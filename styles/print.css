@@ -6,11 +6,21 @@
   .shelves, .filter-row, #filter-toggle, #comparison, .layout-toggle, .source-pages, .detail-close, .detail-open, .detail-actions,
   .source-art, .detail-art { display: none !important; }
   .hero { display: block; min-height: 0; }
-  .hero-stats { margin-top: 24px; }
+  /* A4 is narrower than the width at which the screen has these side by side. */
+  .hero h1 { font-size: 56px; }
+  .hero-stats { display: flex; gap: 36px; margin-top: 24px; }
+  .hero-stats > div { padding-top: 0; border-top: 0; }
+  .section-heading { grid-template-columns: 1fr 1fr; }
   .live-dot { box-shadow: none; }
   .dot, .live-dot, #about-limits li::before { print-color-adjust: exact; }
   .story-section, .featured-section { padding-block: 36px; }
-  .system-panel { border: 1px solid #bbb; background: none; }
+  /* Low enough for the first row to stand on the first sheet, below the opening. */
+  .system-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
+  .system-panel { padding: 16px; border: 1px solid #bbb; background: none; }
+  .system-icon { display: none; }
+  .system-panel .eyebrow { margin-top: 0; }
+  .system-panel h3 { min-height: 0; margin-top: 8px; font-size: 24px; }
+  .system-panel > p:not(.eyebrow) { margin: 10px 0 14px; }
   h2, h3, h4, h5, dt, .section-heading { break-after: avoid; }
   .system-panel, .source-card, .source-row, .quotes > li, .chip { break-inside: avoid; }
   /* Nobody can unfold paper. */

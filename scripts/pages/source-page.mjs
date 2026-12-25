@@ -2,7 +2,7 @@ import { plainExcerpt } from '../../src/core/excerpt.mjs';
 import { STATUSES, kindLabel, statusLabel, yearNote } from '../../src/core/labels.mjs';
 import { PLUGINS } from '../../src/core/plugins.mjs';
 import { sourcePath } from '../../src/core/slug.mjs';
-import { SITE as REPOSITORY, cautionNote, citedPlace, reportURL, shownKey } from '../../src/screens/util.mjs';
+import { AI_NOTE, SITE as REPOSITORY, cautionNote, citedPlace, reportURL, shownKey } from '../../src/screens/util.mjs';
 import { breakable, escapeHTML, jsonLD, langOf, page, webLink } from './html.mjs';
 import { SITE, SITE_NAME } from './site.mjs';
 import { structuredData } from './source-jsonld.mjs';
@@ -151,7 +151,7 @@ export function sourcePage(source, { catalog, byID, image, stylesheet }) {
     names(source),
     `    <footer>
       <p>${webLink(reportURL(source), '틀린 내용 알리기')} · <a href="../">모든 자료 목록</a></p>
-      <p>요약과 쓰임 설명은 AI 모델이 썼고 틀릴 수 있으니 인용문과 원문을 먼저 믿으세요. 요약, 쓰임 설명, 그림은 MIT 조건으로 쓸 수 있습니다. 제목과 인용문은 원저작자의 것입니다. ${webLink(`${REPOSITORY}/blob/main/LICENSE`, '이용 조건')}</p>
+      <p>${AI_NOTE} 요약, 쓰임 설명, 그림은 MIT 조건으로 쓸 수 있습니다. 제목과 인용문은 원저작자의 것입니다. ${webLink(`${REPOSITORY}/blob/main/LICENSE`, '이용 조건')}</p>
     </footer>`,
   ].filter(Boolean).join('\n');
   return page({

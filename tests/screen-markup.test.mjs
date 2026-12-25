@@ -9,7 +9,7 @@ import { AtlasScreen } from '../src/screens/atlas.mjs';
 import { sourceCard, sourceRow } from '../src/screens/cards.mjs';
 import { detailMarkup, evidenceMarkup, findSource, useGroups } from '../src/screens/detail.mjs';
 import { activeFilters, filterChips, filterFields, pagination } from '../src/screens/library.mjs';
-import { breakable, readState } from '../src/screens/util.mjs';
+import { AI_NOTE, breakable, readState } from '../src/screens/util.mjs';
 import { BASE, lightCatalog, openApp, sampleCatalog } from './fixtures/fake-browser.mjs';
 
 const catalog = sampleCatalog();
@@ -116,6 +116,11 @@ test('a source explains itself before its identifiers: what, where used, then th
   assert.match(html, /data-copy="s\/[^"]+\/"/);
 });
 
+test('a source says last who wrote its summary, in the words of its own page', () => {
+  inOrder(detailMarkup(catalog, paper, state('')), '</aside>', '인용한 기록입니다', AI_NOTE, '설명을 돕는 생성 그림', '</article>');
+});
+
+
 test('in one column the original is one step below the summary, and only one of its two links exists for the keyboard', async () => {
   const html = detailMarkup(catalog, paper, state(''));
   inOrder(html, 'A-MEM 요약', '<p class="detail-open"><a class="button button-lime"', '원문 열기', '어디에 썼나', '<div class="detail-actions"><a class="button button-lime"');
@@ -202,6 +207,13 @@ test('filters offer every repository, kind, status and topic from the definition
   assert.deepEqual(values('status'), ['all', ...Object.keys(STATUSES)]);
   assert.deepEqual(values('tag'), ['', '데이터베이스 보안', '모델 평가']);
 });
+
+test('on paper the first row of repositories is low enough for the first sheet', async () => {
+  const css = await readFile(new URL('../styles/print.css', import.meta.url), 'utf8');
+  assert.match(css, /\.system-grid \{ grid-template-columns: repeat\(3,/);
+  assert.match(css, /\.system-icon \{ display: none; \}/);
+});
+
 
 test('each narrowing is named and can be removed alone; removing all keeps the search', t => {
   t.after(() => { delete globalThis.location; });

@@ -5,7 +5,7 @@ import { sourcePath } from '../core/slug.mjs';
 import { sourceLink } from './answer.mjs';
 import { artworkCover } from './art.mjs';
 import { dot } from './cards.mjs';
-import { breakable, cautionNote, citationCount, citedPlace, escapeHTML as esc, externalLink, langOf, link, pluginLabel, reportURL, safeURL, shownKey } from './util.mjs';
+import { AI_NOTE, breakable, cautionNote, citationCount, citedPlace, escapeHTML as esc, externalLink, langOf, link, pluginLabel, reportURL, safeURL, shownKey } from './util.mjs';
 
 const OPEN_QUOTES = 2;
 
@@ -94,7 +94,7 @@ export function detailMarkup(catalog, source, state) {
       ${facts(catalog, source)}
       ${externalLink(reportURL(source), '틀린 내용 알리기', 'text-link')}
       ${artworkCover(source, { detail: true })}</aside>
-    <p class="scope-note">저장소 문서가 이 자료를 인용한 기록입니다. 코드를 가져왔거나 논문의 결과를 재현했다는 증거는 아닙니다.</p>
+    <p class="scope-note">저장소 문서가 이 자료를 인용한 기록입니다. 코드를 가져왔거나 논문의 결과를 재현했다는 증거는 아닙니다.<br>${AI_NOTE} 그림은 설명을 돕는 생성 그림이고, 자료에 실린 것이 아닙니다.</p>
   </article>`;
 }
 

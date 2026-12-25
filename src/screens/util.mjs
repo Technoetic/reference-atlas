@@ -71,6 +71,9 @@ export function citedPlace({ file, line, lineEnd, url }) {
 // "url:" tells the data what kind of key follows. A reader needs only the address.
 export const shownKey = key => key.replace(/^url:/, '');
 
+// Said on the page of a source and in the app, because a reader may take a summary for the author's words.
+export const AI_NOTE = '요약과 쓰임 설명은 AI 모델이 썼고 틀릴 수 있으니 인용문과 원문을 먼저 믿으세요.';
+
 // Where the repository's own document gives the source a wrong title or number.
 export const cautionNote = ({ caution }) =>
   (caution ? `<p class="caution"><b>확인할 점</b> ${escapeHTML(caution)}</p>` : '');
