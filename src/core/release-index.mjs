@@ -3,6 +3,18 @@ export const releases = [
   {
     "date": "2026-12-25",
     "versions": {
+      "decision-router": [
+        "v0.25.0",
+        "v0.26.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1012
+  },
+  {
+    "date": "2026-12-25",
+    "versions": {
       "agentic-vault": [
         "v0.85.0",
         "v0.86.0"
@@ -428,21 +440,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 792
-  },
-  {
-    "date": "2026-12-21",
-    "versions": {
-      "epcis": [
-        "v0.9.0",
-        "v0.10.0"
-      ]
-    },
-    "added": [
-      "github:astra-project/astra-spec",
-      "github:cloudspannerecosystem/spannercg",
-      "url:https://www.anthropic.com/research/progress-on-flashprove"
-    ],
-    "removed": 0,
-    "total": 790
   }
 ];
