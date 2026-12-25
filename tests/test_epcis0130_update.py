@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 import update_epcis0130_references as update
 
-SHA = '7ee3667c3e3603af1e9d9d3623c64fab82a69e7f'
+SHA = '6f8512dc0a84ed0c1792c4d334e17f6c29a38825'  # repinned by v0.14.1 sync
 PRIOR_SHA = '184ca10f59cc76958aa28707d11ec356f4998ac7'
 PREFIX = f'https://github.com/Technoetic/EPCIS-CBV/blob/{SHA}/'
 NEW_SOURCE = 'github:bsafdi/axionmultiphysics'
@@ -22,16 +22,16 @@ class EpcisV0130Tests(unittest.TestCase):
 
     def test_pin_and_counts(self):
         snap = self.data['snapshots']['epcis']
-        self.assertEqual((snap['version'], snap['commit']), ('v0.13.0', SHA))
+        self.assertEqual((snap['version'], snap['commit']), ('v0.14.1', SHA))
         self.assertEqual(snap['url'], f'https://github.com/Technoetic/EPCIS-CBV/tree/{SHA}')
         rows = [row for s in self.sources.values() for u in s['uses']
                 if u['plugin'] == 'epcis' for row in u['evidence']]
-        self.assertEqual(len(rows), 102)
+        self.assertEqual(len(rows), 114)
         for row in rows:
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 29, 24, 14, 87, 20])  # shared +1: semantic v0.64.0
+                         [24, 30, 24, 19, 97, 20])  # +10 sources from v0.14.0/v0.14.1 sync
 
     def test_new_source_has_cited_evidence(self):
         source = self.sources[NEW_SOURCE]

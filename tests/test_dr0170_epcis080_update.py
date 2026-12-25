@@ -12,9 +12,9 @@ from update_dr0170_epcis080_references import prepare
 DR = 'decision-router'
 EPCIS = 'epcis'
 DR_COMMIT = '478a600ec16af1cc2cf3994b9384cd22c35446d8'  # repinned by v0.22.0 sync
-EPCIS_COMMIT = '7ee3667c3e3603af1e9d9d3623c64fab82a69e7f'  # repinned by v0.13.0 sync
+EPCIS_COMMIT = '6f8512dc0a84ed0c1792c4d334e17f6c29a38825'  # repinned by v0.14.1 sync
 DR_COUNTS = (78, 30, 15, 2, 125, 214, 26)
-EPCIS_COUNTS = (20, 29, 24, 14, 87, 102, 20)  # shared +1: semantic v0.64.0 cites axionMultiPhysics
+EPCIS_COUNTS = (24, 30, 24, 19, 97, 114, 20)  # +10 sources / +12 rows from v0.14.0/v0.14.1 sync
 
 HYDRA_PDF = 'url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf'
 HYDRA_REPO = 'github:perplexityai/hydra'
@@ -43,7 +43,7 @@ class DecisionRouterV0170EpcisV080Tests(unittest.TestCase):
     def test_pins_and_counts(self):
         for plugin, version, commit, repo, counts in (
             (DR, 'v0.22.0', DR_COMMIT, 'decision-router', DR_COUNTS),
-            (EPCIS, 'v0.13.0', EPCIS_COMMIT, 'epcis-cbv', EPCIS_COUNTS),
+            (EPCIS, 'v0.14.1', EPCIS_COMMIT, 'epcis-cbv', EPCIS_COUNTS),
         ):
             with self.subTest(plugin=plugin):
                 snap = self.catalog['snapshots'][plugin]

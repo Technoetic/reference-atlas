@@ -95,7 +95,7 @@ class AgenticVaultV0840Tests(unittest.TestCase):
                     self.assertEqual(
                         card['currentEvidenceUrls'][4],
                         'https://github.com/Technoetic/EPCIS-CBV/blob/'
-                        '7ee3667c3e3603af1e9d9d3623c64fab82a69e7f/docs/references.md#L160',
+                        '6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/references.md#L160',
                     )
                     self.assertEqual(card['currentEvidenceUrls'][5],
                                      source['uses'][2]['evidence'][0]['url'])

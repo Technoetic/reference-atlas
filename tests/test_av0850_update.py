@@ -97,7 +97,25 @@ class AgenticVaultV0850Tests(unittest.TestCase):
                 self.assertEqual(card['generationMode'], 'procedural 3D')
                 self.assertEqual(card['generationReferenceUrls'], [source['url']])
                 if self.catalog['snapshots'][PLUGIN]['version'] == AFTER[0]:
-                    self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
+                    if sid == 'github:bsafdi/axionmultiphysics':
+                        # Card #820 was commissioned when epcis was pinned at v0.13.0;
+                        # generationEvidenceUrls stays immutable while epcis currentEvidenceUrls repins.
+                        self.assertEqual(
+                            card['generationEvidenceUrls'][0],
+                            'https://github.com/Technoetic/EPCIS-CBV/blob/'
+                            '7ee3667c3e3603af1e9d9d3623c64fab82a69e7f/docs/references.md#L182',
+                        )
+                        self.assertEqual(
+                            card['currentEvidenceUrls'][0],
+                            'https://github.com/Technoetic/EPCIS-CBV/blob/'
+                            '6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/references.md#L182',
+                        )
+                        self.assertEqual(
+                            card['currentEvidenceUrls'][1:],
+                            card['generationEvidenceUrls'][1:],
+                        )
+                    else:
+                        self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
                 self.assertEqual(
                     card['currentEvidenceUrls'],
                     [row['url'] for u in source['uses'] for row in u['evidence']],

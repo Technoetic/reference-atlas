@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from reference_identity import find_matches, validate_catalog
 import update_epcis090_references as update
 
-SHA = '7ee3667c3e3603af1e9d9d3623c64fab82a69e7f'  # repinned by v0.13.0 sync
+SHA = '6f8512dc0a84ed0c1792c4d334e17f6c29a38825'  # repinned by v0.14.1 sync
 PREFIX = f'https://github.com/Technoetic/EPCIS-CBV/blob/{SHA}/'
 PINNED = {
     'arxiv:1609.03065': 123,
@@ -55,15 +55,15 @@ class EpcisV090Tests(unittest.TestCase):
 
     def test_all_sources_and_citations_are_pinned(self):
         snap = self.data['snapshots']['epcis']
-        self.assertEqual((snap['version'], snap['commit']), ('v0.13.0', SHA))
+        self.assertEqual((snap['version'], snap['commit']), ('v0.14.1', SHA))
         rows = [row for s in self.sources.values() for u in s['uses']
                 if u['plugin'] == 'epcis' for row in u['evidence']]
-        self.assertEqual(len(rows), 102)
+        self.assertEqual(len(rows), 114)
         for row in rows:
             self.assertEqual(row['url'], f"{PREFIX}{row['file']}#L{row['line']}")
         metrics = self.data['countsByPlugin']['epcis']
         self.assertEqual([metrics[x] for x in ('paper', 'project', 'article', 'format', 'total', 'shared')],
-                         [20, 29, 24, 14, 87, 19 + int('bqa' in self.data['snapshots'])])
+                         [24, 30, 24, 19, 97, 19 + int('bqa' in self.data['snapshots'])])
 
     def test_existing_uses_and_canonical_paper_aliases_survive(self):
         for sid, line in PINNED.items():
@@ -84,10 +84,11 @@ class EpcisV090Tests(unittest.TestCase):
                 use = self.use(sid)
                 self.assertEqual(use['role'], 'background' if sid == 'arxiv:1207.5578' else 'reference')
                 url = f'{PREFIX}docs/references.md#L{line}'
-                self.assertEqual([e['url'] for e in use['evidence']], [url])
+                expected_urls = [url, f'{PREFIX}docs/references.md#L193'] if sid == 'github:qudt/qudt-public-repo' else [url]
+                self.assertEqual([e['url'] for e in use['evidence']], expected_urls)
                 card = self.cards[sid]
                 self.assertEqual((card['index'], card['title']), (index, self.sources[sid]['title']))
-                self.assertEqual(card['currentEvidenceUrls'], [url])
+                self.assertEqual(card['currentEvidenceUrls'], expected_urls)
                 self.assertEqual(card['dimensions'], [960, 640])
                 self.assertEqual(hashlib.sha256((ROOT / card['output']).read_bytes()).hexdigest(), card['sha256'])
 
