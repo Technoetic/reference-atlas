@@ -229,6 +229,14 @@ class Apply(Case):
         cards[NEW]['uses'][0]['purpose'] = PURPOSE[:-1]
         self.refused(*cards.values(), say='고칠 것 2건')
 
+    def test_a_card_of_no_usual_shape_does_not_hide_the_others(self):
+        cards = self.filled()
+        cards[NEW]['title'] = None
+        cards[OLD]['summary'] = ''
+        said = self.apply(*cards.values())[1]
+        for text in ('title: 비어 있습니다', 'summary: 비어 있습니다', '고칠 것 2건'):
+            self.assertIn(text, said)
+
     def test_unknown_fields_and_a_reason_on_a_card_are_refused(self):
         cards = self.filled()
         self.refused({**cards[NEW], 'notes': 'x'}, say='notes: 모르는 칸입니다: "x"')

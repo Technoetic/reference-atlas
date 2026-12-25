@@ -32,11 +32,11 @@ python -X utf8 scripts/registry.py scan --out sheet.json
 | A source cited for its content | yes |
 | A standard or paper named by its number | yes |
 | A tool cited as a reference, or used in the repository's tests | yes |
-| A vulnerability number | no, only `reason`. Cards of this kind are from before this rule |
-| A tool that appears only in install or run instructions | no, only `reason` |
-| The address of a service | no, only `reason` |
-| A name without a number or address | no, only `reason` |
-| An address that no longer opens | no, only `reason` |
+| A vulnerability number | no, `reason` is `vulnerability`. Cards of this kind are from before this rule |
+| A tool that appears only in install or run instructions | no, `reason` is `tool` |
+| The address of a service | no, `reason` is `service` |
+| A name without a number or address | no, `reason` is `named` |
+| An address that no longer opens | no, `reason` is `gone` |
 
 Then:
 
@@ -61,7 +61,7 @@ A new release of a cited repository needs no hand work: the daily job moves its 
 python -X utf8 scripts/registry.py open arxiv:2502.12110 --out sheet.json
 ```
 
-Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card, which takes about half an hour. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
+Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card. That is slow, because every host gets a pause between two questions. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
 
 ## When `main` moved while you worked
 
