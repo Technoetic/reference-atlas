@@ -9555,6 +9555,24 @@
       "sha256": "5bf4fb26648169e0ade1ca39a7ae16bdb4de5529740cef2a4e2a8e25259530fe",
       "made": "procedural",
       "idea": "Three eggs stand in a green rack, one smooth, one cracked and one lumpy and blotched, and the three small lamps below each show three verdicts, which agree on the first two but not on the last."
+    },
+    {
+      "number": 1023,
+      "source": "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem",
+      "caption": "TWO FLAVOURS ONE TWIST",
+      "file": "media/cards/card-1023-two-flavours-one-twist.webp",
+      "sha256": "0769fdfb68be1f31a836bf4d7cf55f2750c71a6337c9579c268b5be756fbe9a0",
+      "made": "procedural",
+      "idea": "The middle lever of an ice cream machine is pulled, and two flavours leave through one gold star nozzle as a single twist that nobody can part again, the way two secrets become one shared key."
+    },
+    {
+      "number": 1024,
+      "source": "url:https://nodejs.org/en/blog/release/v24.8.0",
+      "caption": "PADDLING IN PLAIN SIGHT",
+      "file": "media/cards/card-1024-paddling-in-plain-sight.webp",
+      "sha256": "ac2d7de1b75204d456b46a403f63feec10ba449d43f70537071884d5da3291b4",
+      "made": "procedural",
+      "idea": "The front of a pond is cut away, and below three ducks that glide along calmly every stroke of their orange feet is in view: a new window on the requests that share one connection."
     }
   ]
 }

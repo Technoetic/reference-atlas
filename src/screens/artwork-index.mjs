@@ -1010,4 +1010,6 @@ export const artworkIndex = Object.freeze({
   "arxiv:1601.02491": Object.freeze({key: "card-1020-every-stop-stamped", src: new URL("../../media/cards/card-1020-every-stop-stamped.webp", import.meta.url).href, label: "EVERY STOP STAMPED", word: "EVERY STOP STAMPED"}),
   "arxiv:astro-ph/0505431": Object.freeze({key: "card-1021-knocked-off-course", src: new URL("../../media/cards/card-1021-knocked-off-course.webp", import.meta.url).href, label: "KNOCKED OFF COURSE", word: "KNOCKED OFF COURSE"}),
   "arxiv:1409.6543": Object.freeze({key: "card-1022-three-egg-verdicts", src: new URL("../../media/cards/card-1022-three-egg-verdicts.webp", import.meta.url).href, label: "THREE EGG VERDICTS", word: "THREE EGG VERDICTS"}),
+  "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem": Object.freeze({key: "card-1023-two-flavours-one-twist", src: new URL("../../media/cards/card-1023-two-flavours-one-twist.webp", import.meta.url).href, label: "TWO FLAVOURS ONE TWIST", word: "TWO FLAVOURS ONE TWIST"}),
+  "url:https://nodejs.org/en/blog/release/v24.8.0": Object.freeze({key: "card-1024-paddling-in-plain-sight", src: new URL("../../media/cards/card-1024-paddling-in-plain-sight.webp", import.meta.url).href, label: "PADDLING IN PLAIN SIGHT", word: "PADDLING IN PLAIN SIGHT"}),
 });
