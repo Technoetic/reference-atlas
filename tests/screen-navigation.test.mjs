@@ -29,6 +29,34 @@ test('every change inside a screen is drawn at once, without asking the network'
   assert.match(page.inside('.source-pages').innerHTML, /page=2[^>]*aria-current="page"/);
 });
 
+test('each of the five boxes changes the address and the list by itself', async t => {
+  const catalog = sampleCatalog();
+  catalog.sources.at(-1).year = 2026;
+  const page = await openApp(t, { path: '?view=sources&page=2', catalog });
+  const count = () => Number(page.inside('#result-count').textContent);
+  const first = () => page.inside('#source-results').innerHTML.match(/data-source="([^"]+)"/)[1];
+  assert.equal(count(), 63);
+  for (const [filter, value, expected] of [['plugin', 'bqa', 1], ['kind', 'project', 1], ['status', 'background', 1], ['tag', '모델 평가', 1]]) {
+    page.choose(filter, value);
+    assert.equal(param(filter), value);
+    assert.equal(param('page'), null, 'the list starts again at its first page');
+    assert.equal(count(), expected, filter);
+    page.choose(filter, filter === 'tag' ? '' : 'all');
+    assert.equal(param(filter), null);
+    assert.equal(count(), 63, `${filter} is off again`);
+  }
+  assert.equal(first(), 'arxiv:2502.12110');
+  page.choose('sort', 'year-desc');
+  assert.equal(param('sort'), 'year-desc');
+  assert.equal(first(), catalog.sources.at(-1).id);
+});
+
+test('choosing one repository ends the comparison of two', async t => {
+  const page = await openApp(t, { path: '?view=sources&plugin=agentic-vault&compare=bqa', catalog: sampleCatalog() });
+  page.choose('plugin', 'agentic-vault');
+  assert.equal(location.search, '?view=sources&plugin=agentic-vault');
+});
+
 test('typing is gathered, replaces the address and never leaves the page for a new build', async t => {
   const page = await openApp(t, { path: '?view=sources&page=3', catalog: sampleCatalog(), pending: 'B' });
   for (const text of ['P', 'Pa', 'Paper 0']) page.type(text);

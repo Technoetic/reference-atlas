@@ -39,6 +39,13 @@ class Element extends EventTarget {
   close() { this.open = false; document.activeElement = document.body; }
 }
 
+// An event as a listener further up sees it.
+function sentFrom(target, type, properties = {}) {
+  const event = new Event(type, { bubbles: true, cancelable: true });
+  for (const [name, value] of Object.entries({ target, ...properties })) Object.defineProperty(event, name, { value });
+  return event;
+}
+
 const settle = () => new Promise(resolve => setTimeout(resolve, 5));
 
 export async function openApp(t, { path = '', catalog, pending = null, services = {} }) {
@@ -85,12 +92,14 @@ export async function openApp(t, { path = '', catalog, pending = null, services 
     dialog: document.querySelector('#source-detail'),
     length: () => entries.length,
     settle,
+    // Events go through the listeners the app has added, as in a browser.
     follow(href, keys = {}) {
       const anchor = { href: new URL(href, location.href).href };
-      const event = { target: { closest: () => anchor }, button: 0, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...keys };
-      app.followLink(event);
+      const event = sentFrom({ closest: () => anchor }, 'click', { button: 0, ...keys });
+      document.dispatchEvent(event);
       return event;
     },
+    choose(filter, value) { inside('#filters').dispatchEvent(sentFrom({ dataset: { filter }, value }, 'change')); },
     async back() { history.go(-1); await settle(); },
     type(text) { inside('#source-search').value = text; inside('#source-search').dispatchEvent(new Event('input')); },
   };
