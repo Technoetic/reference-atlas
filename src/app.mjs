@@ -71,6 +71,7 @@ export class ReferenceAtlasApp {
   }
 
   // Quotations are three quarters of the data, so they follow the first drawing.
+  // A search does not wait for this: the sources screen asks for them itself.
   prefetchDetails() {
     if (navigator.connection?.saveData) return;
     const load = () => this.loadDetails().catch(() => {});
@@ -179,6 +180,7 @@ export class ReferenceAtlasApp {
       onState: (patch, options) => this.navigate(routeURL(patch), options),
       onCheck: () => this.version.check(),
       loadStatus: () => this.catalogService.status(),
+      loadQuotations: () => this.loadDetails(),
     });
     if (state.view === 'atlas') this.metricsAnimated = true;
     this.screen.mount();

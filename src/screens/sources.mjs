@@ -13,12 +13,16 @@ const REFRESHED = {
   source: '배포하지 않은 화면이라 확인할 판이 없습니다.',
 };
 const PARTIAL = '모든 낱말이 든 자료는 없습니다. 일부 낱말이 맞는 자료를 보여 줍니다.';
+const READING = '인용문을 읽는 중입니다. 더 나올 수 있습니다.';
+const UNREAD = '인용문을 읽지 못해 제목, 요약, 쓰임에서만 찾았습니다.';
 const RECENT = link({ view: 'sources', release: 'recent', sort: 'recent' });
 const day = value => (value ? new Date(value).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }) : '');
 
 export class SourcesScreen {
-  constructor({ element, catalog, state, onState, onCheck }) {
-    Object.assign(this, { element, catalog, state, onState, onCheck });
+  constructor({ element, catalog, state, onState, onCheck, loadQuotations }) {
+    Object.assign(this, { element, catalog, state, onState, onCheck, loadQuotations });
+    // 'none', then 'reading', then 'read' or 'failed'.
+    this.quotations = catalog.sources.some(source => source.uses.some(use => !use.evidence)) ? 'none' : 'read';
     this.abort = new AbortController();
   }
 
@@ -71,7 +75,11 @@ export class SourcesScreen {
       clearTimeout(this.typing);
       this.typing = setTimeout(() => this.flush(), TYPING_MS);
     }, options);
-    this.$('.search-form').addEventListener('submit', event => { event.preventDefault(); this.flush(); }, options);
+    this.$('.search-form').addEventListener('submit', event => {
+      event.preventDefault();
+      this.flush();
+      if (this.quotations === 'failed') { this.readQuotations(); this.drawResults(); }
+    }, options);
     this.$('#filters').addEventListener('change', ({ target }) => {
       const patch = { [target.dataset.filter]: target.value };
       if (target.dataset.filter === 'plugin') patch.compare = null;
@@ -112,7 +120,19 @@ export class SourcesScreen {
   // Quotations arrive after the first drawing and make more of them findable.
   setCatalog(catalog) {
     this.catalog = catalog;
+    this.quotations = 'read';
     if (this.state.q) this.drawResults();
+  }
+
+  // The app hands them over through setCatalog().
+  readQuotations() {
+    if (!this.state.q.trim() || ['reading', 'read'].includes(this.quotations)) return;
+    this.quotations = 'reading';
+    this.loadQuotations().catch(() => {
+      if (this.abort.signal.aborted) return;
+      this.quotations = 'failed';
+      this.drawResults();
+    });
   }
 
   update(state, { pop = false } = {}) {
@@ -124,6 +144,8 @@ export class SourcesScreen {
     const search = this.$('#source-search');
     if (search.value !== state.q) search.value = state.q;
     this.drawControls();
+    this.said = null;
+    this.readQuotations();
     this.drawResults();
     if (paged) {
       this.$('#result-meta').scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -181,7 +203,10 @@ export class SourcesScreen {
     const sources = filterSources(catalog, { query: q, plugin, compare, kind, status, tag, release, sort: this.sort() });
     const { page, pages, rows } = sourcePage(sources, state.page, list ? LIST_SIZE : PAGE_SIZE);
     const partial = Boolean(sources.partial && sources.length);
-    const answer = answerFor(catalog, q, { partial, citing: sources.citing });
+    // Only words are looked for in quotations; an address, a number or a repository's name is settled without them.
+    const waits = q.trim() && !isIdentifier(q) && !sources.citing && this.quotations !== 'read' ? this.quotations : '';
+    const found = answerFor(catalog, q, { partial, citing: sources.citing });
+    const answer = waits && found?.status === 'not_found' ? null : found;
     // Rows that stand in the box are not repeated below the cards.
     const cited = isIdentifier(q) ? [] : citedMatches(catalog, q).filter(row => !answer?.cited.includes(row));
     const draw = list ? sourceRow : sourceCard;
@@ -194,10 +219,11 @@ export class SourcesScreen {
     this.$('#result-context').textContent = [
       q.trim() && !partial && `‘${q.trim()}’ 찾은 결과`,
       pages > 1 && `${page}/${pages}쪽`,
+      waits && (waits === 'failed' ? UNREAD : READING),
     ].filter(Boolean).join(' · ');
     this.$('#source-results').innerHTML = rows.length
       ? `<ul class="${list ? 'source-rows' : 'source-grid'}">${rows.map(source => draw(source, { match: q ? explainMatch(source, q) : null })).join('')}</ul>`
-      : this.emptyState(answer);
+      : this.emptyState(answer, waits);
     this.$('.source-pages').innerHTML = pagination(page, pages);
     this.$('.source-pages').hidden = pages < 2;
     this.$('#cited-group').innerHTML = cited.length
@@ -205,15 +231,21 @@ export class SourcesScreen {
     this.$('#cited-group').hidden = !cited.length;
     if (focused) this.focusSource(focused);
     const missed = partial && answer?.status === 'not_found';
-    this.announce([answer && !missed && `${answer.title}.`, partial && PARTIAL, `자료 ${sources.length}건`].filter(Boolean).join(' '));
+    this.announce(waits === 'reading' ? null : [
+      answer && !missed && `${answer.title}.`, partial && (waits ? '일부 낱말이 맞는 자료를 보여 줍니다.' : PARTIAL), `자료 ${sources.length}건`, waits && UNREAD,
+    ].filter(Boolean).join(' '));
   }
 
+  // Each search is announced once. While quotations are being read there is nothing to say yet.
   announce(text) {
+    if (text && text === this.said) return;
     clearTimeout(this.announcing);
+    this.said = text;
+    if (!text) return;
     this.announcing = setTimeout(() => { this.$('#result-status').textContent = text; }, ANNOUNCE_MS);
   }
 
-  emptyState(answer) {
+  emptyState(answer, waits) {
     const filtered = activeFilters(this.catalog, this.state).length > 0;
     const past = isPastRelease(this.state.release);
     const actions = [
@@ -222,6 +254,10 @@ export class SourcesScreen {
       `<a class="text-link" href="${link({ view: 'sources' })}" data-nav>전체 목록 보기</a>`,
     ].filter(Boolean).join('');
     if (past) return `<div class="empty-state"><h3>이 회차의 기록은 더 이상 남아 있지 않습니다.</h3><div>${actions}</div></div>`;
+    if (waits) {
+      const [title, advice] = waits === 'failed' ? ['제목, 요약, 쓰임에서는 찾지 못했습니다.', '인용문은 읽지 못했습니다. 연결을 확인하고 다시 찾아보세요.'] : ['인용문을 읽는 중입니다.', '더 나올 수 있습니다.'];
+      return `<div class="empty-state"><h3>${title}</h3><p>${advice}</p><div>${actions}</div></div>`;
+    }
     const title = answer?.status === 'cited' ? '카드로 만든 자료는 없습니다.' : '조건에 맞는 자료가 없습니다.';
     const advice = answer ? '' : '<p>제목의 일부나 다른 말로 찾아보세요.<br>여기에 없다는 것이 새로운 자료라는 뜻은 아닙니다.</p>';
     return `<div class="empty-state"><h3>${title}</h3>${advice}<div>${actions}</div></div>`;

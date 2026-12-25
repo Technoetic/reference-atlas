@@ -164,7 +164,6 @@ test('the card that gets the focus is in view at once, also where smooth scrolli
   assert.deepEqual(jumps, [['arxiv:2502.12110', { behavior: 'instant', block: 'center' }]]);
 });
 
-
 test('a topic chosen inside a source shows that list from the top', async t => {
   const page = await openApp(t, { path: '?view=sources&page=2', catalog: sampleCatalog() });
   page.window.scrollY = 900;
@@ -191,6 +190,79 @@ test('quotations arrive later: waiting, failure and retry are all said in words'
   await page.settle();
   assert.match(place.innerHTML, /인용 1<\/blockquote>/);
   assert.equal(page.app.catalog, full, 'the search now covers quotations too');
+});
+
+const announced = () => new Promise(resolve => setTimeout(resolve, 760));
+function screenText(page) {
+  const [context, status] = ['#result-context', '#result-status'].map(id => page.inside(id).textContent);
+  return { count: page.inside('#result-count').textContent, context, results: page.inside('#source-results').innerHTML, status };
+}
+
+test('until the quotations are read a search says that more may follow, and only then what it found', async t => {
+  const full = sampleCatalog();
+  let arrive, asked = 0;
+  const details = () => { asked += 1; return new Promise(resolve => { arrive = () => resolve(full); }); };
+  const page = await openApp(t, { path: '?view=sources', catalog: lightCatalog(full), services: { details } });
+  assert.equal(asked, 0, 'the list alone does not need them');
+  page.app.screen.change({ q: '배경' });
+  assert.equal(asked, 1);
+  page.app.screen.change({ q: '인용' });
+  assert.equal(asked, 1, 'one file is read once');
+  await announced();
+  let now = screenText(page);
+  assert.equal(now.count, '0');
+  assert.match(now.context, /인용문을 읽는 중입니다\. 더 나올 수 있습니다\./);
+  assert.match(now.results, /인용문을 읽는 중입니다/);
+  assert.doesNotMatch(page.app.main.markup(), /자료가 없습니다|맞는 자료는 없습니다/);
+  assert.equal(now.status, '');
+  arrive();
+  await announced();
+  now = screenText(page);
+  assert.equal(now.count, '63');
+  assert.doesNotMatch(now.context, /읽/);
+  assert.equal(now.status, '자료 63건');
+  page.app.screen.change({ q: 'zzzqqq' });
+  await announced();
+  assert.match(screenText(page).results, /조건에 맞는 자료가 없습니다/);
+  assert.equal(screenText(page).status, '자료 0건');
+});
+
+test('an address, a number or a repository is answered without waiting for the quotations', async t => {
+  const full = sampleCatalog();
+  const page = await openApp(t, { path: '?view=sources', catalog: lightCatalog(full), services: { details: () => new Promise(() => {}) } });
+  const cases = { 'arXiv 2502.12110': '이미 참고한 자료입니다. 자료 1건', 'https://www.rfc-editor.org/rfc/rfc1': '이 목록에는 없습니다. 자료 0건', BarcodeQA: '이 목록을 만든 저장소의 이름입니다. 자료 1건' };
+  for (const [q, status] of Object.entries(cases)) {
+    page.app.screen.change({ q });
+    await announced();
+    assert.doesNotMatch(page.app.main.markup() + screenText(page).context, /인용문을 읽/, q);
+    assert.equal(screenText(page).status, status);
+  }
+});
+
+test('quotations that could not be read are missed in one line, and the next search asks again', async t => {
+  const full = sampleCatalog();
+  let fail = true, asked = 0;
+  const details = async () => { asked += 1; if (fail) throw new Error('offline'); return full; };
+  const page = await openApp(t, { path: '?view=sources&q=인용', catalog: lightCatalog(full), services: { details } });
+  await announced();
+  let now = screenText(page);
+  const line = '인용문을 읽지 못해 제목, 요약, 쓰임에서만 찾았습니다.';
+  assert.ok(now.context.endsWith(line));
+  assert.match(now.results, /찾지 못했습니다/);
+  assert.equal(now.status, `자료 0건 ${line}`);
+  assert.equal(asked, 1);
+  page.app.screen.change({ q: 'Paper 07' });
+  await page.settle();
+  assert.equal(asked, 2);
+  assert.ok(screenText(page).context.endsWith(line), 'what was found stands');
+  assert.equal(screenText(page).count, '1');
+  fail = false;
+  // Enter on the same words tries again too.
+  page.inside('.search-form').dispatchEvent(new Event('submit', { cancelable: true }));
+  await page.settle();
+  now = screenText(page);
+  assert.equal(asked, 3);
+  assert.doesNotMatch(now.context, /읽/);
 });
 
 test('a failed catalog says so in Korean, is announced, and can be retried', async t => {
