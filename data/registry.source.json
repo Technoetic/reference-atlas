@@ -5589,6 +5589,7 @@
         "cve:CVE-2024-4317"
       ],
       "aliases": [
+        "CVE-2024-4317 — PostgreSQL pg_stats_ext and pg_stats_ext_exprs lack authorization checks",
         "PostgreSQL CVE-2024-4317",
         "PostgreSQL Security Information — CVE-2024-4317 (pg_stats_ext / pg_stats_ext_exprs)"
       ],
