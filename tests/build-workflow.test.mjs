@@ -52,7 +52,9 @@ test('actions are pinned to commits and only two jobs may write', () => {
   assert.ok(actions.length >= 6);
   for (const action of actions) assert.match(action, /@[a-f0-9]{40}$/);
   assert.match(workflow, /^permissions:\n {2}contents: read$/m);
-  for (const name of ['build', 'windows', 'facts', 'live']) assert.doesNotMatch(jobs[name], /: write/);
+  const writes = Object.fromEntries(Object.entries(jobs).map(([name, text]) => [name, [...text.matchAll(/^ *([\w-]+): *write\b/gm)].map(match => match[1]).sort()]));
+  assert.deepEqual(writes, { build: [], windows: [], facts: [], promote: ['actions', 'contents'], deploy: ['id-token', 'pages'], live: [] });
+  assert.doesNotMatch(workflow, /write-all/);
 });
 
 test('a refresh branch may change only generated data', () => {

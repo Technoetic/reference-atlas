@@ -54,6 +54,18 @@ class Records(unittest.TestCase):
     def test_a_good_registry_has_no_problem(self):
         self.assertEqual(record_problems(validate_catalog(registry())), [])
 
+    def test_a_page_without_a_card_leads_to_the_card_it_belongs_to(self):
+        def lead(title, line, reason='part'):
+            data = registry()
+            data['cited'][0].update(title=title, reason=reason, see=data['sources'][0]['id'], uses=[{'plugin': AV, 'evidence': [row(line, None)]}])
+            return [at for _, at, _ in record_problems(data)]
+        self.assertEqual(lead('gh attestation verify', 5), ['see'])
+        self.assertEqual(lead('GitHub Docs: a security page', 5), ['see'])
+        # A word of the name, the same line of the document, or a number that says nothing.
+        self.assertEqual(lead('Example notice of 2 May', 5), [])
+        self.assertEqual(lead('gh attestation verify', 3), [])
+        self.assertEqual(lead('CVE-2026-1001', 5, 'vulnerability'), [])
+
     def test_summaries_are_short_korean_phrases(self):
         for text in ('', '   ', 'A paper about memory that has no Korean', '짧은 논문', '기억을 고르는 방법을 ' * 9 + '다룬 논문', '기억을 골라 오는 방법을 제안한 논문입니다.', '기억을 골라 오는 방법을 제안한다',
                      '기억을  골라 오는 방법을 제안한 논문', '기억을 1~2번 골라 오는 방법을 제안한 논문', '`기억`을 골라 오는 방법을 제안한 논문', '기억의 영수증을 골라 오는 방법을 제안한 논문'):

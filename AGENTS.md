@@ -65,7 +65,7 @@ A new release of a cited repository needs no hand work: the daily job moves its 
 python -X utf8 scripts/registry.py open arxiv:2502.12110 --out sheet.json
 ```
 
-Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card. That is slow, because every host gets a pause between two questions. `check --facts --since origin/main` asks only about the cards you changed; the pull request does the same and writes the answers into the summary of its run. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
+Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card. That is slow, because every host gets a pause between two questions. `check --facts --since origin/main` asks only about the cards you changed, at most 60 of them; the pull request does the same and writes the answers into the summary of its run. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
 
 ## When `main` moved while you worked
 

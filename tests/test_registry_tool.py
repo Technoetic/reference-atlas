@@ -372,10 +372,13 @@ class Existing(Case):
         self.assertIn('발행처에 물은 카드 0장', self.run_tool('check', '--facts', same['id'], '--since', 'HEAD')[1])
         for source in data['sources']:
             source['year'] = 2024
+        # A page without a number behind it waits until the others were asked.
+        same.update(id='url:https://example.org/page', keys=['url:https://example.org/page'], url='https://example.org/page')
         self.write('data/registry.source.json', data)
         said = self.run_tool('check', '--facts', '--since', 'HEAD')[1]
         self.assertIn('나머지 11장은 묻지 않았습니다', said)
         self.assertIn('발행처에 물은 카드 60장', said)
+        self.assertNotIn('https://example.org/page', self.asked)
 
     def test_a_revision_that_cannot_be_read_is_named(self):
         self.commit()

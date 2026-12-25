@@ -64,6 +64,15 @@ class Official(unittest.TestCase):
         for address in ('RFC 8785', 'https://www.rfc-editor.org/rfc/rfc8785', 'https://datatracker.ietf.org/doc/html/rfc8785', '10.17487/RFC8785'):
             self.assertEqual(self.ask(address, {'https://www.rfc-editor.org/rfc/rfc8785.json': record}), expected, address)
 
+    def test_cve(self):
+        record = {'cveMetadata': {'datePublished': '2025-08-01T22:15:00.000Z'}, 'containers': {'cna': {'title': 'Cursor Agent is vulnerable to prompt injection'}}}
+        there, page = 'https://cveawg.mitre.org/api/cve/CVE-2025-54135', {'https://www.cve.org/CVERecord?id=CVE-2025-54135': '<title>CVE Website</title>'}
+        expected = {'kind': 'article', 'title': 'CVE-2025-54135 — Cursor Agent is vulnerable to prompt injection', 'year': 2025, 'yearBasis': 'published'}
+        for address in ('CVE-2025-54135', 'https://nvd.nist.gov/vuln/detail/CVE-2025-54135', 'https://www.cve.org/CVERecord?id=CVE-2025-54135'):
+            self.assertEqual(self.ask(address, {there: record, **page}), expected, address)
+        del record['containers']['cna']['title']
+        self.assertIsNone(self.ask('CVE-2025-54135', {there: record, **page}), 'the name of the site is no title')
+
     def test_w3c(self):
         pages = {'https://api.w3.org/specifications/vc-di-eddsa': {'title': 'Data Integrity EdDSA Cryptosuites v1.0'},
                  'https://api.w3.org/specifications/vc-di-eddsa/versions/latest': {'date': '2025-05-15'}}

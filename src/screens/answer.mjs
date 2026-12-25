@@ -33,7 +33,7 @@ const POSSIBLE = {
   mentioned: '글에 든 주소나 번호는 이미 참고한 자료입니다',
 };
 const CITED = {
-  identifier: '카드는 없지만 저장소에 나온 주소입니다',
+  identifier: '카드는 없지만 저장소에 나온 주소나 번호입니다',
   version: '카드는 없지만 같은 문서의 다른 판이 저장소에 나옵니다',
   related: '카드는 없지만 관련 주소가 저장소에 나옵니다',
   mentioned: '카드는 없지만 글에 든 주소나 번호가 저장소에 나옵니다',

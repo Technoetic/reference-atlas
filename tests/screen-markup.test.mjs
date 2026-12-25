@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { KINDS, STATUSES } from '../src/core/labels.mjs';
+import { KINDS, REASONS, STATUSES } from '../src/core/labels.mjs';
 import { repositories } from '../src/core/plugins.mjs';
 import { filterSources } from '../src/core/catalog.mjs';
-import { aboutMarkup } from '../src/screens/about.mjs';
+import { WITHOUT_CARD, aboutMarkup } from '../src/screens/about.mjs';
 import { answerFor } from '../src/screens/answer.mjs';
 import { AtlasScreen } from '../src/screens/atlas.mjs';
 import { sourceCard, sourceRow } from '../src/screens/cards.mjs';
@@ -55,7 +55,7 @@ test('an address gets a yes-or-no answer, a plain search does not', () => {
   const cases = {
     'https://arxiv.org/abs/2502.12110v2': ['known', '이미 참고한 자료입니다'],
     'https://www.rfc-editor.org/rfc/rfc1': ['not_found', '이 목록에는 없습니다'],
-    'https://github.com/example/tool': ['cited', '카드는 없지만 저장소에 나온 주소입니다'],
+    'https://github.com/example/tool': ['cited', '카드는 없지만 저장소에 나온 주소나 번호입니다'],
     'Xu et al. 2025, arXiv:2502.12110': ['possible', '글에 든 주소나 번호는 이미 참고한 자료입니다'],
     'the tool at https://github.com/example/tool': ['cited', '카드는 없지만 글에 든 주소나 번호가 저장소에 나옵니다'],
     'javascript:alert(1)': ['invalid', '알아볼 수 없는 주소입니다'],
@@ -223,6 +223,17 @@ test('on paper the first row of repositories is low enough for the first sheet',
   const css = await readFile(new URL('../styles/print.css', import.meta.url), 'utf8');
   assert.match(css, /\.system-grid \{ grid-template-columns: repeat\(3,/);
   assert.match(css, /\.system-icon \{ display: none; \}/);
+  assert.match(css, /\.hero \{ display: block; min-height: 0; \}/);
+});
+
+test('every colour of a repository has a dark one for paper', async () => {
+  const [screen, paper] = (await readFile(new URL('../styles/tokens.css', import.meta.url), 'utf8')).split('@media print');
+  const tones = [...screen.matchAll(/--tone-\d+: (?:var\((--[\w-]+)\)|#\w+);/g)].map(match => match[1] ?? match[0].split(':')[0]);
+  assert.ok(tones.length >= repositories.length);
+  for (const name of tones) {
+    const [, colour] = paper.match(new RegExp(`${name}: #(\\w{6});`)) ?? assert.fail(`${name} has no colour for paper`);
+    assert.ok(Math.max(...colour.match(/../g).map(part => parseInt(part, 16))) < 0xa0, `${name} is too light for paper`);
+  }
 });
 
 test('each narrowing is named and can be removed alone; removing all keeps the search', t => {
@@ -298,12 +309,16 @@ test('a round of additions that is no longer kept says so and leads to the last 
 
 test('an address that only stands in a document is not followed by "nothing fits"', async t => {
   const page = await openApp(t, { path: '?view=sources&q=https://github.com/example/tool', catalog });
-  assert.match(page.inside('#answer').innerHTML, /저장소에 나온 주소입니다/);
+  assert.match(page.inside('#answer').innerHTML, /저장소에 나온 주소나 번호입니다/);
   assert.match(page.inside('#source-results').innerHTML, /카드로 만든 자료는 없습니다/);
 });
 
 test('the about page says what has no card, how much of it there is, and that it can be looked up', () => {
-  inOrder(aboutMarkup(catalog), '카드 없이 나온 곳만 적은 주소와 번호', '취약점 번호', '이제 열리지 않는 주소', '이름만 적힌 자료 1건은 카드를 만들지 않았습니다', '몇째 줄', '이 기준을 정하기 전에');
+  assert.deepEqual(Object.keys(WITHOUT_CARD).sort(), Object.keys(REASONS).sort());
+  const rows = (reason, count) => Array.from({ length: count }, () => ({ reason }));
+  const html = aboutMarkup({ ...catalog, cited: [...rows('part', 3), ...rows('vulnerability', 12), ...rows('gone', 2), ...rows('front', 1)] });
+  inOrder(html, '카드 없이 나온 곳만 적은 주소와 번호', '다음 18건은 카드를 만들지 않았습니다: 취약점 번호 12건, 카드가 있는 자료에 딸린 쪽과 개별 공지 3건, 그 밖의 것 3건.', '몇째 줄', '이 기준을 정하기 전에');
+  assert.match(aboutMarkup({ ...catalog, cited: rows('part', 4) }), /다음 4건은 카드를 만들지 않았습니다: 카드가 있는 자료에 딸린 쪽과 개별 공지 4건\./);
   inOrder(aboutMarkup(catalog), 'AI 모델이 저장소의 인용 줄과 자료 소개를 읽고 썼습니다.', '그림의 이름입니다.');
 });
 

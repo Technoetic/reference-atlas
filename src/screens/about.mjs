@@ -14,6 +14,31 @@ const KIND_TEXT = {
   format: 'RFC, W3C, GS1, ISO, FIPS처럼 정해진 규격입니다.',
 };
 
+/** What the rows without a card are, by their reason. */
+export const WITHOUT_CARD = {
+  vulnerability: '취약점 번호',
+  part: '카드가 있는 자료에 딸린 쪽과 개별 공지',
+  mentioned: '이름만 나온 규격',
+  named: '주소 없이 이름만 적힌 자료',
+  tool: '설치하거나 실행만 하는 도구',
+  service: '서비스 주소',
+  code: '논문에 딸린 코드',
+  identifier: '이름표로 쓰는 주소',
+  front: '사이트의 첫 화면',
+  gone: '이제 열리지 않는 주소',
+  convention: '글쓰기와 작업 관례의 출처',
+  terms: '이용 조건',
+  corrected: '문서가 나중에 고친 번호',
+};
+const FEW = 3;
+
+function withoutCard(cited) {
+  const counts = Object.entries(WITHOUT_CARD).map(([reason, label]) => [label, cited.filter(row => row.reason === reason).length]);
+  const many = counts.filter(([, count]) => count >= FEW);
+  const rest = cited.length - many.reduce((sum, [, count]) => sum + count, 0);
+  return [...many.map(([label, count]) => `${label} ${count}건`), ...(rest ? [`그 밖의 것 ${rest}건`] : [])].join(', ');
+}
+
 export function freshness(status, plugin) {
   const row = status?.repositories?.[plugin];
   if (!row) return '최신 판 확인 정보가 없습니다';
@@ -53,7 +78,7 @@ export function aboutMarkup(catalog, status = null) {
       ${terms(Object.entries(KINDS).map(([id, { label }]) => [id, label, KIND_TEXT[id]]), 'kind')}
       <h3>쓰임</h3><p>저장소 문서의 인용 줄을 읽고 나눈 것입니다. 상세 화면에서 그 줄을 바로 확인할 수 있습니다.</p>
       ${terms(Object.entries(STATUSES).map(([id, { label, text }]) => [id, label, text]), 'status')}
-      <h3>카드 없이 나온 곳만 적은 주소와 번호</h3><p>취약점 번호, 설치·실행 방법에만 나온 도구, 이제 열리지 않는 주소, 주소 없이 이름만 적힌 자료 ${(catalog.cited ?? []).length}건은 카드를 만들지 않았습니다. 이런 것을 찾아도 어느 저장소의 몇째 줄에 나오는지 답합니다. 취약점 번호로 된 카드는 이 기준을 정하기 전에 만든 것입니다.</p>
+      <h3>카드 없이 나온 곳만 적은 주소와 번호</h3><p>다음 ${(catalog.cited ?? []).length}건은 카드를 만들지 않았습니다: ${withoutCard(catalog.cited ?? [])}. 이런 것을 찾으면 어느 저장소의 몇째 줄에 나오는지와 카드가 없는 까닭을 답하고, 이어지는 카드가 있으면 함께 보여 줍니다. 취약점 번호로 된 카드는 이 기준을 정하기 전에 만든 것입니다.</p>
       <h3>연도</h3><p>논문은 첫 공개판이 나온 해이거나 학술지·학회에 실린 해입니다. 문서와 규격은 발행된 해, 오픈소스는 저장소를 만든 해입니다. 상세 화면에 어느 쪽인지 적혀 있습니다. 계속 바뀌는 문서와 확인하지 못한 자료에는 연도를 적지 않습니다.</p></section>
 
     <section id="about-limits"><h2>한계</h2><ul>

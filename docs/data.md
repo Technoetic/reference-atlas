@@ -78,7 +78,7 @@ When the text is no longer in the current release, the quotation has `historical
 
 ### A row in `cited`
 
-`keys`, `title`, `uses` (places without quotations), `see` (the entry it belongs to, or `null`) and `reason`:
+`keys`, `title`, `uses` (places without quotations: `file`, `line`, `lineEnd` when the place has several lines, and `url`), `see` (the entry it belongs to, or `null`) and `reason`:
 
 | `reason` | Meaning |
 |---|---|
@@ -86,7 +86,7 @@ When the text is no longer in the current release, the quotation has `historical
 | `tool` | A program that is only installed or run |
 | `service` | The address of a service |
 | `identifier` | An address used as a name, not as something to read |
-| `code` | The code of a paper that has an entry |
+| `code` | The code of a paper. When the paper has an entry, `see` leads to it |
 | `part` | A page or a single notice that belongs to an entry. `see` leads to that entry |
 | `convention` | Where a writing or working convention comes from |
 | `terms` | Terms of use |

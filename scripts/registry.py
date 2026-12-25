@@ -275,7 +275,8 @@ def _facts_of(registry, args, root):
     cards = [find(registry, text) for text in args.facts] or [source for source in registry['sources'] if source['kind'] != 'research-name']
     if not args.since:
         return cards
-    cards = changed_since(root, args.since, cards)
+    # A record behind a number answers. Many pages do not, so they come last.
+    cards = sorted(changed_since(root, args.since, cards), key=lambda card: all(key.startswith(('url:', 'name:')) for key in [card['id'], *card['keys']]))
     if len(cards) > MOST_ASKED:
         print(f'{args.since} 뒤에 바뀐 카드 {len(cards)}장 가운데 {MOST_ASKED}장만 묻습니다. 나머지 {len(cards) - MOST_ASKED}장은 묻지 않았습니다.')
     return cards[:MOST_ASKED]
@@ -366,6 +367,9 @@ def run(args, root, get):
         if changed:
             print('이미 있던 카드에서 바뀐 것')
             _print_rows([(key, field, _step(old, new)) for key, field, old, new in changed])
+        led = [(row['title'], find(merged, row['see'])['title']) for row in merged['cited'] if row.get('see') and row not in registry.get('cited', [])]
+        if led:
+            print('카드 없이 나온 곳만 적고 다른 카드로 잇는 것', *(f'  {title} → {card}' for title, card in led), sep='\n')
         save(root, merged)
         _print_built(root)
     elif args.command == 'check':

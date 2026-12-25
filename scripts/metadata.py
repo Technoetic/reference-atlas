@@ -160,6 +160,13 @@ def _github(name, get):
     return {**_facts('project', row['full_name'], row['created_at'][:4], 'created'), 'url': row['html_url']}
 
 
+def _cve(number, get):
+    """The title of the official record. A few records have none, and the page of the number shows only the name of the site."""
+    record = json.loads(get(f'https://cveawg.mitre.org/api/cve/{number}'))
+    title = record['containers']['cna'].get('title')
+    return title and _facts('article', f'{number} — {title}', record['cveMetadata']['datePublished'][:4], 'published')
+
+
 def _elements(text, name):
     """(start, inner text, end) of each element. A pattern for a whole element would read a page without
     closing tags to its end once for every opening tag."""
@@ -193,8 +200,8 @@ def official(address, get=fetch):
         askers = [lambda: _rfc(rfc[1], get)]
     elif scheme == 'doi':
         askers = [lambda: _crossref(value, get), lambda: _datacite(value, get)]
-    elif scheme in ('arxiv', 'github'):
-        askers = [lambda: {'arxiv': _arxiv, 'github': _github}[scheme](value, get)]
+    elif scheme in ('arxiv', 'github', 'cve'):
+        askers = [lambda: {'arxiv': _arxiv, 'github': _github, 'cve': _cve}[scheme](value, get)]
     else:
         askers = ([lambda: _w3c(w3c[1].lower(), get)] if w3c else []) + [lambda: _page(found['canonicalUrl'], get)]
     for ask in askers:

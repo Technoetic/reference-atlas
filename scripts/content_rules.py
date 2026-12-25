@@ -17,6 +17,9 @@ UNCLEAR = re.compile('영수증|위생|엣지|티어|거버넌스|하네스|클�
 PRIVATE = re.compile(r'\b[A-Za-z]:[\\/](?!/)|/(?:Users|home)/|[\w.+-]+@[\w-]+\.[a-z]{2,}', re.I)
 KOREAN = re.compile('[가-힣]')
 SUMMARY, PURPOSE = range(15, 91), range(20, 181)
+# Words that stand in so many names and addresses that having them in common means nothing.
+EVERYWHERE = frozenset('url name doi arxiv github gitlab http https www com org net gov html docs doc api the and for with your from '
+                       'security official news blog guide manual page pages reference documentation library software'.split())
 
 
 def _sentence(text, where, sizes):
@@ -86,6 +89,19 @@ def _identity(source, index):
             yield 'keys', f'다른 카드로 이어지는 식별자입니다: {key}'
 
 
+def _words(*texts):
+    return {word for word in re.findall(r'[^\W_]{3,}', ' '.join(texts).lower()) if not word.isdigit()} - EVERYWHERE
+
+
+def _lines(uses):
+    return {(use['plugin'], row['file'], line) for use in uses for row in use['evidence'] for line in range(row['line'], row.get('lineEnd', row['line']) + 1)}
+
+
+def _belongs(row, card):
+    """A page without a card has a word of its name or address in common with the card it leads to, or the same line cites both."""
+    return bool(_words(row['title'], *row['keys']) & _words(card['title'], card['url'], *card['keys'], *card['aliases']) or _lines(row['uses']) & _lines(card['uses']))
+
+
 def record_problems(registry):
     """[(record, field, problem)] for everything that can be judged without the documents."""
     index, found, seen = index_of(registry), [], {}
@@ -106,8 +122,12 @@ def record_problems(registry):
         same = seen.setdefault(name_key(source['title']), source)
         if same is not source and not {same['id'], source['id']} <= {name for pair in pairs for name in pair}:
             found.append((source['id'], 'title', f"{same['id']}와 제목이 같습니다. 같은 자료이면 see에 그 id를 적고, 다른 자료이면 related로 서로 잇습니다: {source['title']}"))
+    cards = {source['id']: source for source in registry['sources']}
     for row in registry.get('cited', []):
         found += [(row['keys'][0], 'keys', f'정해진 꼴이 아닙니다: {key}') for key in row['keys'] if (canonical_key(key) or {}).get('key') != key]
+        # The number of a vulnerability says nothing about the project it is in.
+        if row.get('see') and row['reason'] not in ('vulnerability', 'corrected') and not _belongs(row, cards[row['see']]):
+            found.append((row['keys'][0], 'see', f"{row['title']}와 이 카드를 잇는 말도 같은 줄도 없습니다. 맞는 카드인지 확인하십시오: {row['see']}"))
     return found
 
 
