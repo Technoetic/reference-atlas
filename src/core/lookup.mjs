@@ -41,6 +41,18 @@ const push = (map, key, value) => {
 /** "post quantum" and "postquantum" are one name; the numbers of "1 10" and "11 0" stay apart. */
 const joinedName = key => key.replace(/(?<![0-9]) | (?![0-9])/g, '');
 
+/** A test for joined names: does the text hold this one from the start of a word to the end of one? A PDF breaks words ("Sys- tems"). */
+function holding(wanted) {
+  const [joined, starts, ends] = [joinedName(wanted), [], new Set()];
+  let at = 0;
+  for (const word of wanted.split(' ')) {
+    if (joined[at] === ' ') at += 1; // Between two numbers the space is still there.
+    starts.push(at);
+    ends.add(at += word.length);
+  }
+  return name => joined.includes(name) && starts.some(start => joined.startsWith(name, start) && ends.has(start + name.length));
+}
+
 /** "A-MEM: Agentic Memory for LLM Agents" is called A-MEM. */
 const shortName = title => nameKey(title.split(/:|\s[-–—]\s/)[0]);
 
@@ -137,7 +149,7 @@ function byName(index, wanted, mentioned = [], floor = 0) {
   const best = new Map();
   // Rounded so that the last digits of a logarithm never decide the order.
   const offer = (source, raw) => { const score = Math.floor(raw * 1e6 + 0.5); if (score > (best.get(source) ?? 0)) best.set(source, score); };
-  const [padded, joined] = [` ${wanted} `, joinedName(wanted)];
+  const [padded, joined, holds] = [` ${wanted} `, joinedName(wanted), holding(wanted)];
   const list = [...new Set(words(wanted))];
   const wantedWeight = list.reduce((sum, word) => sum + rarity(index, word), 0);
   const shared = new Map();
@@ -151,7 +163,7 @@ function byName(index, wanted, mentioned = [], floor = 0) {
     if (name.joined === joined) return offer(name.source, 1);
     if (known.includes(padded) && (wanted.length > 2 || /[^\u0000-\u024f]/.test(wanted))) return offer(name.source, known.startsWith(padded) ? 0.95 : 0.9);
     // Of two names inside one text, the longer one says what the text is about.
-    if (padded.includes(known) && name.key.length > 4 && name.weight >= 7.5) return offer(name.source, 0.85 + 0.04 * Math.min(1, name.weight / wantedWeight));
+    if (name.key.length > 4 && name.weight >= 7.5 && holds(name.joined)) return offer(name.source, 0.85 + 0.04 * Math.min(1, name.weight / wantedWeight));
     if (wanted.length > 4 && name.key.includes(wanted)) return offer(name.source, 0.7);
     const overlap = 2 * (shared.get(at) ?? 0) / (wantedWeight + name.weight);
     if (overlap >= 0.72 && list.length > 1) offer(name.source, overlap * 0.8);

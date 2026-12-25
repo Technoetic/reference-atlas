@@ -204,7 +204,8 @@
    "ISO 2024",
    "ISO 18004",
    "ISO 90011 certified",
-   "x11.0"
+   "x11.0",
+   "We compare multiagentdojo, a dynamic environment for agentsmith, with five other tools."
   ],
   "cited name name:memgpt": [
    "MemGPT 논문",
@@ -215,7 +216,10 @@
    "Acme Crypto Module 3.5: FIPS 140-3 valiadted, post-quantum included",
    "'Acme Crypto Module 3.5: FIPS 140-3 validated, post-quantum included' 논문을 이미 참고했나요?",
    "Acme Crypto Module 3.5: FIPS 140-3 validated, postquantum included",
-   "Smith et al. (2025). Acme Crypto Module 3.5: FIPS 140-3 validated, post-quantum included. ACM."
+   "Smith et al. (2025). Acme Crypto Module 3.5: FIPS 140-3 validated, post-quantum included. ACM.",
+   "[3] J. Smith and A. Doe. Acme Crypto Mod- ule 3.5: FIPS 140-3 validated, post-quantum included. In Proc. ACM, 2025.",
+   "[3] J. Smith and A. Doe. Acme Crypto Module 3.5: FIPS 140-3 vali-\ndated, post-quantum included. In Proc. ACM, 2025.",
+   "Smith et al. (2025). Acme Crypto Module 3.5: FIPS 140-3 validated, postquantum included. ACM."
   ],
   "cited identifier doi:10.6028/nist.fips.140-3": [
    "FIPS 140-3"

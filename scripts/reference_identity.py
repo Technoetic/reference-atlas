@@ -309,6 +309,17 @@ def _joined(key):
     return re.sub('(?<![0-9]) | (?![0-9])', '', key)
 
 
+def _holds(wanted):
+    """A test for joined names: does the text hold this one from the start of a word to the end of one? A PDF breaks words ("Sys- tems")."""
+    joined, starts, ends, at = _joined(wanted), [], set(), 0
+    for word in wanted.split(' '):
+        at += joined.startswith(' ', at)  # Between two numbers the space is still there.
+        starts.append(at)
+        at += len(word)
+        ends.add(at)
+    return lambda name: name in joined and any(joined.startswith(name, start) and start + len(name) in ends for start in starts)
+
+
 def _short_name(title):
     """'A-MEM: Agentic Memory for LLM Agents' is called A-MEM."""
     return name_key(re.split(f':|[{SPACE}][-–—][{SPACE}]', title)[0])
@@ -467,7 +478,7 @@ def _by_name(index, wanted, mentioned=(), floor=0):
         if score > best.get(id(source), (0, None))[0]:
             best[id(source)] = (score, source)
 
-    padded, joined = f' {wanted} ', _joined(wanted)
+    padded, joined, holds = f' {wanted} ', _joined(wanted), _holds(wanted)
     listed = list(dict.fromkeys(_words(wanted)))
     wanted_weight = sum(index.rarity(word) for word in listed)
     shared = {}
@@ -483,7 +494,7 @@ def _by_name(index, wanted, mentioned=(), floor=0):
             offer(source, 1)
         elif padded in known and (len(wanted) > 2 or re.search('[^\u0000-\u024f]', wanted)):
             offer(source, 0.95 if known.startswith(padded) else 0.9)
-        elif known in padded and len(key) > 4 and name['weight'] >= 7.5:
+        elif len(key) > 4 and name['weight'] >= 7.5 and holds(name['joined']):
             # Of two names inside one text, the longer one says what the text is about.
             offer(source, 0.85 + 0.04 * min(1, name['weight'] / wanted_weight))
         elif len(wanted) > 4 and wanted in key:
