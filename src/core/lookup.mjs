@@ -38,6 +38,9 @@ const push = (map, key, value) => {
   else if (!list.includes(value)) list.push(value);
 };
 
+/** "post quantum" and "postquantum" are one name; the numbers of "1 10" and "11 0" stay apart. */
+const joinedName = key => key.replace(/(?<![0-9]) | (?![0-9])/g, '');
+
 /** "A-MEM: Agentic Memory for LLM Agents" is called A-MEM. */
 const shortName = title => nameKey(title.split(/:|\s[-–—]\s/)[0]);
 
@@ -73,13 +76,14 @@ function relations(folded, text) {
 }
 
 function buildIndex(catalog) {
-  const index = { ids: new Map(), strong: new Map(), cited: new Map(), nearRows: new Map(), editions: new Map(), related: new Map(), owners: new Map(), names: [], words: new Map(), rows: catalog.cited ?? [] };
+  const index = { ids: new Map(), strong: new Map(), cited: new Map(), nearRows: new Map(), editions: new Map(), related: new Map(), owners: new Map(), names: [], words: new Map(), called: new Map(), rows: catalog.cited ?? [] };
   const sources = catalog.sources ?? [];
   for (const source of sources) if (!source.id.startsWith('name:')) index.ids.set(source.id, source);
   const keep = (key, source) => { if (key && !index.strong.has(key)) index.strong.set(key, source); };
   for (const source of sources) for (const key of [source.id, ...(source.keys ?? [])]) keep(strongKey(key), source);
   for (const source of sources) {
     for (const text of [source.url, ...(source.aliases ?? [])]) keep(strongKey(text), source);
+    push(index.called, joinedName(shortName(source.title ?? '')), source);
     const names = new Set([source.title, ...(source.aliases ?? [])].filter(text => typeof text === 'string').map(nameKey));
     for (const key of [source.id, ...(source.keys ?? [])]) {
       const folded = strongKey(key);
@@ -90,7 +94,7 @@ function buildIndex(catalog) {
       if (repo) { names.add(nameKey(repo[2])); push(index.owners, repo[1], source); }
     }
     names.delete('');
-    for (const key of names) index.names.push({ key, source, words: [...new Set(words(key))] });
+    for (const key of names) index.names.push({ key, joined: joinedName(key), source, words: [...new Set(words(key))] });
   }
   index.names.forEach((name, at) => { for (const word of name.words) push(index.words, word, at); });
   for (const name of index.names) name.weight = name.words.reduce((sum, word) => sum + rarity(index, word), 0);
@@ -100,7 +104,7 @@ function buildIndex(catalog) {
     for (const near of folded ? [editionKey(folded), ...subjects(folded)] : subjects(row.title)) push(index.nearRows, near, row);
   }
   const titles = [...sources.flatMap(source => [source.title, ...(source.aliases ?? [])]), ...index.rows.map(row => row.title)].filter(text => typeof text === 'string');
-  index.known = new Set([...index.names.map(name => name.key), ...titles.flatMap(title => [nameKey(title), shortName(title)])]);
+  index.known = new Set([...index.names.map(name => name.key), ...titles.flatMap(title => [nameKey(title), shortName(title)])].flatMap(name => [name, joinedName(name)]));
   index.known.delete('');
   // Identifiers without editions share nothing.
   index.editions.delete(null);
@@ -133,7 +137,7 @@ function byName(index, wanted, mentioned = [], floor = 0) {
   const best = new Map();
   // Rounded so that the last digits of a logarithm never decide the order.
   const offer = (source, raw) => { const score = Math.floor(raw * 1e6 + 0.5); if (score > (best.get(source) ?? 0)) best.set(source, score); };
-  const padded = ` ${wanted} `;
+  const [padded, joined] = [` ${wanted} `, joinedName(wanted)];
   const list = [...new Set(words(wanted))];
   const wantedWeight = list.reduce((sum, word) => sum + rarity(index, word), 0);
   const shared = new Map();
@@ -144,7 +148,7 @@ function byName(index, wanted, mentioned = [], floor = 0) {
   }
   index.names.forEach((name, at) => {
     const known = ` ${name.key} `;
-    if (name.key === wanted) return offer(name.source, 1);
+    if (name.joined === joined) return offer(name.source, 1);
     if (known.includes(padded) && (wanted.length > 2 || /[^\u0000-\u024f]/.test(wanted))) return offer(name.source, known.startsWith(padded) ? 0.95 : 0.9);
     // Of two names inside one text, the longer one says what the text is about.
     if (padded.includes(known) && name.key.length > 4 && name.weight >= 7.5) return offer(name.source, 0.85 + 0.04 * Math.min(1, name.weight / wantedWeight));
@@ -153,6 +157,7 @@ function byName(index, wanted, mentioned = [], floor = 0) {
     if (overlap >= 0.72 && list.length > 1) offer(name.source, overlap * 0.8);
     return undefined;
   });
+  for (const source of index.called.get(joined) ?? []) offer(source, 0.95);
   for (const source of mentioned) best.set(source, Math.max(floor, (best.get(source) ?? 0) + 50000));
   const order = (a, b) => (a === b ? 0 : a < b ? -1 : 1);
   return [...best].sort((a, b) => b[1] - a[1] || order(a[0].title, b[0].title));
@@ -231,22 +236,26 @@ function findName(index, text, key) {
   }
   const answers = [...mentionsIn(text), ...repositoriesIn(index, text)].map(mention => lookUp(index, mention, mention)).filter(Boolean);
   const wanted = nameKey(text);
-  if (!answers.length && !index.known.has(wanted)) {
-    const name = [...bareNames(wanted)].find(bare => index.known.has(bare));
+  if (!answers.length && !index.known.has(joinedName(wanted))) {
+    const name = [...bareNames(wanted)].find(bare => index.known.has(joinedName(bare)));
     if (name) return findName(index, name, `name:${name}`);
   }
   const pick = status => answers.filter(row => row.status === status);
   const mentioned = pick('known').flatMap(row => row.matches);
   // An address decides. A number ranks above a name inside the text and below a name that is the whole text.
   const named = byName(index, nameKey(text.replace(LABELLED, ' ')), mentioned, /https?:\/\//i.test(text) ? 1000001 : SURE);
-  const rows = pick('cited').filter(row => row.basis === 'identifier').flatMap(row => row.cited);
+  // A number in the title of the card found is a part of that name.
+  const inside = new Set(named.slice(0, 1).flatMap(([source]) => mentionsIn(source.title)).map(foldKey));
+  const rows = pick('cited').filter(row => row.basis === 'identifier' && !inside.has(foldKey(row.key))).flatMap(row => row.cited);
   if (rows.length && !(named[0]?.[1] >= SURE)) return answer('cited', key, 'mentioned', [], [...new Set(rows)]);
   if (named.length) return answer('possible', key, mentioned.length ? 'mentioned' : 'name', named.map(([source]) => source));
   const near = pick('possible').flatMap(row => row.matches);
   if (near.length) return answer('possible', key, 'related', near);
   const short = shortName(text);
-  const cited = [...pick('cited').flatMap(row => row.cited), ...index.rows.filter(({ title }) => wanted.length > 3
-    && (nameKey(title).includes(wanted) || nameKey(title) === short))];
+  const cited = [...pick('cited').flatMap(row => row.cited), ...index.rows.filter(row => {
+    const name = nameKey(row.title);
+    return wanted.length > 3 && (name.includes(wanted) || name === short || joinedName(name) === joinedName(wanted));
+  })];
   return cited.length ? answer('cited', key, 'name', [], [...new Set(cited)]) : answer('not_found', key, null);
 }
 

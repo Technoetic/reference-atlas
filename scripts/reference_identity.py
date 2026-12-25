@@ -304,6 +304,11 @@ def _words(key):
     return [word for word in every if word not in STOP] or every
 
 
+def _joined(key):
+    """'post quantum' and 'postquantum' are one name; the numbers of '1 10' and '11 0' stay apart."""
+    return re.sub('(?<![0-9]) | (?![0-9])', '', key)
+
+
 def _short_name(title):
     """'A-MEM: Agentic Memory for LLM Agents' is called A-MEM."""
     return name_key(re.split(f':|[{SPACE}][-–—][{SPACE}]', title)[0])
@@ -354,7 +359,7 @@ class Index:
     def __init__(self, catalog):
         self.sources = catalog.get('sources') or []
         self.ids, self.strong, self.cited = {}, {}, {}
-        self.editions, self.related, self.owners, self.words = {}, {}, {}, {}
+        self.editions, self.related, self.owners, self.words, self.called = {}, {}, {}, {}, {}
         self.names, self.rows, self.near_rows = [], catalog.get('cited') or [], {}
         for source in self.sources:
             if not source['id'].startswith('name:'):
@@ -365,6 +370,7 @@ class Index:
         for source in self.sources:
             for text in [source.get('url'), *source.get('aliases', [])]:
                 self._keep(_strong(text), source)
+            self._push(self.called, _joined(_short_name(source.get('title') or '')), source)
             names = dict.fromkeys(name_key(text) for text in [source.get('title'), *source.get('aliases', [])] if isinstance(text, str))
             for key in [source['id'], *source.get('keys', [])]:
                 folded = _strong(key)
@@ -383,7 +389,7 @@ class Index:
                     self._push(self.owners, repo[1], source)
             for key in names:
                 if key:
-                    self.names.append({'key': key, 'source': source, 'words': list(dict.fromkeys(_words(key)))})
+                    self.names.append({'key': key, 'joined': _joined(key), 'source': source, 'words': list(dict.fromkeys(_words(key)))})
         for at, name in enumerate(self.names):
             for word in name['words']:
                 self.words.setdefault(word, []).append(at)
@@ -402,6 +408,7 @@ class Index:
                         self._push(self.near_rows, near, row)
         titles = [text for source in self.sources for text in [source.get('title'), *source.get('aliases', [])] if isinstance(text, str)] + [row['title'] for row in self.rows]
         self.known = {name['key'] for name in self.names} | {name for title in titles for name in (name_key(title), _short_name(title))} - {''}
+        self.known |= set(map(_joined, self.known))
 
     def _keep(self, key, source):
         if key:
@@ -460,7 +467,7 @@ def _by_name(index, wanted, mentioned=(), floor=0):
         if score > best.get(id(source), (0, None))[0]:
             best[id(source)] = (score, source)
 
-    padded = f' {wanted} '
+    padded, joined = f' {wanted} ', _joined(wanted)
     listed = list(dict.fromkeys(_words(wanted)))
     wanted_weight = sum(index.rarity(word) for word in listed)
     shared = {}
@@ -472,7 +479,7 @@ def _by_name(index, wanted, mentioned=(), floor=0):
     for at, name in enumerate(index.names):
         key, source = name['key'], name['source']
         known = f' {key} '
-        if key == wanted:
+        if name['joined'] == joined:
             offer(source, 1)
         elif padded in known and (len(wanted) > 2 or re.search('[^\u0000-\u024f]', wanted)):
             offer(source, 0.95 if known.startswith(padded) else 0.9)
@@ -485,6 +492,8 @@ def _by_name(index, wanted, mentioned=(), floor=0):
             overlap = 2 * shared.get(at, 0) / (wanted_weight + name['weight'])
             if overlap >= 0.72 and len(listed) > 1:
                 offer(source, overlap * 0.8)
+    for source in index.called.get(joined, ()):
+        offer(source, 0.95)
     for source in mentioned:
         best[id(source)] = (max(floor, best.get(id(source), (0, None))[0] + 50000), source)
     return sorted(best.values(), key=lambda row: (-row[0], row[1]['title'].encode('utf-16-be', 'surrogatepass')))
@@ -585,15 +594,17 @@ def _find_name(index, text, key):
                 return _look_up(index, canonical_key(guess)['key'], text)
     answers = [found for found in (_look_up(index, mention, mention) for mention in _mentions(text) + _repositories(index, text)) if found]
     wanted = name_key(text)
-    if not answers and wanted not in index.known:
-        name = next((bare for bare in _bare_names(wanted) if bare in index.known), None)
+    if not answers and _joined(wanted) not in index.known:
+        name = next((bare for bare in _bare_names(wanted) if _joined(bare) in index.known), None)
         if name:
             return _find_name(index, name, f'name:{name}')
     mentioned = [source for found in answers if found['status'] == 'known' for source in found['matches']]
     # An address decides. A number ranks above a name inside the text and below a name that is the whole text.
     named = _by_name(index, name_key(LABELLED.sub(' ', text)), mentioned, 1000001 if re.search('https?://', text, ANY_CASE) else SURE)
     cited = [found for found in answers if found['status'] == 'cited']
-    rows = [row for found in cited if found['basis'] == 'identifier' for row in found['cited']]
+    # A number in the title of the card found is a part of that name.
+    inside = set(map(fold_key, _mentions(named[0][1]['title']))) if named else ()
+    rows = [row for found in cited if found['basis'] == 'identifier' and fold_key(found['key']) not in inside for row in found['cited']]
     if rows and not (named and named[0][0] >= SURE):
         return _answer('cited', key, 'mentioned', [], _once(rows))
     if named:
@@ -603,7 +614,8 @@ def _find_name(index, text, key):
         return _answer('possible', key, 'related', near)
     short = _short_name(text)
     rows = _once([row for found in cited for row in found['cited']]
-                 + [row for row in index.rows if len(wanted) > 3 and (wanted in name_key(row['title']) or name_key(row['title']) == short)])
+                 + [row for row in index.rows for name in [name_key(row['title'])]
+                    if len(wanted) > 3 and (wanted in name or name == short or _joined(name) == _joined(wanted))])
     return _answer('cited', key, 'name', [], rows) if rows else _answer('not_found', key, None)
 
 
