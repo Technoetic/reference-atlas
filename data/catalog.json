@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T05:41:06+00:00",
+  "updatedAt": "2026-12-25T06:28:42+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/LICENSE",
@@ -8102,7 +8102,7 @@
       "id": "doi:10.6028/nist.cswp.39",
       "kind": "article",
       "title": "NIST CSWP 39: Considerations for Achieving Crypto Agility: Strategies and Practices",
-      "url": "https://csrc.nist.gov/pubs/cswp/39/final",
+      "url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
       "year": 2025,
       "yearBasis": "published",
       "firstAuthor": "Elaine Barker",
@@ -8116,7 +8116,9 @@
         "doi:10.6028/nist.cswp.39"
       ],
       "aliases": [
-        "NIST CSWP 39: Considerations for Achieving Crypto Agility"
+        "NIST CSWP 39: Considerations for Achieving Crypto Agility",
+        "Considerations for Achieving Cryptographic Agility: Strategies and Practices",
+        "NIST CSWP 39upd1"
       ],
       "uses": [
         {
@@ -8131,7 +8133,8 @@
               "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L198",
               "excerpt": "| 46 | [NIST IR 8547 Final (2026-10-27)](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf) · [NIST CSWP 39 (Crypto Agility)](https://csrc.nist.gov/publications/detail/cswp/39/final) | 양자 취약 공개키 2030년 폐지 예고·2035년 금지, TLS 하이브리드 우선 전환 및 CBOM·암호 민첩성 설계 기준 |"
             }
-          ]
+          ],
+          "caution": "문서가 적은 2025년 12월판은 2026년 6월에 개정판(CSWP 39upd1)으로 바뀌었고, 문서의 주소는 이제 열리지 않습니다. 이 카드는 개정판을 엽니다."
         }
       ]
     },
@@ -13481,11 +13484,11 @@
     {
       "id": "url:https://www.ncsc.go.kr/",
       "kind": "article",
-      "title": "국가사이버안보센터 — 양자내성암호 전환 안내서(초안, 2026-11-16)",
+      "title": "국가사이버안보센터 — 양자내성암호 전환 가이드북(초안, 2026-11-16)",
       "url": "https://www.ncsc.go.kr/",
       "year": 2026,
       "yearBasis": "published",
-      "summary": "양자내성암호 전환 가이드북 초안을 낸 국가사이버안보센터의 공식 누리집",
+      "summary": "기관 첫 화면으로 이어지는, 국내 양자내성암호 전환 일정과 기준을 담은 가이드북 초안",
       "tags": [
         "양자내성암호"
       ],
@@ -13496,7 +13499,8 @@
       "aliases": [
         "국가사이버안보센터",
         "NCSC",
-        "NCSC post-quantum transition guide (draft, 2026-11-16)"
+        "NCSC post-quantum transition guide (draft, 2026-11-16)",
+        "양자내성암호 전환 가이드북"
       ],
       "uses": [
         {
@@ -13517,7 +13521,8 @@
               "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L171",
               "excerpt": "| 46 · 한국 전환 | [NCSC 양자내성암호 전환 가이드북 초안 (2026-11-16)](https://www.ncsc.go.kr/) · [KpqC 연구단](https://www.kpqc.or.kr/) | 핵심 시스템 2031년·고전 단독 금지 2036년, KpqC 4종은 표준화 중 사양이 바뀐다(AIMer AIM2→AIM3) |"
             }
-          ]
+          ],
+          "caution": "문서가 적은 두 주소는 모두 기관의 첫 화면이고, 가이드북 본문으로 바로 이어지지 않습니다."
         }
       ]
     },
