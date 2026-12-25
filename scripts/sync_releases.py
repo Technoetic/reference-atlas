@@ -1,316 +1,250 @@
 #!/usr/bin/env python3
-"""Check stable public releases and move only independently verifiable citations.
+"""Follow the newest release of every cited repository and keep each quotation at its place.
 
-With no flags this prints a read-only JSON report. --check exits 3 for drift.
---apply writes the registry and both exports only for an unambiguous update.
-Unknown identifiers, changed tags and unresolved excerpts require human review.
+Without options this only reports. --apply also writes the registry and the two
+public files made from it. Every repository is handled on its own, so trouble in
+one never holds back the others.
 """
 import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
-import io
 import json
-import os
 from pathlib import Path
-import re
-import tarfile
+import shutil
 import tempfile
-import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from build_catalog import ROOT, build, excluded_ids, merge_sources
-from reference_identity import PLUGINS, canonical_key, repository, validate_catalog
+from addresses import mentions, unregistered
+from build_catalog import ROOT, build
+from catalog_rules import CatalogError, validate_catalog, version_of
+from documents import Documents, blob, latest
+from reference_identity import fold_key
+from spans import locate
 
-VERSION = re.compile(r"v([0-9]+)\.([0-9]+)\.([0-9]+)")
-COMMIT = re.compile(r"[0-9a-f]{40}")
-IDENTIFIER = re.compile(
-    r"https?://[^\s<>\x60\"'\]\[()]+|(?:arxiv:\s*\d{4}\.\d{4,5}(?:v\d+)?)|"
-    r"(?:\bdoi:\s*|\b)10\.\d{4,9}/[^\s\x60\],]+", re.I
-)
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
+REGISTRY = 'data/registry.source.json'
+PUBLISHED = [REGISTRY, 'data/catalog.json', 'data/catalog.csv']
+EXIT = {'current': 0, 'updated': 0, 'attention': 3, 'error': 1}
 
 
-def fetch(host, path, limit):
-    headers = {"User-Agent": "ReferenceAtlas/2"}
-    if host == "api.github.com" and os.environ.get("GH_TOKEN"):
-        headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
-    request = Request(f"https://{host}/{path}", headers=headers)
-    for attempt in range(3):
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
+def failure(error):
+    """What may be said in public about an error: never its text, which can hold a path or a header."""
+    row = {'kind': 'failed', 'error': type(error).__name__}
+    if isinstance(error, HTTPError):
+        host = urlsplit(error.url or '').hostname
+        row.update(httpStatus=error.code, service='GitHub API' if host == 'api.github.com' else 'GitHub 보관 파일')
+    return row
+
+
+# --- checking what is stored ---------------------------------------------------
+
+def _uses(records, plugin):
+    return [(record, use) for record in records for use in record['uses'] if use['plugin'] == plugin]
+
+
+def _commit(row):
+    return row['url'].split('/blob/')[1].split('/')[0]
+
+
+def verify(registry, plugin, documents):
+    """Look up every quotation at its own commit: (number checked, problems)."""
+    by_commit, checked, problems = {}, 0, []
+    for _, use in _uses(registry['sources'], plugin):
+        for row in use['evidence']:
+            by_commit.setdefault(_commit(row), []).append(row)
+    for commit, rows in by_commit.items():
         try:
-            with build_opener(NoRedirect()).open(request, timeout=40) as response:
-                data = response.read(limit + 1)
-            break
-        except HTTPError as error:
-            error.close()
-            if error.code not in (502, 503, 504) or attempt == 2:
-                raise
-            time.sleep(2 ** attempt)
-    if len(data) > limit:
-        raise ValueError("response too large")
-    return data
-
-
-def latest(plugin):
-    repo = repository(plugin)
-
-    def api(endpoint):
-        data = fetch("api.github.com", f"repos/Technoetic/{repo}/{endpoint}", 4 << 20)
-        return json.loads(data)
-
-    release = api("releases/latest")
-    tag = release["tag_name"]
-    if release["draft"] or release["prerelease"] or not VERSION.fullmatch(tag):
-        raise ValueError("unstable tag")
-    commit = api(f"git/ref/tags/{tag}")["object"]
-    if commit["type"] == "tag" and COMMIT.fullmatch(commit["sha"]):
-        commit = api("git/tags/" + commit["sha"])["object"]
-    if commit["type"] != "commit" or not COMMIT.fullmatch(commit["sha"]):
-        raise ValueError("unresolved tag")
-    sha = commit["sha"]
-    return {"version": tag, "commit": sha, "url": f"https://github.com/Technoetic/{repo}/tree/{sha}"}
-
-
-def documents(plugin, sha, required):
-    """Read regular UTF-8 documents in memory. Never extract or execute repository content."""
-    if plugin not in PLUGINS or not COMMIT.fullmatch(sha):
-        raise ValueError("unexpected repository or revision")
-    repo = repository(plugin)
-    data = fetch("codeload.github.com", f"Technoetic/{repo}/tar.gz/{sha}", 48 << 20)
-    result = {}
-    budget = 192 << 20
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r|gz") as tar:
-        for member in tar:
-            budget -= member.size
-            if budget < 0:
-                raise ValueError("archive size limit")
-            root, _, name = member.name.partition("/")
-            if not member.isfile() or (name not in required and not name.lower().endswith(".md")):
-                continue
-            if root.casefold() != f"{repo}-{sha}".casefold() or name in result or member.size > (8 << 20):
-                raise ValueError("unexpected file in archive")
-            result[name] = tar.extractfile(member).read().decode("utf-8-sig").splitlines()
-    if not result:
-        raise ValueError("empty archive")
-    return result
-
-
-def identifiers(files):
-    """Return the first citation site for each explicit identifier in public documentation."""
-    locations = {}
-    for file, lines in sorted(files.items()):
-        if not file.lower().endswith(".md") or file.startswith(("tests/", "antigravity/", "plugins/")):
+            files = documents.at(plugin, commit)
+        except Exception as error:
+            problems.append(failure(error))
             continue
-        for index, line in enumerate(lines, 1):
-            for match in IDENTIFIER.finditer(line):
-                raw = match.group().rstrip(".,:;)")
-                if raw.lower().startswith("http"):
-                    parsed = urlsplit(raw)
-                    host = (parsed.hostname or "").lower()
-                    path = parsed.path.lower()
-                    # Avoid treating badges, internal documentation, RFC 2606 example hosts,
-                    # loopback examples and GS1 vocabulary/identifier values as new sources.
-                    if host in {"img.shields.io", "example.com", "example.org", "example.net",
-                                "example.invalid", "localhost", "127.0.0.1", "::1", "id.gs1.org"} or (
-                        host == "github.com" and path.startswith("/technoetic/")
-                    ) or (host in {"ref.gs1.org", "gs1.org", "www.gs1.org"}
-                          and path.startswith(("/voc/", "/voc", "/cbv/"))):
-                        continue
-                identity = canonical_key(raw)
-                if identity and not identity["key"].startswith("name:"):
-                    locations.setdefault(identity["key"], (file, index))
-    return locations
+        checked += len(rows)
+        for row in rows:
+            place = locate(files.get(row['file'], []), row['excerpt'], row['file'], near=row['line'])
+            if place != (row['line'], row.get('lineEnd', row['line'])):
+                problems.append({'kind': 'quotation_missing', 'url': row['url']})
+    return checked, problems
 
 
-def rows(data, plugin):
-    for source in data["sources"]:
-        for use in source["uses"]:
-            if use["plugin"] == plugin:
-                yield from use["evidence"]
+# --- moving one repository to a newer release ----------------------------------
+
+def find_quotation(files, row):
+    """(file, first line, last line) of the quotation in the new files, or None."""
+    name = row['file']
+    place = locate(files.get(name, []), row['excerpt'], name, near=row['line'])
+    if place:
+        return name, *place
+    elsewhere = []
+    for other, lines in files.items():
+        place = other != name and locate(lines, row['excerpt'], other, near=row['line'])
+        if place:
+            elsewhere.append((other, *place))
+    return elsewhere[0] if len(elsewhere) == 1 else None
 
 
-def normalize(text):
-    return " ".join(text.split())
+def find_mention(places, row, keys):
+    """The same for a row that has no quotation, only the keys it stands for."""
+    found = [(file, line) for key in keys for file, line, *_ in places.get(fold_key(key), [])]
+    if not found:
+        return None
+    file, line = min(found, key=lambda at: (at[0] != row['file'], abs(at[1] - row['line']) if at[0] == row['file'] else 0, at))
+    return file, line, line
 
 
-def pin(plugin, sha, file, line):
-    return f"https://github.com/Technoetic/{repository(plugin)}/blob/{sha}/{file}#L{line}"
+def _move_rows(use, find, pinned, target):
+    """Move the current rows of one use; what is gone stays behind as history. Returns (moved, history)."""
+    moved, history, kept = 0, 0, []
+    for row in use['evidence']:
+        place = None if row.get('historical') else find(row)
+        if place:
+            file, first, last = place
+            row.update(file=file, line=first, url=blob(use['plugin'], target['commit'], file, first))
+            row.pop('lineEnd', None)
+            if last > first:
+                row['lineEnd'] = last
+            moved += 1
+        elif not row.get('historical'):
+            row.update(historical=True, version=pinned['version'])
+            history += 1
+        if all(row['url'] != other['url'] for other in kept):
+            kept.append(row)
+    use['evidence'] = kept
+    return moved, history
 
 
-def plan(registry, excluded, release=latest, read=documents):
-    data = deepcopy(registry)
-    audited = merge_sources(data["sources"])
-    validate_catalog({**data, "sources": audited})
-    if set(data["snapshots"]) != PLUGINS:
-        raise ValueError("unexpected project list")
-    changes, review = [], []
-    verified = 0
-    known = {key: source for source in audited
-             for key in [source["id"], *source["keys"]]}
-    for plugin, current in data["snapshots"].items():
-        target = release(plugin)
-        old, new = current["commit"], target["commit"]
-        previous = tuple(map(int, VERSION.fullmatch(current["version"]).groups()))
-        upcoming = tuple(map(int, VERSION.fullmatch(target["version"]).groups()))
-        if current["version"] != target["version"] or old != new:
-            changes.append({"plugin": plugin, "from": current["version"], **target})
-            if upcoming <= previous:
-                review.append({"plugin": plugin, "reason": "retag_or_rollback"})
-        required = {r["file"] for r in rows(data, plugin)}
-        archives = {}
-
-        def docs(sha):
-            if sha not in archives:
-                archives[sha] = read(plugin, sha, required)
-            return archives[sha]
-
-        if new != old:
-            baseline = identifiers(docs(old))
-            for key, (file, line) in identifiers(docs(new)).items():
-                if key in baseline:
-                    continue
-                source = known.get(key)
-                if source is None:
-                    reason = "unregistered"
-                elif source["id"] in excluded or source["kind"] == "research-name":
-                    reason = "withheld"
-                elif not any(use["plugin"] == plugin for use in source["uses"]):
-                    reason = "new_use"
-                else:
-                    continue
-                review.append({"plugin": plugin, "reason": reason, "key": key.split("?")[0],
-                               "url": pin(plugin, new, file, line)})
-
-        for row in rows(data, plugin):
-            file, index = row["file"], row["line"]
-            original = row["url"].split("/blob/")[1].split("/")[0]
-            lines = docs(original).get(file, [])
-            needle = normalize(row["excerpt"]).strip("…").strip()
-            if not needle or index > len(lines) or needle not in normalize(lines[index - 1]):
-                raise ValueError("unverified baseline citation")
-            verified += 1
-            if row.get("historical") or old == new:
-                continue
-            # Stored excerpts are clipped. A source URL can change beyond the
-            # visible prefix, so relocate only the entire normalized source line.
-            full_line = normalize(lines[index - 1])
-            hits = [i for i, line in enumerate(docs(new).get(file, []), 1) if full_line == normalize(line)]
-            if len(hits) != 1:
-                review.append({"plugin": plugin, "reason": "ambiguous" if hits else "removed",
-                               "url": row["url"]})
-                continue
-            old_url = row["url"]
-            row.update(line=hits[0], url=pin(plugin, new, file, hits[0]))
-            for source in data["sources"]:
-                if source.get("sourceLinkType") == "citation" and source.get("url") == old_url:
-                    if old_url not in source["aliases"]:
-                        source["aliases"].append(old_url)
-                    source["url"] = row["url"]
-        current.update(target)
-
-    if not review:
-        validate_catalog({**data, "sources": merge_sources(data["sources"])})
-    public = [source for source in audited if source["kind"] != "research-name" and source["id"] not in excluded]
-    published = sum(len(use["evidence"]) for source in public for use in source["uses"])
-    status = "review" if review else "update" if changes else "current"
-    return data, {"status": status, "snapshots": data["snapshots"], "changes": changes,
-                  "review": review, "verifiedCitations": verified, "verifiedPublishedCitations": published}
+def move(registry, plugin, target, files):
+    """Change `registry` so that the repository stands at `target`. Returns (moved, history)."""
+    pinned = registry['snapshots'][plugin]
+    old = {field: pinned[field] for field in ('version', 'commit', 'url')}
+    counts = []
+    for _, use in _uses(registry['sources'], plugin):
+        counts.append(_move_rows(use, lambda row: find_quotation(files, row), old, target))
+    places = {}
+    for key, found in mentions(files).items():
+        places.setdefault(fold_key(key), []).extend(found)
+    for entry in registry.get('cited', []):
+        use = next((use for use in entry['uses'] if use['plugin'] == plugin), None)
+        if use:
+            counts.append(_move_rows(use, lambda row: find_mention(places, row, entry['keys']), old, target))
+            continue
+        # Nobody has to write anything about these addresses, so another repository joins by itself.
+        found = find_mention(places, {'file': '', 'line': 0}, entry['keys'])
+        if found:
+            entry['uses'].append({'plugin': plugin, 'evidence': [{'file': found[0], 'line': found[1], 'url': blob(plugin, target['commit'], *found[:2])}]})
+    moved, history = (sum(column) for column in zip(*counts, (0, 0)))
+    if history:
+        kept = registry.setdefault('historicalSnapshots', {}).setdefault(plugin, [])
+        if all(row['version'] != old['version'] for row in kept):
+            kept.append(old)
+    pinned.update(target)
+    return moved, history
 
 
-def refresh_artwork(original, data):
-    """Update live source links only. Commissioning evidence and archived cards stay pinned."""
-    artwork = json.loads(original)
-    sources = merge_sources(data["sources"])
-    links = {source["id"]: [row["url"] for use in source["uses"] for row in use["evidence"]]
-             for source in sources}
-    for asset in artwork["assets"]:
-        source_id = asset.get("archivedAliasOf", asset["sourceId"])
-        if source_id not in links:
-            raise ValueError("artwork owner requires review")
-        asset["currentEvidenceUrls"] = links[source_id]
-        asset["evidenceUrls"] = links[source_id]
-    return encode(artwork)
+# --- the whole run -------------------------------------------------------------
+
+def _follow(registry, plugin, documents, latest):
+    """(registry, moved, history, problems) after looking for a newer release of one repository."""
+    pinned = registry['snapshots'][plugin]
+    try:
+        target = latest(plugin)
+        if (target['version'], target['commit']) == (pinned['version'], pinned['commit']):
+            return registry, 0, 0, []
+        if version_of(target['version']) <= version_of(pinned['version']):
+            return registry, 0, 0, [{'kind': 'retag_or_rollback', 'version': target['version'], 'commit': target['commit']}]
+        changed = deepcopy(registry)
+        moved, history = move(changed, plugin, target, documents.at(plugin, target['commit']))
+        validate_catalog(changed)
+        return changed, moved, history, []
+    except CatalogError as error:
+        return registry, 0, 0, [{'kind': 'invalid', 'version': target['version'], 'detail': str(error)}]
+    except Exception as error:
+        return registry, 0, 0, [failure(error)]
 
 
-def encode(data):
-    return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf8")
-
-
-def publish(root, data, original):
-    """Validate and stage all outputs, restoring any replaced files on a write error."""
-    registry = "data/registry.source.json"
-    art = "docs/card-artwork-unique-prompts.json"
-    excludes = "data/excluded-sources.json"
-    paths = [registry, "data/catalog.json", "data/catalog.csv", art]
-    for rel in [*paths, excludes]:
-        path = root / rel
-        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
-            raise ValueError("linked destination")
-    before = {rel: (root / rel).read_bytes() for rel in [*paths, excludes]}
-    if original != before[registry]:
-        raise ValueError("registry changed")
-    with tempfile.TemporaryDirectory(dir=root) as temp:
-        stage = Path(temp)
-        (stage / "data").mkdir()
-        (stage / "docs").mkdir()
-        (stage / excludes).write_bytes(before[excludes])
-        data["updatedAt"] = datetime.now(timezone.utc).isoformat()
-        (stage / registry).write_bytes(encode(data))
-        (stage / art).write_bytes(refresh_artwork(before[art], data))
-        build(stage)
-        applied = []
+def plan(registry, documents, latest):
+    """Return (new registry, report) and leave the given registry as it is."""
+    result, repositories, strangers = deepcopy(registry), {}, []
+    checked = missing = answered = 0
+    for plugin, before in registry['snapshots'].items():
+        count, problems = verify(registry, plugin, documents)
+        lost = sum(row['kind'] == 'quotation_missing' for row in problems)
+        checked, missing = checked + count, missing + lost
+        result, moved, history, more = _follow(result, plugin, documents, latest)
+        after = result['snapshots'][plugin]
         try:
-            for name in paths:
-                if (root / name).read_bytes() != before[name] or (root / excludes).read_bytes() != before[excludes]:
-                    raise ValueError("destination changed")
-                (stage / name).replace(root / name)
-                applied.append(name)
+            files = documents.at(plugin, after['commit'])
+            strangers += [{'plugin': plugin, **row, 'url': blob(plugin, after['commit'], row['file'], row['line'])}
+                          for row in unregistered(result, plugin, files)]
+            answered += 1
+        except Exception as error:
+            more.append(failure(error))
+        repositories[plugin] = {'from': before['version'], 'to': after['version'], 'commit': after['commit'],
+                                'moved': moved, 'history': history, 'verified': count - lost,
+                                'problems': problems + [row for row in more if row not in problems]}
+    changed = any(row['from'] != row['to'] for row in repositories.values())
+    if not answered:
+        status = 'error'
+    elif strangers or any(row['problems'] for row in repositories.values()):
+        status = 'attention'
+    else:
+        status = 'updated' if changed else 'current'
+    return result, {'schemaVersion': 1, 'checkedAt': now(), 'status': status, 'changed': changed, 'repositories': repositories,
+                    'unregistered': strangers, 'quotations': {'checked': checked, 'missing': missing}}
+
+
+def publish(root, registry, original):
+    """Replace the registry and both files made from it together, or leave all three as they were."""
+    for name in ['data', *PUBLISHED]:
+        if (root / name).is_symlink():
+            raise ValueError('linked destination')
+    # Next to the data, because a file can only be replaced in one step on the same drive.
+    with tempfile.TemporaryDirectory(dir=root, prefix='.sync-') as folder:
+        new, old = Path(folder) / 'new', Path(folder) / 'old'
+        for copy in (new, old):
+            shutil.copytree(root / 'data', copy / 'data')
+        (new / REGISTRY).write_bytes(encode({**registry, 'updatedAt': now()}))
+        build(new)
+        if (root / REGISTRY).read_bytes() != original:
+            raise ValueError('registry changed meanwhile')
+        replaced = []
+        try:
+            for name in PUBLISHED:
+                (new / name).replace(root / name)
+                replaced.append(name)
         except BaseException:
-            for name in reversed(applied):
-                (stage / name).write_bytes(before[name])
-                (stage / name).replace(root / name)
+            for name in replaced:
+                (old / name).replace(root / name)
             raise
 
 
-def main(argv=None):
+def main(argv=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true")
-    mode.add_argument("--apply", action="store_true")
-    parser.add_argument("--report", type=Path)
+    parser.add_argument('--apply', action='store_true', help='write the three data files')
+    parser.add_argument('--report', type=Path, help='also write the report to this file')
+    parser.add_argument('--checkouts', type=Path, help='read the repositories from the clones in this folder')
     args = parser.parse_args(argv)
-    if args.report and (args.report.is_symlink() or args.report.suffix.lower() != ".json"
-                        or args.report.resolve().is_relative_to((ROOT / "data").resolve())
-                        or args.report.resolve().is_relative_to((ROOT / "docs").resolve())):
-        parser.error("write --report to a separate JSON file outside data/ and docs/")
+    report = {'schemaVersion': 1, 'checkedAt': now(), 'repositories': {}, 'unregistered': [], 'quotations': {'checked': 0, 'missing': 0}}
     try:
-        original = (ROOT / "data/registry.source.json").read_bytes()
-        data, report = plan(json.loads(original), excluded_ids(ROOT))
-        if args.apply and report["status"] == "update":
-            publish(ROOT, data, original)
-            report["applied"] = True
-    except Exception as exc:
-        # Never expose request headers, local paths or arbitrary response bodies.
-        report = {"status": "error", "error": type(exc).__name__}
-        if isinstance(exc, HTTPError):
-            host = urlsplit(exc.url).hostname
-            report.update(httpStatus=exc.code, service="api" if host == "api.github.com" else "archive",
-                          rateLimited=exc.code == 429 or (exc.headers or {}).get("X-RateLimit-Remaining") == "0")
-    output = json.dumps(report, ensure_ascii=True, indent=2)
-    print(output)
+        original = (root / REGISTRY).read_bytes()
+        registry, report = plan(json.loads(original), Documents(args.checkouts), latest)
+        if args.apply and report['changed']:
+            publish(root, registry, original)
+    except Exception as error:
+        report.update(status='error', changed=False, error=failure(error))
+    # Escaped, because a Korean Windows console cannot print every character.
+    print(json.dumps(report, indent=2))
     if args.report:
-        args.report.write_bytes((output + "\n").encode("utf8"))
-    if report["status"] == "error":
-        return 1
-    if (args.check and report["changes"]) or (args.apply and report["review"]):
-        return 3
-    return 0
+        args.report.write_bytes(encode(report))
+    return EXIT[report['status']]
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())
