@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T13:16:27.011901+00:00",
+  "updatedAt": "2026-12-25T13:24:47+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -46577,6 +46577,32 @@
               "line": 3,
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/releases/v0.86.0.md#L3",
               "excerpt": "`/vault-ingest`와 `/vault-process-inbox`가 마지막 보고에 자료끼리 서로 다르게 말하는 곳을 적습니다. 이 저장소를 고치는 사람과 에이전트를 위한 안내에는 시험과 검토를 몇 번까지 할지 정했습니다. 둘 다 모델 사용법을 다룬 [claude.dev 블로그 글](https://claude.dev/blog/getting-the-most-out-of-opus-5-6)의 조언을 이 저장소에 맞게 다시 쓴 것입니다. 엔진 스크립트의 동작, 런타임 의존성, 외부 모델 호출과 네트워크 호출은 그대로이며 기존 볼트 파일을 고치지 않습니다."
+            }
+          ]
+        },
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "다른 모델의 판단은 그대로 따르지 말고 참고만 하라는 조언을 가져왔습니다. 받는 쪽의 지침 파일은 고치지 않고, 보내는 판단 앞에 그런 뜻의 문장을 붙입니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 191,
+              "url": "https://github.com/Technoetic/decision-router/blob/71ac5275125b20a4a9c01b3a2d449a95997db324/docs/references.md#L191",
+              "excerpt": "[Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) … Partial adoption (the source says that the model sometimes stops when another agent objects, even if the objection is not valid, and suggests a line for the reader's own CLAUDE.md. Here the sender marks its own judgment instead. …"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 646,
+              "url": "https://github.com/Technoetic/decision-router/blob/71ac5275125b20a4a9c01b3a2d449a95997db324/docs/deviations.md#L646",
+              "excerpt": "### [Getting the most out of Opus 5.6 (claude.dev)](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)"
+            },
+            {
+              "file": "docs/releases/v0.26.0.md",
+              "line": 69,
+              "url": "https://github.com/Technoetic/decision-router/blob/71ac5275125b20a4a9c01b3a2d449a95997db324/docs/releases/v0.26.0.md#L69",
+              "excerpt": "이 변경은 [Opus 5.6 활용법을 다룬 claude.dev 글](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)을 참고했습니다. 글은 메시지를 받는 쪽의 지침 파일에 한 줄을 적으라고 권하지만, 이 플러그인은 그 파일을 고치지 않고 자신이 보내는 결과에 표시합니다."
             }
           ]
         }
