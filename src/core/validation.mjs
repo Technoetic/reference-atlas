@@ -107,6 +107,32 @@ function checkSource(source, topics, strong) {
   }
 }
 
+/**
+ * A tab left open can be older than the catalogue it reads next. It leaves out the uses it cannot show, those of
+ * a repository it does not know or with an empty quotation, and what has no use left. All else must still be valid.
+ */
+export function leaveOutUnknown(catalog) {
+  if (!isObject(catalog) || !Array.isArray(catalog.sources)) return catalog;
+  const isKnown = plugin => Object.hasOwn(PLUGINS, plugin);
+  const isQuoted = use => !Array.isArray(use.evidence) || use.evidence.every(row => isText(row?.excerpt));
+  const pins = rows => (isObject(rows) ? Object.fromEntries(Object.entries(rows).filter(([plugin]) => isKnown(plugin))) : rows);
+  const usable = (rows, fits) => rows.flatMap(row => {
+    if (!Array.isArray(row?.uses) || !row.uses.length) return [row];
+    const uses = row.uses.filter(use => !isText(use?.plugin) || (isKnown(use.plugin) && fits(use)));
+    return uses.length ? [{ ...row, uses }] : [];
+  });
+  const sources = usable(catalog.sources, isQuoted);
+  const left = new Set(sources.map(row => row?.id));
+  const gone = new Set(catalog.sources.map(row => row?.id).filter(id => !left.has(id)));
+  return {
+    ...catalog,
+    snapshots: pins(catalog.snapshots),
+    historicalSnapshots: pins(catalog.historicalSnapshots),
+    sources: sources.map(row => (Array.isArray(row?.related) ? { ...row, related: row.related.filter(id => !gone.has(id)) } : row)),
+    cited: Array.isArray(catalog.cited) ? usable(catalog.cited, () => true).map(row => (gone.has(row?.see) ? { ...row, see: null } : row)) : catalog.cited,
+  };
+}
+
 /** Returns the catalogue, or throws at the first thing the app could not show. */
 export function validateCatalog(catalog) {
   need(isObject(catalog) && catalog.schemaVersion === 1 && Array.isArray(catalog.sources), 'catalog', 'needs schemaVersion 1 and sources');

@@ -1,4 +1,4 @@
-import { validateCatalog } from '../core/validation.mjs';
+import { leaveOutUnknown, validateCatalog } from '../core/validation.mjs';
 
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 class PermanentError extends Error {}
@@ -34,7 +34,7 @@ export class CatalogService {
   async catalog(path) {
     const url = new URL(path, this.baseURL);
     url.search = this.dataId ? `?v=${encodeURIComponent(this.dataId)}` : '';
-    const read = () => this.request(url).then(validateCatalog);
+    const read = () => this.request(url).then(leaveOutUnknown).then(validateCatalog);
     try {
       return await read();
     } catch (error) {
