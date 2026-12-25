@@ -21,16 +21,30 @@ The atlas is a static site and one data file. [README.md](README.md) says what i
 All data changes go through one tool. Its output is in Korean, and `--help` describes every step.
 
 ```sh
+git fetch origin
 python -X utf8 scripts/registry.py scan --out sheet.json
 ```
 
-`scan` reads the documents of the pinned releases and drafts a card for every address that has no entry yet. Titles, years and authors come from the publisher's records, quotations from the documents. Then:
+`git fetch` matters: the list of updates is counted from `origin/main`, and an old one makes a different file. `scan` reads the documents of the pinned releases and drafts a card for every address that has no entry yet. Titles, years and authors come from the publisher's records, quotations from the documents. A paper gets both of its official numbers, arXiv and DOI, when both carry the same title. What becomes a card:
+
+| In the document | Card |
+|---|---|
+| A source cited for its content | yes |
+| A standard or paper named by its number | yes |
+| A tool cited as a reference, or used in the repository's tests | yes |
+| A vulnerability number | no, only `reason`. Cards of this kind are from before this rule |
+| A tool that appears only in install or run instructions | no, only `reason` |
+| The address of a service | no, only `reason` |
+| A name without a number or address | no, only `reason` |
+| An address that no longer opens | no, only `reason` |
+
+Then:
 
 1. Open each original and its quoted lines, and fill in the blanks of `sheet.json`:
    - `summary`: what the source is. One Korean phrase of 15 to 90 characters that ends in a noun, without a full stop.
    - `purpose`: what the repository used it for. One or two Korean sentences of 20 to 180 characters that end in "니다."
    - `status` and `tags`: one status and one to three topics, from the lists at the top of the sheet. If two statuses seem to fit, take the weaker one.
-   - If the address should not become an entry, fill in only `reason`. If it is another address of an existing entry, fill in only `see`.
+   - If the address should not become an entry, fill in only `reason`. If it is another address of an existing entry, fill in only `see`. `scan` fills in `see` itself when it knows the entry by another number.
 2. Check and store it. Nothing is written while a rule is broken.
 
    ```sh
@@ -47,7 +61,20 @@ A new release of a cited repository needs no hand work: the daily job moves its 
 python -X utf8 scripts/registry.py open arxiv:2502.12110 --out sheet.json
 ```
 
-Change the sheet and `apply` it as above. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
+Change the sheet and `apply` it as above. An address or a number works in place of the id. `apply` prints every changed title, address, year, author, number and status as old → new: read these lines, because no test knows the right year. `check --facts ID` asks the publisher again and prints what differs, and without an id it asks about every card, which takes about half an hour. Use `gone ID 404` when an original address has disappeared, and `back ID` when it works again.
+
+## When `main` moved while you worked
+
+Every data change writes the same line of the registry, so a merge always conflicts there. Do not repair the JSON by hand. The sheet can be applied again:
+
+```sh
+git fetch origin
+git merge origin/main
+git restore --source=origin/main --staged --worktree -- data docs/artwork.json media/cards src/core/release-index.mjs src/screens/artwork-index.mjs
+python -X utf8 scripts/registry.py apply sheet.json
+```
+
+`apply` moves the quotations of the sheet to a release that came out meanwhile. Then draw the pictures that it lists as missing, add the changed files and commit the merge. Keep the sheet until your change is in `main`. Git ignores it.
 
 ## Where things are
 
@@ -74,6 +101,8 @@ python -X utf8 scripts/registry.py check --quotations
 node scripts/build.mjs
 ```
 
-The pull request runs the same checks, the Python tests also on Windows, and makes the public files again to compare them. Send every change as a pull request and merge it with a merge commit or a squash. `main` accepts nothing else, except that the daily job may move quotations to a new release after the same checks.
+The pull request runs the same checks, the Python tests also on Windows, and makes the public files again to compare them. Send every change as a pull request and merge it with a merge commit or a squash. GitHub itself asks for less: `main` accepts any commit on which the required checks passed (`build`, and from the next release on also `windows`). Nobody can force a push or delete the branch, administrators included. The daily job uses this: it moves `main` to its own commit after both checks passed there.
 
-After a deployment, `scripts/check_site.py` compares the published site with the build. A red run named "live" means that readers see something else than what was built.
+After a deployment, `scripts/check_site.py` compares the published site with the build. A red run named "live" means that readers see something else than what was built. The daily job reports the last failed deployment in the issue.
+
+GitHub stops scheduled runs after 60 days without activity in a public repository. If the daily job has not run for a while, start it again on the Actions page.
