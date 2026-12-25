@@ -3532,6 +3532,526 @@
     },
     {
       "keys": [
+        "cve:CVE-2026-143942"
+      ],
+      "title": "CVE-2026-143942",
+      "reason": "vulnerability",
+      "see": "url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/README.md#L112"
+            },
+            {
+              "file": "SECURITY.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/SECURITY.md#L31"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 55,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L55"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 75,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L75"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 115,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L115"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L112"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 129,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L129"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L8"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 15,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L15"
+            },
+            {
+              "file": "docs/releases/v0.21.0.md",
+              "line": 17,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.21.0.md#L17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-143943"
+      ],
+      "title": "CVE-2026-143943",
+      "reason": "vulnerability",
+      "see": "url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/README.md#L112"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 55,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L55"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L112"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 129,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L129"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L8"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 10,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L10"
+            },
+            {
+              "file": "docs/releases/v0.21.0.md",
+              "line": 17,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.21.0.md#L17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-143948"
+      ],
+      "title": "CVE-2026-143948",
+      "reason": "vulnerability",
+      "see": "url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/README.md#L112"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 75,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L75"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 46,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L46"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 115,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L115"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 12,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L12"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 129,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L129"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L8"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 14,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-105482"
+      ],
+      "title": "CVE-2026-105482",
+      "reason": "vulnerability",
+      "see": "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 267,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L267"
+            },
+            {
+              "file": "lib/advisories.cjs",
+              "line": 533,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L533"
+            },
+            {
+              "file": "lib/js-scan.cjs",
+              "line": 398,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/js-scan.cjs#L398"
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 128,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-106069"
+      ],
+      "title": "CVE-2026-106069",
+      "reason": "vulnerability",
+      "see": "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "lib/advisories.cjs",
+              "line": 533,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/advisories.cjs#L533"
+            },
+            {
+              "file": "lib/js-scan.cjs",
+              "line": 402,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/js-scan.cjs#L402"
+            },
+            {
+              "file": "lib/pqc-runtime-evidence.cjs",
+              "line": 127,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/lib/pqc-runtime-evidence.cjs#L127"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-2673"
+      ],
+      "title": "CVE-2026-2673",
+      "reason": "vulnerability",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "SECURITY.md",
+              "line": 27,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/SECURITY.md#L27"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 48,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L48"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 101,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L101"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 182,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L182"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-34182"
+      ],
+      "title": "CVE-2026-34182",
+      "reason": "vulnerability",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 104,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L104"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-88823"
+      ],
+      "title": "CVE-2026-88823",
+      "reason": "vulnerability",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 104,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L104"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 182,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L182"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-35190"
+      ],
+      "title": "CVE-2026-35190",
+      "reason": "vulnerability",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 65,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L65"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 108,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L108"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 190,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L190"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-120665"
+      ],
+      "title": "CVE-2026-120665",
+      "reason": "vulnerability",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 182,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L182"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-84786"
+      ],
+      "title": "CVE-2026-84786",
+      "reason": "vulnerability",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/README.md#L112"
+            },
+            {
+              "file": "SECURITY.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/SECURITY.md#L31"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L49"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L80"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 130,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L130"
+            },
+            {
+              "file": "docs/releases/v0.17.0.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.17.0.md#L9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-120145"
+      ],
+      "title": "CVE-2026-120145",
+      "reason": "vulnerability",
+      "see": "url:https://www.postgresql.org/support/security",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 57,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L57"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 93,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L93"
+            },
+            {
+              "file": "docs/releases/v0.22.0.md",
+              "line": 14,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.22.0.md#L14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-120153"
+      ],
+      "title": "CVE-2026-120153",
+      "reason": "vulnerability",
+      "see": "url:https://www.postgresql.org/support/security",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 89,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L89"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 82,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L82"
+            },
+            {
+              "file": "docs/releases/v0.23.0.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.23.0.md#L25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
         "doi:10.6028/nist.fips.180-4"
       ],
       "title": "FIPS 180-4: Secure Hash Standard",
@@ -10230,10 +10750,7 @@
         "암호·통신 규약"
       ],
       "keys": [
-        "url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
-        "cve:CVE-2026-143942",
-        "cve:CVE-2026-143943",
-        "cve:CVE-2026-143948"
+        "url:https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
       ],
       "aliases": [
         "Node.js Dec 2026 Security Releases",
@@ -10305,9 +10822,7 @@
         "공급망·배포 무결성"
       ],
       "keys": [
-        "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
-        "cve:CVE-2026-105482",
-        "cve:CVE-2026-106069"
+        "url:https://nodejs.org/en/blog/vulnerability/november-2026-security-releases"
       ],
       "aliases": [
         "Node.js November 2026 Security Releases",
@@ -10831,13 +11346,7 @@
         "공급망·배포 무결성"
       ],
       "keys": [
-        "url:https://openssl-library.org/news/vulnerabilities-3.5",
-        "cve:CVE-2026-2673",
-        "cve:CVE-2026-34182",
-        "cve:CVE-2026-88823",
-        "cve:CVE-2026-35190",
-        "cve:CVE-2026-120665",
-        "cve:CVE-2026-84786"
+        "url:https://openssl-library.org/news/vulnerabilities-3.5"
       ],
       "aliases": [
         "OpenSSL 3.5 Vulnerabilities",
@@ -14010,9 +14519,7 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "url:https://www.postgresql.org/support/security",
-        "cve:CVE-2026-120145",
-        "cve:CVE-2026-120153"
+        "url:https://www.postgresql.org/support/security"
       ],
       "aliases": [],
       "uses": [
@@ -21030,7 +21537,7 @@
         "arxiv:2502.12110",
         "url:https://openreview.net/forum?id=FiM0M8gcct",
         "doi:10.52202/085713-0593",
-        "url:https://papers.neurips.cc/paper/19909c36f51abc4856b4560aff3d36d6"
+        "url:https://papers.neurips.cc/paper/2025/19909c36f51abc4856b4560aff3d36d6"
       ],
       "aliases": [
         "A-MEM 논문"
@@ -21110,7 +21617,7 @@
       ],
       "keys": [
         "arxiv:2106.00170",
-        "url:https://papers.neurips.cc/paper/0d441de75945e5acbc865406fc9a2559"
+        "url:https://papers.neurips.cc/paper/2021/0d441de75945e5acbc865406fc9a2559"
       ],
       "aliases": [
         "Adaptive Conformal Inference",
@@ -21229,7 +21736,7 @@
       ],
       "keys": [
         "arxiv:2406.13352",
-        "url:https://papers.neurips.cc/paper/97091a5177d8dc64b1da8bf3e1f6fb54",
+        "url:https://papers.neurips.cc/paper/2024/97091a5177d8dc64b1da8bf3e1f6fb54",
         "url:https://openreview.net/forum?id=m1YYAQjO3w",
         "doi:10.52202/079017-2636"
       ],
@@ -21357,7 +21864,7 @@
       ],
       "keys": [
         "arxiv:2407.12784",
-        "url:https://papers.neurips.cc/paper/eb113910e9c3f6242541c1652e30dfd6",
+        "url:https://papers.neurips.cc/paper/2024/eb113910e9c3f6242541c1652e30dfd6",
         "url:https://openreview.net/forum?id=Y841BRW9rY",
         "doi:10.52202/079017-4136"
       ],
@@ -22283,7 +22790,7 @@
       ],
       "keys": [
         "arxiv:2310.12963",
-        "url:https://papers.neurips.cc/paper/ecda225cb187b40ea8edc1f46b03ffda",
+        "url:https://papers.neurips.cc/paper/2024/ecda225cb187b40ea8edc1f46b03ffda",
         "url:https://openreview.net/forum?id=xk6itpqnvU",
         "url:https://openreview.net/forum?id=e6WrwIvgzX",
         "doi:10.52202/079017-4164"
@@ -22850,7 +23357,7 @@
         "url:https://openreview.net/forum?id=h6sgrnEQdL",
         "url:https://openreview.net/forum?id=e4IlBqhbTO",
         "doi:10.52202/085713-2832",
-        "url:https://papers.neurips.cc/paper/79f03e5d0a6a4e34b38ddcc7dd204897"
+        "url:https://papers.neurips.cc/paper/2025/79f03e5d0a6a4e34b38ddcc7dd204897"
       ],
       "aliases": [
         "C3PO",
@@ -23775,7 +24282,7 @@
         "arxiv:2506.00911",
         "url:https://openreview.net/forum?id=dX2BTCD02T",
         "doi:10.52202/085713-2364",
-        "url:https://papers.neurips.cc/paper/65a655c5a267f678fd3e897e4137ef53"
+        "url:https://papers.neurips.cc/paper/2025/65a655c5a267f678fd3e897e4137ef53"
       ],
       "aliases": [
         "Conformal Arbitrage"
@@ -23818,7 +24325,7 @@
       ],
       "keys": [
         "arxiv:2307.16895",
-        "url:https://papers.neurips.cc/paper/47f2fad8c1111d07f83c91be7870f8db",
+        "url:https://papers.neurips.cc/paper/2023/47f2fad8c1111d07f83c91be7870f8db",
         "url:https://openreview.net/forum?id=zPYeYv6YYs",
         "doi:10.52202/075280-1000"
       ],
@@ -25633,7 +26140,7 @@
         "arxiv:2507.05257",
         "url:https://openreview.net/forum?id=DT7JyQC3MR",
         "url:https://openreview.net/forum?id=ZgQ0t3zYTQ",
-        "url:https://proceedings.iclr.cc/paper/fd1eff9dd295df50a41f2521942fa31d"
+        "url:https://proceedings.iclr.cc/paper/2026/fd1eff9dd295df50a41f2521942fa31d"
       ],
       "aliases": [
         "MemoryAgentBench"
@@ -27145,7 +27652,7 @@
         "arxiv:2404.14618",
         "url:https://openreview.net/forum?id=ynk65iw3vu",
         "url:https://openreview.net/forum?id=02f3mUtqnM",
-        "url:https://proceedings.iclr.cc/paper/b47d93c99fa22ac0b377578af0a1f63a"
+        "url:https://proceedings.iclr.cc/paper/2024/b47d93c99fa22ac0b377578af0a1f63a"
       ],
       "aliases": [
         "Hybrid LLM"
@@ -27831,7 +28338,7 @@
       ],
       "keys": [
         "arxiv:1511.00213",
-        "url:https://papers.neurips.cc/paper/a9a1d5317a33ae8cef33961c34144f84",
+        "url:https://papers.neurips.cc/paper/2015/a9a1d5317a33ae8cef33961c34144f84",
         "url:https://papers.nips.cc/paper/5805"
       ],
       "aliases": [
@@ -28326,7 +28833,7 @@
         "arxiv:2410.10813",
         "url:https://openreview.net/forum?id=pZiyCaVuti",
         "url:https://openreview.net/forum?id=wIonk5yTDq",
-        "url:https://proceedings.iclr.cc/paper/d813d324dbf0598bbdc9c8e79740ed01"
+        "url:https://proceedings.iclr.cc/paper/2025/d813d324dbf0598bbdc9c8e79740ed01"
       ],
       "aliases": [
         "LongMemEval"
@@ -28617,7 +29124,7 @@
         "doi:10.52202/085713-1554",
         "url:https://openreview.net/forum?id=QINnsnppv8",
         "url:https://openreview.net/forum?id=i7J62t2wtV",
-        "url:https://papers.neurips.cc/paper/42a97bbd9844d2bf68596730af80bcdf"
+        "url:https://papers.neurips.cc/paper/2025/42a97bbd9844d2bf68596730af80bcdf"
       ],
       "aliases": [
         "MINJA 논문"
@@ -30359,7 +30866,7 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "url:https://papers.neurips.cc/paper/8f468c873a32bb0619eaeb2050ba45d1",
+        "url:https://papers.neurips.cc/paper/2018/8f468c873a32bb0619eaeb2050ba45d1",
         "arxiv:1803.03639",
         "url:https://papers.nips.cc/paper/7462"
       ],
@@ -31756,7 +32263,7 @@
       ],
       "keys": [
         "arxiv:2406.18665",
-        "url:https://proceedings.iclr.cc/paper/5503a7c69d48a2f86fc00b3dc09de686",
+        "url:https://proceedings.iclr.cc/paper/2025/5503a7c69d48a2f86fc00b3dc09de686",
         "url:https://openreview.net/forum?id=8sSqNntaMr"
       ],
       "aliases": [
@@ -31800,7 +32307,7 @@
       "keys": [
         "arxiv:2510.00202",
         "url:https://openreview.net/forum?id=9HsaIi4ngF",
-        "url:https://proceedings.iclr.cc/paper/4987bb24bc53c198785922d1bd9e18cf"
+        "url:https://proceedings.iclr.cc/paper/2026/4987bb24bc53c198785922d1bd9e18cf"
       ],
       "aliases": [
         "RouterArena paper"
@@ -33112,7 +33619,7 @@
       "keys": [
         "arxiv:2411.06037",
         "url:https://openreview.net/forum?id=Jjr2Odj8DJ",
-        "url:https://proceedings.iclr.cc/paper/33dffa2e3d2ab74a783d1a8c292f66d9"
+        "url:https://proceedings.iclr.cc/paper/2025/33dffa2e3d2ab74a783d1a8c292f66d9"
       ],
       "aliases": [
         "Sufficient Context"
@@ -34157,7 +34664,7 @@
         "arxiv:2407.18370",
         "url:https://openreview.net/forum?id=e4tpo98WdG",
         "url:https://openreview.net/forum?id=UHPnqSTBPO",
-        "url:https://proceedings.iclr.cc/paper/08dabd5345b37fffcbe335bd578b15a0"
+        "url:https://proceedings.iclr.cc/paper/2025/08dabd5345b37fffcbe335bd578b15a0"
       ],
       "aliases": [
         "Trust or Escalate"
@@ -34753,7 +35260,7 @@
       "keys": [
         "arxiv:2502.03771",
         "url:https://openreview.net/forum?id=zF0A0xw3HZ",
-        "url:https://proceedings.iclr.cc/paper/9559cd2116de7a8f5672eac3fcd232cc"
+        "url:https://proceedings.iclr.cc/paper/2026/9559cd2116de7a8f5672eac3fcd232cc"
       ],
       "aliases": [
         "vCache"
