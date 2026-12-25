@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-Six public repositories cite papers, open-source projects, standards and official documents. The atlas shows each of those sources once, with the lines that cite it and what it was used for. Its main use is one question: **has this source already been used, and where?**
+Six public repositories cite papers, open-source projects, standards and official documents. All six are made by Technoetic, and all are plugins for the coding agents Claude Code and Codex. The atlas shows each of those sources once, with the lines that cite it and what it was used for. Its main use is one question: **has this source already been used, and where?**
 
 **[Open the atlas](https://technoetic.github.io/reference-atlas/)** · [every source on one page](https://technoetic.github.io/reference-atlas/s/) · [JSON](https://technoetic.github.io/reference-atlas/data/catalog.json) · [CSV](https://technoetic.github.io/reference-atlas/data/catalog.csv)
 
@@ -19,9 +19,9 @@ The app and its descriptions are in Korean. Titles and quoted lines stay in thei
 
 ## Look something up
 
-Put a web address, an arXiv number, a DOI, a GitHub address, an RFC or CVE number, or a title into the search box. Different addresses of the same paper lead to the same entry. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
+Put a web address, an arXiv number, a DOI, a GitHub address, an RFC, ISO or CVE number, or a title into the search box. Different addresses of the same paper lead to the same entry. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
 
-From a terminal you need Git and Python 3.10 or later, and nothing else. This downloads the scripts without the pictures:
+From a terminal you need Git and Python 3.10 or later, and nothing else. If `python` is not found, type `python3`. This downloads the scripts without the pictures:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/Technoetic/reference-atlas
@@ -30,17 +30,21 @@ git sparse-checkout set scripts src/core
 python -X utf8 scripts/check_references.py --published --url "https://arxiv.org/pdf/2502.12110v7"
 ```
 
-`--published` downloads the current public catalogue. What you ask about is never sent anywhere. Add `--json` for a program, and `--input FILE` to ask about many sources, one per line.
+`--published` downloads the current public catalogue. What you ask about is never sent anywhere. The terminal compares addresses, numbers and names; to search by topic, use the site. `--input FILE` asks about many sources, one per line.
+
+The answers are in Korean and start with one of these words, as in `[known]`:
 
 | Answer | What it means |
 |---|---|
 | `known` | The address or number belongs to an entry. |
-| `possible` | Something close exists: a similar name, another version, a page of the same work, or a known address inside a longer text. Open it and compare. |
+| `possible` | Something close exists: a similar name, another version, a page about the same work or standard, or a known address inside a longer text. Open it and compare. |
 | `cited` | There is no entry, but a repository's document mentions it or another version of it. The answer names the line. |
 | `not_found` | It is not in this catalogue. That does not prove the source is new. |
 | `invalid` | The input could not be read as a source. |
 
-The exit code is `0` when everything was answered, `2` when the catalogue could not be read, `4` when an input was `invalid`, and `3` when a source is `known` and you passed `--fail-on-known`.
+The exit code is `0` when everything was answered, `2` when the catalogue could not be read, and `4` when an input was `invalid`. With `--fail-on-known` it is `3` as soon as one source is `known`, even if another input was `invalid`.
+
+For a program, add `--json`: the answers and the error messages are then JSON. Output is UTF-8; `--ascii` writes the JSON without any Korean letters.
 
 ## What an entry tells you
 
@@ -68,9 +72,9 @@ The exit code is `0` when everything was answered, `2` when the catalogue could 
 
 ## Reuse
 
-The code, the Korean descriptions and the pictures are under the [MIT License](LICENSE). Titles and quoted lines belong to their authors. To cite the atlas, use "Cite this repository" on GitHub.
+The code, the Korean descriptions and the pictures are under the [MIT License](LICENSE). Titles and quoted lines belong to their authors. To cite the atlas, use "Cite this repository" on GitHub and add the date of the data, which the JSON calls `updatedAt`. It changes often, so link a commit when readers must see exactly what you saw.
 
-[docs/data.md](docs/data.md) explains every field of the JSON and CSV files.
+[docs/data.md](docs/data.md) explains every field of the JSON and CSV files, and what changed on 25 December 2026.
 
 ## Work on it
 

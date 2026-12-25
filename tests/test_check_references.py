@@ -254,6 +254,12 @@ class AnswerTests(CommandCase):
         self.assertTrue(text.rstrip().endswith(check_references.NOTICE))
         self.assertNotIn('None', text)
 
+    def test_an_address_without_a_card_names_the_card_it_belongs_to(self):
+        row = {**SMALL['cited'][2], 'see': 'arxiv:2502.12110'}
+        file = self.save('see.json', {**SMALL, 'cited': [row]})
+        self.assertIn(f'  이어지는 카드 {A_MEM_PAGE}\n', call('--catalog', file, *ask('https://github.com/cli/cli'))[1])
+        self.assertNotIn('이어지는 카드', call('--catalog', self.catalog, *ask('https://github.com/cli/cli'))[1])
+
     def test_a_long_list_of_similar_sources_is_cut_and_says_so(self):
         policy = SMALL['sources'][2]
         many = [{**policy, 'id': key, 'keys': [key], 'url': key[4:], 'title': f'Row Security Policies {number}'}

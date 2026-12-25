@@ -30,12 +30,14 @@ python -X utf8 scripts/registry.py scan --out sheet.json
 | In the document | Card |
 |---|---|
 | A source cited for its content | yes |
-| A standard or paper named by its number | yes |
+| A paper named by its number, or a standard with what was taken from it | yes |
+| A standard that is only named | no, `reason` is `mentioned` |
 | A tool cited as a reference, or used in the repository's tests | yes |
 | A vulnerability number | no, `reason` is `vulnerability`. Cards of this kind are from before this rule |
 | A tool that appears only in install or run instructions | no, `reason` is `tool` |
 | The address of a service | no, `reason` is `service` |
-| A name without a number or address | no, `reason` is `named` |
+| The front page of a site | no, `reason` is `front`, and `see` names the entry of the page that was read |
+| A name without an address | no: a record of the kind `research-name`, shown as `named` |
 | An address that no longer opens | no, `reason` is `gone` |
 
 Then:

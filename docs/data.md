@@ -7,6 +7,14 @@ Two public files hold the same sources. Both are made from `data/registry.source
 
 `schemaVersion` changes only when a program written for the old shape would break. New fields may appear at any time, so ignore the ones you do not know.
 
+On 25 December 2026 three fields went away:
+
+| Former field | Use now |
+|---|---|
+| `note` of a source | `summary` for what the source is, `purpose` and `status` of each use for what was taken |
+| `sourceLinkType` of a source | nothing: `url` is always the original |
+| `identityResolutions` | `keys`: a former name of a repository is one more key of its entry |
+
 ## catalog.json
 
 | Field | Content |
@@ -16,7 +24,7 @@ Two public files hold the same sources. Both are made from `data/registry.source
 | `terms` | How the data may be reused: `license`, `url` and a Korean `text` |
 | `snapshots` | For each repository: `name`, `version`, `commit` and `url` of the release that was read |
 | `historicalSnapshots` | Older releases that some quotations still point to, because the text is gone from the newer documents |
-| `method` | In Korean: how sources are told apart, what is covered, what the year means, what a missing source means |
+| `method` | In Korean: how sources are told apart, what is covered, what the year means, what a missing source means, who wrote the descriptions |
 | `topics` | The topics in use, each with a `name` and a `text` that says what belongs there |
 | `tagAliases` | Topic names of earlier versions and the topic each one leads to now, so that old links keep working |
 | `counts`, `countsByPlugin` | Sources by kind, `total`, `shared` (used by more than one repository) and `citations` (quotations) |
@@ -36,7 +44,7 @@ Two public files hold the same sources. Both are made from `data/registry.source
 | `firstAuthor`, `authorCount` | From the publisher's record; not every source has them |
 | `summary` | One Korean sentence that says what the source is |
 | `tags` | One to three names from `topics` |
-| `keys` | Every identifier that leads here. No key belongs to two entries |
+| `keys` | Every identifier that leads here. No key belongs to two entries. An ISO or IEC standard is `iso:` and its number without the year, such as `iso:15415` or `iso:8601-2` |
 | `aliases` | Other names the documents use |
 | `related` | Entries that belong together, such as a paper and its code |
 | `uses` | One item per repository that cites it |
@@ -59,10 +67,10 @@ Two public files hold the same sources. Both are made from `data/registry.source
 | `applied` | 반영 | Its method, rule, value or check went into the repository's code, rules or procedure |
 | `partial` | 일부 반영 | Only a part was taken, or the idea was built differently |
 | `compared` | 비교·검토 | Weighed as an alternative, reviewed and not used, or named as a limit or counterexample |
-| `background` | 배경 | Only explains, motivates or defines something |
+| `background` | 배경 | Explains, motivates or defines something, or is only named as something the design looked at |
 | `tool` | 도구·시험 자료 | A tool, dataset or baseline that was run in a test or comparison |
 
-A quotation is copied from the document. Line breaks and repeated spaces become one space, and the quote or comment signs of a continued line are left out. ` … ` marks a part that was cut. A quotation that covers several lines also has `lineEnd`.
+A quotation is copied from the document. Line breaks and repeated spaces become one space, the quote or comment signs of a continued line are left out, and so is the last `|` of a table row. ` … ` marks a part that was cut. A quotation that covers several lines also has `lineEnd`.
 
 `url` names the first line in a fixed commit. GitHub shows a Markdown file as a page and then ignores the line, so the app opens the same address with `?plain=1` before the `#`.
 
@@ -81,9 +89,11 @@ When the text is no longer in the current release, the quotation has `historical
 | `code` | The code of a paper that has an entry |
 | `convention` | Where a writing or working convention comes from |
 | `terms` | Terms of use |
+| `mentioned` | A standard that is only named: the document does not say what was taken from it |
+| `front` | The front page of a site. `see` leads to the page that was read |
 | `corrected` | A number the document got wrong and corrected later |
 | `gone` | The original address no longer exists |
-| `named` | The document gives a name but no address or number |
+| `named` | The document gives a name but no address |
 
 ## catalog.csv
 
@@ -119,8 +129,8 @@ UTF-8 with a byte order mark, so that Excel shows Korean correctly. Several valu
 |---|---|
 | `identifier` | The address or number is the same |
 | `version` | Another version or language of the same document |
-| `related` | Something that belongs together: a fork, a project page, a package, a page about the same vulnerability |
-| `mentioned` | The input is a longer text, and an address or number in it is known |
+| `related` | Something that belongs together: a fork, a project page, a package, another part of the same standard, a page about the same standard or vulnerability |
+| `mentioned` | The input is a longer text, and an address, a number or an `owner/repository` in it is known |
 | `name` | Only the name fits |
 | `citing` | The address of one of the six repositories themselves |
 

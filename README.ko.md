@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-공개 저장소 여섯 곳은 문서에 논문, 오픈소스, 표준, 공식 문서를 인용합니다. 이 지도는 그 자료를 한 건씩 모아, 인용한 줄과 어디에 썼는지를 함께 보여 줍니다. 가장 큰 쓰임은 한 가지 질문입니다. **이 자료를 이미 참고했나, 했다면 어디에 썼나?**
+공개 저장소 여섯 곳은 문서에 논문, 오픈소스, 표준, 공식 문서를 인용합니다. 모두 Technoetic이 만드는 코딩 에이전트(Claude Code·Codex)용 플러그인입니다. 이 지도는 그 자료를 한 건씩 모아, 인용한 줄과 어디에 썼는지를 함께 보여 줍니다. 가장 큰 쓰임은 한 가지 질문입니다. **이 자료를 이미 참고했나, 했다면 어디에 썼나?**
 
 **[지도 열기](https://technoetic.github.io/reference-atlas/)** · [모든 자료 목록](https://technoetic.github.io/reference-atlas/s/) · [JSON](https://technoetic.github.io/reference-atlas/data/catalog.json) · [CSV](https://technoetic.github.io/reference-atlas/data/catalog.csv)
 
@@ -19,9 +19,9 @@
 
 ## 자료 찾기
 
-웹 주소, arXiv 번호, DOI, GitHub 주소, RFC·CVE 번호, 제목을 찾기 칸에 넣습니다. 같은 논문이면 주소가 달라도 같은 자료로 찾습니다. 그 밖의 말은 제목, 설명, 인용문에서 찾고, 한국어와 영어를 모두 알아봅니다.
+웹 주소, arXiv 번호, DOI, GitHub 주소, RFC·ISO·CVE 번호, 제목을 찾기 칸에 넣습니다. 같은 논문이면 주소가 달라도 같은 자료로 찾습니다. 그 밖의 말은 제목, 설명, 인용문에서 찾고, 한국어와 영어를 모두 알아봅니다.
 
-터미널에서는 Git과 Python 3.10 이상만 있으면 됩니다. 아래 명령은 그림을 빼고 스크립트만 받습니다.
+터미널에서는 Git과 Python 3.10 이상만 있으면 됩니다. `python`을 찾지 못하면 `python3`로 적습니다. 아래 명령은 그림을 빼고 스크립트만 받습니다.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/Technoetic/reference-atlas
@@ -30,17 +30,21 @@ git sparse-checkout set scripts src/core
 python -X utf8 scripts/check_references.py --published --url "https://arxiv.org/pdf/2502.12110v7"
 ```
 
-`--published`는 지금 공개된 목록을 내려받습니다. 찾는 자료의 이름이나 주소는 어디로도 보내지 않습니다. 프로그램에서 쓸 때는 `--json`을 붙이고, 여러 자료를 한꺼번에 물을 때는 한 줄에 하나씩 적은 파일을 `--input 파일`로 넘깁니다.
+`--published`는 지금 공개된 목록을 내려받습니다. 찾는 자료의 이름이나 주소는 어디로도 보내지 않습니다. 터미널에서는 주소, 번호, 이름만 견줍니다. 주제로 찾을 때는 사이트를 쓰세요. 여러 자료를 한꺼번에 물을 때는 한 줄에 하나씩 적은 파일을 `--input 파일`로 넘깁니다.
+
+답은 `[known]`처럼 아래 낱말 가운데 하나로 시작합니다.
 
 | 답 | 뜻 |
 |---|---|
 | `known` | 주소나 번호가 목록의 자료와 같습니다. |
-| `possible` | 가까운 자료가 있습니다. 이름이 비슷하거나, 다른 판이거나, 같은 자료의 다른 쪽이거나, 긴 글 속에 아는 주소가 들어 있습니다. 열어서 견주어 보세요. |
+| `possible` | 가까운 자료가 있습니다. 이름이 비슷하거나, 다른 판이거나, 같은 자료나 규격을 다룬 쪽이거나, 긴 글 속에 아는 주소가 들어 있습니다. 열어서 견주어 보세요. |
 | `cited` | 카드는 없지만 그 자료나 다른 판이 저장소 문서에 나옵니다. 답에 그 줄이 들어 있습니다. |
 | `not_found` | 이 목록에 없습니다. 새로운 자료라는 증거는 아닙니다. |
 | `invalid` | 자료로 알아볼 수 없는 입력입니다. |
 
-종료 코드는 모두 답했으면 `0`, 목록을 읽지 못했으면 `2`, `invalid`가 있으면 `4`입니다. `--fail-on-known`을 붙였을 때 이미 참고한 자료(`known`)가 있으면 `3`입니다.
+종료 코드는 모두 답했으면 `0`, 목록을 읽지 못했으면 `2`, `invalid`가 있으면 `4`입니다. `--fail-on-known`을 붙이면 이미 참고한 자료(`known`)가 하나라도 있을 때 `3`이고, `invalid`가 함께 있어도 `3`입니다.
+
+프로그램에서 쓸 때는 `--json`을 붙입니다. 답과 오류가 모두 JSON으로 나옵니다. 출력은 UTF-8이고, `--ascii`를 더하면 한글을 부호로 바꿔 적습니다.
 
 ## 카드에 적힌 것
 
@@ -68,9 +72,9 @@ python -X utf8 scripts/check_references.py --published --url "https://arxiv.org/
 
 ## 이용 조건
 
-코드, 한국어 설명, 그림은 [MIT 조건](LICENSE)으로 쓸 수 있습니다. 자료의 제목과 인용문은 각 원저작자의 것입니다. 이 지도를 인용할 때는 GitHub의 "Cite this repository"를 쓰세요.
+코드, 한국어 설명, 그림은 [MIT 조건](LICENSE)으로 쓸 수 있습니다. 자료의 제목과 인용문은 각 원저작자의 것입니다. 이 지도를 인용할 때는 GitHub의 "Cite this repository"를 쓰고, JSON의 `updatedAt`에 적힌 날짜를 덧붙이세요. 자주 바뀌므로, 그때 본 그대로를 보여 줘야 하면 커밋 주소를 적으세요.
 
-JSON과 CSV의 칸은 [docs/data.md](docs/data.md)에 모두 설명해 두었습니다.
+JSON과 CSV의 칸은 [docs/data.md](docs/data.md)에 모두 설명해 두었고, 2026년 12월 25일에 바뀐 것도 거기에 적었습니다(영어).
 
 ## 고치고 만들기
 

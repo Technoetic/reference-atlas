@@ -104,6 +104,8 @@ def as_text(result):
         lines.append(f"  이 밖에 {result['matchCount'] - len(result['matches'])}건")
     for row in result['cited']:
         lines.append(f"  {row['title']} - {WORDS['reasons'].get(row['reason'], '')}")
+        if row.get('see'):
+            lines.append(f"    이어지는 카드 {SITE}s/{source_slug(row['see'])}/")
         # GitHub jumps to a line only in the plain view of a document.
         lines += [f"    {place['url'].replace('#', '?plain=1#')}" for use in row['uses'] for place in use['evidence'][:3]]
     return '\n'.join(lines)
