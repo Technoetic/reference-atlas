@@ -98,7 +98,7 @@ class Asker:
 
 def clean(text):
     """A title as a reader would write it: no HTML, no TeX commands, one line."""
-    text = html.unescape(re.sub(r'<[^>]+>', '', text or ''))
+    text = html.unescape(re.sub(r'<[^<>]+>', '', text or ''))
     for pattern, new in MARKUP:
         text = re.sub(pattern, new, text)
     return ' '.join(text.split()).rstrip('.')
@@ -160,12 +160,25 @@ def _github(name, get):
     return {**_facts('project', row['full_name'], row['created_at'][:4], 'created'), 'url': row['html_url']}
 
 
+def _elements(text, name):
+    """(start, inner text, end) of each element. A pattern for a whole element would read a page without
+    closing tags to its end once for every opening tag."""
+    opening, closing, at = re.compile(rf'<{name}\b', re.I), re.compile(f'</{name}>', re.I), 0
+    while (start := opening.search(text, at)) and (head := text.find('>', start.end())) >= 0 and (end := closing.search(text, head)):
+        yield start.start(), text[head + 1:end.start()], end.end()
+        at = end.end()
+
+
 def _page(url, get):
+    page, parts, at = get(re.sub('^http:', 'https:', url), 'text/html'), [], 0
     # A drawing inside the page has a title of its own.
-    text = re.sub(r'<svg\b.*?</svg>', '', get(re.sub('^http:', 'https:', url), 'text/html'), flags=re.I | re.S)
-    title = re.search(r'<title[^>]*>(.*?)</title>', text, re.I | re.S)
+    for start, _, end in _elements(page, 'svg'):
+        parts.append(page[at:start])
+        at = end
+    text = ''.join([*parts, page[at:]])
+    title = next((inner for _, inner, _ in _elements(text, 'title')), '')
     date = re.search(r'(?:datePublished"\s*:\s*"|article:published_time"\s+content=")(\d{4})', text)
-    return _facts('article', title[1] if title else '', date and date[1], 'published')
+    return _facts('article', title, date and date[1], 'published')
 
 
 def official(address, get=fetch):

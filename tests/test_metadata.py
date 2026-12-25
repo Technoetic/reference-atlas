@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import time
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -81,7 +82,16 @@ class Official(unittest.TestCase):
     def test_the_title_of_a_drawing_is_not_the_title_of_the_page(self):
         icon = '<svg viewBox="0 0 1 1">\n<title>GitHub</title><path/></svg>'
         self.assertEqual(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': f'<body>{icon}<title>Guide</title>'})['title'], 'Guide')
+        self.assertEqual(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': f'<body>{icon}<TITLE lang="en">Gui{icon.upper()}de</TITLE>{icon}'})['title'], 'Guide')
         self.assertIsNone(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': f'<body>{icon}'}))
+
+    def test_a_page_full_of_tags_that_never_end_is_read_in_time(self):
+        for tag in ('<svg', '<svg ', '<svg>', '<title', '<title>', '<title><svg>', '</title><title>', '<title><', '"datePublished" ', '"article:published_time" ', '<'):
+            for page in (tag * (1_000_000 // len(tag)), '<title>' + tag * (1_000_000 // len(tag)) + '</title>'):
+                with self.subTest(tag, closed=page.endswith('</title>')):
+                    start = time.perf_counter()
+                    self.ask('https://www.example.net/guide', {'https://www.example.net/guide': page})
+                    self.assertLess(time.perf_counter() - start, 3)
 
     def test_no_answer_is_none(self):
         for address in ('arXiv:2506.19990', '10.1145/3143561', 'RFC 8785', 'https://github.com/some/tool', 'https://www.example.net/guide', 'Only a title', ''):
@@ -289,7 +299,7 @@ class Fetching(unittest.TestCase):
 class Clean(unittest.TestCase):
     def test_what_a_reader_would_write(self):
         for given, expected in (('A  title\n over lines.', 'A title over lines'), ('Finding $\\alpha$-stable {SQL}', 'Finding α-stable SQL'), ("``Quoted'' 50\\% of R\\&D", '"Quoted" 50% of R&D'),
-                                ('The $5 question', 'The $5 question'), (None, '')):
+                                ('The $5 question', 'The $5 question'), ('If a < b, <i>then</i> c', 'If a < b, then c'), (None, '')):
             self.assertEqual(clean(given), expected)
 
 
