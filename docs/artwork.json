@@ -9402,6 +9402,159 @@
       "sha256": "2d2902eb61ba0b6f9edd1c9a67666da9f880167dcefdb21eea6ecc513ed02f71",
       "made": "procedural",
       "idea": "One dark dot in the glowing print head leaves a coral line down the whole strip: it only nicks the bars that lie across, but it swallows a whole bar that runs along."
+    },
+    {
+      "number": 1006,
+      "source": "url:https://code.claude.com/docs/en/permissions",
+      "caption": "HORNET KEPT OUT",
+      "file": "media/cards/card-1006-hornet-kept-out.webp",
+      "sha256": "b6db6385fbbf49fea19eb977c5e2c57aa46f5a28f5bd640060ad0f8721b6d175",
+      "made": "procedural",
+      "idea": "A steel grille stands in the doorway of a straw beehive: its own small bees slip in between the bars, while a big coral hornet hovers in front and is too wide to get through."
+    },
+    {
+      "number": 1007,
+      "source": "url:https://code.claude.com/docs/en/permission-modes",
+      "caption": "LAST TRAINING WHEEL",
+      "file": "media/cards/card-1007-last-training-wheel.webp",
+      "sha256": "f5737980922e6f6dcba988fc2ed973d703e4819bc3f22dabaee5720a504f447c",
+      "made": "procedural",
+      "idea": "A small red bicycle leans on the one training wheel it still has, while the other lies unbolted on the road in front of it: how much help stays on is for the owner to choose."
+    },
+    {
+      "number": 1008,
+      "source": "url:https://code.claude.com/docs/en/tools-reference",
+      "caption": "SHADOW BOARD",
+      "file": "media/cards/card-1008-shadow-board.webp",
+      "sha256": "206ad0e187ab60e99e30c0c81918489b946a8a4e71a9da3ef059bc9242032a5e",
+      "made": "procedural",
+      "idea": "Seven tools have their places on a green workshop board, each with its shape painted behind it and a small lamp that glows amber where you must ask first; the hammer has just been taken down and its shape is bare."
+    },
+    {
+      "number": 1009,
+      "source": "url:https://learn.microsoft.com/dotnet/api/system.management.automation.language.parser.parseinput",
+      "caption": "UNLIT ROCKET",
+      "file": "media/cards/card-1009-unlit-rocket.webp",
+      "sha256": "a7b37bb31175c0cbae963ac583af6903a067b0293b8331505d22a2cc5b5cd466",
+      "made": "procedural",
+      "idea": "A firework rocket has been cut open so that its powder and three layers of coloured stars show in their order, and the match below was never struck: one can read what is inside without setting it off."
+    },
+    {
+      "number": 1010,
+      "source": "iso:15415",
+      "caption": "EGG BY EGG",
+      "file": "media/cards/card-1010-egg-by-egg.webp",
+      "sha256": "744681783fb8f603a15bc4129ff8e3b80f97f3856fb5d378f223fd89646da0f2",
+      "made": "procedural",
+      "idea": "A lamp bends over a violet tray whose eggs are set out like a square code, and one egg lights up with a crack in its shell, because every single cell is checked before the whole gets its grade."
+    },
+    {
+      "number": 1011,
+      "source": "iso:15416",
+      "caption": "ONE FLAT KEY",
+      "file": "media/cards/card-1011-one-flat-key.webp",
+      "sha256": "91f7aade6f8f8a23a463d420af392b65cd94d1641b697cd038a27871920d329e",
+      "made": "procedural",
+      "idea": "A humming tuning fork stands on a row of dark and pale piano keys, and a single coral key has sunk below the rest: bar after bar is tried against one fixed standard."
+    },
+    {
+      "number": 1012,
+      "source": "iso:15417",
+      "caption": "SWAP THE SLEEVE",
+      "file": "media/cards/card-1012-swap-the-sleeve.webp",
+      "sha256": "7db1eadefe4bff6671a32a21cb095737fd48e9c439176446d6e4dae0137918b3",
+      "made": "procedural",
+      "idea": "A paint roller rolls blue bars of unequal width across a cream board, and two more sleeves with other rings stand ready behind it, just as this code switches between three sets of signs to stay short."
+    },
+    {
+      "number": 1013,
+      "source": "iso:16022",
+      "caption": "TINY LABEL",
+      "file": "media/cards/card-1013-tiny-label.webp",
+      "sha256": "27cb17a4d418a7ecbc3b922eec9ae787d5765bc0022a3f47728283b04a971025",
+      "made": "procedural",
+      "idea": "Steel tweezers lower a black chip onto its gold pads on a green circuit board, and the small square of pale cells on top, with two solid edges, is all the label that such a part has room for."
+    },
+    {
+      "number": 1014,
+      "source": "iso:16388",
+      "caption": "THREE OF NINE",
+      "file": "media/cards/card-1014-three-of-nine.webp",
+      "sha256": "112635e4963eccfb50f900adc76511f2c8e1d792e636a38748156f150b990d19",
+      "made": "procedural",
+      "idea": "A slice lifted out of a round cake shows nine layers, dark and pale in turn, and exactly three of them are thick, just as this code builds every sign from nine stripes of which three are wide."
+    },
+    {
+      "number": 1015,
+      "source": "iso:18004",
+      "caption": "CORNER STONES",
+      "file": "media/cards/card-1015-corner-stones.webp",
+      "sha256": "c19b324159cf8d10663057517df513838bf83bc27e3cad004e8dc4049af69f8c",
+      "made": "procedural",
+      "idea": "Dark and pale stones on a wooden board form a square code: framed blocks fill three of its corners while the fourth stays open, so a reader always knows which way up it lies, and one last glowing stone drops into place."
+    },
+    {
+      "number": 1016,
+      "source": "arxiv:1703.02300",
+      "caption": "PINS THROUGH BOTH",
+      "file": "media/cards/card-1016-pins-through-both.webp",
+      "sha256": "e9d9eac5c70f209af18e1f7ba3074d9aa337a66945875512aa77b098f096f17a",
+      "made": "procedural",
+      "idea": "Pins are dropped into two punched sheets, and only the three glowing ones fall all the way, because just there both sheets have a hole: the entries that two long lists share."
+    },
+    {
+      "number": 1017,
+      "source": "arxiv:1709.09665",
+      "caption": "IMITATION SKY",
+      "file": "media/cards/card-1017-imitation-sky.webp",
+      "sha256": "8a24e3656e305315f532497b3f203bce0c03b625ec37accd35be54dc0dae935e",
+      "made": "procedural",
+      "idea": "A planetarium projector throws its artificial stars onto a blue dome where gold rings mark the real ones; all but one land inside their rings, and the amber one misses."
+    },
+    {
+      "number": 1018,
+      "source": "arxiv:2509.06805",
+      "caption": "TAGGED BUNCHES",
+      "file": "media/cards/card-1018-tagged-bunches.webp",
+      "sha256": "5b325adb4f18ce9dd373f5abe09a85329314b3965783b87abc1d5efb30ddf3fd",
+      "made": "procedural",
+      "idea": "Three bunches of grapes hang from one old vine; two wear the paper tag of an earlier harvest list, while the newly found pink one has only an empty string and still has to be confirmed."
+    },
+    {
+      "number": 1019,
+      "source": "arxiv:1808.09151",
+      "caption": "ONE ODD SOCK",
+      "file": "media/cards/card-1019-one-odd-sock.webp",
+      "sha256": "182b3befe92b927118e132ca991e09b4398e00dcdec5a0b95a5f876dba0a01a1",
+      "made": "procedural",
+      "idea": "Knee socks are pegged to a line in pairs because they show the same pattern of linked dots, the way a star is recognised in two sky lists, and one green sock is still waiting for its twin."
+    },
+    {
+      "number": 1020,
+      "source": "arxiv:1601.02491",
+      "caption": "EVERY STOP STAMPED",
+      "file": "media/cards/card-1020-every-stop-stamped.webp",
+      "sha256": "0dc3f48636c39360e2bc4b07841801399a49724e31607ac57b8d90e51c344385",
+      "made": "procedural",
+      "idea": "An open red travel pass shows a mirror telescope where the portrait would be and one mark for every stop its data has made; the hand stamp has just lifted from the newest, still glowing one."
+    },
+    {
+      "number": 1021,
+      "source": "arxiv:astro-ph/0505431",
+      "caption": "KNOCKED OFF COURSE",
+      "file": "media/cards/card-1021-knocked-off-course.webp",
+      "sha256": "2863b4da2435e011870c52c23bb2c513e26494851a932c950f7d69cc2365410c",
+      "made": "procedural",
+      "idea": "A spinning top draws a tidy spiral through gold studs on a framed slate until a coral pebble strikes it, and from that moment its line runs a step away from the studs it should have met."
+    },
+    {
+      "number": 1022,
+      "source": "arxiv:1409.6543",
+      "caption": "THREE EGG VERDICTS",
+      "file": "media/cards/card-1022-three-egg-verdicts.webp",
+      "sha256": "5bf4fb26648169e0ade1ca39a7ae16bdb4de5529740cef2a4e2a8e25259530fe",
+      "made": "procedural",
+      "idea": "Three eggs stand in a green rack, one smooth, one cracked and one lumpy and blotched, and the three small lamps below each show three verdicts, which agree on the first two but not on the last."
     }
   ]
 }

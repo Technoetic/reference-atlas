@@ -6,55 +6,10 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 from covers import TAU, X, Y, Z, basis, edition, unit
-
-FRONT = -Y  # flat parts with this axis face the viewer: right is +X, up is +Z
+from covers.shapes import arc, dashes, flow, ray, skin, slab, turned
 
 
 # ---- workshop: parts cut flat, turned or drawn along a path ----------------
-
-def edges(line, closed):
-    """Both ends of every piece of a counter-clockwise line with outward normals; only real corners stay sharp."""
-    a, b = (line, np.roll(line, -1, 0)) if closed else (line[:-1], line[1:])
-    d = unit(b - a)
-    n = np.stack([d[:, 1], -d[:, 0]], 1)
-    back, ahead = np.roll(n, 1, 0), np.roll(n, -1, 0)
-    if not closed:
-        back[0], ahead[-1] = n[0], n[-1]
-    ends = [np.where((n*m).sum(1, keepdims=True) > .87, unit(n + m), n) for m in (back, ahead)]
-    return np.stack([a, b], 1).reshape(-1, 2), np.stack(ends, 1).reshape(-1, 2), n, back
-
-
-def slab(s, p, near, far, h, mat, axis=FRONT, bevel=.02):
-    """Flat part between two edge lines with the same number of (right, up) points; p is the middle of its thickness."""
-    f = basis(axis)
-    near, far = np.asarray(near, float), np.asarray(far, float)
-    rim = np.concatenate([near, far[::-1]])
-    ahead = np.roll(rim, -1, 0)
-    if (rim[:, 0]*ahead[:, 1] - rim[:, 1]*ahead[:, 0]).sum() < 0:
-        rim = np.concatenate([far, near[::-1]])
-    pairs, lean, n, back = edges(rim, True)
-    inset = rim - bevel*(n + back)/(1 + (n*back).sum(1, keepdims=True)).clip(.4)
-    soft = np.stack([inset, np.roll(inset, -1, 0)], 1).reshape(-1, 2)
-
-    def place(q, z):
-        return p + q @ f[:2] + z*f[2]
-    side, lid = lean @ f[:2], np.broadcast_to(f[2], (len(pairs), 3))
-    s.surface(np.stack([place(soft, h/2), place(pairs, h/2 - bevel), place(pairs, bevel - h/2), place(soft, -h/2)]),
-              np.stack([lid, side, side, -lid]), mat)
-    half = len(near)
-    for sign in (1, -1):
-        face = np.stack([place(inset[:half], sign*h/2), place(inset[half:][::-1], sign*h/2)])
-        s.surface(face, np.broadcast_to(sign*f[2], face.shape), mat)
-
-
-def turned(s, p, profile, mat, axis=Z):
-    """Lathe part from (radius, height) pairs listed upwards along the outside."""
-    u, v, w = basis(axis)
-    pairs, lean, *_ = edges(np.asarray(profile, float), False)
-    a = np.linspace(0, TAU, 65)[None, :, None]
-    spoke = u*np.cos(a) + v*np.sin(a)
-    s.surface(p + pairs[:, :1, None]*spoke + pairs[:, 1:, None]*w, lean[:, :1, None]*spoke + lean[:, 1:, None]*w, mat)
-
 
 def band(s, path, side, width, height, mat, lip=.02):
     """Rounded strip drawn along a path; side is the direction of its width and stays the same all along."""
@@ -80,51 +35,11 @@ def mark(s, path, a, b, x, wide, mat, lift=.03):
     band(s, part + x*X + lift*unit(np.cross(np.gradient(part, axis=0), X)), X, wide, .03, mat, .01)
 
 
-def skin(s, grid, mat):
-    """Soft surface from a grid of points whose rows run down and whose columns run right, as the viewer sees it."""
-    s.surface(grid, unit(np.cross(np.gradient(grid, axis=1), -np.gradient(grid, axis=0))), mat)
-
-
-def dashes(s, path, count, thick, mat):
-    """Strokes along a path that grow in length and thickness, to show which way something went."""
-    ends = np.cumsum(np.r_[0, np.linspace(.4, 1, count)])
-    ends *= len(path)/ends[-1]
-    for k, (a, b) in enumerate(zip(ends, ends[1:]), 1):
-        stroke, r = path[int(a):int(a + .62*(b - a))], thick*(k/count)**.8
-        s.tube(stroke, r, mat, normal=Y)
-        for end in (0, -1):
-            s.ball(stroke[end], r, mat)
-
-
-def flow(points, n=90):
-    """Smooth path through points (Catmull-Rom)."""
-    p = np.asarray(points, float)
-    p = np.vstack([2*p[0] - p[1], p, 2*p[-1] - p[-2]])
-    path = []
-    for t in np.linspace(0, len(p) - 3, n):
-        i = min(int(t), len(p) - 4)
-        t -= i
-        a, b, c, d = p[i:i+4]
-        path.append(.5*(2*b + (c - a)*t + (2*a - 5*b + 4*c - d)*t*t + (3*b - a - 3*c + d)*t**3))
-    return np.array(path)
-
-
 def even(path):
     """The same path in equal steps, and its length."""
     along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
     at = np.linspace(0, along[-1], len(path))
     return np.stack([np.interp(at, along, axis) for axis in path.T], 1), along[-1]
-
-
-def arc(r, a, b, n=48):
-    """Points (right, up) on a circle about the origin from a to b degrees."""
-    t = np.radians(np.linspace(a, b, n))
-    return np.stack([r*np.cos(t), r*np.sin(t)], 1)
-
-
-def ray(angle, up=Z):
-    """Unit vector that starts at +X and turns towards up."""
-    return cos(radians(angle))*X + sin(radians(angle))*up
 
 
 # ---- the cards -------------------------------------------------------------
