@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ask whether sources are already in the Reference Atlas.
 
-Give titles, web addresses, arXiv numbers, DOIs, GitHub addresses, RFC or CVE numbers.
+Give titles, web addresses, arXiv numbers, DOIs, GitHub addresses, RFC, ISO or CVE numbers.
 Nothing you ask about is sent anywhere; --published downloads the public catalogue only.
 
 Exit codes: 0 answered, 2 the catalogue could not be read, 3 a source is already known
@@ -19,6 +19,7 @@ from catalog_rules import validate_catalog
 from reference_identity import find_matches, read_table, source_slug
 
 SITE = 'https://technoetic.github.io/reference-atlas/'
+OWN_CATALOG = Path(__file__).resolve().parents[1] / 'data/catalog.json'
 CATALOG_LIMIT, INPUT_LIMIT, MOST_INPUTS = 8 << 20, 2 << 20, 1000
 WORDS = read_table('words.mjs')
 ANSWERS = {
@@ -28,6 +29,13 @@ ANSWERS = {
     'not_found': '이 목록에 없음',
     'invalid': '알아볼 수 없는 입력',
 }
+# What to do after "not found", which depends on what was asked.
+ADVICE = {
+    'name': '이름만 견주었습니다. 번호나 주소로 다시 묻고, 주제는 사이트에서 찾아보세요.',
+    'number': '같은 자료가 다른 번호로 등록돼 있을 수 있습니다. 제목으로도 물어보세요.',
+    'citing': '이 목록이 다루는 저장소 자신의 주소입니다.',
+}
+NO_CATALOG = '이 사본에는 목록 파일이 없습니다. --published를 붙이거나 --catalog로 파일을 주세요.'
 NOTICE = ('not_found는 이 목록에 없다는 뜻일 뿐, 새로운 자료라는 증거가 아닙니다. '
           'possible은 이름이나 주소가 비슷한 자료이니 같은 것인지 직접 확인해야 합니다.')
 
@@ -55,6 +63,14 @@ def download(attempts=2):
     return raw.decode('utf-8-sig')
 
 
+def load(args):
+    if args.published:
+        return download()
+    if not args.catalog and not OWN_CATALOG.exists():
+        raise ValueError(NO_CATALOG)
+    return read_file(args.catalog or OWN_CATALOG, CATALOG_LIMIT)
+
+
 def answer(catalog, text):
     """What the web app answers, plus the address of each source's own page."""
     found = find_matches(catalog, text)
@@ -66,8 +82,16 @@ def answer(catalog, text):
     return {'input': text, **found, 'matches': matches}
 
 
+def advice(result):
+    if result['basis'] == 'citing':
+        return ADVICE['citing']
+    return ADVICE['name' if result['key'].startswith('name:') else 'number']
+
+
 def as_text(result):
-    lines = [f"{ANSWERS[result['status']]}: {result['input']}"]
+    lines = [f"[{result['status']}] {ANSWERS[result['status']]}: {result['input']}"]
+    if result['status'] == 'not_found':
+        lines.append(f'  {advice(result)}')
     for source in result['matches']:
         year = f" ({source['year']})" if source.get('year') else ''
         lines += [f"  {source['title']}{year}", f"    {source.get('summary', '')}", f"    원문 {source.get('url') or '-'}", f"    카드 {source['page']}"]
@@ -86,7 +110,7 @@ def as_text(result):
 def parse(argv):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     where = parser.add_mutually_exclusive_group()
-    where.add_argument('--catalog', type=Path, default=Path(__file__).resolve().parents[1] / 'data/catalog.json', help='catalogue file (default: this checkout)')
+    where.add_argument('--catalog', type=Path, help='catalogue file (default: this checkout)')
     where.add_argument('--published', action='store_true', help='ask the catalogue the public site serves now')
     parser.add_argument('--url', action='append', default=[], metavar='TEXT', help='address, number or title to look up; repeatable')
     parser.add_argument('--input', type=Path, metavar='FILE', help='UTF-8 file with one candidate per line')
@@ -98,16 +122,17 @@ def parse(argv):
 
 def main(argv=None):
     args = parse(argv)
-    if not sys.stdout.isatty() and hasattr(sys.stdout, 'reconfigure'):
-        # Windows would otherwise write its old code page into pipes and files.
-        sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
+    for stream in (sys.stdout, sys.stderr):
+        if not stream.isatty() and hasattr(stream, 'reconfigure'):
+            # Windows would otherwise write its old code page into pipes and files.
+            stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     try:
         texts = args.url + ([line.strip() for line in read_file(args.input, INPUT_LIMIT).splitlines() if line.strip()] if args.input else [])
         if not 0 < len(texts) <= MOST_INPUTS:
             raise ValueError(f'give between 1 and {MOST_INPUTS} candidates with --url or --input')
-        catalog = validate_catalog(json.loads(download() if args.published else read_file(args.catalog, CATALOG_LIMIT)))
+        catalog = validate_catalog(json.loads(load(args)))
     except (OSError, ValueError) as error:
-        print(json.dumps({'status': 'error', 'message': str(error)}), file=sys.stderr)
+        print(json.dumps({'status': 'error', 'message': str(error)}, ensure_ascii=args.ascii) if args.json else f'멈췄습니다: {error}', file=sys.stderr)
         return 2
     results = [answer(catalog, text) for text in texts]
     if args.json:

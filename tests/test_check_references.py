@@ -64,14 +64,17 @@ class CommandCase(unittest.TestCase):
         return code, json.loads(out)['results']
 
     def assert_refused(self, answer, message=''):
-        """Exit code 2, nothing on standard output, and one line of JSON that says why."""
+        """Exit code 2, nothing on standard output, and one line that says why: as JSON only when JSON was asked for."""
         code, out, err = answer
         self.assertEqual((code, out), (2, ''), err)
-        error = json.loads(err)
-        self.assertEqual(error['status'], 'error')
-        self.assertTrue(error['message'])
-        self.assertIn(message, error['message'])
-        self.assertTrue(err.isascii())
+        self.assertEqual(err.count('\n'), 1, err)
+        self.assertIn(message, err)
+        if err.startswith('{'):
+            error = json.loads(err)
+            self.assertEqual((set(error), error['status']), ({'status', 'message'}, 'error'))
+            self.assertTrue(error['message'])
+        else:
+            self.assertRegex(err, r'\A멈췄습니다: \S')
 
 
 class ProcessTests(CommandCase):
@@ -120,9 +123,13 @@ class ProcessTests(CommandCase):
         self.assertEqual((done.returncode, done.stderr), (3, b''))
         self.assertEqual([row['status'] for row in json.loads(done.stdout)['results']], ['invalid', 'known'])
 
-    def test_a_missing_catalogue_is_reported_in_one_line_of_json(self):
-        done = self.run_tool('--catalog', self.folder / '없는 목록.json', '--json', *ask(KNOWN))
-        self.assert_refused((done.returncode, done.stdout.decode('utf-8'), done.stderr.decode('ascii')))
+    def test_a_missing_catalogue_is_reported_in_readable_korean(self):
+        for mode, encoding in ([], 'utf-8'), (['--json'], 'utf-8'), (['--json', '--ascii'], 'ascii'):
+            with self.subTest(mode=mode):
+                done = self.run_tool('--catalog', self.folder / '없는 목록.json', *mode, *ask(KNOWN))
+                err = done.stderr.decode(encoding).replace('\r\n', '\n')
+                self.assert_refused((done.returncode, done.stdout.decode('utf-8'), err), '' if encoding == 'ascii' else '없는 목록.json')
+                self.assertEqual(err.startswith('{'), bool(mode))
 
     def test_the_catalogue_of_the_checkout_is_used_from_any_folder(self):
         done = self.run_tool('--json', *ask('arXiv:2502.12110'), cwd=self.folder)
@@ -180,6 +187,22 @@ class AnswerTests(CommandCase):
             with self.subTest(file=file.name):
                 self.assert_refused(call('--catalog', self.catalog, '--input', file), message)
 
+    def test_a_copy_without_the_data_folder_says_what_to_do(self):
+        with mock.patch.object(check_references, 'OWN_CATALOG', self.folder / 'data/catalog.json'):
+            self.assertEqual(call(*ask(KNOWN)), (2, '', '멈췄습니다: 이 사본에는 목록 파일이 없습니다. --published를 붙이거나 --catalog로 파일을 주세요.\n'))
+            code, out, err = call('--json', *ask(KNOWN))
+            self.assertEqual((code, out, json.loads(err)), (2, '', {'status': 'error', 'message': check_references.NO_CATALOG}))
+            self.assertIn('목록 파일', err)
+            self.assertTrue(call('--json', '--ascii', *ask(KNOWN))[2].isascii())
+
+    def test_not_found_says_what_to_ask_next(self):
+        questions = {UNKNOWN: 'name', 'Nobody 논문': 'name', 'https://arxiv.org/abs/1706.03762': 'number', 'RFC 2616': 'number', 'https://nobody.dev/x': 'number', 'ISO 18004': 'number',
+                     'https://github.com/Technoetic/bqa': 'citing'}
+        text = call('--catalog', self.catalog, *ask(*questions, KNOWN))[1]
+        for (question, kind), part in zip(questions.items(), text.split('\n\n')):
+            self.assertEqual(part.split('\n'), [f'[not_found] 이 목록에 없음: {question}', f'  {check_references.ADVICE[kind]}'])
+        self.assertEqual(sum(text.count(line) for line in check_references.ADVICE.values()), len(questions))
+
     def test_a_damaged_catalogue_is_refused(self):
         first = SMALL['sources'][0]
         damaged = {
@@ -223,7 +246,7 @@ class AnswerTests(CommandCase):
         self.assertEqual((code, err), (4, ''))
         for status, phrase in check_references.ANSWERS.items():
             asked = next(question for question in STATUS if STATUS[question] == status)
-            self.assertIn(f'{phrase}: {asked}', text)
+            self.assertIn(f'[{status}] {phrase}: {asked}\n', text)
         first, row = SMALL['sources'][0], SMALL['cited'][0]
         for part in (f"{first['title']} ({first['year']})", first['summary'], first['url'], A_MEM_PAGE,
                      f"agentic-vault [반영] {first['uses'][0]['purpose']}", f"{row['title']} - 취약점 번호라", row['uses'][0]['evidence'][0]['url'].replace('#', '?plain=1#')):
