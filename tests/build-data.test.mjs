@@ -45,6 +45,17 @@ test('the repositories stand at the foot of the entry page before any script run
   for (const id of ['footer-repositories', 'footer-report']) assert.match(page, new RegExp(`id="${id}"[^>]*></`), 'the place the build fills');
 });
 
+test('the build lists no file that the upload would leave out', async t => {
+  const workflow = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /actions\/upload-pages-artifact@/);
+  assert.doesNotMatch(workflow, /include-hidden-files/);
+  const site = await Site.create(t);
+  await site.build();
+  const files = Object.keys(JSON.parse(await site.published('deployment-manifest.json', 'utf8')).files);
+  assert.ok(files.length > 10);
+  assert.deepEqual(files.filter(file => /(^|\/)\./.test(file)), [], 'names that start with a dot never reach the site');
+});
+
 test('the entry page and version.json name the same build and data', async t => {
   const site = await Site.create(t);
   await site.build();

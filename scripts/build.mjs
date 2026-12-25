@@ -123,7 +123,6 @@ async function build({ statusFile, baseURL }) {
     ...site,
     ['index.html', entryPage(template, names, { __BUILD_ID__: buildId, __DATA_ID__: dataId })],
     ['version.json', `${JSON.stringify({ buildId, dataId })}\n`],
-    ['.nojekyll', ''],
   ]);
   if (status.value) files.set('status.json', `${JSON.stringify(status.value)}\n`);
   assertLinks(files);
