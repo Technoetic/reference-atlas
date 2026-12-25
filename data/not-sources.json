@@ -5,6 +5,8 @@
     {"pattern": "url:img\\.shields\\.io.*", "why": "배지 그림"},
     {"pattern": "url:(?:[^/?]+\\.)?example(?:\\.(?:com|org|net|invalid|test))?(?::\\d+)?(?:[/?].*)?|url:[^/?]+\\.(?:invalid|test|example)(?::\\d+)?(?:[/?].*)?", "why": "보기로 적은 가짜 주소(RFC 2606)"},
     {"pattern": "url:(?:localhost|127\\.0\\.0\\.1|\\[?::1\\]?)(?::\\d+)?(?:[/?].*)?", "why": "자기 컴퓨터를 가리키는 주소"},
-    {"pattern": "url:id\\.gs1\\.org.*|url:(?:ref\\.)?gs1\\.org/(?:voc|cbv)(?:[/?].*)?", "why": "GS1 식별자 값과 낱말표의 이름"}
+    {"pattern": "url:id\\.gs1\\.org.*|url:(?:ref\\.)?gs1\\.org/(?:voc|cbv)(?:[/?].*)?", "why": "GS1 식별자 값과 낱말표의 이름"},
+    {"pattern": "url:ghcr\\.io/.*", "why": "컨테이너 이미지의 이름. 읽을거리가 아니라 내려받을 파일을 가리킨다"},
+    {"pattern": "iso:20[0-4]\\d", "why": "'ISO 2024'의 2024는 규격 번호가 아니라 발행 연도다"}
   ]
 }

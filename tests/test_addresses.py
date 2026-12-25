@@ -32,6 +32,22 @@ class Mentions(unittest.TestCase):
                 self.assertEqual(found(line), [(key, raw)])
         self.assertEqual(found('version 10.1/2, build 1.10.1145/3 and RFCs'), [])
 
+    def test_forms_without_a_label_or_a_scheme(self):
+        for line, wanted in (
+                ('papers: 1703.02300 (C³), 1409.6543, 2509.06805v2와', [('arxiv:1703.02300', '1703.02300'), ('arxiv:1409.6543', '1409.6543'), ('arxiv:2509.06805', '2509.06805v2')]),
+                ('three methods, astro-ph/0505431 (van Leeuwen, 2005)', [('arxiv:astro-ph/0505431', 'astro-ph/0505431')]),
+                ('권한 문서(`code.claude.com/docs/en/permissions`, 읽은 판)', [('url:https://code.claude.com/docs/en/permissions', 'code.claude.com/docs/en/permissions')]),
+                ('ISO/IEC 15415:2024는 ISO 15415, ISO/IEC 15426-1과 ISO-8601을', [('iso:15415', 'ISO/IEC 15415:2024'), ('iso:15415', 'ISO 15415'), ('iso:15426-1', 'ISO/IEC 15426-1'), ('iso:8601', 'ISO-8601')])):
+            with self.subTest(line):
+                self.assertEqual(found(line), wanted)
+
+    def test_numbers_and_names_that_only_look_like_these_are_not_sources(self):
+        for line in ('v2412.10234 and 1.2412.10234', '| 1234.5678 | 2413.12345 | 2500.12345 |', '$1412.12345, €1405.1234 and 1405.1234%', '1405.12345 ms', '2509.0680', '1405.1234.5 1405.1234,5', 'since 2024.12 and 2024.12.25',
+                     'docs/setup.md and src/core.io/a', './a.com/b, ~/x.dev/y, /srv/x.org/y', 'me@mail.com/x', 'node.js/npm and a.b/c', 'example.com', 'ghcr.io/owner/tool:1.30.1@sha256:a2eb396d', 'docs.example.com/a',
+                     'ISO 2024 metrics, --iso2024', 'ISO 9, ISO 900100, ISO-8859x, miso 1234', 'cs/123456, maths/0505431, cs/05054312'):
+            with self.subTest(line):
+                self.assertEqual(found(line), [])
+
     def test_a_number_may_touch_korean_words_but_not_latin_ones(self):
         self.assertEqual(found('RFC 9846과 CVE-2025-1094를, GHSA-2c22-3333-4444의 논문arXiv:2502.12110을 봅니다'),
                          [('doi:10.17487/rfc9846', 'RFC 9846'), ('cve:CVE-2025-1094', 'CVE-2025-1094'), ('ghsa:GHSA-2C22-3333-4444', 'GHSA-2c22-3333-4444'), ('arxiv:2502.12110', 'arXiv:2502.12110')])

@@ -7,9 +7,21 @@ from reference_identity import canonical_key, fold_key, index_of
 
 ROOT = Path(__file__).resolve().parents[1]
 # Korean particles follow a number without a space, and \b sees no end of a word there: "RFC 9846과".
-ADDRESS = re.compile(r"""https?://[^\s<>`"'\]\[()|\\]+(?:\([^\s()]*\)[^\s<>`"'\]\[()|\\]*)*"""
-                     r"""|(?<![A-Za-z0-9_])arxiv:\s*\d{4}\.\d{4,5}(?:v\d+)?|(?<![A-Za-z0-9_/.])10\.\d{4,9}/[^\s`\],"'<>|\\]+"""
-                     r"""|(?<![A-Za-z0-9_])(?:RFC[\s-]?\d{3,5}|CVE-\d{4}-\d{4,}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})(?![A-Za-z0-9_])""", re.I)
+_ENDING = r'[^\s<>`"\'\]\[()|\\]'
+_NUMBERS = r'RFC[\s-]?\d{3,5}|CVE-\d{4}-\d{4,}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}'
+_STANDARD = r'(?:ISO|IEC)(?:[/ -](?:ISO|IEC|IEEE|ASTM|CIE|TS|TR|PAS|DIS|FDIS)){0,3}[ -]?\d{3,5}(?:-\d{1,4})*(?::\d{4})?'
+# Five digits after the point from 2015 on, four before; 2412.1 and 12.5 are only numbers.
+_ARXIV = r'(?:(?:1[5-9]|[2-9]\d)(?:0[1-9]|1[0-2])\.\d{5}|(?:0[7-9]|1[0-4])(?:0[1-9]|1[0-2])\.\d{4})(?:v\d+)?'
+_OLD_ARXIV = r'(?:astro-ph|cond-mat|gr-qc|hep-(?:ex|lat|ph|th)|math-ph|nucl-(?:ex|th)|quant-ph|physics|math|cs|q-bio|nlin|stat)(?:\.[A-Z]{2})?/\d{7}'
+_HOSTS = 'com|org|net|io|dev|ai|gov|edu|int|info|app|co|cloud|tech|eu|uk|de|fr|nl|ch|jp|kr'
+ADDRESS = re.compile('|'.join([
+    rf'https?://{_ENDING}+(?:\([^\s()]*\){_ENDING}*)*',
+    rf'(?<![\w@/.:%$~-])(?:[a-z0-9-]+\.)+(?:{_HOSTS})/{_ENDING}+',
+    r'(?<![A-Za-z0-9_])arxiv:\s*\d{4}\.\d{4,5}(?:v\d+)?',
+    rf'(?<![\w./:$€₩-]){_ARXIV}(?![A-Za-z0-9_%]|[.,-]\d)',
+    rf'(?<![\w./-]){_OLD_ARXIV}(?!\d)',
+    r"""(?<![A-Za-z0-9_/.])10\.\d{4,9}/[^\s`\],"'<>|\\]+""",
+    rf'(?<![A-Za-z0-9_])(?:{_NUMBERS}|{_STANDARD})(?![A-Za-z0-9_])']), re.I)
 # Tests, copies made for other tools and third-party code: not what the repository itself says.
 ASIDE = ('tests/', 'antigravity/', 'plugins/', 'vendor/')
 PUNCTUATION = '.,:;*_~!?'
