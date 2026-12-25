@@ -105,7 +105,7 @@ python -X utf8 scripts/registry.py check --quotations
 node scripts/build.mjs
 ```
 
-The pull request runs the same checks, the Python tests also on Windows, and makes the public files again to compare them. Send every change as a pull request and merge it with a merge commit or a squash. GitHub itself asks for less: `main` accepts any commit on which the required checks `build` and `windows` passed. Nobody can force a push or delete the branch, administrators included. The daily job uses this: it moves `main` to its own commit after both checks passed there.
+The pull request runs the same checks, the Python tests also on Windows, and makes the public files again to compare them. Send every change as a pull request and merge it with a merge commit or a squash. GitHub itself asks for less: `main` accepts any commit on which the required checks `build` and `windows` passed. Nobody can force a push or delete the branch, administrators included. The daily job uses this: it moves `main` to its own commit after both checks passed there. GitHub does not count the jobs of its run by themselves, so the job writes their two results down as commit statuses first.
 
 After a deployment, `scripts/check_site.py` compares the published site with the build. A red run named "live" means that readers see something else than what was built. The daily job reports the last failed deployment in the issue.
 

@@ -35,6 +35,13 @@ test('both required checks exist on every run, also on the branch of the daily u
   assert.match(jobs.promote, /-f sha="\$GITHUB_SHA"/);
 });
 
+test('the daily update writes both results down where the rule of main looks for them', () => {
+  // GitHub does not count the jobs of a dispatched run as required checks. Commit statuses count.
+  const places = ['RESULTS: ${{ needs.build.result }} ${{ needs.windows.result }}', '[[ "$RESULTS" == "success success" ]]', 'jq -e',
+    'for check in build windows; do', '"$repo/statuses/$GITHUB_SHA" -f state=success -f context="$check"', '--method PATCH'].map(text => jobs.promote.indexOf(text));
+  assert.ok(places.every((at, index) => at > (places[index - 1] ?? 0)), `in this order: ${places}`);
+});
+
 test('one job runs the oldest Python that the README promises', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   const oldest = readme.match(/Python (3\.\d+) or later/)[1];
@@ -44,16 +51,16 @@ test('one job runs the oldest Python that the README promises', async () => {
 test('somebody tells when a pinned action gets old', async () => {
   const wanted = await readFile(new URL('../.github/dependabot.yml', import.meta.url), 'utf8');
   assert.match(wanted, /package-ecosystem: github-actions[^]*interval: monthly[^]*groups:/);
-  for (const [line] of workflow.matchAll(/uses: .*/g)) assert.match(line, /@[a-f0-9]{40} # v\d+\.\d+\.\d+$/);
+  for (const [line] of workflow.matchAll(/\buses: .*/g)) assert.match(line, /@[a-f0-9]{40} # v\d+\.\d+\.\d+$/);
 });
 
 test('actions are pinned to commits and only two jobs may write', () => {
-  const actions = [...workflow.matchAll(/uses: (\S+)/g)].map(match => match[1]);
+  const actions = [...workflow.matchAll(/\buses: (\S+)/g)].map(match => match[1]);
   assert.ok(actions.length >= 6);
   for (const action of actions) assert.match(action, /@[a-f0-9]{40}$/);
   assert.match(workflow, /^permissions:\n {2}contents: read$/m);
   const writes = Object.fromEntries(Object.entries(jobs).map(([name, text]) => [name, [...text.matchAll(/^ *([\w-]+): *write\b/gm)].map(match => match[1]).sort()]));
-  assert.deepEqual(writes, { build: [], windows: [], facts: [], promote: ['actions', 'contents'], deploy: ['id-token', 'pages'], live: [] });
+  assert.deepEqual(writes, { build: [], windows: [], facts: [], promote: ['actions', 'contents', 'statuses'], deploy: ['id-token', 'pages'], live: [] });
   assert.doesNotMatch(workflow, /write-all/);
 });
 

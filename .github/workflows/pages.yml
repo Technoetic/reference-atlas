@@ -14,8 +14,9 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('pages-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  # The protection rule of main requires finished checks with these exact names, build and windows. The daily
-  # update has them, too: maintenance.yml starts this workflow on its branch, and promote waits for both jobs.
+  # The protection rule of main requires finished checks with these exact names, build and windows. For the daily
+  # update maintenance.yml starts this workflow on its branch. GitHub does not count the jobs of a run that was
+  # started this way, so promote waits for both and writes their results down as commit statuses, which count.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -115,12 +116,16 @@ jobs:
     permissions:
       contents: write
       actions: write
+      statuses: write
     steps:
       - name: Fast-forward only a verified, single, data-only child of current main
         env:
           GH_TOKEN: ${{ github.token }}
+          RESULTS: ${{ needs.build.result }} ${{ needs.windows.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
+          [[ "$RESULTS" == "success success" ]]
           [[ "$GITHUB_REF_NAME" =~ ^atlas-refresh/[0-9]+-[0-9]+$ ]]
           repo="repos/$GITHUB_REPOSITORY"
           parent=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
@@ -130,6 +135,9 @@ jobs:
             all(.files[]; .status == "modified" and (.filename | IN(
               "data/catalog.json", "data/catalog.csv", "data/registry.source.json",
               "src/core/release-index.mjs")))'
+          for check in build windows; do
+            gh api --method POST "$repo/statuses/$GITHUB_SHA" -f state=success -f context="$check" -f target_url="$RUN_URL" -f description='The job of this name passed in the linked run' --silent
+          done
           gh api --method PATCH "$repo/git/refs/heads/main" -f sha="$GITHUB_SHA" -F force=false
           gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
           if [[ "$(gh api "$repo/git/ref/heads/$GITHUB_REF_NAME" --jq '.object.sha')" == "$GITHUB_SHA" ]]; then
