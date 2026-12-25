@@ -108,7 +108,7 @@ jobs:
         run: |
           code=0
           python3 -B scripts/check_links.py --report "$RUNNER_TEMP/links.json" || code=$?
-          # 3: a link is missing or back. 4: not everything was asked. The issue says which.
+          # 3: a link is missing or back. 4: too little was asked or answered. The issue says which.
           [[ $code == 0 || $code == 3 || $code == 4 ]]
       - name: Tell a person through the issue
         if: always()

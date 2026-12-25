@@ -105,7 +105,7 @@ class OfflineCase(unittest.TestCase):
 
     def one(self, reply):
         url = 'https://example.org/a'
-        report = self.audit([url, 'https://ok.example.net/1', 'https://ok.example.net/2'], {url: reply})
+        report = self.audit([url, *(f'https://ok.example.net/{page}' for page in range(10))], {url: reply})
         return report, report['results'][0]
 
 
@@ -220,8 +220,8 @@ class PacingTests(OfflineCase):
         self.assertEqual(report['status'], 'ok')
         self.assertEqual([time for time, *_ in self.web.asked], [0, 120])
         report = self.audit([url, url + 'b'], {url: 429})
-        self.assertEqual(report['results'][0], {'id': 'url:' + url, 'url': url, 'status': 'skipped', 'reason': 'host_busy'})
-        self.assertEqual((report['status'], len(self.web.asked)), ('incomplete', links.REFUSALS + 2))
+        self.assertEqual(report['results'][0], {'id': 'url:' + url, 'url': url, 'status': 'unanswered', 'reason': 'host_busy'})
+        self.assertEqual((report['results'][1]['status'], len(self.web.asked)), ('ok', links.REFUSALS + 2))
 
 
 class AnswerTests(OfflineCase):
@@ -254,10 +254,13 @@ class AnswerTests(OfflineCase):
             self.assertEqual(report['unanswered'][0]['reason'], reason)
         self.assertEqual(self.one(403)[1]['status'], 'unanswered')
 
-    def test_silence_everywhere_is_not_good_news(self):
-        urls = [f'https://host{host}.example.org/' for host in range(3)]
-        report = self.audit(urls, {url: socket.gaierror() for url in urls[:2]})
-        self.assertEqual(report['status'], 'incomplete')
+    def test_a_few_silent_addresses_are_normal_but_a_tenth_is_not(self):
+        urls = [f'https://host{host}.example.org/' for host in range(20)]
+        for reply in (socket.gaierror(), 403, 429):
+            for silent, status in [(2, 'ok'), (3, 'incomplete')]:
+                with self.subTest(reply=reply, silent=silent):
+                    report = self.audit(urls, {url: reply for url in urls[:silent]})
+                    self.assertEqual((report['counts']['unanswered'], report['counts']['skipped'], report['status']), (silent, 0, status))
 
     def test_only_permanent_redirects_count_as_moved_and_none_is_followed(self):
         for code, status in [(301, 'moved'), (308, 'moved'), (302, 'redirected'), (307, 'redirected')]:
