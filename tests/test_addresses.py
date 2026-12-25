@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from addresses import mentions
+from addresses import mentions, unregistered
 
 PAGE = 'https://nodejs.org/api/sqlite.html'
 STRUCTURE = 'https://en.wikipedia.org/wiki/B-tree_(structure)'
@@ -71,10 +71,31 @@ class Mentions(unittest.TestCase):
                 self.assertEqual([raw for _, raw in found(address)], [address])
 
     def test_only_what_the_repository_itself_says_counts(self):
-        for file in ('tests/a.md', 'plugins/tool/a.md', 'vendor/a.md', 'antigravity/a.md', 'src/a.py'):
+        for file in ('tests/a.md', 'plugins/tool/a.md', 'vendor/a.md', 'antigravity/a.md'):
             self.assertEqual(found(PAGE, file), [], file)
         for file in ('README.md', 'docs/tests/a.md', 'CHANGELOG.MD'):
             self.assertEqual(len(found(PAGE, file)), 1, file)
+
+    def test_code_counts_for_its_numbers_only(self):
+        line = f'# RFC 6265, CVE-2025-1094, FIPS 180-4 and ISO/IEC 15420: {PAGE}, 10.1145/3654991, arXiv:2502.12110'
+        numbers = ['doi:10.17487/rfc6265', 'cve:CVE-2025-1094', 'doi:10.6028/nist.fips.180-4', 'iso:15420']
+        for file in ('lib/a.cjs', 'kits/sql/01.sql', 'Dockerfile', 'latest/a.py'):
+            self.assertEqual([key for key, _ in found(line, file)], numbers, file)
+        for file in ('test/a.cjs', 'lib/tests/a.py', 'scripts/fixtures/a.json', 'dist/a.js', 'scripts/a.test.mjs', 'packages/a/dist/a.js', 'vendor/a.go', 'antigravity/a.py', 'plugins/tool/a.py'):
+            self.assertEqual(found(line, file), [], file)
+
+    def test_a_number_in_a_document_keeps_its_place_there(self):
+        files = {'lib/a.cjs': ['// RFC 6265', '// RFC 6979'], 'README.md': ['', 'RFC 6265']}
+        self.assertEqual(mentions(files), {'doi:10.17487/rfc6265': [('README.md', 2, 'RFC 6265')], 'doi:10.17487/rfc6979': [('lib/a.cjs', 2, 'RFC 6979')]})
+
+    def test_a_number_that_a_release_adds_in_code_is_reported(self):
+        registry = {'sources': [], 'cited': [{'keys': ['doi:10.17487/rfc6265'], 'title': 'RFC 6265'}]}
+        self.assertEqual(unregistered(registry, 'node-pg-defense', {'lib/a.cjs': ['// RFC 6265', '// fixed: CVE-2025-1094']}),
+                         [{'key': 'cve:CVE-2025-1094', 'raw': 'CVE-2025-1094', 'file': 'lib/a.cjs', 'line': 2, 'reason': 'unregistered'}])
+
+    def test_the_proposals_of_another_standard_are_not_ietf_numbers(self):
+        self.assertEqual(found('- the v3.2.0 delta (RFC 0034/0038/0041/0042)', 'lib/odcs.py'), [])
+        self.assertEqual([key for key, _ in found('RFC 0035', 'lib/odcs.py')], ['doi:10.17487/rfc0035'])
 
     def test_every_place_is_listed_in_order(self):
         files = {'docs/b.md': [PAGE], 'README.md': ['', f'{PAGE} and {STRUCTURE}', f'({PAGE})']}

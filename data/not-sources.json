@@ -1,5 +1,5 @@
 {
-  "about": "저장소 문서에 나오지만 참고한 자료가 아닌 주소. pattern은 정리한 열쇠(https와 www를 뗀 소문자) 전체와 맞춰 보는 정규식이다. 여기에 없는 주소가 카드도 cited 행도 없이 남으면 점검이 알린다.",
+  "about": "저장소에 나오지만 참고한 자료가 아닌 주소와 번호. pattern은 정리한 열쇠(https와 www를 뗀 소문자) 전체와 맞춰 보는 정규식이다. 여기에 없는 주소가 카드도 cited 행도 없이 남으면 점검이 알린다.",
   "rules": [
     {"pattern": "github:technoetic/.*|url:technoetic\\.github\\.io.*|url:(?:raw|codeload)\\.githubusercontent\\.com/technoetic/.*|url:(?:api\\.|codeload\\.)?github\\.com/(?:repos/)?technoetic(?:/.*)?", "why": "이 목록이 다루는 저장소 자신"},
     {"pattern": "url:img\\.shields\\.io.*", "why": "배지 그림"},
@@ -7,6 +7,7 @@
     {"pattern": "url:(?:localhost|127\\.0\\.0\\.1|\\[?::1\\]?)(?::\\d+)?(?:[/?].*)?", "why": "자기 컴퓨터를 가리키는 주소"},
     {"pattern": "url:id\\.gs1\\.org.*|url:(?:ref\\.)?gs1\\.org/(?:voc|cbv)(?:[/?].*)?", "why": "GS1 식별자 값과 낱말표의 이름"},
     {"pattern": "url:ghcr\\.io/.*", "why": "컨테이너 이미지의 이름. 읽을거리가 아니라 내려받을 파일을 가리킨다"},
-    {"pattern": "iso:20[0-4]\\d", "why": "'ISO 2024'의 2024는 규격 번호가 아니라 발행 연도다"}
+    {"pattern": "iso:20[0-4]\\d", "why": "'ISO 2024'의 2024는 규격 번호가 아니라 발행 연도다"},
+    {"pattern": "doi:10\\.17487/rfc00(?:34|38|41|42)", "why": "IETF의 RFC가 아니라 Open Data Contract Standard의 제안 번호다"}
   ]
 }

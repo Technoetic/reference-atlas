@@ -1,4 +1,4 @@
-"""Find the addresses and numbers a repository's own documents mention, and those the catalogue does not know yet."""
+"""Find the addresses and numbers a repository mentions, and those the catalogue does not know yet."""
 import json
 from pathlib import Path
 import re
@@ -15,6 +15,8 @@ _NIST = r'(?:NIST )?(?:FIPS(?: PUB)?[ -]?\d{2,3}(?:-\d)?|SP[ -]?(?:500|800|1800)
 _ARXIV = r'(?:(?:1[5-9]|[2-9]\d)(?:0[1-9]|1[0-2])\.\d{5}|(?:0[7-9]|1[0-4])(?:0[1-9]|1[0-2])\.\d{4})(?:v\d+)?'
 _OLD_ARXIV = r'(?:astro-ph|cond-mat|gr-qc|hep-(?:ex|lat|ph|th)|math-ph|nucl-(?:ex|th)|quant-ph|physics|math|cs|q-bio|nlin|stat)(?:\.[A-Z]{2})?/\d{7}'
 _HOSTS = 'com|org|net|io|dev|ai|gov|edu|int|info|app|co|cloud|tech|eu|uk|de|fr|nl|ch|jp|kr'
+_NUMBER = rf'(?<![A-Za-z0-9_])(?:{_NUMBERS}|{_NIST}|{_STANDARD})(?![A-Za-z0-9_])'
+NUMBER = re.compile(_NUMBER, re.I)
 ADDRESS = re.compile('|'.join([
     rf'https?://{_ENDING}+(?:\([^\s()]*\){_ENDING}*)*',
     rf'(?<![\w@/.:%$~-])(?:[a-z0-9-]+\.)+(?:{_HOSTS})/{_ENDING}+',
@@ -22,9 +24,11 @@ ADDRESS = re.compile('|'.join([
     rf'(?<![\w./:$€₩-]){_ARXIV}(?![A-Za-z0-9_%]|[.,-]\d)',
     rf'(?<![\w./-]){_OLD_ARXIV}(?!\d)',
     r"""(?<![A-Za-z0-9_/.])10\.\d{4,9}/[^\s`\],"'<>|\\]+""",
-    rf'(?<![A-Za-z0-9_])(?:{_NUMBERS}|{_NIST}|{_STANDARD})(?![A-Za-z0-9_])']), re.I)
+    _NUMBER]), re.I)
 # Tests, copies made for other tools and third-party code: not what the repository itself says.
 ASIDE = ('tests/', 'antigravity/', 'plugins/', 'vendor/')
+# Code keeps such copies, and what it generates, in any folder.
+CODE_ASIDE = re.compile(r'(?:^|/)(?:tests?|fixtures|antigravity|plugins|vendor|dist)/|\.test\.\w+$', re.I)
 PUNCTUATION = '.,:;*_~!?'
 
 
@@ -46,19 +50,29 @@ def is_document(file):
     return file.lower().endswith('.md') and not file.startswith(ASIDE)
 
 
-def mentions(files):
-    """{key: [(file, line, text as written), ...]} for everything that could be a source."""
+def _is_code(file):
+    return not file.lower().endswith('.md') and not CODE_ASIDE.search(file)
+
+
+def _found(files, wanted, pattern):
     found = {}
-    for file, lines in sorted(files.items()):
-        if not is_document(file):
-            continue
-        for number, line in enumerate(lines, 1):
-            for match in ADDRESS.finditer(line):
+    for file in sorted(filter(wanted, files)):
+        for number, line in enumerate(files[file], 1):
+            for match in pattern.finditer(line):
                 raw = _clean(match.group())
                 identity = canonical_key(raw)
                 if identity and not identity['key'].startswith('name:') and not NOT_SOURCES.fullmatch(fold_key(identity['key'])):
                     found.setdefault(identity['key'], []).append((file, number, raw))
     return found
+
+
+def mentions(files):
+    """{key: [(file, line, text as written), ...]} for everything that could be a source.
+
+    An address in code is one that the program opens. A number there tells what the code follows, and
+    counts when no document names it.
+    """
+    return {**_found(files, _is_code, NUMBER), **_found(files, is_document, ADDRESS)}
 
 
 def unregistered(registry, plugin, files):

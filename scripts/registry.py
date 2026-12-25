@@ -2,7 +2,7 @@
 """출처 대장(data/registry.source.json)을 고치고, 거기서 나오는 공개 파일을 다시 만듭니다.
 
 새 자료를 넣는 순서
-  1. scan --out sheet.json    저장소 문서에는 있는데 대장에 없는 주소마다 초안 카드를 만듭니다.
+  1. scan --out sheet.json    저장소 문서의 주소와 번호, 코드에 적힌 번호 가운데 대장에 없는 것마다 초안 카드를 만듭니다.
                               제목·연도·저자는 발행처 기록에서, 인용문은 문서에서 가져옵니다.
   2. sheet.json의 빈칸을 채웁니다. summary(무엇인지)·tags(주제)·purpose(어디에 썼는지)·status(어떻게 썼는지).
      쓸 수 있는 값은 작업표 위쪽에 적혀 있습니다.
@@ -303,7 +303,7 @@ def parse(argv):
     where.add_argument('--checkouts', type=Path, metavar='폴더', help='저장소 문서를 이 폴더의 복제본에서 읽습니다(없으면 GitHub에서 받습니다)')
     out = argparse.ArgumentParser(add_help=False)
     out.add_argument('--out', type=Path, metavar='파일', help='작업표를 이 파일에 적습니다')
-    commands.add_parser('scan', parents=[where, out], help='대장에 없는 주소의 초안 카드를 만듭니다')
+    commands.add_parser('scan', parents=[where, out], help='대장에 없는 주소와 번호의 초안 카드를 만듭니다')
     commands.add_parser('open', parents=[out], help='이미 있는 카드를 작업표로 꺼냅니다').add_argument('ids', nargs='+', metavar='ID')
     commands.add_parser('apply', parents=[where], help='작업표를 대장에 넣고 공개 파일을 만듭니다').add_argument('sheet', type=Path, metavar='파일')
     check = commands.add_parser('check', parents=[where], help='대장이 규칙에 맞는지 봅니다')
