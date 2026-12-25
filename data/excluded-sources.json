@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "policy": "A source whose original link returns HTTP 404 or 410 leaves the research map, source library, JSON/CSV downloads and counts. Its curated record and pinned plugin evidence stay in data/registry.source.json for audit. CI rebuilds the catalog with this list and the delivery tests fail if an excluded source reappears, so a later plugin update cannot republish it by accident. A plugin citation that later uses a different, working URL is a different identity and is published normally.",
+  "policy": "A source whose original address answers HTTP 404 or 410 has no card and is not counted. Its record stays in data/registry.source.json, and a lookup still says where the address was cited. The public files are always made with this list, so a later update cannot bring the card back by accident. If a document later cites a different address that works, that is a new entry. Use scripts/registry.py gone and back to change this list.",
   "sources": [
     {
       "id": "url:https://artificialanalysis.ai/evaluations/decision-index",
