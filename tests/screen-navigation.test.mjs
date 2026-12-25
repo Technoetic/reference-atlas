@@ -155,6 +155,16 @@ test('a source opened by its address closes onto the list without leaving the si
   assert.equal(page.dialog.open, false);
 });
 
+test('the card that gets the focus is in view at once, also where smooth scrolling stands still', async t => {
+  const page = await openApp(t, { path: '?view=sources&source=arxiv%3A2502.12110', catalog: sampleCatalog() });
+  const jumps = [];
+  t.mock.method(Object.getPrototypeOf(page.dialog), 'scrollIntoView', function jump(options) { jumps.push([this.dataset.source, options]); });
+  page.app.closeDetail();
+  assert.equal(document.activeElement.dataset.source, 'arxiv:2502.12110');
+  assert.deepEqual(jumps, [['arxiv:2502.12110', { behavior: 'instant', block: 'center' }]]);
+});
+
+
 test('a topic chosen inside a source shows that list from the top', async t => {
   const page = await openApp(t, { path: '?view=sources&page=2', catalog: sampleCatalog() });
   page.window.scrollY = 900;

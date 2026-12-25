@@ -192,7 +192,9 @@ export class ReferenceAtlasApp {
 
   focusSource(id) {
     const anchor = [...this.main.querySelectorAll('[data-source]')].find(node => node.dataset.source === id);
-    (anchor ?? this.main).focus({ preventScroll: Boolean(!anchor) });
+    (anchor ?? this.main).focus({ preventScroll: true });
+    // Smooth scrolling stands still in a minimised window. After Back, restore() scrolls to the old place instead.
+    anchor?.scrollIntoView({ behavior: 'instant', block: 'center' });
   }
 
   scrollTo(top) { window.scrollTo({ top, behavior: 'instant' }); }
