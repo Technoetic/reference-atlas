@@ -1,0 +1,162 @@
+{
+  "catalog": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-25T00:00:00+00:00",
+    "snapshots": {
+      "agentic-vault": {
+        "version": "v1.10.0",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "url": "https://github.com/Technoetic/agentic-vault/tree/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "sources": [
+      {
+        "id": "arxiv:2502.12110",
+        "kind": "paper",
+        "title": "A-MEM: Agentic Memory for LLM Agents",
+        "url": "https://arxiv.org/abs/2502.12110",
+        "year": 2025,
+        "summary": "기억을 서로 잇는 방법을 제안한 논문",
+        "keys": ["arxiv:2502.12110"],
+        "aliases": ["A-MEM", "https://example.org/a-mem.html"],
+        "tags": ["기억"],
+        "uses": [{"plugin": "agentic-vault", "role": "reference", "status": "applied", "purpose": "노트를 잇는 규칙의 바탕입니다.", "evidence": [
+          {"file": "docs/x.md", "line": 3, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L3", "excerpt": "A-MEM links notes."},
+          {"file": "docs/x.md", "line": 9, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L9", "excerpt": "See A-MEM."}
+        ]}]
+      },
+      {
+        "id": "github:wujiangxu/a-mem-sys",
+        "kind": "project",
+        "title": "WujiangXu/A-mem-sys",
+        "url": "https://github.com/WujiangXu/A-mem-sys",
+        "year": null,
+        "keys": ["github:wujiangxu/a-mem-sys"],
+        "aliases": ["https://github.com/former-owner/a-mem-sys"],
+        "tags": ["기억"],
+        "uses": [{"plugin": "agentic-vault", "role": "background", "evidence": [
+          {"file": "docs/x.md", "line": 4, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L4", "excerpt": "code"}
+        ]}]
+      },
+      {
+        "id": "url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html",
+        "kind": "article",
+        "title": "Row Security Policies",
+        "url": "https://www.postgresql.org/docs/17/ddl-rowsecurity.html",
+        "year": 2024,
+        "keys": ["url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html"],
+        "aliases": [],
+        "tags": ["보안"],
+        "uses": [{"plugin": "agentic-vault", "role": "reference", "evidence": [
+          {"file": "docs/x.md", "line": 5, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L5", "excerpt": "policies"}
+        ]}]
+      },
+      {
+        "id": "cve:CVE-2025-1094",
+        "kind": "article",
+        "title": "PostgreSQL quoting APIs miss neutralizing quoting syntax",
+        "url": "https://www.postgresql.org/support/security/CVE-2025-1094/",
+        "year": 2025,
+        "keys": ["cve:CVE-2025-1094"],
+        "aliases": [],
+        "tags": ["보안"],
+        "uses": [{"plugin": "agentic-vault", "role": "reference", "evidence": [
+          {"file": "docs/x.md", "line": 6, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L6", "excerpt": "quoting"}
+        ]}]
+      },
+      {
+        "id": "doi:10.6028/nist.sp.800-63b-4",
+        "kind": "format",
+        "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+        "year": 2025,
+        "keys": ["doi:10.6028/nist.sp.800-63b-4"],
+        "aliases": [],
+        "tags": ["보안"],
+        "uses": [{"plugin": "agentic-vault", "role": "reference", "evidence": [
+          {"file": "docs/x.md", "line": 7, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L7", "excerpt": "authenticators"}
+        ]}]
+      },
+      {
+        "id": "github:technoetic/agentic-vault",
+        "kind": "project",
+        "title": "Technoetic/agentic-vault",
+        "url": "https://github.com/Technoetic/agentic-vault",
+        "year": 2026,
+        "keys": ["github:technoetic/agentic-vault"],
+        "aliases": [],
+        "tags": ["기억"],
+        "uses": [{"plugin": "agentic-vault", "role": "background", "evidence": [
+          {"file": "README.md", "line": 1, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/README.md#L1", "excerpt": "itself"}
+        ]}]
+      }
+    ],
+    "cited": [
+      {"keys": ["cve:CVE-2025-2291"], "title": "CVE-2025-2291", "reason": "vulnerability", "uses": [{"plugin": "agentic-vault", "evidence": [
+        {"file": "docs/x.md", "line": 11, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L11"}
+      ]}]},
+      {"keys": ["name:memgpt"], "title": "MemGPT", "reason": "named", "uses": [{"plugin": "agentic-vault", "evidence": [
+        {"file": "docs/x.md", "line": 12, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L12"}
+      ]}]},
+      {"keys": ["github:cli/cli"], "title": "GitHub CLI", "reason": "tool", "uses": [{"plugin": "agentic-vault", "evidence": [
+        {"file": "docs/x.md", "line": 13, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L13"}
+      ]}]}
+    ]
+  },
+  "answers": [
+    {"input": "https://arxiv.org/abs/2502.12110v3", "status": "known", "basis": "identifier", "matches": ["arxiv:2502.12110"]},
+    {"input": "arxiv:2502.12110", "status": "known", "basis": "identifier", "matches": ["arxiv:2502.12110"]},
+    {"input": "http://www.example.org/A-MEM.html#abstract", "status": "known", "basis": "identifier", "matches": ["arxiv:2502.12110"]},
+    {"input": "https://github.com/former-owner/A-mem-sys/issues", "status": "known", "basis": "identifier", "matches": ["github:wujiangxu/a-mem-sys"]},
+    {"input": "wujiangxu/a-mem-sys", "status": "known", "basis": "identifier", "matches": ["github:wujiangxu/a-mem-sys"]},
+    {"input": "https://github.com/Technoetic/agentic-vault", "status": "known", "basis": "identifier", "matches": ["github:technoetic/agentic-vault"]},
+
+    {"input": "https://www.postgresql.org/docs/18/ddl-rowsecurity.html", "status": "possible", "basis": "version", "matches": ["url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html"]},
+    {"input": "NIST SP 800-63B", "status": "possible", "basis": "version", "matches": ["doi:10.6028/nist.sp.800-63b-4"]},
+    {"input": "https://github.com/someone-else/A-mem-sys", "status": "possible", "basis": "related", "matches": ["github:wujiangxu/a-mem-sys"]},
+    {"input": "https://wujiangxu.github.io/a-mem-sys/", "status": "possible", "basis": "related", "matches": ["github:wujiangxu/a-mem-sys"]},
+    {"input": "https://pypi.org/project/a-mem-sys/", "status": "possible", "basis": "related", "matches": ["github:wujiangxu/a-mem-sys"]},
+    {"input": "https://github.com/WujiangXu", "status": "possible", "basis": "related", "matches": ["github:wujiangxu/a-mem-sys"]},
+    {"input": "https://security.example.com/advisory/CVE-2025-1094", "status": "possible", "basis": "related", "matches": ["cve:CVE-2025-1094"]},
+    {"input": "CVE-2025-1094 in psql", "status": "possible", "basis": "mentioned", "matches": ["cve:CVE-2025-1094"]},
+    {"input": "the memory paper, arXiv:2502.12110", "status": "possible", "basis": "mentioned", "matches": ["arxiv:2502.12110"]},
+    {"input": "A-MEM: Agentic Memory for LLM Agents", "status": "possible", "basis": "name", "matches": ["arxiv:2502.12110"]},
+    {"input": "A-MEM", "status": "possible", "basis": "name", "matches": ["arxiv:2502.12110", "github:wujiangxu/a-mem-sys"]},
+    {"input": "Xu et al. (2025). \"A-MEM: Agentic Memory for LLM Agents\"", "status": "possible", "basis": "name", "matches": ["arxiv:2502.12110"]},
+    {"input": "A-MEM: Agentic Memmory for LLM Agents", "status": "possible", "basis": "name", "matches": ["arxiv:2502.12110"]},
+
+    {"input": "https://github.com/cli/cli/releases", "status": "cited", "basis": "identifier", "cited": ["GitHub CLI"]},
+    {"input": "cli/cli", "status": "cited", "basis": "identifier", "cited": ["GitHub CLI"]},
+    {"input": "CVE-2025-2291", "status": "cited", "basis": "identifier", "cited": ["CVE-2025-2291"]},
+    {"input": "CVE-2025-2291 in PgBouncer", "status": "cited", "basis": "mentioned", "cited": ["CVE-2025-2291"]},
+    {"input": "memgpt", "status": "cited", "basis": "name", "cited": ["MemGPT"]},
+
+    {"input": "https://github.com/Technoetic/epcis-cbv", "status": "not_found", "basis": "citing"},
+    {"input": "https://github.com/Technoetic/pg-traceability/blob/main/README.md", "status": "not_found", "basis": "citing"},
+    {"input": "https://arxiv.org/abs/2502.12111", "status": "not_found", "basis": null},
+    {"input": "https://www.postgresql.org/docs/18/sql-createpolicy.html", "status": "not_found", "basis": null},
+    {"input": "https://github.com/WujiangXu2/other", "status": "not_found", "basis": null},
+    {"input": "CVE-2025-1095", "status": "not_found", "basis": null},
+    {"input": "Attention Is All You Need", "status": "not_found", "basis": null},
+    {"input": "Memory", "status": "possible", "basis": "name", "matches": ["arxiv:2502.12110"]},
+
+    {"input": "https://github.com/login", "status": "invalid", "basis": null},
+    {"input": "https://arxiv.org/abs/2599.12110", "status": "invalid", "basis": null},
+    {"input": "javascript:alert(1)", "status": "invalid", "basis": null},
+    {"input": "", "status": "invalid", "basis": null}
+  ],
+  "almostSame": [
+    ["memory", "memory", true],
+    ["reranker", "rerankr", true],
+    ["reranker", "rerankers", true],
+    ["reranker", "reranked", true],
+    ["retrieval", "retreival", true],
+    ["retrieval", "retrievals2", false],
+    ["calibration", "calibrated", false],
+    ["vector", "victim", false],
+    ["tls", "tlv", false],
+    ["rfc1", "rfc12", false]
+  ],
+  "identifiers": ["https://arxiv.org/abs/2502.12110", "arXiv 2502.12110", "10.1145/3654991", "RFC 9846", "CVE-2025-1094", "github.com/cli/cli", "doi:broken", " https:// "],
+  "words": ["A-MEM", "agent memory", "기억", "cli/cli", "example.org", "10 papers", ""]
+}

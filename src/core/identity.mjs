@@ -1,47 +1,182 @@
-export function nameKey(value){return String(value).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
-const identity=(key,kind,canonicalUrl=null)=>({key,kind,canonicalUrl});
-function arxiv(value){
-  const match=value.match(/^(\d{4}\.\d{4,5})(?:v[1-9]\d*)?(?:\.pdf)?$/i);
-  if(!match||Number(match[1].slice(2,4))<1||Number(match[1].slice(2,4))>12)return null;
-  return identity(`arxiv:${match[1]}`,'paper',`https://arxiv.org/abs/${match[1]}`);
-}
-export function canonicalKey(input){
-  if(typeof input!=='string'||!input.trim()||input.length>8192)return null;
-  let value=input.trim().replace(/^<|>$/g,'');
-  if(/[\u0000-\u001f]/.test(value)||/^(javascript|data|file|vbscript):/i.test(value))return null;
-  const markdown=value.match(/^\[[^\]]*\]\((https?:\/\/[^)]+)\)$/);if(markdown)value=markdown[1];
-  if(/^github:/i.test(value)){
-    const slug=value.slice(7);
-    if(!/^[\w.-]+\/[\w.-]+$/.test(slug)||slug.split('/').some(s=>s==='.'||s==='..'))return null;
-    value='https://github.com/'+slug;
-  }else if(/^url:/i.test(value)){
-    value=value.slice(4);
-    if(!/^https?:\/\//i.test(value))return null;
-  }else if(/^name:/i.test(value)){
-    const name=nameKey(value.slice(5));
-    return name?identity('name:'+name,'research-name'):null;
-  }
-  if(/^git@github.com:/i.test(value))value=`https://github.com/${value.split(':').slice(1).join(':')}`;
-  if(/^arxiv:/i.test(value))return arxiv(value.slice(value.indexOf(':')+1).trim());
-  if(/^\d{4}\.\d{4,5}(?:v\d+)?(?:\.pdf)?$/i.test(value))return arxiv(value);
-  if(/^doi:/i.test(value))value=value.slice(4).trim();
-  if(/^10\.\d{4,9}\/\S+$/i.test(value)){const id=value.toLowerCase().replace(/[.,]+$/,'');return identity(`doi:${id}`,'paper',`https://doi.org/${id}`);}
-  if(/^https?:\/\//i.test(value)){
-    let url;try{url=new URL(value);}catch{return null;}
-    if(!url.hostname||url.username||url.password||/\s/.test(value))return null;
-    const host=url.hostname.toLowerCase();
-    if(['arxiv.org','www.arxiv.org','export.arxiv.org'].includes(host)){const m=url.pathname.match(/^\/(?:abs|pdf|html)\/([^/]+)\/?$/);return m?arxiv(m[1]):null;}
-    if(['doi.org','dx.doi.org','www.doi.org'].includes(host)){let id;try{id=decodeURIComponent(url.pathname.replace(/^\//,'')).toLowerCase();}catch{return null;}return /^10\.\d{4,9}\/\S+$/i.test(id)?identity(`doi:${id}`,'paper',`https://doi.org/${id}`):null;}
-    if(['github.com','www.github.com'].includes(host)){
-      const parts=url.pathname.replace(/^\/+|\/+$/g,'').split('/');if(parts.length<2)return null;
-      const owner=parts[0],repo=parts[1].replace(/\.git$/i,'');
-      if(![owner,repo].every(x=>/^[A-Za-z0-9_.-]+$/.test(x))||['login','settings','features','marketplace','topics','collections','orgs','users'].includes(owner.toLowerCase()))return null;
-      const slug=`${owner}/${repo}`.toLowerCase();return identity(`github:${slug}`,'project',`https://github.com/${slug}`);
+// Turns the many ways people write down one source into one key.
+// The rules live in identity-rules.mjs; scripts/reference_identity.py reads the
+// same table, and tests/fixtures/identity-cases.json holds both to the same answers.
+import rules from './identity-rules.mjs';
+
+const compile = rows => rows.map(([from, to]) => [new RegExp(`^(?:${from})$`, 'is'), to]);
+const RULES = Object.fromEntries(['unwrap', 'links', 'texts', 'keys', 'editions'].map(name => [name, compile(rules[name])]));
+const DROPS = rules.drops.map(([from, to]) => [new RegExp(from, 'gi'), to]);
+const TRACKING = new RegExp(`^(?:${rules.tracking.join('|')})$`, 'i');
+// A Korean ending belongs to the noun before it only when that noun is written in ASCII or stands in quotes.
+const PARTICLES = `(?:${rules.particles.join('|')})`;
+const LAST_ENDING = new RegExp(`(?<=[a-z0-9/)\\]>"'”’」』_=-])${PARTICLES}$`, 'i');
+const ENDINGS = new RegExp(`(?<=[a-z0-9)\\]>"'”’」』])${PARTICLES}(?![\\p{L}\\p{N}])`, 'giu');
+
+const URL_PARTS = /^(https?):\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#.*)?$/i;
+const AUTHORITY = /^[^\s:@[\]/\\]+(?::\d{1,5})?$/;
+const BARE_HOST = /^(?:[a-z0-9-]+\.)+[a-z]{2,24}(?::\d{1,5})?\/\S*$/i;
+const NIST_STATUS = /^(?:final|draft|archive|errata.*|(?:\d|i|f|ir)?p(?:r)?d(?:-.*)?|upd\d*|download)$/;
+
+const FILTERS = {
+  lower: text => text.toLowerCase(),
+  upper: text => text.toUpperCase(),
+  pad3: text => text.padStart(3, '0'),
+  pad4: text => text.padStart(4, '0'),
+  package: text => text.toLowerCase().replace(/[-_.]+/g, '-'),
+  doi: text => trimEnd(text.toLowerCase()),
+  // 800/63/b/4/final, 800-57-part-1/rev-5/final and 800-63b-4.pdf -> 800-63b-4 and the like
+  nist(text) {
+    const parts = text.toLowerCase().replace(/\.pdf$/, '').replace(/-part-/g, 'pt').replace(/rev-/g, 'r')
+      .replace(/[.-](?:draft|ipd|iprd|fpd|\dpd|upd\d+)$/, '').split('/').filter(Boolean);
+    let out = parts.shift() ?? '';
+    for (const part of parts) {
+      if (NIST_STATUS.test(part)) continue;
+      if (/^\d+$/.test(part)) out += `-${part}`;
+      else if (/^(?:[a-z]|(?:pt|r|v)\d+[a-z]?)$/.test(part)) out += part;
     }
-    url.hash='';url.pathname=url.pathname.replace(/\/+$/,'')||'/';
-    const params=[...url.searchParams].filter(([key])=>!key.toLowerCase().startsWith('utm_')&&!['gclid','fbclid'].includes(key.toLowerCase())).sort(([a,av],[b,bv])=>a.localeCompare(b)||av.localeCompare(bv));
-    url.search=new URLSearchParams(params).toString();return identity(`url:${url.href}`,'reference',url.href);
+    return out;
+  },
+};
+
+const fill = (to, groups) => to.replace(/\{(\d)(?:\|(\w+))?\}/g, (_all, group, filter) => {
+  const value = groups[group] ?? '';
+  return filter ? FILTERS[filter](value) : value;
+});
+
+function apply(rows, text) {
+  for (const [from, to] of rows) {
+    const match = from.exec(text);
+    if (match) return to && fill(to, match);
   }
-  if(value.includes('://'))return null;
-  const key=nameKey(value);return key?identity(`name:${key}`,'research-name'):null;
+  return undefined;
+}
+
+function decode(text) {
+  try { return decodeURIComponent(text); } catch { return text; }
+}
+
+/** Drop sentence punctuation and a closing bracket that was never opened. */
+function trimEnd(text) {
+  let out = text;
+  for (;;) {
+    const last = out.at(-1);
+    const open = { ')': '(', ']': '[', '}': '{', '>': '<' }[last];
+    const stray = open && out.split(last).length > out.split(open).length;
+    if (!stray && !/[.,;:!?'"`*]/.test(last ?? '')) return out;
+    out = out.slice(0, -1);
+  }
+}
+
+export function nameKey(value) {
+  return String(value).normalize('NFKC').toLowerCase().replace(ENDINGS, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function unquote(text) {
+  let inner = text;
+  for (const [open, close] of ['()', '[]', '<>', '""', "''", '``', '“”', '‘’', '「」', '『』']) {
+    const body = inner.replace(/[\s.,;:!?]+$/, '');
+    if (body.length > 2 && body.startsWith(open) && body.endsWith(close)) inner = body.slice(1, -1).trim();
+  }
+  return inner;
+}
+
+/** Remove what surrounds an identifier when it is copied out of a page or a sentence. */
+export function tidy(input) {
+  const line = input.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').replace(/[\t\r\n]+/g, ' ').trim();
+  const markdown = line.match(/^!?\[[^\]]*\]\((https?:\/\/[^\s)]+(?:\([^\s)]*\)[^\s)]*)*)(?:\s+"[^"]*")?\)$/i);
+  if (markdown) return markdown[1];
+  const text = unquote(line);
+  const bare = text.replace(/[\s.,;:!?]+$/, '');
+  const noun = bare.replace(LAST_ENDING, '');
+  return noun === bare ? text : unquote(noun);
+}
+
+/** Split an address by hand so that JavaScript and Python cannot disagree about it. */
+function parseURL(text) {
+  const match = URL_PARTS.exec(text);
+  if (!match || /\s/.test(text) || !AUTHORITY.test(match[2])) return null;
+  const scheme = match[1].toLowerCase();
+  const host = match[2].toLowerCase().replace(scheme === 'https' ? /:443$/ : /:80$/, '');
+  const query = (match[4] ?? '').split('&').filter(pair => pair && !TRACKING.test(pair.split('=')[0])).sort().join('&');
+  const path = match[3].replace(/\/+$/, '');
+  if (path.split('/').some(part => part === '.' || part === '..')) return null;
+  return { scheme, host, path, query: query && `?${query}` };
+}
+
+const linkText = ({ host, path, query }, read = decode) => host.replace(/^www\./, '') + read(path) + read(query);
+
+function asURL(text) {
+  const ssh = text.match(/^(?:ssh:\/\/)?git@([\w.-]+)[:/](.+)$/i);
+  if (ssh) return `https://${ssh[1]}/${ssh[2]}`;
+  if (/^(?:git\+)?https?:\/\//i.test(text)) return text.replace(/^git\+/i, '');
+  if (/^git:\/\//i.test(text)) return text.replace(/^git/i, 'https');
+  if (/^\/\//.test(text)) return `https:${text}`;
+  return BARE_HOST.test(text) || /^www\.\S+$/i.test(text) ? `https://${text}` : null;
+}
+
+function identity(key, original) {
+  const at = key.indexOf(':');
+  const [type, value] = [key.slice(0, at), key.slice(at + 1)];
+  const make = (kind, canonicalUrl) => ({ key, kind, canonicalUrl });
+  if (type === 'arxiv') return make('paper', `https://arxiv.org/abs/${value}`);
+  if (type === 'doi') return make('paper', `https://doi.org/${value}`);
+  if (type === 'github') return make('project', `https://github.com/${value}`);
+  if (type === 'cve') return make('reference', `https://www.cve.org/CVERecord?id=${value}`);
+  if (type === 'ghsa') return make('reference', `https://github.com/advisories/${value}`);
+  return make('reference', original ?? value);
+}
+
+function fromURL(text, depth = 0) {
+  const url = parseURL(trimEnd(text));
+  if (!url) return null;
+  const link = linkText(url);
+  // An archive keeps the address as it was; a redirect escapes it once more.
+  const inner = depth < 3 ? apply(RULES.unwrap, linkText(url, String)) ?? apply(RULES.unwrap, link) : undefined;
+  if (inner) return fromURL(inner.replace(/^(https?):\/+/i, '$1://').replace(/\s/g, space => encodeURIComponent(space)), depth + 1);
+  const found = apply(RULES.links, link);
+  if (found === null) return null;
+  const clean = `${url.scheme}://${url.host}${url.path || '/'}${url.query}`;
+  if (!found) return identity(`url:${clean}`, clean);
+  return fromKey(found, clean);
+}
+
+const fromKey = (key, original) => identity(apply(RULES.keys, key) ?? key, original);
+
+/** The single key for a source, or null when the text cannot name one. */
+export function canonicalKey(input) {
+  if (typeof input !== 'string' || !input.trim() || input.length > 8192) return null;
+  const text = tidy(input);
+  if (!text || /[\u0000-\u001f]/.test(text) || /^(?:javascript|data|file|vbscript):/i.test(text)) return null;
+  if (/^name:/i.test(text)) return named(text.slice(5));
+  if (/^url:/i.test(text)) return /^https?:\/\//i.test(text.slice(4)) ? fromURL(text.slice(4)) : null;
+  // Before addresses: math.GT/0309136 looks like one.
+  const found = text.includes('://') ? undefined : apply(RULES.texts, trimEnd(text.normalize('NFKC').replace(/\s+/g, ' ').trim()));
+  if (found) return fromKey(found);
+  const url = found === null ? null : asURL(text);
+  if (url) return fromURL(url);
+  return found === null || text.includes('://') ? null : named(text);
+}
+
+function named(text) {
+  const key = nameKey(text);
+  return key ? { key: `name:${key}`, kind: 'research-name', canonicalUrl: null } : null;
+}
+
+/** What two keys must share to be the same source: no scheme, no www, no letter case. */
+export function foldKey(key) {
+  if (!key.startsWith('url:')) return key.toLowerCase();
+  return `url:${decode(key.slice(4)).toLowerCase().replace(/^https?:\/\/(?:www\.)?/, '')
+    .replace(/\/(?:index\.(?:html?|php))?(?=\?|$)/, '')}`;
+}
+
+/** The document behind one edition of it: another version, another language, another file type. */
+export function editionKey(folded) {
+  const [whole, query] = folded.split(/\?(.*)/s);
+  const base = whole.replace(/\.(?:html?|md|txt|pdf|php)$/, '');
+  let found = apply(RULES.editions, base);
+  if (!found && base.startsWith('url:')) {
+    const [, host, path] = base.match(/^url:([^/]*)(.*)$/s);
+    found = host + DROPS.reduce((text, [from, to]) => text.replace(from, (...groups) => fill(to, groups)), path);
+  }
+  return found ? found + (query ? `?${query}` : '') : null;
 }

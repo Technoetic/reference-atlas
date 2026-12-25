@@ -1,175 +1,595 @@
-"""Offline source identities and registry lookup. Does not fetch candidate URLs."""
+"""Turn the many ways people write down one source into one key, and look it up.
+
+The rules live in src/core/identity-rules.mjs, which the web app reads too, and
+every step below has its twin in src/core/identity.mjs and src/core/lookup.mjs.
+tests/test_lookup.py holds both languages to the same answers. Nothing here
+opens a network connection.
+"""
+import json
+import math
+from pathlib import Path
 import re
 import unicodedata
-from urllib.parse import urlsplit,urlunsplit,parse_qsl,urlencode,unquote
+from urllib.parse import quote
 
-ARXIV=re.compile(r'^(\d{4}\.\d{4,5})(?:v[1-9]\d*)?(?:\.pdf)?$',re.I)
-DOI=re.compile(r'^10\.\d{4,9}/\S+$',re.I)
-PLUGINS={'agentic-vault','semantic-crosscheck','node-pg-defense','decision-router','epcis','bqa'}
-# Public GitHub repository slug for a plugin whose repository was renamed.
-REPOSITORIES={'epcis':'epcis-cbv'}
+CORE = Path(__file__).resolve().parents[1] / 'src/core'
+
+
+def read_table(name):
+    """Read a module whose default export is strict JSON."""
+    text = (CORE / name).read_text(encoding='utf-8')
+    return json.loads(text[text.index('export default') + len('export default'):].strip().rstrip(';'))
+
+
+REPOSITORY_LIST = read_table('repositories.mjs')
+OWNER = 'Technoetic'
+PLUGINS = {row['id'] for row in REPOSITORY_LIST}
+# Public GitHub repository name for each plugin id.
+REPOSITORIES = {row['id']: row['slug'] for row in REPOSITORY_LIST}
+
 
 def repository(plugin):
-    return REPOSITORIES.get(plugin,plugin)
+    return REPOSITORIES.get(plugin, plugin)
+
+
+# What JavaScript means by \s; Python's own set differs in a few characters.
+SPACE = '\\t\\n\\x0b\\f\\r \\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff'
+SPACES = re.compile(f'[{SPACE}]+')
+ANY_CASE = re.ASCII | re.IGNORECASE
+
+
+def _pattern(source):
+    """Compile a pattern written for JavaScript, inside and outside of brackets."""
+    out, inside, at = [], False, 0
+    while at < len(source):
+        pair = source[at:at + 2]
+        if pair[0] == '\\':
+            out.append({'\\s': SPACE if inside else f'[{SPACE}]', '\\S': f'[^{SPACE}]'}.get(pair, pair))
+            at += 2
+            continue
+        inside = pair[0] != ']' and (inside or pair[0] == '[')
+        out.append(pair[0])
+        at += 1
+    return re.compile(''.join(out), ANY_CASE | re.DOTALL)
+
+
+_TABLE = read_table('identity-rules.mjs')
+RULES = {name: [(_pattern(source), result) for source, result in _TABLE[name]] for name in ('unwrap', 'links', 'texts', 'keys', 'editions')}
+DROPS = [(_pattern(source), result) for source, result in _TABLE['drops']]
+TRACKING = _pattern('|'.join(_TABLE['tracking']))
+URL_PARTS = re.compile(r'(https?)://([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#.*)?', ANY_CASE | re.DOTALL)
+AUTHORITY = _pattern(r'[^\s:@\[\]/\\]+(?::\d{1,5})?')
+BARE_HOST = _pattern(r'(?:[a-z0-9-]+\.)+[a-z]{2,24}(?::\d{1,5})?/\S*')
+NIST_STATUS = re.compile(r'final|draft|archive|errata.*|(?:[0-9]|i|f|ir)?p(?:r)?d(?:-.*)?|upd[0-9]*|download')
+MARKDOWN = _pattern(r'!?\[[^\]]*\]\((https?://[^\s)]+(?:\([^\s)]*\)[^\s)]*)*)(?:\s+"[^"]*")?\)')
+SSH = _pattern(r'(?:ssh://)?git@([\w.-]+)[:/](.+)')
+WWW = _pattern(r'www\.\S+')
+# A Korean ending belongs to the noun before it only when that noun is written in ASCII or stands in quotes.
+PARTICLES = f"(?:{'|'.join(_TABLE['particles'])})"
+LAST_ENDING = re.compile(rf"""(?<=[A-Za-z0-9/)\]>"'”’」』_=-]){PARTICLES}\Z""")
+ENDINGS = re.compile(rf"""(?<=[a-z0-9)\]>"'”’」』]){PARTICLES}(?![^\W_])""")
+CLOSERS = {')': '(', ']': '[', '}': '{', '>': '<'}
+WRAPPERS = ['()', '[]', '<>', '""', "''", '``', '“”', '‘’', '「」', '『』']
+KINDS = {'arxiv': ('paper', 'https://arxiv.org/abs/{}'), 'doi': ('paper', 'https://doi.org/{}'),
+         'github': ('project', 'https://github.com/{}'), 'cve': ('reference', 'https://www.cve.org/CVERecord?id={}'),
+         'ghsa': ('reference', 'https://github.com/advisories/{}')}
+
+
+def _trim(text):
+    return re.sub(f'^[{SPACE}]+|[{SPACE}]+$', '', text)
+
+
+def _trim_end(text):
+    """Drop sentence punctuation and a closing bracket that was never opened."""
+    while text:
+        last = text[-1]
+        stray = last in CLOSERS and text.count(last) > text.count(CLOSERS[last])
+        if not stray and last not in '.,;:!?\'"`*':
+            break
+        text = text[:-1]
+    return text
+
+
+def _nist(text):
+    """800/63/b/4/final, 800-57-part-1/rev-5/final and 800-63b-4.pdf -> 800-63b-4 and the like."""
+    text = re.sub(r'\.pdf\Z', '', text.lower()).replace('-part-', 'pt').replace('rev-', 'r')
+    text = re.sub(r'[.-](?:draft|ipd|iprd|fpd|[0-9]pd|upd[0-9]+)\Z', '', text)
+    parts = [part for part in text.split('/') if part]
+    out = parts.pop(0) if parts else ''
+    for part in parts:
+        if NIST_STATUS.fullmatch(part):
+            continue
+        if re.fullmatch('[0-9]+', part):
+            out += '-' + part
+        elif re.fullmatch('[a-z]|(?:pt|r|v)[0-9]+[a-z]?', part):
+            out += part
+    return out
+
+
+FILTERS = {'lower': str.lower, 'upper': str.upper, 'pad3': lambda text: text.rjust(3, '0'), 'pad4': lambda text: text.rjust(4, '0'),
+           'package': lambda text: re.sub('[-_.]+', '-', text.lower()), 'doi': lambda text: _trim_end(text.lower()), 'nist': _nist}
+UNKNOWN = object()
+
+
+def _fill(result, match):
+    return re.sub(r'\{([0-9])(?:\|(\w+))?\}',
+                  lambda slot: FILTERS[slot[2]](match[int(slot[1])] or '') if slot[2] else match[int(slot[1])] or '', result)
+
+
+def _apply(rows, text):
+    for pattern, result in rows:
+        match = pattern.fullmatch(text)
+        if match:
+            return None if result is None else _fill(result, match)
+    return UNKNOWN
+
+
+def _decode(text):
+    if re.search('%(?![0-9A-Fa-f]{2})', text):
+        return text
+    try:
+        return re.sub('(?:%[0-9A-Fa-f]{2})+', lambda run: bytes.fromhex(run[0].replace('%', '')).decode('utf-8'), text)
+    except UnicodeDecodeError:
+        return text
+
 
 def name_key(value):
-    value=unicodedata.normalize('NFKC',value).lower()
-    return re.sub(r'[\W_]+',' ',value,flags=re.UNICODE).strip()
+    text = ENDINGS.sub(' ', unicodedata.normalize('NFKC', str(value)).lower())
+    return ' '.join(''.join(char if unicodedata.category(char)[0] in 'LN' else ' ' for char in text).split())
 
-def _identity(key,kind,url=None):
-    return {'key':key,'kind':kind,'canonicalUrl':url}
 
-def _arxiv(value):
-    match=ARXIV.fullmatch(value)
-    if not match:return None
-    identifier=match.group(1)
-    if not 1<=int(identifier[2:4])<=12:return None
-    return _identity('arxiv:'+identifier,'paper','https://arxiv.org/abs/'+identifier)
+def _unquote(text):
+    for opening, closing in WRAPPERS:
+        body = re.sub(f'[{SPACE}.,;:!?]+$', '', text)
+        if len(body) > 2 and body.startswith(opening) and body.endswith(closing):
+            text = _trim(body[1:-1])
+    return text
+
+
+def tidy(value):
+    """Remove what surrounds an identifier when it is copied out of a page or a sentence."""
+    line = _trim(re.sub('[\t\r\n]+', ' ', re.sub('[\u200b-\u200f\u2060\ufeff\u00ad]', '', value)))
+    markdown = MARKDOWN.fullmatch(line)
+    if markdown:
+        return markdown[1]
+    text = _unquote(line)
+    bare = re.sub(f'[{SPACE}.,;:!?]+$', '', text)
+    noun = LAST_ENDING.sub('', bare)
+    return text if noun == bare else _unquote(noun)
+
+
+def _split_url(text):
+    """Split an address by hand so that JavaScript and Python cannot disagree about it."""
+    match = URL_PARTS.fullmatch(text)
+    if not match or SPACES.search(text) or not AUTHORITY.fullmatch(match[2]):
+        return None
+    scheme = match[1].lower()
+    host = re.sub(r':443\Z' if scheme == 'https' else r':80\Z', '', match[2].lower())
+    pairs = [pair for pair in (match[4] or '').split('&') if pair and not TRACKING.fullmatch(pair.split('=')[0])]
+    query = '&'.join(sorted(pairs, key=lambda pair: pair.encode('utf-16-be', 'surrogatepass')))
+    path = match[3].rstrip('/')
+    if any(part in ('.', '..') for part in path.split('/')):
+        return None
+    return scheme, host, path, '?' + query if query else ''
+
+
+def _as_url(text):
+    ssh = SSH.fullmatch(text)
+    if ssh:
+        return f'https://{ssh[1]}/{ssh[2]}'
+    if re.match(r'(?:git\+)?https?://', text, ANY_CASE):
+        return re.sub(r'^git\+', '', text, flags=ANY_CASE)
+    if re.match('git://', text, ANY_CASE):
+        return 'https' + text[3:]
+    if text.startswith('//'):
+        return 'https:' + text
+    return 'https://' + text if BARE_HOST.fullmatch(text) or WWW.fullmatch(text) else None
+
+
+def _identity(key, original=None):
+    kind, value = key.split(':', 1)
+    if kind in KINDS:
+        return {'key': key, 'kind': KINDS[kind][0], 'canonicalUrl': KINDS[kind][1].format(value)}
+    return {'key': key, 'kind': 'reference', 'canonicalUrl': original if original is not None else value}
+
+
+def _from_key(key, original=None):
+    better = _apply(RULES['keys'], key)
+    return _identity(key if better is UNKNOWN or better is None else better, original)
+
+
+def _from_url(text, depth=0):
+    url = _split_url(_trim_end(text))
+    if not url:
+        return None
+    scheme, host, path, query = url
+    bare = re.sub(r'^www\.', '', host)
+    link = bare + _decode(path) + _decode(query)
+    # An archive keeps the address as it was; a redirect escapes it once more.
+    for written in (bare + path + query, link) if depth < 3 else ():
+        inner = _apply(RULES['unwrap'], written)
+        if inner is not UNKNOWN:
+            inner = SPACES.sub(lambda run: quote(run[0]), re.sub('^(https?):/+', r'\1://', inner, flags=ANY_CASE))
+            return _from_url(inner, depth + 1)
+    found = _apply(RULES['links'], link)
+    if found is None:
+        return None
+    clean = f"{scheme}://{host}{path or '/'}{query}"
+    return _identity('url:' + clean, clean) if found is UNKNOWN or not found else _from_key(found, clean)
+
+
+def _named(text):
+    key = name_key(text)
+    return {'key': 'name:' + key, 'kind': 'research-name', 'canonicalUrl': None} if key else None
+
 
 def canonical_key(value):
-    if not isinstance(value,str) or not value.strip() or len(value)>8192:return None
-    value=value.strip().strip('<>')
-    if any(ord(c)<32 for c in value):return None
-    markdown=re.fullmatch(r'\[[^\]]*\]\((https?://[^)]+)\)',value)
-    if markdown:value=markdown.group(1)
-    if value.lower().startswith(('javascript:','data:','file:','vbscript:')):return None
-    # Accept the exact public identifiers shown in the detail view. Reuse
-    # normal validation below, including the rule that a name is tentative.
-    if value.lower().startswith('github:'):
-        slug=value[7:]
-        if not re.fullmatch(r'[\w.-]+/[\w.-]+',slug,flags=re.ASCII) or any(x in {'.','..'} for x in slug.split('/')):return None
-        value='https://github.com/'+slug
-    elif value.lower().startswith('url:'):
-        value=value[4:]
-        if not re.match(r'^https?://',value,re.I):return None
-    elif value.lower().startswith('name:'):
-        name=name_key(value[5:])
-        return _identity('name:'+name,'research-name') if name else None
-    if value.lower().startswith('git@github.com:'):
-        value='https://github.com/'+value.split(':',1)[1]
-    if value.lower().startswith('arxiv:'):return _arxiv(value.split(':',1)[1].strip())
-    if re.fullmatch(r'\d{4}\.\d{4,5}(?:v\d+)?(?:\.pdf)?',value,re.I):return _arxiv(value)
-    if value.lower().startswith('doi:'):value=value.split(':',1)[1].strip()
-    if DOI.fullmatch(value):
-        identifier=value.lower().rstrip('.,')
-        return _identity('doi:'+identifier,'paper','https://doi.org/'+identifier)
-    if re.match(r'^https?://',value,re.I):
-        try:
-            parsed=urlsplit(value)
-            parsed.port  # Validate an explicitly supplied port as well as the host.
-        except ValueError:return None
-        if not parsed.hostname or parsed.username or parsed.password or re.search(r'\s',value):return None
-        host=parsed.hostname.lower()
-        if host in {'arxiv.org','www.arxiv.org','export.arxiv.org'}:
-            match=re.fullmatch(r'/(?:abs|pdf|html)/([^/]+)/?',parsed.path)
-            return _arxiv(match.group(1)) if match else None
-        if host in {'doi.org','dx.doi.org','www.doi.org'}:
-            identifier=unquote(parsed.path.lstrip('/')).lower()
-            if not DOI.fullmatch(identifier):return None
-            return _identity('doi:'+identifier,'paper','https://doi.org/'+identifier)
-        if host in {'github.com','www.github.com'}:
-            parts=parsed.path.strip('/').split('/')
-            if len(parts)<2:return None
-            owner,repo=parts[:2];repo=re.sub(r'\.git$','',repo,flags=re.I)
-            if not all(re.fullmatch(r'[A-Za-z0-9_.-]+',part) for part in [owner,repo]):return None
-            if owner.lower() in {'login','settings','features','marketplace','topics','collections','orgs','users'}:return None
-            slug=(owner+'/'+repo).lower()
-            return _identity('github:'+slug,'project','https://github.com/'+slug)
-        # Preserve meaningful query parameters; remove only common tracking keys.
-        query=urlencode(sorted((k,v) for k,v in parse_qsl(parsed.query,keep_blank_values=True)
-                               if not k.lower().startswith('utm_') and k.lower() not in {'gclid','fbclid'}))
-        path=parsed.path.rstrip('/') or '/'
-        url=urlunsplit((parsed.scheme.lower(),parsed.netloc.lower(),path,query,''))
-        return _identity('url:'+url,'reference',url)
-    if '://' in value:return None
-    key=name_key(value)
-    return _identity('name:'+key,'research-name') if key else None
+    """The single key for a source, or None when the text cannot name one."""
+    if not isinstance(value, str) or not _trim(value) or len(value.encode('utf-16-le', 'surrogatepass')) > 16384:
+        return None
+    text = tidy(value)
+    if not text or any(ord(char) < 32 for char in text) or re.match('(?:javascript|data|file|vbscript):', text, ANY_CASE):
+        return None
+    if re.match('name:', text, ANY_CASE):
+        return _named(text[5:])
+    if re.match('url:', text, ANY_CASE):
+        return _from_url(text[4:]) if re.match('https?://', text[4:], ANY_CASE) else None
+    # Before addresses: math.GT/0309136 looks like one.
+    found = UNKNOWN if '://' in text else _apply(RULES['texts'], _trim_end(_trim(SPACES.sub(' ', unicodedata.normalize('NFKC', text)))))
+    if found is not UNKNOWN:
+        return _from_key(found) if found else None
+    url = _as_url(text)
+    if url:
+        return _from_url(url)
+    return None if '://' in text else _named(text)
 
-def validate_catalog(catalog, *, partial=False):
-    if not isinstance(catalog,dict) or type(catalog.get('schemaVersion')) is not int or catalog['schemaVersion']!=1 or not isinstance(catalog.get('sources'),list):
-        raise ValueError('Invalid catalog schema')
-    ids=set();strong_keys=set()
-    if not isinstance(catalog.get('snapshots',{}),dict):raise ValueError('Invalid snapshot metadata')
-    history=catalog.get('historicalSnapshots',{})
-    if not isinstance(history,dict):raise ValueError('Invalid snapshot history')
-    pins={}
-    for plugin, entries in history.items():
-        if plugin not in PLUGINS or not isinstance(entries,list):raise ValueError('Invalid historical plugin')
-        for entry in entries:
-            if not isinstance(entry,dict):raise ValueError('Invalid historical snapshot')
-            commit,version=entry.get('commit'),entry.get('version')
-            active=catalog.get('snapshots',{}).get(plugin)
-            if not isinstance(active,dict) or not re.fullmatch(r'v\d+\.\d+\.\d+',str(active.get('version',''))):
-                raise ValueError('Missing current version for historical snapshot')
-            if (not isinstance(commit,str) or not re.fullmatch('[a-f0-9]{40}',commit)
-                    or not isinstance(version,str) or not re.fullmatch(r'v\d+\.\d+\.\d+',version)
-                    or str(entry.get('url','')).lower()!=f'https://github.com/Technoetic/{repository(plugin)}/tree/{commit}'.lower()
-                    or commit==active.get('commit') or (plugin,version) in pins
-                    or tuple(map(int,version[1:].split('.'))) >= tuple(map(int,active['version'][1:].split('.')))):
-                raise ValueError('Invalid historical snapshot')
-            pins[plugin,version]=commit
-    for source in catalog['sources']:
-        if not isinstance(source,dict) or not isinstance(source.get('id'),str) or not source['id'].strip() or source['id'] in ids:
-            raise ValueError('Missing or duplicate source identity')
-        ids.add(source['id'])
-        if source.get('kind') not in {'paper','project','article','format','research-name'} or not isinstance(source.get('title'),str) or not source['title'].strip():
-            raise ValueError('Invalid source kind or title')
-        if source.get('year') is not None and (type(source['year']) is not int or not 1000<=source['year']<=3000):raise ValueError('Invalid source year')
-        for field in ['tags','aliases']:
-            if not isinstance(source.get(field),list) or not all(isinstance(value,str) for value in source[field]):raise ValueError('Invalid source labels')
-        if source.get('url') is not None:
-            parsed=canonical_key(source['url'])
-            if not parsed or not parsed['canonicalUrl'] or not source['url'].lower().startswith(('http://','https://')):raise ValueError('Invalid source URL')
-        if not isinstance(source.get('keys'),list) or not source['keys'] or not all(isinstance(x,str) and x for x in source['keys']):
-            raise ValueError('Missing source keys')
-        for key in source['keys']:
-            if not key.startswith('name:'):
-                if key in strong_keys:raise ValueError('A strong identifier belongs to multiple sources')
-                strong_keys.add(key)
-        if not isinstance(source.get('uses'),list) or not source['uses']:raise ValueError('Missing cited use')
-        for use in source['uses']:
-            if not isinstance(use,dict) or use.get('plugin') not in PLUGINS or use.get('role') not in {'reference','background','unresolved'}:
-                raise ValueError('Invalid cited use')
-            if not isinstance(use.get('evidence'),list) or not use['evidence']:raise ValueError('Missing citation evidence')
-            for row in use['evidence']:
-                if not isinstance(row,dict) or not isinstance(row.get('file'),str) or not row['file'] or '\\' in row['file'] or ':' in row['file'] or row['file'].startswith('/') or any(part in {'.','..'} for part in row['file'].split('/')):
-                    raise ValueError('Invalid citation file')
-                if type(row.get('line')) is not int or row['line']<1 or not isinstance(row.get('excerpt'),str) or not row['excerpt'].strip():raise ValueError('Invalid citation line or excerpt')
-                prefix=f"https://github.com/Technoetic/{repository(use['plugin'])}/blob/"
-                suffix=f"/{row['file']}#L{row['line']}"
-                url=row.get('url','')
-                if not isinstance(url,str) or not url[:len(prefix)].lower()==prefix.lower() or not url.endswith(suffix):raise ValueError('Invalid citation URL')
-                commit=url[len(prefix):-len(suffix)]
-                if not re.fullmatch('[0-9a-f]{40}',commit):raise ValueError('Citation must pin a commit')
-                snapshot=catalog.get('snapshots',{}).get(use['plugin'])
-                if 'historical' in row:
-                    version=row.get('version')
-                    if row['historical'] is not True or not isinstance(version,str) or not re.fullmatch(r'v\d+\.\d+\.\d+',version):
-                        raise ValueError('Invalid historical citation label')
-                    if not partial and (not snapshot or snapshot.get('commit')==commit or pins.get((use['plugin'],version))!=commit):
-                        raise ValueError('Unverified historical snapshot')
-                elif snapshot and snapshot.get('commit')!=commit:raise ValueError('Citation differs from the declared snapshot')
-    return catalog
 
-def find_matches(catalog,value):
-    identity=canonical_key(value)
-    if identity is None:return {'status':'invalid','key':None,'matches':[]}
-    key=identity['key'];sources=catalog.get('sources',[])
-    direct=[s for s in sources if s.get('id')==value.strip()]
-    if direct and not value.strip().startswith('name:'):
-        return {'status':'known','key':direct[0]['id'],'matches':direct}
-    # A file link to a citation must never resolve to the hosting repository.
-    if key.startswith('github:') and '/blob/' in value:
-        cited=[s for s in sources if s.get('sourceLinkType')=='citation' and value.strip() in [s.get('url'),*s.get('aliases',[])]]
-        if cited:return {'status':'possible','key':cited[0]['id'],'matches':cited}
-    if not key.startswith('name:'):
-        matches=[source for source in sources if key in source.get('keys',[]) or key==source.get('id')]
-        return {'status':'known' if matches else 'not_found','key':key,'matches':matches}
-    needle=key[5:]
-    matches=[]
-    for source in sources:
-        names=[source.get('title',''),*source.get('aliases',[])]
-        normalized=[name_key(x) for x in names if isinstance(x,str)]
-        if key in source.get('keys',[]) or needle in normalized or (len(needle)>=5 and any(needle in name for name in normalized)):
-            matches.append(source)
-    return {'status':'possible' if matches else 'not_found','key':key,'matches':matches}
+def fold_key(key):
+    """What two keys must share to be the same source: no scheme, no www, no letter case."""
+    if not key.startswith('url:'):
+        return key.lower()
+    text = re.sub(r'^https?://(?:www\.)?', '', _decode(key[4:]).lower())
+    return 'url:' + re.sub(r'/(?:index\.(?:html?|php))?(?=\?|\Z)', '', text, count=1)
+
+
+def edition_key(folded):
+    """The document behind one edition of it: another version, another language, another file type."""
+    base, _, query = folded.partition('?')
+    base = re.sub(r'\.(?:html?|md|txt|pdf|php)\Z', '', base)
+    found = _apply(RULES['editions'], base)
+    if found is UNKNOWN:
+        if not base.startswith('url:'):
+            return None
+        host, slash, path = base[4:].partition('/')
+        path = slash + path
+        for pattern, result in DROPS:
+            path = pattern.sub(lambda match: _fill(result, match), path)
+        found = host + path
+    return found + ('?' + query if query else '')
+
+
+# --- looking a source up -----------------------------------------------------
+
+STOP = set('a an and are as at by for from in into is it of on or the to via with'.split())
+# Addresses and numbers inside a sentence or a citation.
+ADDRESS = r"""https?://[^\s<>"'`]+"""
+MENTION = _pattern('|'.join([
+    ADDRESS, r"""\b10\.\d{4,9}/[^\s"'`]+""", r'\bgithub\.com/[\w.-]+/[\w.-]+', r'\barxiv[: ]*\d{4}\.\d{4,5}', r'\b\d{4}\.\d{4,5}\b',
+    r'\brfc[ -]?\d{3,5}\b', r'\bdraft-[a-z0-9]+-[a-z0-9-]+', r'\bfips(?: pub)?[ -]?\d{2,3}(?:-\d)?\b',
+    r'\b(?:nist[ -]sp|nist|sp)[ -]?(?:800|1800)-\d+[a-z]?(?:-\d+)?\b(?: part \d\b)?(?: rev\.? ?\d\b)?',
+    r'\bcve-\d{4}-\d{4,}', r'\bghsa(?:-[a-z0-9]{4}){3}']))
+LABELLED = _pattern(r'(?:(?:url|link|doi|see|source|available|from|via|at|출처|링크|참고|주소|원문)[\s:=]*)*' + ADDRESS)
+VULNERABILITY = _pattern(r'\bcve-\d{4}-\d{4,}|\bghsa(?:-[a-z0-9]{4}){3}')
+# The catalogue describes what these repositories cite, not the repositories themselves.
+CITING = {f'github:{OWNER}/{name}'.lower() for row in REPOSITORY_LIST for name in [row['slug'], *row['former']] if not re.search('[ &]', name)}
+MAX_MATCHES = 20
+SURE = 890000
+SLUG_LIMIT = 90
+
+
+def _strong(text):
+    found = canonical_key(text) if isinstance(text, str) else None
+    return fold_key(found['key']) if found and not found['key'].startswith('name:') else None
+
+
+def _words(key):
+    every = key.split(' ')
+    return [word for word in every if word not in STOP] or every
+
+
+def _mentions(text):
+    """The identifiers a text mentions, each once, in order."""
+    keys = {}
+    for part in MENTION.findall(text):
+        found = canonical_key(part)
+        if found and not found['key'].startswith('name:'):
+            keys.setdefault(fold_key(found['key']), found['key'])
+    return list(keys.values())
+
+
+def _vulnerabilities(text):
+    return [found.lower() for found in VULNERABILITY.findall(text)]
+
+
+def _relations(folded, text):
+    """Looser ties between addresses: a fork, a project page, a package, a publisher's number, a page about a vulnerability."""
+    out = []
+    repo = re.fullmatch('github:([^/]+)/(.+)', folded)
+    if repo:
+        out += [f'pages:{repo[1]}/{repo[2]}', f'project:{repo[2]}']
+    pages = re.match(r'url:([a-z0-9-]+)\.github\.io/([^/?]+)', folded)
+    if pages:
+        out.append(f'pages:{pages[1]}/{pages[2]}')
+    packaged = re.match(r'url:(?:npmjs\.com/package|pypi\.org/project)/(?:@([^/]+)/)?([^/?]+)', folded)
+    if packaged:
+        out.append(f'project:{packaged[2]}')
+        if packaged[1]:
+            out.append(f'project:{packaged[1]}-{packaged[2]}')
+    numbered = re.fullmatch(r'(?:doi:10\.1109/.+\.|url:ieeexplore\.ieee\.org/document/)([0-9]{6,})', folded)
+    if numbered:
+        out.append(f'ieee:{numbered[1]}')
+    article = re.fullmatch(r'(?:doi:10\.1609/([a-z]+)\..+\.|url:ojs\.aaai\.org/index\.php/([a-z]+)/article/(?:view|download)/)([0-9]+)(?:/[0-9]+)?', folded)
+    if article:
+        out.append(f'aaai:{article[1] or article[2]}/{article[3]}')
+    return out + _vulnerabilities(text)
+
+
+class Index:
+    """Everything a lookup needs, built once per catalogue."""
+
+    def __init__(self, catalog):
+        self.sources = catalog.get('sources') or []
+        self.ids, self.strong, self.cited = {}, {}, {}
+        self.editions, self.related, self.owners, self.words = {}, {}, {}, {}
+        self.names, self.rows, self.near_rows = [], catalog.get('cited') or [], {}
+        for source in self.sources:
+            if not source['id'].startswith('name:'):
+                self.ids[source['id']] = source
+        for source in self.sources:
+            for key in [source['id'], *source.get('keys', [])]:
+                self._keep(_strong(key), source)
+        for source in self.sources:
+            for text in [source.get('url'), *source.get('aliases', [])]:
+                self._keep(_strong(text), source)
+            names = dict.fromkeys(name_key(text) for text in [source.get('title'), *source.get('aliases', [])] if isinstance(text, str))
+            for key in [source['id'], *source.get('keys', [])]:
+                folded = _strong(key)
+                if not folded:
+                    if key.startswith('name:'):
+                        names[name_key(key[5:])] = None
+                    continue
+                edition = edition_key(folded)
+                if edition:
+                    self._push(self.editions, edition, source)
+                for tie in _relations(folded, f"{folded} {source.get('title')}"):
+                    self._push(self.related, tie, source)
+                repo = re.fullmatch('github:([^/]+)/(.+)', folded)
+                if repo:
+                    names[name_key(repo[2])] = None
+                    self._push(self.owners, repo[1], source)
+            for key in names:
+                if key:
+                    self.names.append({'key': key, 'source': source, 'words': list(dict.fromkeys(_words(key)))})
+        for at, name in enumerate(self.names):
+            for word in name['words']:
+                self.words.setdefault(word, []).append(at)
+        self.lengths = {}
+        for at, word in enumerate(self.words):
+            self.lengths.setdefault(len(word), []).append((at, word))
+        for name in self.names:
+            name['weight'] = sum(self.rarity(word) for word in name['words'])
+        for row in self.rows:
+            for key in row['keys']:
+                folded = _strong(key)
+                if not folded:
+                    continue
+                self.cited[folded] = row
+                for near in [edition_key(folded), *_vulnerabilities(folded)]:
+                    if near:
+                        self._push(self.near_rows, near, row)
+
+    def _keep(self, key, source):
+        if key:
+            self.strong.setdefault(key, source)
+
+    @staticmethod
+    def _push(table, key, source):
+        rows = table.setdefault(key, [])
+        if not any(row is source for row in rows):
+            rows.append(source)
+
+    def near(self, word):
+        """Known words one letter away, in the order the catalogue introduced them."""
+        if word in self.words:
+            return [word]
+        size = len(word)
+        return [known for _, known in sorted(row for length in (size - 1, size, size + 1) for row in self.lengths.get(length, ())
+                                             if almost_same(word, row[1]))]
+
+    def rarity(self, word):
+        return math.log((len(self.names) + 1) / (len(self.words.get(word, ())) + 0.5))
+
+
+_LAST = []
+
+
+def index_of(catalog):
+    if not _LAST or _LAST[0] is not catalog:
+        _LAST[:] = [catalog, Index(catalog)]
+    return _LAST[1]
+
+
+def almost_same(a, b):
+    """One letter added, dropped, changed or swapped."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1 or min(len(a), len(b)) < 5:
+        return False
+    start = 0
+    while start < len(a) and start < len(b) and a[start] == b[start]:
+        start += 1
+    end = 0
+    while end < min(len(a), len(b)) - start and a[-1 - end] == b[-1 - end]:
+        end += 1
+    left, right = a[start:len(a) - end], b[start:len(b) - end]
+    return len(left) <= 1 and len(right) <= 1 or len(left) == 2 and len(right) == 2 and left == right[::-1]
+
+
+def _by_name(index, wanted, mentioned=(), floor=0):
+    """Cards whose name fits, best first, as (score, card). Cards that the text mentions by number score at least `floor`."""
+    best = {}
+
+    def offer(source, raw):
+        # Rounded so that the last digits of a logarithm never decide the order.
+        score = math.floor(raw * 1e6 + 0.5)
+        if score > best.get(id(source), (0, None))[0]:
+            best[id(source)] = (score, source)
+
+    padded = f' {wanted} '
+    listed = list(dict.fromkeys(_words(wanted)))
+    wanted_weight = sum(index.rarity(word) for word in listed)
+    shared = {}
+    for word in listed:
+        close = index.near(word)
+        hit = dict.fromkeys(at for known in close for at in index.words[known])
+        for at in hit:
+            shared[at] = shared.get(at, 0) + index.rarity(close[0])
+    for at, name in enumerate(index.names):
+        key, source = name['key'], name['source']
+        known = f' {key} '
+        if key == wanted:
+            offer(source, 1)
+        elif padded in known and (len(wanted) > 2 or re.search('[^\u0000-\u024f]', wanted)):
+            offer(source, 0.95 if known.startswith(padded) else 0.9)
+        elif known in padded and len(key) > 4 and name['weight'] >= 7.5:
+            # Of two names inside one text, the longer one says what the text is about.
+            offer(source, 0.85 + 0.04 * min(1, name['weight'] / wanted_weight))
+        elif len(wanted) > 4 and wanted in key:
+            offer(source, 0.7)
+        else:
+            overlap = 2 * shared.get(at, 0) / (wanted_weight + name['weight'])
+            if overlap >= 0.72 and len(listed) > 1:
+                offer(source, overlap * 0.8)
+    for source in mentioned:
+        best[id(source)] = (max(floor, best.get(id(source), (0, None))[0] + 50000), source)
+    return sorted(best.values(), key=lambda row: (-row[0], row[1]['title'].encode('utf-16-be', 'surrogatepass')))
+
+
+def _answer(status, key, basis, matches=(), cited=()):
+    unique = []
+    for source in matches:
+        if not any(row is source for row in unique):
+            unique.append(source)
+    return {'status': status, 'key': key, 'basis': basis, 'matches': unique[:MAX_MATCHES], 'matchCount': len(unique), 'cited': list(cited)}
+
+
+def _look_up(index, key, text):
+    """What the catalogue holds for one identifier: the same source, another version of it, a related page, or None."""
+    folded = fold_key(key)
+    if folded in index.strong:
+        return _answer('known', key, 'identifier', [index.strong[folded]])
+    if folded in index.cited:
+        return _answer('cited', key, 'identifier', [], [index.cited[folded]])
+    if folded in CITING:
+        return _answer('not_found', key, 'citing')
+    edition = edition_key(folded)
+    page = edition.split('?')[0] if edition else ''
+    editions = index.editions.get(edition) or '/' in page and index.editions.get(page)
+    if editions:
+        return _answer('possible', key, 'version', editions)
+    ties = [source for tie in _relations(folded, text) for source in index.related.get(tie, [])]
+    owner = re.fullmatch(r'url:github\.com/([^/?]+)', folded)
+    if owner:
+        ties += index.owners.get(owner[1], [])
+    if ties:
+        return _answer('possible', key, 'related', ties)
+    if edition in index.near_rows:
+        return _answer('cited', key, 'version', [], index.near_rows[edition])
+    about = [row for found in _vulnerabilities(folded) for row in index.near_rows.get(found, [])]
+    return _answer('cited', key, 'related', [], about) if about else None
+
+
+def find_matches(catalog, value):
+    """status: known, possible, cited (named in a repository but has no card), not_found or invalid."""
+    found = canonical_key(value)
+    text = tidy(value) if isinstance(value, str) else ''
+    index = index_of(catalog)
+    if text in index.ids:
+        return _answer('known', text, 'identifier', [index.ids[text]])
+    if not found:
+        return _find_mentioned(index, text)
+    key = found['key']
+    if key.startswith('name:'):
+        return _find_name(index, re.sub('^name:', '', text, flags=ANY_CASE), key)
+    # Without a scheme the text may be a name with dots and slashes in it.
+    return _look_up(index, key, text) or (_answer('not_found', key, None) if re.match('[a-z+]+:', text, ANY_CASE) else _find_name(index, text, key))
+
+
+def _find_mentioned(index, text):
+    """A text that is no name either: an address with spaces in it, or one with words around it."""
+    if re.match(f'https?://[^{SPACE}]+[{SPACE}]', text, ANY_CASE):
+        whole = index.strong.get(_strong(re.sub(f'[{SPACE}]', lambda space: quote(space[0]), text)))
+        if whole:
+            return _answer('known', whole['id'], 'identifier', [whole])
+    mentions = _mentions(text)
+    return _find_name(index, text, mentions[0]) if mentions else _answer('invalid', None, None)
+
+
+def _once(rows):
+    out = []
+    for row in rows:
+        if not any(row is other for other in out):
+            out.append(row)
+    return out
+
+
+def _find_name(index, text, key):
+    # "owner/repository" and "example.org" are identifiers only when the catalogue knows them.
+    if re.fullmatch(r'[\w.-]+(?:/[\w.-]+)?', text, re.ASCII):
+        for guess in (f'github:{text}', f'https://{text}'):
+            folded = _strong(guess)
+            if folded and (folded in index.strong or folded in index.cited or folded in CITING):
+                return _look_up(index, canonical_key(guess)['key'], text)
+    answers = [found for found in (_look_up(index, mention, mention) for mention in _mentions(text)) if found]
+    mentioned = [source for found in answers if found['status'] == 'known' for source in found['matches']]
+    # An address decides. A number ranks above a name inside the text and below a name that is the whole text.
+    named = _by_name(index, name_key(LABELLED.sub(' ', text)), mentioned, 1000001 if re.search('https?://', text, ANY_CASE) else SURE)
+    cited = [found for found in answers if found['status'] == 'cited']
+    rows = [row for found in cited if found['basis'] == 'identifier' for row in found['cited']]
+    if rows and not (named and named[0][0] >= SURE):
+        return _answer('cited', key, 'mentioned', [], _once(rows))
+    if named:
+        return _answer('possible', key, 'mentioned' if mentioned else 'name', [source for _, source in named])
+    near = [source for found in answers if found['status'] == 'possible' for source in found['matches']]
+    if near:
+        return _answer('possible', key, 'related', near)
+    wanted = name_key(text)
+    # "MemGPT: Towards LLMs as Operating Systems" is the row called MemGPT.
+    short = name_key(re.split(f':|[{SPACE}][-–—][{SPACE}]', text)[0])
+    rows = _once([row for found in cited for row in found['cited']]
+                 + [row for row in index.rows if len(wanted) > 3 and (wanted in name_key(row['title']) or name_key(row['title']) == short)])
+    return _answer('cited', key, 'name', [], rows) if rows else _answer('not_found', key, None)
+
+
+def source_slug(key):
+    """The folder of a source's own page, as src/core/slug.mjs names it."""
+    name = unicodedata.normalize('NFKC', key).lower()
+    text = re.sub(r'\.{2,}', '.', re.sub('[^a-z0-9._]+', '-', re.sub(r'^url:https?://(?:www\.)?', '', name))).strip('-.')
+    if 0 < len(text) <= SLUG_LIMIT and name.isascii():
+        return text
+    total = 0x811c9dc5
+    for byte in key.encode('utf-8'):
+        total = (total ^ byte) * 0x01000193 & 0xffffffff
+    digits = ''
+    while total:
+        total, last = divmod(total, 36)
+        digits = '0123456789abcdefghijklmnopqrstuvwxyz'[last] + digits
+    return f"{text[:SLUG_LIMIT - 8].rstrip('-.')}-{digits.rjust(7, '0')}"
+
+
+def is_identifier(text):
+    """True when the text is or holds an address or a number, rather than words to search for."""
+    found = canonical_key(text)
+    if found and not found['key'].startswith('name:'):
+        return True
+    return bool(re.match('(?:https?:|arxiv:|doi:|github:)', _trim(str(text)), ANY_CASE)) or bool(_mentions(str(text)))

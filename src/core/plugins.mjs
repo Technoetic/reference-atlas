@@ -1,29 +1,18 @@
-export const PLUGINS = {
-  'agentic-vault': { label: 'Agentic Vault', css: 'av' },
-  'semantic-crosscheck': { label: 'Semantic Crosscheck', css: 'sc' },
-  'node-pg-defense': { label: 'Node PG Defense', css: 'npd' },
-  'decision-router': { label: 'Decision Router', css: 'avdr' },
-  'epcis': { label: 'EPCIS & CBV', css: 'pgt' },
-  'bqa': { label: 'BarcodeQA', css: 'bqa' },
-};
+// Everything about the six citing repositories lives in repositories.mjs, which
+// the Python tools read too. Adding a seventh means adding one entry there.
+import repositories from './repositories.mjs';
 
-// Public GitHub repository slug for a plugin whose repository was renamed.
-export const REPOSITORIES = { epcis: 'epcis-cbv' };
-export function repository(plugin) {
-  return REPOSITORIES[plugin] ?? plugin;
-}
+export { repositories };
+export const OWNER = 'Technoetic';
+export const PLUGINS = Object.fromEntries(repositories.map(({ id, label, css }) => [id, { label, css }]));
 
-// Only normalize collection identifiers. External works (including GS1/EPCIS)
-// retain their own repository identity in the source registry.
-export function canonicalPlugin(value) {
-  if (
-    value === 'agentic-vault-prompt-router'
-    || value === 'agentic vault prompt router'
-    || value === 'agentic-vault-decision-router'
-    || value === 'agentic vault decision router'
-  ) return 'decision-router';
-  if (value === 'pg-traceability' || value === 'pg traceability' || value === 'EPCIS') return 'epcis';
-  if (value === 'epcis-cbv' || value === 'epcis & cbv') return 'epcis';
-  if (['BarcodeQA', 'barcodeqa', 'mes-barcode-bqa', 'mes barcode bqa', 'barcode-bqa', 'barcode bqa'].includes(value)) return 'bqa';
-  return value;
-}
+const byID = new Map(repositories.map(row => [row.id, row]));
+const former = new Map(repositories.flatMap(row => row.former.map(name => [name, row.id])));
+
+// Public GitHub repository name for a plugin id.
+export const repository = plugin => byID.get(plugin)?.slug ?? plugin;
+export const repositoryURL = plugin => `https://github.com/${OWNER}/${repository(plugin)}`;
+
+// Only citing repositories are normalized here. External works (including
+// GS1/EPCIS) keep their own identity in the source registry.
+export const canonicalPlugin = value => former.get(value) ?? value;

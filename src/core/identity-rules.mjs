@@ -1,0 +1,141 @@
+export default {
+  "about": [
+    "One table, two readers: identity.mjs and scripts/reference_identity.py. Everything after 'export default' is strict JSON.",
+    "Each rule is [pattern, result]. A pattern must match the whole text, ignoring case; the first match wins.",
+    "{1} is a captured group, {1|lower} passes it through a named filter, and null means the address names no source.",
+    "links see 'host/path?query' without scheme, 'www.' or a final slash, percent-decoded. texts see plain input.",
+    "keys rewrite one identifier into the one used for the same work. editions name the document behind its versions;",
+    "for other addresses, drops take the language and the version out of the path. particles are Korean endings of a noun."
+  ],
+  "particles": ["을", "를", "은", "는", "이", "가", "의", "에", "에서", "에게", "에는", "에도", "에서는", "에서도", "에서의", "로", "으로", "로는", "으로는", "로서", "으로서", "로써", "으로써", "와", "과", "와의", "과의", "랑", "이랑", "도", "만", "만의", "부터", "까지", "까지의", "보다", "처럼", "마다", "대로", "이나", "나", "이란", "란", "이라는", "라는", "이라고", "라고", "이다", "입니다", "이며", "이고"],
+  "tracking": ["utm_.*", "gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "yclid", "mc_cid", "mc_eid", "igshid", "_hsenc", "_hsmi", "ref_src", "ref_url", "hl"],
+  "unwrap": [
+    ["web\\.archive\\.org/web/[^/]+/(https?:/{1,2}.+)", "{1}"],
+    ["r\\.jina\\.ai/(https?:/{1,2}.+)", "{1}"],
+    ["google\\.[a-z.]+/url\\?(?:.*&)?(?:q|url)=(https?:[^&]+).*", "{1}"]
+  ],
+  "links": [
+    ["(?:(?:export|browse)\\.)?arxiv\\.org/(?:abs|pdf|html|ps|e-print|src|format|tb)/(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf|\\.ps)?(?:[/?].*)?", "arxiv:{1}"],
+    ["(?:(?:export|browse)\\.)?arxiv\\.org/(?:abs|pdf|html|ps|e-print|src|format|tb)/([a-z-]+)(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?(?:\\.pdf|\\.ps)?(?:[/?].*)?", "arxiv:{1|lower}/{2}"],
+    ["(?:(?:export|browse)\\.)?arxiv\\.org/(?:abs|pdf|html|ps|e-print|src|format|tb)(?:/.*)?", null],
+    ["(?:ar5iv\\.labs\\.arxiv\\.org|ar5iv\\.org|alphaxiv\\.org|xxx\\.lanl\\.gov|huggingface\\.co/papers|hf\\.co/papers|scirate\\.com|papers\\.cool|emergentmind\\.com|arxiv-vanity\\.com|semanticscholar\\.org|api\\.semanticscholar\\.org|catalyzex\\.com|scholar\\.archive\\.org)/(?:[^?]*/)?(?:arxiv[:.])?(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf)?(?:[/?].*)?", "arxiv:{1}"],
+
+    ["(?:dx\\.)?doi\\.org/(10\\.\\d{4,9}/[^?]+)(?:\\?.*)?", "doi:{1|doi}"],
+    ["(?:dx\\.)?doi\\.org(?:/.*)?", null],
+
+    ["(?:rfc-editor\\.org|datatracker\\.ietf\\.org|tools\\.ietf\\.org|ietf\\.org|httpwg\\.org)/(?:[^?]*/)?rfc0*(\\d{1,5})(?:\\.[a-z0-9.]+)?(?:[/?].*)?", "doi:10.17487/rfc{1|pad4}"],
+    ["(?:datatracker\\.ietf\\.org|author-tools\\.ietf\\.org|tools\\.ietf\\.org|ietf\\.org)/(?:[^?]*/)?(draft-[a-z0-9-]+?)(?:-\\d{2})?(?:\\.(?:txt|html|pdf|xml))?(?:[/?].*)?", "url:https://datatracker.ietf.org/doc/{1|lower}"],
+
+    ["csrc\\.nist\\.gov/pubs/(fips|sp|ir|cswp|ai|tn)/([^?]+)(?:\\?.*)?", "doi:10.6028/nist.{1|lower}.{2|nist}"],
+    ["csrc\\.nist\\.gov/publications/detail/(fips|sp|cswp)/([^?]+)(?:\\?.*)?", "doi:10.6028/nist.{1|lower}.{2|nist}"],
+    ["csrc\\.nist\\.gov/publications/detail/(?:nist)?ir/([^?]+)(?:\\?.*)?", "doi:10.6028/nist.ir.{1|nist}"],
+    ["nvlpubs\\.nist\\.gov/nistpubs/(?:[^?]*/)?nist\\.(fips|sp|ir|cswp|ai|tn)\\.([^/?]+)(?:\\?.*)?", "doi:10.6028/nist.{1|lower}.{2|nist}"],
+    ["nvlpubs\\.nist\\.gov/nistpubs/(?:[^?]*/)?nistspecialpublication([^/?]+)(?:\\?.*)?", "doi:10.6028/nist.sp.{1|nist}"],
+    ["nvlpubs\\.nist\\.gov/nistpubs/(?:[^?]*/)?nistir(\\d[^/?]*)(?:\\?.*)?", "doi:10.6028/nist.ir.{1|nist}"],
+    ["pages\\.nist\\.gov/800-63-(\\d)/sp800-63([abc]?)(?:\\.html)?(?:[/?].*)?", "doi:10.6028/nist.sp.800-63{2|lower}-{1}"],
+    ["pages\\.nist\\.gov/(800-63-\\d)(?:/index\\.html)?", "doi:10.6028/nist.sp.{1}"],
+
+    ["(?:eprint\\.iacr\\.org|ia\\.cr)/(?:archive/)?(\\d{4})/0*(\\d+)(?:\\.pdf|\\.ps)?(?:[/?:].*)?", "url:https://eprint.iacr.org/{1}/{2|pad3}"],
+
+    ["(?:nvd\\.nist\\.gov/vuln/detail/|(?:cve\\.org|cve\\.mitre\\.org)/[^?]*\\?(?:.*&)?(?:id|name)=|osv\\.dev/vulnerability/|cvedetails\\.com/cve/|security-tracker\\.debian\\.org/tracker/|access\\.redhat\\.com/security/cve/|ubuntu\\.com/security/|(?:app\\.)?opencve\\.io/cve/|euvd\\.enisa\\.europa\\.eu/[^?]*/|msrc\\.microsoft\\.com/update-guide/(?:[a-z-]+/)?vulnerability/|postgresql\\.org/support/security/|knvd\\.krcert\\.or\\.kr/info/cve/detail\\?(?:.*&)?id=)(cve-\\d{4}-\\d{4,})(?:[/?&].*)?", "cve:{1|upper}"],
+    ["(?:github\\.com/(?:[^/]+/[^/]+/security/)?advisories|osv\\.dev/vulnerability)/(ghsa(?:-[23456789cfghjmpqrvwx]{4}){3})(?:[/?].*)?", "ghsa:{1|upper}"],
+
+    ["gist\\.github\\.com/(?:[^/]+/)?([0-9a-f]{20,40})(?:[/?.].*)?", "url:https://gist.github.com/{1|lower}"],
+    ["github\\.com(?:/(?:login|logout|join|settings|features|marketplace|topics|collections|orgs|users|sponsors|about|pricing|security|enterprise|readme|trending|explore|notifications|new|search|apps|codespaces|contact|site|resources|solutions|team|events|advisories|customer-stories)(?:[/?].*)?)?", null],
+    ["(?:github\\.com|raw\\.githubusercontent\\.com|raw\\.github\\.com|codeload\\.github\\.com|api\\.github\\.com/repos|github1s\\.com|github\\.dev|deepwiki\\.com|gitingest\\.com)/([a-z0-9_-][\\w.-]*)/([\\w.-]+?)(?:\\.git)?(?:[/?].*)?", "github:{1|lower}/{2|lower}"],
+    ["github\\.com/([\\w-]+)(?:\\?.*)?", "url:https://github.com/{1|lower}"],
+    ["github\\.com/.*", null],
+
+    ["(?:npmjs\\.com|npmjs\\.org)/package/((?:@[^/?]+/)?[^/?]+)(?:[/?].*)?", "url:https://npmjs.com/package/{1|lower}"],
+    ["registry\\.npmjs\\.org/((?:@[^/?]+/)?[^/?]+)(?:[/?].*)?", "url:https://npmjs.com/package/{1|lower}"],
+    ["(?:pypi\\.org/(?:project|pypi|simple)|pypi\\.python\\.org/pypi)/([^/?]+)(?:[/?].*)?", "url:https://pypi.org/project/{1|package}"],
+
+    ["(?:(?:m|music)\\.)?youtube\\.com/watch\\?(?:.*&)?v=([\\w-]{11})(?:&.*)?", "url:https://youtube.com/watch?v={1}"],
+    ["(?:(?:m\\.)?youtube\\.com|youtube-nocookie\\.com)/(?:embed|shorts|live|v)/([\\w-]{11})(?:[/?&].*)?", "url:https://youtube.com/watch?v={1}"],
+    ["youtu\\.be/([\\w-]{11})(?:[/?&].*)?", "url:https://youtube.com/watch?v={1}"],
+
+    ["(?:pmc\\.ncbi\\.nlm\\.nih\\.gov/articles|ncbi\\.nlm\\.nih\\.gov/pmc/articles|europepmc\\.org/article/pmc|europepmc\\.org/articles)/(pmc\\d+)(?:[/?].*)?", "url:https://pmc.ncbi.nlm.nih.gov/articles/{1|upper}"],
+    ["(?:pubmed\\.ncbi\\.nlm\\.nih\\.gov|ncbi\\.nlm\\.nih\\.gov/pubmed)/(\\d+)(?:[/?].*)?", "url:https://pubmed.ncbi.nlm.nih.gov/{1}"],
+    ["zenodo\\.org/(?:records?|deposit)/(\\d+)(?:[/?].*)?", "doi:10.5281/zenodo.{1}"],
+    ["jstor\\.org/stable/(?:pdf/)?(\\d+)(?:\\.pdf)?(?:[/?].*)?", "doi:10.2307/{1}"],
+    ["(?:papers\\.)?ssrn\\.com/(?:[^?]*\\?(?:.*&)?abstract(?:_?id)?=|abstract=)(\\d+)(?:&.*)?", "doi:10.2139/ssrn.{1}"],
+    ["(?:aclanthology\\.org|aclweb\\.org/anthology)/(?:[^?]*/)?([a-z]\\d{2}-\\d{4}|\\d{4}\\.[a-z0-9_-]+\\.\\d+)(?:v\\d+)?(?:\\.pdf|\\.bib)?(?:\\?.*)?", "url:https://aclanthology.org/{1}"],
+    ["(?:papers\\.neurips\\.cc|papers\\.nips\\.cc|proceedings\\.neurips\\.cc)/[^?]*/([0-9a-f]{32})-[^?]*(?:\\?.*)?", "url:https://papers.neurips.cc/paper/{1|lower}"],
+    ["proceedings\\.mlr\\.press/(v\\d+)/([a-z0-9-]+)(?:\\.html|/.*)?", "url:https://proceedings.mlr.press/{1|lower}/{2|lower}"],
+    ["openreview\\.net/(?:forum|pdf|attachment)\\?(?:.*&)?id=([\\w-]+)(?:&.*)?", "url:https://openreview.net/forum?id={1}"],
+    ["usenix\\.org/conference/([^/]+)/(?:technical-sessions/)?presentation/([^/?]+)(?:[/?].*)?", "url:https://usenix.org/conference/{1|lower}/presentation/{2|lower}"],
+    ["ieeexplore\\.ieee\\.org/(?:abstract/)?document/(\\d+)(?:[/?].*)?", "url:https://ieeexplore.ieee.org/document/{1}"],
+    ["ieeexplore\\.ieee\\.org/[^?]*\\?(?:.*&)?arnumber=(\\d+)(?:&.*)?", "url:https://ieeexplore.ieee.org/document/{1}"],
+    ["usenix\\.org/system/files/(?:conference/[^/]+/)?([a-z]+\\d{2})-(?:paper-)?([a-z_-]+)\\.pdf(?:\\?.*)?", "url:https://usenix.org/conference/{1|lower}/presentation/{2|lower}"],
+    ["researchsquare\\.com/article/(rs-\\d+)(?:[/?].*)?", "doi:10.21203/rs.3.{1|lower}/v1"],
+    ["python\\.org/dev/peps/(pep-\\d{4})(?:[/?].*)?", "url:https://peps.python.org/{1|lower}"],
+    ["docs\\.(?:claude|anthropic)\\.com/([a-z]{2}(?:-[a-z]{2,4})?)/docs/claude-code/([^?]+)(?:\\?.*)?", "url:https://code.claude.com/docs/{1|lower}/{2}"],
+    ["docs\\.(?:claude|anthropic)\\.com/([a-z]{2}(?:-[a-z]{2,4})?)/docs/([^?]+)(?:\\?.*)?", "url:https://platform.claude.com/docs/{1|lower}/{2}"],
+    ["openssl\\.org/docs/man(\\d[\\d.]*|master)/(man\\d/[^/?]+?)(?:\\.html)?(?:\\?.*)?", "url:https://docs.openssl.org/{1}/{2}"],
+    ["creativecommons\\.org/(licenses|publicdomain)/([a-z-]+)/(\\d\\.\\d)(?:[/?].*)?", "url:https://creativecommons.org/{1|lower}/{2|lower}/{3}"],
+    ["researchgate\\.net/publication/(\\d+)(?:[_/?].*)?", "url:https://researchgate.net/publication/{1}"],
+    ["iso\\.org/(?:[a-z]{2}/)?standard/(\\d+)(?:\\.html)?(?:[/?].*)?", "url:https://iso.org/standard/{1}"],
+    ["(?:huggingface\\.co|hf\\.co)/((?:datasets|spaces)/)([^/?]+/[^/?]+)(?:[/?].*)?", "url:https://huggingface.co/{1|lower}{2|lower}"],
+    ["(?:huggingface\\.co|hf\\.co)/((?!(?:docs|blog|learn|papers|collections|datasets|spaces|models|organizations|tasks)/)[^/?]+/[^/?]+)(?:[/?].*)?", "url:https://huggingface.co/{1|lower}"],
+    ["w3\\.org/tr/\\d{4}/[a-z]+-([^/?]+)-\\d{8}(?:[/?].*)?", "url:https://w3.org/tr/{1|lower}"],
+    ["w3\\.org/tr/([^/?]+)(?:[/?].*)?", "url:https://w3.org/tr/{1|lower}"],
+
+    ["nature\\.com/articles/((?:[ds]\\d+-|nature|n[a-z]+)[a-z0-9.-]*?)(?:\\.pdf)?(?:[/?].*)?", "doi:10.1038/{1|lower}"],
+    ["[^/?]+/[^?]*\\?(?:.*&)?(?:id|doi)=(10\\.\\d{4,9}/[^&]+)(?:&.*)?", "doi:{1|doi}"],
+    ["[^/?]+/(?:[^?]*/)?(10\\.\\d{4,9}/[^?]+?)(?:/(?:full|fulltext|abstract|abs|pdf|epdf|pdfft|html|meta|summary|references|figures|tables|citations?|issuetoc|suppl[a-z_]*))?(?:\\.(?:full|abstract|full-text|article-info))*(?:\\.pdf)?(?:\\?.*)?", "doi:{1|doi}"]
+  ],
+  "texts": [
+    ["(?:arxiv(?: preprint)?(?: arxiv)?[: ] ?)?(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf)?(?: ?\\[[\\w.-]+\\])?", "arxiv:{1}"],
+    ["(?:arxiv(?: preprint)?(?: arxiv)?[: ] ?)([a-z-]+)(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?(?: ?\\[[\\w.-]+\\])?", "arxiv:{1|lower}/{2}"],
+    ["((?:astro-ph|cond-mat|gr-qc|hep-[a-z]+|math-ph|nucl-[a-z]+|quant-ph|physics|math|cs|q-bio|nlin|stat))(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?", "arxiv:{1|lower}/{2}"],
+    ["(?:arxiv(?: preprint)?(?: arxiv)?[: ] ?)?\\d{4}\\.\\d{4,5}(?:v\\d+)?(?:\\.pdf)?", null],
+    ["arxiv:.*", null],
+    ["(?:doi[: ] ?)?(10\\.\\d{4,9}/\\S+)", "doi:{1|doi}"],
+    ["doi:.*", null],
+    ["(?:ietf )?rfc[ :#-]{0,2}0*(\\d{1,5})", "doi:10.17487/rfc{1|pad4}"],
+    ["(draft-[a-z0-9]+-[a-z0-9-]+?)(?:-\\d{2})?(?:\\.(?:txt|html|pdf|xml))?", "url:https://datatracker.ietf.org/doc/{1|lower}"],
+    ["(?:nist )?fips(?: pub(?:lication)?)?[ -]?(\\d{2,3}(?:-\\d)?)", "doi:10.6028/nist.fips.{1}"],
+    ["(?:(?:nist )?(?:sp|special publication)[ -]?|nist[ -])((?:800|1800|500)-\\d+[a-z]?(?:-\\d+)?(?:pt\\d)?(?:r\\d)?)", "doi:10.6028/nist.sp.{1|nist}"],
+    ["(?:(?:nist )?(?:sp|special publication)[ -]?|nist[ -])((?:800|1800|500)-\\d+[a-z]?) (?:rev|revision|r)\\.? ?(\\d)", "doi:10.6028/nist.sp.{1|lower}r{2}"],
+    ["(?:(?:nist )?(?:sp|special publication)[ -]?|nist[ -])((?:800|1800|500)-\\d+) part (\\d) (?:rev|revision|r)\\.? ?(\\d)", "doi:10.6028/nist.sp.{1}pt{2}r{3}"],
+    ["(?:(?:nist )?(?:sp|special publication)[ -]?|nist[ -])((?:800|1800|500)-\\d+) part (\\d)", "doi:10.6028/nist.sp.{1}pt{2}"],
+    ["nist ?ir[ -]?(\\d{4}[a-z]?)", "doi:10.6028/nist.ir.{1|lower}"],
+    ["(?:nist )?cswp[ -]?(\\d+)", "doi:10.6028/nist.cswp.{1}"],
+    ["(?:iacr )?(?:cryptology )?eprint(?: archive)?[,:]?(?: (?:paper|report))?[ :]?(\\d{4})/0*(\\d+)", "url:https://eprint.iacr.org/{1}/{2|pad3}"],
+    ["(?:cve:)?(cve-\\d{4}-\\d{4,})", "cve:{1|upper}"],
+    ["(?:ghsa:)?(ghsa(?:-[23456789cfghjmpqrvwx]{4}){3})", "ghsa:{1|upper}"],
+    ["(?:pmcid: ?)?(pmc\\d{4,})", "url:https://pmc.ncbi.nlm.nih.gov/articles/{1|upper}"],
+    ["pmid[: ] ?(\\d+)", "url:https://pubmed.ncbi.nlm.nih.gov/{1}"],
+    ["(?:github|gh):([a-z0-9_-][\\w.-]*)/(?!\\.\\.?$)([\\w.-]+?)(?:\\.git)?", "github:{1|lower}/{2|lower}"],
+    ["(?:github|gh):.*", null],
+    ["(?:npm:|pkg:npm/)((?:@[\\w.-]+/)?[\\w.-]+)(?:@[\\w.-]+)?", "url:https://npmjs.com/package/{1|lower}"],
+    ["(?:pypi:|pkg:pypi/)([\\w.-]+)(?:(?:@|==)[\\w.-]+)?", "url:https://pypi.org/project/{1|package}"]
+  ],
+  "keys": [
+    ["doi:10\\.48550/arxiv\\.(\\d{4}\\.\\d{4,5})(?:v\\d+)?", "arxiv:{1}"],
+    ["doi:10\\.48550/arxiv\\.([a-z-]+)(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?", "arxiv:{1}/{2}"],
+    ["doi:10\\.17487/rfc0*(\\d{1,5})", "doi:10.17487/rfc{1|pad4}"],
+    ["doi:10\\.6028/nist\\.(fips|sp|ir|cswp|ai|tn)\\.(.+)", "doi:10.6028/nist.{1}.{2|nist}"],
+    ["doi:10\\.18653/v1/(.+)", "url:https://aclanthology.org/{1}"],
+    ["doi:(10\\.(?:1101|64898)/[\\d.]+)v\\d+", "doi:{1}"],
+    ["doi:10\\.21203/rs\\.3\\.(rs-\\d+)(?:/v\\d+)?", "doi:10.21203/rs.3.{1}/v1"]
+  ],
+  "editions": [
+    ["doi:10\\.6028/nist\\.fips\\.(\\d+)(?:-\\d+)?", "nist fips {1}"],
+    ["doi:10\\.6028/nist\\.sp\\.(\\d+-\\d+[a-z]?)(?:pt\\d+)?(?:r\\d+|-\\d+)?", "nist sp {1}"],
+    ["doi:10\\.6028/nist\\.ir\\.(\\d+[a-z]?)(?:r\\d+)?", "nist ir {1}"],
+    ["url:postgresql\\.org/docs/(?:\\d+(?:\\.\\d+)?|current|devel)/(?:(?:static|interactive)/)?(.+)", "postgresql docs {1}"],
+    ["url:nodejs\\.org/(?:(?:docs|dist|download/[a-z-]+)/[^/]+/(?:docs/)?)?api/(.+)", "nodejs api {1}"],
+    ["url:docs\\.python\\.org/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?(?:\\d[\\d.]*|dev)/(.+)", "python docs {1}"],
+    ["url:docs\\.github\\.com/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?(?:enterprise-(?:cloud|server)@[^/]+/)?(.+)", "github docs {1}"],
+    ["url:(?:learn|docs)\\.microsoft\\.com/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?(.+)", "microsoft docs {1}"],
+    ["url:unicode\\.org/reports/(tr\\d+)(?:/.*)?", "unicode {1}"]
+  ],
+  "drops": [
+    ["^((?:/[^/]+)?)/(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?(?=/|$)", "{1}"],
+    ["/(?:latest|stable|current|master|main|devel|nightly)(?=/|$)", ""],
+    ["/(?:latest-)?v?\\d+(?:\\.\\d+)+(?:\\.x)?(?:[._-]?(?:alpha|beta|rc|dev|post)[._-]?\\d*)?(?=/|$)", ""],
+    ["/(?:latest-)?v\\d+(?:\\.x)?(?=/|$)", ""],
+    ["/(specification|specs?|versions?|api|schema)/(?:20\\d{2}-\\d{2}-\\d{2}|draft)(?=/|$)", "/{1}"]
+  ]
+}

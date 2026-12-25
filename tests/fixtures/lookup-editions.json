@@ -1,0 +1,146 @@
+[
+  {
+    "same": ["FIPS 186-4", "https://csrc.nist.gov/pubs/fips/186-5/final", "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-3.pdf"],
+    "other": ["FIPS 140-3", "FIPS 203"]
+  },
+  {
+    "same": ["NIST SP 800-57 Part 1 Rev. 5", "https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd", "NIST SP 800-57 Part 2"],
+    "other": ["NIST SP 800-56C Rev. 2", "NIST SP 800-53 Rev. 5"]
+  },
+  {
+    "same": ["NIST SP 800-63B", "https://pages.nist.gov/800-63-4/sp800-63b.html", "https://pages.nist.gov/800-63-3/sp800-63b.html"],
+    "other": ["https://pages.nist.gov/800-63-4/sp800-63a.html", "https://pages.nist.gov/800-63-4/"]
+  },
+  {
+    "same": ["NIST IR 8547", "https://csrc.nist.gov/pubs/ir/8547/ipd", "10.6028/NIST.IR.8547r1"],
+    "other": ["NIST IR 8545"]
+  },
+  {
+    "same": [
+      "https://www.postgresql.org/docs/17/ddl-rowsecurity.html",
+      "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "https://www.postgresql.org/docs/9.6/ddl-rowsecurity.html",
+      "https://www.postgresql.org/docs/devel/ddl-rowsecurity.html"
+    ],
+    "other": ["https://www.postgresql.org/docs/17/sql-createpolicy.html", "https://www.postgresql.org/about/ddl-rowsecurity.html"]
+  },
+  {
+    "same": [
+      "https://nodejs.org/api/crypto.html",
+      "https://nodejs.org/docs/latest/api/crypto.html",
+      "https://nodejs.org/docs/latest-v24.x/api/crypto.html#class-hash",
+      "https://nodejs.org/docs/v24.7.0/api/crypto.html"
+    ],
+    "other": ["https://nodejs.org/api/tls.html", "https://nodejs.org/en/blog/crypto"]
+  },
+  {
+    "same": [
+      "https://docs.python.org/3/library/re.html",
+      "https://docs.python.org/3.14/library/re.html",
+      "https://docs.python.org/ko/3/library/re.html",
+      "https://docs.python.org/pt-br/3.12/library/re.html",
+      "https://docs.python.org/dev/library/re.html"
+    ],
+    "other": ["https://docs.python.org/3/library/json.html", "https://docs.python.org/3/howto/regex.html"]
+  },
+  {
+    "same": [
+      "https://docs.openssl.org/3.0/man1/openssl-ciphers/",
+      "https://docs.openssl.org/3.5/man1/openssl-ciphers/",
+      "https://docs.openssl.org/master/man1/openssl-ciphers/"
+    ],
+    "other": ["https://docs.openssl.org/3.0/man1/openssl-s_client/"]
+  },
+  {
+    "same": [
+      "https://docs.github.com/en/code-security/dependabot",
+      "https://docs.github.com/ko/code-security/dependabot",
+      "https://docs.github.com/code-security/dependabot",
+      "https://docs.github.com/en/enterprise-cloud@latest/code-security/dependabot",
+      "https://docs.github.com/en/enterprise-server@3.17/code-security/dependabot"
+    ],
+    "other": ["https://docs.github.com/en/code-security/secret-scanning"]
+  },
+  {
+    "same": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew",
+      "https://learn.microsoft.com/ko-kr/windows/win32/api/fileapi/nf-fileapi-deletefilew",
+      "https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew"
+    ],
+    "other": ["https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-movefilew"]
+  },
+  {
+    "same": [
+      "https://zarr.readthedocs.io/en/latest/user-guide/arrays.html",
+      "https://zarr.readthedocs.io/en/stable/user-guide/arrays.html",
+      "https://zarr.readthedocs.io/en/v3.1.0/user-guide/arrays.html",
+      "https://zarr.readthedocs.io/user-guide/arrays.html"
+    ],
+    "other": ["https://zarr.readthedocs.io/en/latest/user-guide/groups.html", "https://dask.readthedocs.io/en/latest/user-guide/arrays.html"]
+  },
+  {
+    "same": [
+      "https://example.org/guide",
+      "https://example.org/en/guide",
+      "https://www.example.org/ko-kr/guide.html",
+      "http://example.org/ja/guide/",
+      "https://example.org/guide.pdf"
+    ],
+    "other": ["https://example.org/en/guide/part-2", "https://example.org/xx/guide", "https://example.com/guide"]
+  },
+  {
+    "same": [
+      "https://www.unicode.org/reports/tr15/tr15-58.html",
+      "https://unicode.org/reports/tr15/tr15-57.html",
+      "https://www.unicode.org/reports/tr15/"
+    ],
+    "other": ["https://www.unicode.org/reports/tr39/", "https://www.unicode.org/reports/"]
+  },
+  {
+    "same": ["https://example.org/docs/en/hooks", "https://example.org/docs/ko/hooks", "https://example.org/docs/hooks.md"],
+    "other": ["https://example.org/docs/en/skills", "https://example.org/docs/it-support/hooks", "https://example.org/docs/guide/en/hooks"]
+  },
+  {
+    "same": [
+      "https://example.org/cli/v11/commands/pack",
+      "https://example.org/cli/v10.x/commands/pack",
+      "https://example.org/cli/latest/commands/pack",
+      "https://example.org/cli/11.2.0-rc1/commands/pack",
+      "https://example.org/en/cli/stable/commands/pack"
+    ],
+    "other": [
+      "https://example.org/cli/v11/commands/publish",
+      "https://example.org/cli/11/commands/pack",
+      "https://example.org/cli/v11-beta-notes/commands/pack"
+    ]
+  },
+  {
+    "same": [
+      "https://example.org/specification/2025-11-25",
+      "https://example.org/specification/2026-07-28",
+      "https://example.org/specification/latest",
+      "https://example.org/specification/draft"
+    ],
+    "other": ["https://example.org/news/2025-11-25", "https://example.org/specification/2025-11-25/basic"]
+  },
+  {
+    "same": ["https://example.org/", "https://example.org/en/1.1.0/", "https://example.org/ko/"],
+    "other": ["https://example.org/about", "https://docs.example.org/"]
+  },
+  {
+    "same": ["https://patroni.readthedocs.io/", "https://patroni.readthedocs.io/en/latest/", "https://patroni.readthedocs.io/en/3.3"],
+    "other": ["https://patroni.readthedocs.io/en/latest/releases.html", "https://zarr.readthedocs.io/en/latest/"]
+  },
+  {
+    "same": [
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://creativecommons.org/licenses/by/4.0/deed.ko",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "other": ["https://creativecommons.org/licenses/by-sa/4.0/", "https://creativecommons.org/publicdomain/zero/1.0/"]
+  },
+  {
+    "same": ["https://ref.gs1.org/standards/tds/2.3.0", "https://ref.gs1.org/standards/tds/", "https://ref.gs1.org/standards/tds/latest"],
+    "other": ["https://ref.gs1.org/standards/tdt/2.3.0", "https://ref.gs1.org/standards/tds/2024"]
+  }
+]

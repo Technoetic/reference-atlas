@@ -1,0 +1,248 @@
+{
+  "about": "Each row is [what, path, value, path to drop...]. A row without a value drops the path. scripts/catalog_rules.py and src/core/validation.mjs must agree on every row.",
+  "valid": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-25T00:00:00+00:00",
+    "snapshots": {
+      "agentic-vault": {
+        "version": "v1.10.0",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "url": "https://github.com/Technoetic/agentic-vault/tree/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "epcis": {
+        "version": "v0.2.0",
+        "commit": "cccccccccccccccccccccccccccccccccccccccc",
+        "url": "https://github.com/Technoetic/epcis-cbv/tree/cccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "historicalSnapshots": {
+      "agentic-vault": [
+        {
+          "version": "v1.9.0",
+          "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "url": "https://github.com/Technoetic/agentic-vault/tree/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "topics": [
+      {
+        "name": "기억",
+        "text": "장기 기억과 검색"
+      },
+      {
+        "name": "이력",
+        "text": "제조 이력 추적"
+      }
+    ],
+    "tagAliases": {
+      "Memory": "기억"
+    },
+    "cited": [
+      {
+        "keys": [
+          "cve:CVE-2026-1000"
+        ],
+        "title": "CVE-2026-1000",
+        "reason": "vulnerability",
+        "see": "arxiv:2502.12110",
+        "uses": [
+          {
+            "plugin": "epcis",
+            "evidence": [
+              {
+                "file": "docs/x.md",
+                "line": 4,
+                "url": "https://github.com/Technoetic/EPCIS-CBV/blob/cccccccccccccccccccccccccccccccccccccccc/docs/x.md#L4"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "arxiv:2502.12110",
+        "kind": "paper",
+        "title": "A-MEM",
+        "url": "https://arxiv.org/abs/2502.12110",
+        "year": 2025,
+        "yearBasis": "first-version",
+        "summary": "기억을 엮는 방법을 제안한 논문",
+        "keys": [
+          "arxiv:2502.12110"
+        ],
+        "aliases": [
+          "Agentic Memory"
+        ],
+        "tags": [
+          "기억"
+        ],
+        "related": [
+          "github:example/a-mem"
+        ],
+        "firstAuthor": "Example Author",
+        "authorCount": 3,
+        "uses": [
+          {
+            "plugin": "agentic-vault",
+            "role": "reference",
+            "status": "partial",
+            "purpose": "아이디어로 삼았습니다.",
+            "caution": "문서의 제목이 다릅니다.",
+            "evidence": [
+              {
+                "file": "docs/x.md",
+                "line": 3,
+                "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L3",
+                "lineEnd": 5,
+                "excerpt": "A-MEM"
+              },
+              {
+                "file": "docs/old.md",
+                "line": 9,
+                "url": "https://github.com/Technoetic/agentic-vault/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/old.md#L9",
+                "excerpt": "A-MEM",
+                "historical": true,
+                "version": "v1.9.0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "github:example/a-mem",
+        "kind": "project",
+        "title": "example/a-mem",
+        "url": "https://github.com/example/a-mem",
+        "year": null,
+        "summary": "기억 실험 코드",
+        "keys": [
+          "github:example/a-mem",
+          "name:a mem"
+        ],
+        "aliases": [],
+        "tags": [
+          "기억",
+          "이력"
+        ],
+        "uses": [
+          {
+            "plugin": "epcis",
+            "role": "background",
+            "status": "background",
+            "purpose": "배경으로 들었습니다.",
+            "evidence": [
+              {
+                "file": "README.md",
+                "line": 1,
+                "url": "https://github.com/Technoetic/epcis-cbv/blob/cccccccccccccccccccccccccccccccccccccccc/README.md#L1",
+                "excerpt": "a-mem"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fine": [
+    ["a quotation on one line", ["sources", 0, "uses", 0, "evidence", 0, "lineEnd"]],
+    ["no caution", ["sources", 0, "uses", 0, "caution"]],
+    ["no status yet", ["sources", 0, "uses", 0, "status"]],
+    ["no related cards", ["sources", 0, "related"]],
+    ["the light index", ["sources", 0, "uses", 0, "count"], 2, ["sources", 0, "uses", 0, "evidence"]],
+    ["no topics listed at all", ["topics"], [], ["tagAliases"]],
+    ["no year", ["sources", 0, "year"], null, ["sources", 0, "yearBasis"]],
+    ["a source without an address", ["sources", 0, "url"], null],
+    ["a mention without a card", ["cited", 0, "see"], null],
+    ["nothing cited apart", ["cited"]]
+  ],
+  "broken": [
+    ["another schema", ["schemaVersion"], 2],
+    ["schema as text", ["schemaVersion"], "1"],
+    ["schema as true", ["schemaVersion"], true],
+    ["no sources", ["sources"]],
+    ["sources as an object", ["sources"], {}],
+    ["snapshots as a list", ["snapshots"], []],
+    ["a snapshot without a version", ["snapshots", "epcis", "version"]],
+    ["a snapshot that is only a version", ["snapshots", "epcis"], "v0.2.0"],
+    ["history as a list", ["historicalSnapshots"], []],
+    ["history as null", ["historicalSnapshots"], null],
+    ["history of an unknown repository", ["historicalSnapshots", "other"], []],
+    ["history without a current snapshot", ["snapshots", "agentic-vault"]],
+    ["a short historical commit", ["historicalSnapshots", "agentic-vault", 0, "commit"], "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+    ["a historical version that is newer", ["historicalSnapshots", "agentic-vault", 0, "version"], "v1.11.0"],
+    ["a historical version equal to the current one", ["historicalSnapshots", "agentic-vault", 0, "version"], "v1.10.0"],
+    ["a historical version without a number", ["historicalSnapshots", "agentic-vault", 0, "version"], "latest"],
+    ["a historical address elsewhere", ["historicalSnapshots", "agentic-vault", 0, "url"], "https://github.com/other/agentic-vault/tree/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+    ["a current version without a number", ["snapshots", "agentic-vault", "version"], "next"],
+    ["an empty id", ["sources", 0, "id"], " "],
+    ["an id as a number", ["sources", 0, "id"], 7],
+    ["a repeated id", ["sources", 0, "id"], "github:example/a-mem"],
+    ["an unknown kind", ["sources", 0, "kind"], "video"],
+    ["a kind in a list", ["sources", 0, "kind"], ["paper"]],
+    ["an empty title", ["sources", 0, "title"], ""],
+    ["a title as a number", ["sources", 0, "title"], 3],
+    ["a year as text", ["sources", 0, "year"], "2025"],
+    ["a year as true", ["sources", 0, "year"], true],
+    ["a year far away", ["sources", 0, "year"], 20255],
+    ["an unknown year basis", ["sources", 0, "yearBasis"], "guess"],
+    ["a year basis without a year", ["sources", 0, "year"], null],
+    ["an empty summary", ["sources", 0, "summary"], " "],
+    ["no aliases list", ["sources", 0, "aliases"]],
+    ["an empty alias", ["sources", 0, "aliases"], [""]],
+    ["tags as text", ["sources", 0, "tags"], "기억"],
+    ["no topic", ["sources", 0, "tags"], []],
+    ["an unknown topic", ["sources", 0, "tags"], ["없는 주제"]],
+    ["a repeated topic", ["sources", 0, "tags"], ["기억", "기억"]],
+    ["an address without a scheme", ["sources", 0, "url"], "arxiv.org/abs/2502.12110"],
+    ["a script address", ["sources", 0, "url"], "javascript:alert(1)"],
+    ["an address with a password", ["sources", 0, "url"], "https://a:b@example.org/x"],
+    ["no keys", ["sources", 0, "keys"], []],
+    ["an empty key", ["sources", 0, "keys"], [""]],
+    ["a key of another card", ["sources", 0, "keys"], ["github:example/a-mem"]],
+    ["an unknown related card", ["sources", 0, "related"], ["arxiv:0000.00000"]],
+    ["a card related to itself", ["sources", 0, "related"], ["arxiv:2502.12110"]],
+    ["an empty author", ["sources", 0, "firstAuthor"], ""],
+    ["zero authors", ["sources", 0, "authorCount"], 0],
+    ["no uses", ["sources", 0, "uses"], []],
+    ["an unknown repository", ["sources", 0, "uses", 0, "plugin"], "other"],
+    ["a repeated repository", ["sources", 0, "uses", 1], {"plugin": "agentic-vault", "role": "reference", "status": "partial", "purpose": "아이디어로 삼았습니다.", "caution": "문서의 제목이 다릅니다.", "evidence": [{"file": "docs/x.md", "line": 3, "url": "https://github.com/Technoetic/agentic-vault/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L3", "lineEnd": 5, "excerpt": "A-MEM"}, {"file": "docs/old.md", "line": 9, "url": "https://github.com/Technoetic/agentic-vault/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/docs/old.md#L9", "excerpt": "A-MEM", "historical": true, "version": "v1.9.0"}]}],
+    ["an unknown role", ["sources", 0, "uses", 0, "role"], "copy"],
+    ["an unknown status", ["sources", 0, "uses", 0, "status"], "used"],
+    ["a status in a list", ["sources", 0, "uses", 0, "status"], ["applied"]],
+    ["an empty purpose", ["sources", 0, "uses", 0, "purpose"], ""],
+    ["an empty caution", ["sources", 0, "uses", 0, "caution"], " "],
+    ["no evidence", ["sources", 0, "uses", 0, "evidence"]],
+    ["empty evidence", ["sources", 0, "uses", 0, "evidence"], []],
+    ["evidence without fields", ["sources", 0, "uses", 0, "evidence", 0], {}],
+    ["a path outside of the repository", ["sources", 0, "uses", 0, "evidence", 0, "file"], "../outside.md"],
+    ["a Windows path", ["sources", 0, "uses", 0, "evidence", 0, "file"], "C:/x.md"],
+    ["a rooted path", ["sources", 0, "uses", 0, "evidence", 0, "file"], "/docs/x.md"],
+    ["a path with a backslash", ["sources", 0, "uses", 0, "evidence", 0, "file"], "docs\\x.md"],
+    ["line zero", ["sources", 0, "uses", 0, "evidence", 0, "line"], 0],
+    ["a line as true", ["sources", 0, "uses", 0, "evidence", 0, "line"], true],
+    ["a line that the address does not show", ["sources", 0, "uses", 0, "evidence", 0, "line"], 4],
+    ["a last line before the first", ["sources", 0, "uses", 0, "evidence", 0, "lineEnd"], 2],
+    ["a last line equal to the first", ["sources", 0, "uses", 0, "evidence", 0, "lineEnd"], 3],
+    ["an empty quotation", ["sources", 0, "uses", 0, "evidence", 0, "excerpt"], " "],
+    ["no quotation", ["sources", 0, "uses", 0, "evidence", 0, "excerpt"]],
+    ["an address on a branch", ["sources", 0, "uses", 0, "evidence", 0, "url"], "https://github.com/Technoetic/agentic-vault/blob/main/docs/x.md#L3"],
+    ["an address elsewhere", ["sources", 0, "uses", 0, "evidence", 0, "url"], "https://example.org/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/x.md#L3"],
+    ["an address of another commit", ["sources", 0, "uses", 0, "evidence", 0, "url"], "https://github.com/Technoetic/agentic-vault/blob/cccccccccccccccccccccccccccccccccccccccc/docs/x.md#L3"],
+    ["a historical quotation without a snapshot", ["sources", 0, "uses", 0, "evidence", 1, "version"], "v1.8.0"],
+    ["a historical label that says no", ["sources", 0, "uses", 0, "evidence", 1, "historical"], false],
+    ["an old quotation without a label", ["sources", 0, "uses", 0, "evidence", 1, "historical"]],
+    ["a topic without a text", ["topics", 0, "text"], ""],
+    ["a repeated topic name", ["topics", 1, "name"], "기억"],
+    ["an old topic that leads nowhere", ["tagAliases", "Memory"], "없는 주제"],
+    ["mentions as an object", ["cited"], {}],
+    ["a mention without keys", ["cited", 0, "keys"], []],
+    ["a mention without a title", ["cited", 0, "title"], ""],
+    ["an unknown reason", ["cited", 0, "reason"], "other"],
+    ["a mention that points to no card", ["cited", 0, "see"], "arxiv:0000.00000"],
+    ["a mention that already has a card", ["cited", 0, "keys"], ["arxiv:2502.12110"]],
+    ["a mention without a place", ["cited", 0, "uses"], []],
+    ["a mention counted but not shown", ["cited", 0, "uses", 0, "count"], 2, ["cited", 0, "uses", 0, "evidence"]],
+    ["zero quotations in the light index", ["sources", 0, "uses", 0, "count"], 0, ["sources", 0, "uses", 0, "evidence"]]
+  ]
+}
