@@ -20,7 +20,6 @@ from reference_identity import canonical_key, fold_key, name_key
 LIMIT, SECONDS, REDIRECTS = 4 << 20, 40, 5
 # What a host that refuses, stumbles or answers something else can raise.
 TROUBLE = (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError)
-NUMBERS = ('arxiv', 'doi', 'github')
 MARKUP = [
     (r'\\(?:textsc|textbf|textit|emph|texttt|text|mathrm|mathcal|mathbb|mathsf|bf|it|tt|sc)\s*\{([^{}]*)\}', r'\1'),
     (r'\$\^?\{?\\?(?:circ|deg)\}?\$', '°'), (r'\\alpha', 'α'), (r'\\beta', 'β'), (r'\\tau', 'τ'), (r'\\(?:var)?epsilon', 'ε'),
@@ -247,19 +246,21 @@ def same_title(one, other):
 # --- what a card says and what its publisher says -------------------------------
 
 def _names_page(source, title):
-    """A page puts the name of its site before or after its own, and a card may hold its title as another name."""
+    """A page adds the name of its site and a card the number of a standard, and a card may hold the title as another name."""
     ours, theirs = (set(name_key(text).split()) for text in (source['title'], title))
     return ours <= theirs or theirs <= ours or any(same_title(name, title) for name in source['aliases'])
 
 
 def differences(source, get=fetch):
     """[(field, the card's value, the publisher's value)], or None when nobody answers."""
-    numbers = [key for key in [source['id'], *source['keys']] if key.startswith(NUMBERS)]
+    # A page or a paper may name its repository too, and the title and the year are not there.
+    kinds = ('arxiv:', 'doi:', 'github:') if source['kind'] == 'project' else ('arxiv:', 'doi:')
+    numbers = [key for key in [source['id'], *source['keys']] if key.startswith(kinds)]
     facts = official(numbers[0] if numbers else source['url'], get)
     if not facts:
         return None
     rows, page = [], facts['kind'] == 'article'
-    if not (_names_page(source, facts['title']) if page else same_title(source['title'], facts['title'])):
+    if not (_names_page(source, facts['title']) if page or source['kind'] in ('article', 'format') else same_title(source['title'], facts['title'])):
         rows.append(('title', source['title'], facts['title']))
     if facts['year'] and facts['yearBasis'] == source.get('yearBasis', '' if page else facts['yearBasis']) and facts['year'] != source.get('year'):
         rows.append(('year', source.get('year'), facts['year']))

@@ -71,7 +71,8 @@ export default {
     ["zenodo\\.org/(?:records?|deposit)/(\\d+)(?:[/?].*)?", "doi:10.5281/zenodo.{1}"],
     ["jstor\\.org/stable/(?:pdf/)?(\\d+)(?:\\.pdf)?(?:[/?].*)?", "doi:10.2307/{1}"],
     ["(?:papers\\.)?ssrn\\.com/(?:[^?]*\\?(?:.*&)?abstract(?:_?id)?=|abstract=)(\\d+)(?:&.*)?", "doi:10.2139/ssrn.{1}"],
-    ["(?:aclanthology\\.org|aclweb\\.org/anthology)/(?:[^?]*/)?([a-z]\\d{2}-\\d{4}|\\d{4}\\.[a-z0-9_-]+\\.\\d+)(?:v\\d+)?(?:\\.pdf|\\.bib)?(?:\\?.*)?", "url:https://aclanthology.org/{1}"],
+    ["(?:aclanthology\\.org|aclweb\\.org/anthology)/(?:[^?]*/)?([a-z]\\d{2}-\\d{4})(?:v\\d+)?(?:\\.pdf|\\.bib)?(?:\\?.*)?", "url:https://aclanthology.org/{1|upper}"],
+    ["(?:aclanthology\\.org|aclweb\\.org/anthology)/(?:[^?]*/)?(\\d{4}\\.[a-z0-9_-]+\\.\\d+)(?:v\\d+)?(?:\\.pdf|\\.bib)?(?:\\?.*)?", "url:https://aclanthology.org/{1}"],
     ["(?:papers\\.neurips\\.cc|papers\\.nips\\.cc|proceedings\\.neurips\\.cc)/[^?]*/([0-9a-f]{32})-[^?]*(?:\\?.*)?", "url:https://papers.neurips.cc/paper/{1|lower}"],
     ["proceedings\\.mlr\\.press/(v\\d+)/([a-z0-9-]+)(?:\\.html|/.*)?", "url:https://proceedings.mlr.press/{1|lower}/{2|lower}"],
     ["openreview\\.net/(?:forum|pdf|attachment)\\?(?:.*&)?id=([\\w-]+)(?:&.*)?", "url:https://openreview.net/forum?id={1}"],
@@ -129,6 +130,7 @@ export default {
     ["doi:10\\.48550/arxiv\\.([a-z-]+)(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?", "arxiv:{1}/{2}"],
     ["doi:10\\.17487/rfc0*(\\d{1,5})", "doi:10.17487/rfc{1|pad4}"],
     ["doi:10\\.6028/nist\\.(fips|sp|ir|cswp|ai|tn)\\.(.+)", "doi:10.6028/nist.{1}.{2|nist}"],
+    ["doi:10\\.18653/v1/([a-z]\\d{2}-\\d{4})", "url:https://aclanthology.org/{1|upper}"],
     ["doi:10\\.18653/v1/(.+)", "url:https://aclanthology.org/{1}"],
     ["doi:(10\\.(?:1101|64898)/[\\d.]+)v\\d+", "doi:{1}"],
     ["doi:10\\.21203/rs\\.3\\.(rs-\\d+)(?:/v\\d+)?", "doi:10.21203/rs.3.{1}/v1"]

@@ -258,6 +258,8 @@
   {"input":"https://aclanthology.org/2023.findings-emnlp.936.pdf","key":"url:https://aclanthology.org/2023.findings-emnlp.936"},
   {"input":"https://www.aclweb.org/anthology/P19-1472/","key":"url:https://aclanthology.org/P19-1472"},
   {"input":"10.18653/v1/2023.findings-emnlp.936","key":"url:https://aclanthology.org/2023.findings-emnlp.936"},
+  {"input":"10.18653/v1/D19-1131","key":"url:https://aclanthology.org/D19-1131"},
+  {"input":"https://aclanthology.org/d19-1131/","key":"url:https://aclanthology.org/D19-1131"},
   {"input":"10.1162/tacl_a_00638","key":"doi:10.1162/tacl_a_00638"},
   {"input":"https://aclanthology.org/events/emnlp-2023/","key":"url:https://aclanthology.org/events/emnlp-2023"},
   {"input":"https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf","key":"url:https://papers.neurips.cc/paper/3f5ee243547dee91fbd053c1c4a845aa"},

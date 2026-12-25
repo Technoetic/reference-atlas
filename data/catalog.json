@@ -2186,6 +2186,81 @@
     },
     {
       "keys": [
+        "doi:10.6028/nist.fips.140-3"
+      ],
+      "title": "FIPS 140-3: Security Requirements for Cryptographic Modules",
+      "reason": "mentioned",
+      "see": "url:https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/README.md#L112"
+            },
+            {
+              "file": "SECURITY.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/SECURITY.md#L31"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 65,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/controls.md#L65"
+            },
+            {
+              "file": "docs/postgres-pqc-tls.md",
+              "line": 48,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/postgres-pqc-tls.md#L48"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 108,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L108"
+            },
+            {
+              "file": "docs/pqc-verification.md",
+              "line": 157,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/pqc-verification.md#L157"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 204,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L204"
+            },
+            {
+              "file": "docs/releases/v0.31.0.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/releases/v0.31.0.md#L9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "doi:10.6028/nist.fips.206"
+      ],
+      "title": "FIPS 206: FN-DSA (draft)",
+      "reason": "mentioned",
+      "see": "url:https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 122,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L122"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
         "name:ecma 262",
         "url:https://ecma-international.org/publications-and-standards/standards/ecma-262",
         "url:https://tc39.es/ecma262"
@@ -2576,7 +2651,8 @@
         "AstroQ API Documentation",
         "astroq.ai3discovery.com",
         "AstroQ OpenAPI",
-        "API docs — AstroQ"
+        "API docs — AstroQ",
+        "API 문서 — AstroQ"
       ],
       "uses": [
         {
@@ -2824,7 +2900,8 @@
         "AstroQ Parallax",
         "Parallax",
         "AstroQ Parallax Autonomous Research Lab",
-        "Parallax — an autonomous astronomy lab · AstroQ"
+        "Parallax — an autonomous astronomy lab · AstroQ",
+        "Parallax — 자율 천문 연구실 · AstroQ"
       ],
       "uses": [
         {
@@ -8507,6 +8584,8 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "year": 2026,
       "yearBasis": "published",
+      "firstAuthor": "Dustin Moody",
+      "authorCount": 5,
       "summary": "양자컴퓨터에 약한 공개키 암호를 언제까지 쓰고 무엇으로 바꿀지 정리한 NIST 보고서",
       "tags": [
         "양자내성암호"
@@ -14488,7 +14567,8 @@
         "ECMA-424",
         "CycloneDX SBOM Standard",
         "OWASP CycloneDX",
-        "ECMA-424: OWASP CycloneDX Software Bill of Materials Standard"
+        "ECMA-424: OWASP CycloneDX Software Bill of Materials Standard",
+        "ECMA-424 - Ecma International"
       ],
       "uses": [
         {
@@ -14776,7 +14856,8 @@
         "url:https://ref.gs1.org/standards/cbv/archive"
       ],
       "aliases": [
-        "GS1 CBV archive"
+        "GS1 CBV archive",
+        "Core Business Vocabulary (CBV) standard Archive"
       ],
       "uses": [
         {
@@ -15524,6 +15605,8 @@
       "url": "https://csrc.nist.gov/pubs/fips/203/final",
       "year": 2024,
       "yearBasis": "published",
+      "firstAuthor": "National Institute of Standards and Technology (US)",
+      "authorCount": 1,
       "summary": "양자컴퓨터를 쓴 공격에도 안전하다고 보는 키 교환 방식 ML-KEM을 정한 미국 연방 표준",
       "tags": [
         "양자내성암호"
@@ -15572,6 +15655,8 @@
       "url": "https://csrc.nist.gov/pubs/fips/204/final",
       "year": 2024,
       "yearBasis": "published",
+      "firstAuthor": "National Institute of Standards and Technology (US)",
+      "authorCount": 1,
       "summary": "양자컴퓨터를 쓴 공격에도 안전하다고 보는 전자서명 ML-DSA를 정한 미국 연방 표준",
       "tags": [
         "양자내성암호"
@@ -15632,6 +15717,8 @@
       "url": "https://csrc.nist.gov/pubs/fips/205/final",
       "year": 2024,
       "yearBasis": "published",
+      "firstAuthor": "National Institute of Standards and Technology (US)",
+      "authorCount": 1,
       "summary": "해시 함수에 바탕을 둔 양자내성 전자서명 SLH-DSA를 정한 미국 연방 표준",
       "tags": [
         "양자내성암호"
@@ -15674,6 +15761,8 @@
       "url": "https://csrc.nist.gov/pubs/sp/800/208/final",
       "year": 2020,
       "yearBasis": "published",
+      "firstAuthor": "David A. Cooper",
+      "authorCount": 6,
       "summary": "어디까지 썼는지 기억해야 하는 해시 기반 전자서명(LMS·XMSS)의 사용 기준을 정한 NIST 권고",
       "tags": [
         "양자내성암호",
@@ -15709,6 +15798,8 @@
       "url": "https://csrc.nist.gov/pubs/sp/800/227/final",
       "year": 2025,
       "yearBasis": "published",
+      "firstAuthor": "Gorjan Alagic",
+      "authorCount": 7,
       "summary": "키 캡슐화 방식(KEM)을 안전하게 구현하고 쓰는 방법을 권고한 NIST 지침",
       "tags": [
         "양자내성암호",
@@ -15757,6 +15848,8 @@
       "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
       "year": 2007,
       "yearBasis": "published",
+      "firstAuthor": "Morris Dworkin",
+      "authorCount": 1,
       "summary": "암호화와 위변조 확인을 한 번에 하는 GCM 방식과 GMAC을 정한 NIST 권고",
       "tags": [
         "암호·통신 규약"
@@ -15799,6 +15892,8 @@
       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html#replay",
       "year": 2025,
       "yearBasis": "published",
+      "firstAuthor": "David Temoshok",
+      "authorCount": 7,
       "summary": "네트워크로 정부 정보 시스템을 쓰는 사람을 인증하는 방법과 보증 수준별 요구사항을 정한 NIST 지침",
       "tags": [
         "암호·통신 규약"
@@ -18547,7 +18642,8 @@
       "aliases": [
         "UNTP DTE",
         "Digital Traceability Events 0.8.0",
-        "UNTP Digital Traceability Events 0.8.0"
+        "UNTP Digital Traceability Events 0.8.0",
+        "Digital Traceability Events | UN Transparency Protocol"
       ],
       "uses": [
         {
@@ -20304,7 +20400,6 @@
         "모델 평가"
       ],
       "keys": [
-        "url:https://aclanthology.org/d19-1131",
         "arxiv:1909.02027",
         "url:https://aclanthology.org/D19-1131"
       ],
@@ -28253,7 +28348,6 @@
         "모델 평가"
       ],
       "keys": [
-        "url:https://aclanthology.org/d19-1382",
         "arxiv:1908.11828",
         "url:https://aclanthology.org/D19-1382"
       ],
@@ -29364,7 +29458,7 @@
       "title": "Qex: Symbolic SQL Query Explorer",
       "url": "https://www.microsoft.com/en-us/research/publication/qex-symbolic-sql-query-explorer/",
       "year": 2009,
-      "yearBasis": "published",
+      "yearBasis": "first-version",
       "firstAuthor": "Margus Veanes",
       "authorCount": 3,
       "summary": "SQL 질의를 시험할 입력 표와 매개변수 값을 논리식 풀이로 만들어 내는 도구 Qex를 설명한 논문",
@@ -29378,7 +29472,8 @@
       ],
       "aliases": [
         "Qex",
-        "Symbolic SQL Query Explorer"
+        "Symbolic SQL Query Explorer",
+        "MSR-TR-2009-2015"
       ],
       "uses": [
         {
@@ -36013,7 +36108,7 @@
       "id": "github:pqca/cbomkit",
       "kind": "project",
       "title": "cbomkit/cbomkit",
-      "url": "https://github.com/PQCA/cbomkit",
+      "url": "https://github.com/cbomkit/cbomkit",
       "year": 2024,
       "yearBasis": "created",
       "summary": "소프트웨어에 쓰인 암호 알고리즘 목록(CBOM)을 만들고 다루는 도구 모음",
@@ -36093,7 +36188,7 @@
       "id": "github:ryoppippi/ccusage",
       "kind": "project",
       "title": "ccusage/ccusage",
-      "url": "https://github.com/ryoppippi/ccusage",
+      "url": "https://github.com/ccusage/ccusage",
       "year": 2025,
       "yearBasis": "created",
       "summary": "Claude를 얼마나 썼는지 사용 기록을 읽어 보여 주는 명령줄 도구",
@@ -36130,7 +36225,7 @@
       "id": "github:cyclonedx/cdxgen",
       "kind": "project",
       "title": "cdxgen/cdxgen",
-      "url": "https://github.com/CycloneDX/cdxgen",
+      "url": "https://github.com/cdxgen/cdxgen",
       "year": 2019,
       "yearBasis": "created",
       "summary": "소스 코드와 컨테이너 이미지에서 CycloneDX 부품표를 만들어 주는 도구",
@@ -36166,7 +36261,7 @@
       "id": "github:cryspen/libcrux",
       "kind": "project",
       "title": "celabshq/libcrux",
-      "url": "https://github.com/cryspen/libcrux",
+      "url": "https://github.com/celabshq/libcrux",
       "year": 2022,
       "yearBasis": "created",
       "summary": "계산의 정확성을 수학적으로 검증한 Rust용 암호 라이브러리",
@@ -42371,7 +42466,7 @@
       "id": "github:prisma/prisma",
       "kind": "project",
       "title": "prisma/orm",
-      "url": "https://github.com/prisma/prisma",
+      "url": "https://github.com/prisma/orm",
       "year": 2019,
       "yearBasis": "created",
       "summary": "SQL 대신 읽기 쉬운 TypeScript 질의로 데이터베이스를 다루는 ORM(객체·표 연결 도구)",
@@ -44439,7 +44534,7 @@
       "id": "github:technoetic/harness107",
       "kind": "project",
       "title": "Technoetic/harness14",
-      "url": "https://github.com/Technoetic/harness107",
+      "url": "https://github.com/Technoetic/harness14",
       "year": 2026,
       "yearBasis": "created",
       "summary": "계획부터 세우고 정해진 단계와 독립 검증을 거치게 하는 Claude Code·Codex 플러그인",

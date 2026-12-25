@@ -154,6 +154,20 @@ class Differences(unittest.TestCase):
         self.assertEqual(differences({**card, 'title': 'Free giude'}, Publishers(page)), [('title', 'Free giude', 'Free guide | Example Net')])
         self.assertEqual(differences({**card, 'title': 'A guide for nothing', 'aliases': ['Free guide - Example Net']}, Publishers(page)), [])
 
+    def test_the_number_of_a_standard_is_no_difference(self):
+        page = {'https://api.crossref.org/works/10.6028%2Fnist.fips.203': {'message': {'title': ['Module-lattice-based key-encapsulation mechanism standard'], 'published': {'date-parts': [[2024, 8, 13]]}, 'author': [{'name': 'NIST'}]}}}
+        card = {'id': 'url:https://csrc.nist.gov/publications/detail/fips/203/final', 'kind': 'format', 'title': 'NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard', 'url': 'https://csrc.nist.gov/publications/detail/fips/203/final',
+                'year': 2024, 'yearBasis': 'published', 'firstAuthor': 'NIST', 'authorCount': 1, 'keys': ['doi:10.6028/nist.fips.203'], 'aliases': []}
+        self.assertEqual(differences(card, Publishers(page)), [])
+        self.assertEqual([field for field, *_ in differences({**card, 'title': 'NIST FIPS 203: Module-Lattice Signature'}, Publishers(page))], ['title'])
+
+    def test_a_page_with_a_repository_is_asked_about_itself(self):
+        pages = {'https://www.example.net/spec': '<title>Example Specification</title>',
+                 'https://api.github.com/repos/example/spec': {'full_name': 'example/spec', 'created_at': '2024-01-08T09:21:47Z', 'html_url': 'https://github.com/example/spec'}}
+        card = {'id': 'url:https://www.example.net/spec', 'kind': 'format', 'title': 'Example Specification', 'url': 'https://www.example.net/spec', 'year': 2025, 'keys': ['url:https://www.example.net/spec', 'github:example/spec'], 'aliases': []}
+        self.assertEqual(differences(card, Publishers(pages)), [])
+        self.assertEqual([field for field, *_ in differences({**card, 'kind': 'project'}, Publishers(pages))], ['title', 'year', 'url'])
+
     def test_a_repository_that_moved_is_told(self):
         page = {'https://api.github.com/repos/old/tool': {'full_name': 'other/tool', 'created_at': '2024-01-08T09:21:47Z', 'html_url': 'https://github.com/other/tool'}}
         card = {'id': 'github:old/tool', 'kind': 'project', 'title': 'old/tool', 'url': 'https://github.com/old/tool', 'year': 2024, 'yearBasis': 'created', 'keys': ['github:old/tool']}

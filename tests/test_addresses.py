@@ -37,14 +37,16 @@ class Mentions(unittest.TestCase):
                 ('papers: 1703.02300 (C³), 1409.6543, 2509.06805v2와', [('arxiv:1703.02300', '1703.02300'), ('arxiv:1409.6543', '1409.6543'), ('arxiv:2509.06805', '2509.06805v2')]),
                 ('three methods, astro-ph/0505431 (van Leeuwen, 2005)', [('arxiv:astro-ph/0505431', 'astro-ph/0505431')]),
                 ('권한 문서(`code.claude.com/docs/en/permissions`, 읽은 판)', [('url:https://code.claude.com/docs/en/permissions', 'code.claude.com/docs/en/permissions')]),
-                ('ISO/IEC 15415:2024는 ISO 15415, ISO/IEC 15426-1과 ISO-8601을', [('iso:15415', 'ISO/IEC 15415:2024'), ('iso:15415', 'ISO 15415'), ('iso:15426-1', 'ISO/IEC 15426-1'), ('iso:8601', 'ISO-8601')])):
+                ('ISO/IEC 15415:2024는 ISO 15415, ISO/IEC 15426-1과 ISO-8601을', [('iso:15415', 'ISO/IEC 15415:2024'), ('iso:15415', 'ISO 15415'), ('iso:15426-1', 'ISO/IEC 15426-1'), ('iso:8601', 'ISO-8601')]),
+                ('FIPS 203과 FIPS 140-3, NIST SP 800-63B-4의 요구, SP800-38D', [('doi:10.6028/nist.fips.203', 'FIPS 203'), ('doi:10.6028/nist.fips.140-3', 'FIPS 140-3'), ('doi:10.6028/nist.sp.800-63b-4', 'NIST SP 800-63B-4'), ('doi:10.6028/nist.sp.800-38d', 'SP800-38D')]),
+                ('NIST IR 8547, NIST CSWP 39', [('doi:10.6028/nist.ir.8547', 'NIST IR 8547'), ('doi:10.6028/nist.cswp.39', 'NIST CSWP 39')])):
             with self.subTest(line):
                 self.assertEqual(found(line), wanted)
 
     def test_numbers_and_names_that_only_look_like_these_are_not_sources(self):
         for line in ('v2412.10234 and 1.2412.10234', '| 1234.5678 | 2413.12345 | 2500.12345 |', '$1412.12345, €1405.1234 and 1405.1234%', '1405.12345 ms', '2509.0680', '1405.1234.5 1405.1234,5', 'since 2024.12 and 2024.12.25',
                      'docs/setup.md and src/core.io/a', './a.com/b, ~/x.dev/y, /srv/x.org/y', 'me@mail.com/x', 'node.js/npm and a.b/c', 'example.com', 'ghcr.io/owner/tool:1.30.1@sha256:a2eb396d', 'docs.example.com/a',
-                     'ISO 2024 metrics, --iso2024', 'ISO 9, ISO 900100, ISO-8859x, miso 1234', 'cs/123456, maths/0505431, cs/05054312'):
+                     'ISO 2024 metrics, --iso2024', 'ISO 9, ISO 900100, ISO-8859x, miso 1234', 'fips=yes, FIPS 1403, OpenSSL FIPS 3.5.9, SP 800, sp 1234-5, IR 8547, --fips203x', 'cs/123456, maths/0505431, cs/05054312'):
             with self.subTest(line):
                 self.assertEqual(found(line), [])
 

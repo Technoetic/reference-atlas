@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 _ENDING = r'[^\s<>`"\'\]\[()|\\]'
 _NUMBERS = r'RFC[\s-]?\d{3,5}|CVE-\d{4}-\d{4,}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}'
 _STANDARD = r'(?:ISO|IEC)(?:[/ -](?:ISO|IEC|IEEE|ASTM|CIE|TS|TR|PAS|DIS|FDIS)){0,3}[ -]?\d{3,5}(?:-\d{1,4})*(?::\d{4})?'
+_NIST = r'(?:NIST )?(?:FIPS(?: PUB)?[ -]?\d{2,3}(?:-\d)?|SP[ -]?(?:500|800|1800)-\d+[A-Z]?(?:-\d+)?(?:r\d)?|CSWP[ -]?\d+)|NIST ?IR[ -]?\d{4}[A-Z]?'
 # Five digits after the point from 2015 on, four before; 2412.1 and 12.5 are only numbers.
 _ARXIV = r'(?:(?:1[5-9]|[2-9]\d)(?:0[1-9]|1[0-2])\.\d{5}|(?:0[7-9]|1[0-4])(?:0[1-9]|1[0-2])\.\d{4})(?:v\d+)?'
 _OLD_ARXIV = r'(?:astro-ph|cond-mat|gr-qc|hep-(?:ex|lat|ph|th)|math-ph|nucl-(?:ex|th)|quant-ph|physics|math|cs|q-bio|nlin|stat)(?:\.[A-Z]{2})?/\d{7}'
@@ -21,7 +22,7 @@ ADDRESS = re.compile('|'.join([
     rf'(?<![\w./:$€₩-]){_ARXIV}(?![A-Za-z0-9_%]|[.,-]\d)',
     rf'(?<![\w./-]){_OLD_ARXIV}(?!\d)',
     r"""(?<![A-Za-z0-9_/.])10\.\d{4,9}/[^\s`\],"'<>|\\]+""",
-    rf'(?<![A-Za-z0-9_])(?:{_NUMBERS}|{_STANDARD})(?![A-Za-z0-9_])']), re.I)
+    rf'(?<![A-Za-z0-9_])(?:{_NUMBERS}|{_NIST}|{_STANDARD})(?![A-Za-z0-9_])']), re.I)
 # Tests, copies made for other tools and third-party code: not what the repository itself says.
 ASIDE = ('tests/', 'antigravity/', 'plugins/', 'vendor/')
 PUNCTUATION = '.,:;*_~!?'
