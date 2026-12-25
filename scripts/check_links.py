@@ -2,7 +2,7 @@
 """Ask every source address of the catalogue whether it still answers.
 
 Only those addresses are requested: no redirect is followed and no other field is read as a link.
-Exit codes: 0 all well, 2 the check itself failed, 3 a link is missing or back, 4 not everything was asked.
+Exit codes: 0 all well, 2 the check itself failed, 3 a link is missing or back, 4 too little was asked or answered.
 """
 import argparse
 from collections import Counter
@@ -29,8 +29,11 @@ HOSTS_AT_ONCE = 8
 PAUSE = 1
 LONGER_PAUSES = {'arxiv.org': 3}
 CONFIRM_PAUSE = 30
-# How often a host may say "too many requests" before the rest of its addresses is left alone.
+# How often a host may say "too many requests" before each address that is left gets one try only.
 REFUSALS = 3
+# Some hosts never answer a program. When more than one address in this many is silent, a large host or the network
+# here has failed, and the run says little.
+SILENT_ONE_IN = 10
 GONE = (404, 410)
 STATUSES = ('ok', 'moved', 'redirected', 'missing', 'back', 'gone', 'unanswered', 'skipped')
 EXIT_CODES = {'ok': 0, 'attention': 3, 'incomplete': 4}
@@ -45,8 +48,12 @@ class UnsafeAddress(ValueError):
     """A destination outside the public HTTPS policy."""
 
 
-class NotAsked(Exception):
-    """The run ended before this address got its turn. The message is the reason."""
+class NoTimeLeft(Exception):
+    """The run ended before this address got its turn."""
+
+
+class HostBusy(Exception):
+    """The host keeps saying "too many requests"."""
 
 
 def destination(url):
@@ -144,7 +151,7 @@ class Line:
         while True:
             now = self.clock.monotonic()
             if max(now, self.earliest) >= self.deadline:
-                raise NotAsked('time_budget')
+                raise NoTimeLeft()
             if self.earliest > now:
                 self.clock.sleep(self.earliest - now)
             self.rest(pause_of(self.host))
@@ -153,7 +160,7 @@ class Line:
                 return code, location
             self.refusals += 1
             if self.refusals > REFUSALS:
-                raise NotAsked('host_busy')
+                raise HostBusy()
             self.rest(int(retry_after) if re.fullmatch(r'\d{1,5}', retry_after or '') else 60)
 
 
@@ -183,8 +190,10 @@ def look(line, target, methods):
             if code < 400 or code in GONE:
                 break
         return describe(line, target, code, location)
-    except NotAsked as reason:
-        return {'status': 'skipped', 'reason': str(reason)}
+    except NoTimeLeft:
+        return {'status': 'skipped', 'reason': 'time_budget'}
+    except HostBusy:
+        return {'status': 'unanswered', 'reason': 'host_busy'}
     except UnsafeAddress:
         return {'status': 'unanswered', 'reason': 'private_address'}
     except TimeoutError:
@@ -242,8 +251,7 @@ def audit(catalog, excluded, limit, send, clock):
             lists[answer['status']].append({'id': source['id'], 'title': source['title'], 'url': source['url'],
                                             **detail, 'plugins': plugins})
     found = Counter(row['status'] for row in results)
-    # Mostly silence means that the network failed here, not that all is well there.
-    if found['skipped'] or found['unanswered'] * 2 > len(results):
+    if found['skipped'] or found['unanswered'] * SILENT_ONE_IN > len(results):
         status = 'incomplete'
     else:
         status = 'attention' if lists['missing'] or lists['back'] else 'ok'
