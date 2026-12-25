@@ -71,6 +71,50 @@ const PLACES = {
 };
 const ON_THE_CARD = ['제목', '주제', '요약'];
 
+test('a loan word finds the cards that hold the term, with or without a space', () => {
+  const pairs = {
+    '시맨틱 레이어': 'A Semantic Layer for Metrics',
+    '시맨틱레이어': 'A Semantic Layer for Metrics',
+    '의미 계층': 'A Semantic Layer for Metrics',
+    '데이터매트릭스': 'Reading Data Matrix Symbols',
+    '데이터 매트릭스': 'Reading DataMatrix Symbols',
+    'Data Matrix': '데이터매트릭스 판독',
+    '뮤테이션 테스팅': 'Mutation Testing in Practice',
+    '펑션 콜링': 'Function Calling Benchmarks',
+    '소프트웨어 자재 명세서': 'An SBOM Format',
+    '클로드 코드 훅': 'Claude Code Hooks',
+    '머클트리': 'Merkle Tree Certificates',
+  };
+  for (const [query, title] of Object.entries(pairs)) {
+    assert.deepEqual(search([card('A Matrix of Data Layers for Trees'), card(title)], query), [title], query);
+  }
+});
+
+test('one and many, a short form and the full form are the same word', () => {
+  const pairs = { 'dependencies': 'A Dependency Graph', 'classes': 'Class Files', 'hooks': 'A Git Hook', 'databases': 'A Database Paper', 'CTE': 'Common Table Expressions' };
+  for (const [query, title] of Object.entries(pairs)) assert.deepEqual(search([card('Something else'), card(title)], query), [title], query);
+});
+
+test('a Korean word that no table holds is found with and without its space', () => {
+  const [apart, joined] = ['초전도 자석의 냉각', '초전도자석의 냉각'];
+  assert.deepEqual(search([card('자석 놀이'), card(apart)], '초전도자석'), [apart]);
+  assert.deepEqual(search([card('자석 놀이'), card(joined)], '초전도 자석'), [joined]);
+});
+
+test('a middle dot separates words', () => {
+  const title = 'The Context Window as Memory';
+  for (const query of ['기억·맥락', '기억ㆍ맥락', 'memory・context']) assert.deepEqual(search([card('Memory alone'), card(title)], query), [title], query);
+});
+
+test('a short word of the table is not found inside another word', () => {
+  assert.deepEqual(search([card('허락과 누락'), card('A Lock Table'), card('Block Storage')], '잠금'), ['A Lock Table']);
+  assert.deepEqual(search([card('Logic and Catalogues'), card('Server Logs')], '로그'), ['Server Logs']);
+});
+
+test('the words around a name in a question of a reader do not count', () => {
+  for (const query of ['Raft 이미 참고했나?', 'Raft 참고했을까', 'when does it use Raft']) assert.deepEqual(search([card('Something else'), card('Raft')], query), ['Raft'], query);
+});
+
 test('a word is found in every text of a card, and the reader is told where when the card does not show it', () => {
   for (const [place, more] of Object.entries(PLACES)) {
     const wanted = card('Plain work', more);
@@ -484,5 +528,29 @@ test('questions a reader would type find cards about them', () => {
     assert.ok(rows.length && !rows.partial, `${query}: ${rows.length} cards`);
     const [{ title, summary, tags }] = rows;
     assert.match([title, summary, ...tags].join(' '), wanted, `${query}: ${title}`);
+  }
+});
+
+// The questions were written from the cards before any of them was asked.
+test('of 430 questions a reader would type none finds nothing, and nearly all show a right card among the first ten', async () => {
+  const questions = JSON.parse(await readFile(new URL('fixtures/search-questions.json', import.meta.url), 'utf8'));
+  const ids = new Set(catalog.sources.map(source => source.id));
+  assert.deepEqual(questions.flatMap(({ cards }) => cards.filter(id => !ids.has(id))), [], 'cards that are gone');
+  const answers = questions.map(({ ask, cards }) => ({ ask, cards, rows: filterSources(catalog, { query: ask }) }));
+  assert.deepEqual(answers.filter(({ rows }) => !rows.length).map(({ ask }) => ask), [], 'questions without an answer');
+  const missed = answers.filter(({ cards, rows }) => !rows.slice(0, 10).some(({ id }) => cards.includes(id)));
+  assert.ok(missed.length <= 22, `${missed.length} missed: ${missed.map(({ ask }) => ask).join(', ')}`);
+});
+
+test('every old topic name, typed into the search box, finds a card', () => {
+  assert.deepEqual(Object.keys(catalog.tagAliases).filter(query => !filterSources(catalog, { query }).length), []);
+});
+
+test('a loan word shows its card first, not cards that hold the parts of the word', () => {
+  const first = { '시맨틱 레이어': /semantic layer|의미 계층/i, '시맨틱': /semantic/i, '데이터매트릭스': /data ?matrix/i, '데이터 매트릭스': /data ?matrix/i, 'Data Matrix': /data ?matrix/i };
+  for (const [query, wanted] of Object.entries(first)) {
+    const rows = filterSources(catalog, { query });
+    assert.ok(rows.length && !rows.partial, `${query}: ${rows.length} cards`);
+    assert.match([rows[0].title, rows[0].summary, ...rows[0].tags].join(' '), wanted, query);
   }
 });
