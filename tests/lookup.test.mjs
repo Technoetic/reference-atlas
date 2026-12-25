@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { canonicalKey, editionKey, foldKey, nameKey } from '../src/core/identity.mjs';
+import { canonicalTag, filterSources } from '../src/core/catalog.mjs';
 import { almostSame, citedMatches, findMatches, isIdentifier } from '../src/core/lookup.mjs';
 import { sourcePath, sourceSlug } from '../src/core/slug.mjs';
+import { answerFor } from '../src/screens/answer.mjs';
 import { findSource } from '../src/screens/detail.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
@@ -14,6 +16,8 @@ const cases = await read('./fixtures/identity-cases.json');
 const editions = await read('./fixtures/lookup-editions.json');
 const groups = await read('./fixtures/lookup-real-texts.json');
 const old = await read('./fixtures/lookup-regression.json');
+const names = await read('./fixtures/lookup-names.json');
+const nasty = await read('./fixtures/lookup-nasty.json');
 const small = await read('./fixtures/lookup-small.json');
 const strangers = await read('./fixtures/lookup-strangers.json');
 
@@ -78,6 +82,7 @@ test('a key tells the kind of a work and where it can be read', () => {
     ['cve-2025-1094', 'reference', 'https://www.cve.org/CVERecord?id=CVE-2025-1094'],
     ['GHSA-w4x8-gwcm-g4xf', 'reference', 'https://github.com/advisories/GHSA-W4X8-GWCM-G4XF'],
     ['https://Example.org/Page/?utm_source=x#top', 'reference', 'https://example.org/Page'],
+    ['ISO/IEC 15426-1:2023', 'reference', 'https://www.iso.org/search.html?q=15426-1'],
     ['A-MEM', 'research-name', null],
   ];
   for (const [text, kind, canonicalUrl] of kinds) {
@@ -120,6 +125,48 @@ test('each kind of answer, on a small catalogue', () => {
     if (show(answer) !== wanted || answer.matchCount !== matches.length) wrong.push(`${JSON.stringify(input)} -> ${show(answer)}, not ${wanted}`);
   }
   allRight(wrong, small.answers.length);
+});
+
+test('ordinary words around a name, a repository inside a text and ISO numbers', () => {
+  const rows = Object.entries(names.answers).flatMap(([wanted, texts]) => texts.map(text => [text, wanted]));
+  const wrong = rows.map(([text, wanted]) => {
+    const { status, basis, matches, cited } = findMatches(names.catalog, text);
+    return [text, [status, basis ?? '-', matches[0]?.id ?? cited[0]?.keys[0] ?? '-'].join(' '), wanted];
+  }).filter(([, got, wanted]) => got !== wanted);
+  allRight(wrong.map(([text, got, wanted]) => `${JSON.stringify(text)} -> ${got}, not ${wanted}`), rows.length);
+});
+
+test('no text keeps the search busy', () => {
+  const { heads, units, tails, sizes } = nasty;
+  const texts = units.flatMap((unit, at) => heads.flatMap((head, by) => sizes.map((size, on) =>
+    (head + unit.repeat(size / unit.length + 1).slice(0, size)).slice(0, size) + tails[(at + by + on) % tails.length]))).sort((a, b) => a.length - b.length);
+  findMatches(catalog, 'the index is built once');
+  const slow = [];
+  for (const text of texts) {
+    const start = process.cpuUsage();
+    findMatches(catalog, text);
+    // The answer on the screen looks the same text up once more.
+    if (text.length < 300) answerFor(catalog, text);
+    const { user, system } = process.cpuUsage(start);
+    // Processor time, so that a busy computer does not count; it is told in steps of 16 ms on Windows.
+    const spent = (user + system) / 1e6;
+    if (spent <= (text.length < 300 ? 0.2 : 1)) continue;
+    // The next one may take hours: the time can double with every character.
+    slow.push(`${JSON.stringify(text.slice(0, 40))} of ${text.length} characters: ${spent} s`);
+    break;
+  }
+  allRight(slow, texts.length);
+});
+
+test('a word that JavaScript knows itself is no name of a topic or an order', () => {
+  const { tagAliases } = catalog;
+  for (const word of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    assert.equal(canonicalTag({ tagAliases }, word), word);
+    assert.equal(canonicalTag({}, word), word);
+    assert.deepEqual(filterSources(catalog, { sort: word }), filterSources(catalog), word);
+  }
+  const [[former, now]] = Object.entries(tagAliases);
+  assert.equal(canonicalTag({ tagAliases }, former), now);
 });
 
 test('one letter is forgiven in a word, not two, and not in short words', () => {
@@ -303,6 +350,7 @@ test('a page address can be read, and long ones end in a checksum', () => {
   assert.equal(sourceSlug('arxiv:2502.12110'), 'arxiv-2502.12110');
   assert.equal(sourceSlug('url:https://www.example.org/A/b..c/?d=1'), 'example.org-a-b.c-d-1');
   assert.equal(sourcePath('github:owner/repo'), 's/github-owner-repo/');
+  assert.equal(sourceSlug('iso:15426-1'), 'iso-15426-1');
   const long = end => sourceSlug(`url:https://example.org/${'x'.repeat(120)}${end}`);
   assert.match(long('1'), /^example\.org-x+-[0-9a-z]{7}$/);
   assert.notEqual(long('1'), long('2'));

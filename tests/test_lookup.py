@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -31,6 +32,8 @@ CASES = read('tests/fixtures/identity-cases.json')
 EDITIONS = read('tests/fixtures/lookup-editions.json')
 GROUPS = read('tests/fixtures/lookup-real-texts.json')
 OLD = read('tests/fixtures/lookup-regression.json')
+NAMES = read('tests/fixtures/lookup-names.json')
+NASTY = read('tests/fixtures/lookup-nasty.json')
 SMALL = read('tests/fixtures/lookup-small.json')
 STRANGERS = read('tests/fixtures/lookup-strangers.json')
 HOLDER = {key: source for source in SOURCES for key in [source['id'], *source['keys']]}
@@ -67,6 +70,12 @@ def is_found(answer, source):
 def is_first(answer, source):
     # Two cards may share one title; either may come first then.
     return is_found(answer, source) and name_key(answer['matches'][0]['title']) == name_key(source['title'])
+
+
+def nasty_texts():
+    """Every head with every repeated unit in every size, each with one of the tails, the shortest first."""
+    return sorted([(head + (unit * (size // len(unit) + 1))[:size])[:size] + NASTY['tails'][(at + by + on) % len(NASTY['tails'])]
+                   for at, unit in enumerate(NASTY['units']) for by, head in enumerate(NASTY['heads']) for on, size in enumerate(NASTY['sizes'])], key=len)
 
 
 class LookupCase(unittest.TestCase):
@@ -186,6 +195,31 @@ class AnswerTests(LookupCase):
             if show(answer) != wanted or answer['matchCount'] != len(row.get('matches', [])):
                 wrong.append(f"{row['input']!r} -> {show(answer)}, not {wanted}")
         self.all_right(wrong, len(SMALL['answers']))
+
+    def test_ordinary_words_repositories_and_iso_numbers(self):
+        wrong = []
+        rows = [(text, wanted) for wanted, texts in NAMES['answers'].items() for text in texts]
+        for text, wanted in rows:
+            answer = find_matches(NAMES['catalog'], text)
+            first = [*(source['id'] for source in answer['matches']), *(row['keys'][0] for row in answer['cited']), '-'][0]
+            got = f"{answer['status']} {answer['basis'] or '-'} {first}"
+            if got != wanted:
+                wrong.append(f'{text!r} -> {got}, not {wanted}')
+        self.all_right(wrong, len(rows))
+
+    def test_no_text_keeps_the_command_line_busy(self):
+        find_matches(CATALOG, 'the index is built once')
+        slow, texts = [], nasty_texts()
+        for text in texts:
+            # Processor time, so that a busy computer does not count; it is told in steps of 16 ms on Windows.
+            start = time.process_time()
+            find_matches(CATALOG, text)
+            spent = time.process_time() - start
+            if spent > (0.2 if len(text) < 300 else 1):
+                slow.append(f'{text[:40]!r} of {len(text)} characters: {spent:.2f} s')
+                # The next one may take hours: the time can double with every character.
+                break
+        self.all_right(slow, len(texts))
 
     def test_one_letter_is_forgiven_in_a_word(self):
         for first, second, same in SMALL['almostSame']:
@@ -358,6 +392,7 @@ class ParityTests(LookupCase):
             text.replace('https://', 'http://www.'), text + '?utm_source=a&b=2&a=1#frag', text.replace('/', '%2F', 1), f'\u3000{text}\u200b\n',
             ' '.join(words[:max(1, len(words) // 2)]), ' '.join(words[len(words) // 2:]), text[:max(2, pick.randrange(len(text) + 1))],
             text.replace('e', '', 1), text.replace('.', ' '), text.replace(' ', '\u00a0'), f'https://web.archive.org/web/2026/{text}', f'Kim et al. (2025). {text}. Journal, 3(1).',
+            f'{text} paper', f'{text} 논문을 이미 참고했나요?', f'have we cited the {text} repo', f'GitHub - {text}: a tool',
         ])
 
     def test_both_languages_answer_thousands_of_texts_alike(self):
@@ -372,8 +407,10 @@ class ParityTests(LookupCase):
         self.compare(inputs, str(ROOT / 'data/catalog.json'), ask)
 
     def test_both_languages_agree_on_a_small_catalogue(self):
-        inputs = ODD + [row['input'] for row in SMALL['answers']] + SMALL['identifiers'] + SMALL['words']
+        inputs = ODD + [row['input'] for row in SMALL['answers']] + SMALL['identifiers'] + SMALL['words'] + [text for text in nasty_texts() if len(text) < 300]
         self.compare(inputs, SMALL['catalog'], lambda text: find_matches(SMALL['catalog'], text))
+        inputs = [text for texts in NAMES['answers'].values() for text in texts]
+        self.compare(inputs, NAMES['catalog'], lambda text: find_matches(NAMES['catalog'], text))
 
     def test_a_dot_in_a_rule_means_the_same_in_both_languages(self):
         # In JavaScript the dot stops at a carriage return and at U+2028, in Python it does not.
@@ -391,6 +428,7 @@ class PageAddressTests(LookupCase):
     def test_a_page_address_can_be_read_and_long_ones_end_in_a_checksum(self):
         self.assertEqual(identity.source_slug('arxiv:2502.12110'), 'arxiv-2502.12110')
         self.assertEqual(identity.source_slug('url:https://www.example.org/A/b..c/?d=1'), 'example.org-a-b.c-d-1')
+        self.assertEqual(identity.source_slug('iso:15426-1'), 'iso-15426-1')
         long = [identity.source_slug(f"url:https://example.org/{'x' * 120}{end}") for end in '12']
         self.assertRegex(long[0], r'\Aexample\.org-x+-[0-9a-z]{7}\Z')
         self.assertNotEqual(*long)

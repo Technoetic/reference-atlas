@@ -1,0 +1,190 @@
+{
+ "about": "Names with ordinary words around them, 'owner/repository' inside a text and ISO numbers, on a catalogue of their own.",
+ "catalog": {
+  "sources": [
+   {
+    "id": "arxiv:2502.12110",
+    "title": "A-MEM: Agentic Memory for LLM Agents",
+    "url": "https://arxiv.org/abs/2502.12110",
+    "keys": [
+     "arxiv:2502.12110"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "arxiv:2406.13352",
+    "title": "AgentDojo: A Dynamic Environment for Agents",
+    "url": "https://arxiv.org/abs/2406.13352",
+    "keys": [
+     "arxiv:2406.13352"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "github:pgvector/pgvector",
+    "title": "pgvector/pgvector",
+    "url": "https://github.com/pgvector/pgvector",
+    "keys": [
+     "github:pgvector/pgvector"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/dm-bench",
+    "title": "Data Matrix Benchmark",
+    "url": "https://example.org/url:https://example.org/dm-bench",
+    "keys": [
+     "url:https://example.org/dm-bench"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/docs",
+    "title": "Acme Docs",
+    "url": "https://example.org/url:https://example.org/docs",
+    "keys": [
+     "url:https://example.org/docs"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "iso:15415",
+    "title": "ISO/IEC 15415:2024 Bar code symbol print quality",
+    "url": "https://www.iso.org/standard/76584.html",
+    "keys": [
+     "iso:15415"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "iso:15426-1",
+    "title": "ISO/IEC 15426-1:2023 Bar code verifier conformance",
+    "url": "https://www.iso.org/standard/83389.html",
+    "keys": [
+     "iso:15426-1"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/guide",
+    "title": "Verification Guide (ISO/IEC 15415 / ISO/IEC 15416)",
+    "url": "https://example.org/url:https://example.org/guide",
+    "keys": [
+     "url:https://example.org/guide"
+    ],
+    "aliases": []
+   }
+  ],
+  "cited": [
+   {
+    "keys": [
+     "name:memgpt"
+    ],
+    "title": "MemGPT"
+   },
+   {
+    "keys": [
+     "iso:9001"
+    ],
+    "title": "ISO 9001"
+   },
+   {
+    "keys": [
+     "name:iso 13485 fda 21 cfr part 11"
+    ],
+    "title": "ISO 13485 & FDA 21 CFR Part 11"
+   },
+   {
+    "keys": [
+     "github:acme/only-named"
+    ],
+    "title": "acme/only-named"
+   }
+  ]
+ },
+ "answers": {
+  "possible name arxiv:2406.13352": [
+   "AgentDojo",
+   "AgentDojo paper",
+   "the official AgentDojo code repository",
+   "AgentDojo 논문",
+   "AgentDojo 저장소",
+   "AgentDojo 이미 참고했나?",
+   "AgentDojo를 이미 인용했나요?",
+   "AgentDojo 봤나요",
+   "AgentDojo 있나요",
+   "AgentDojo 참고했어?",
+   "AgentDojo 썼나",
+   "have we cited AgentDojo",
+   "Do we already use AgentDojo?",
+   "「AgentDojo」은 이미 참고한 자료인가?"
+  ],
+  "possible name arxiv:2502.12110": [
+   "A-MEM paper",
+   "A-MEM 저장소",
+   "have we cited the A-MEM paper before?"
+  ],
+  "possible name url:https://example.org/dm-bench": [
+   "Data Matrix Benchmark",
+   "Data Matrix benchmark 논문"
+  ],
+  "possible name url:https://example.org/docs": [
+   "Acme Docs",
+   "official Acme docs"
+  ],
+  "possible mentioned github:pgvector/pgvector": [
+   "GitHub - pgvector/pgvector: Open-source vector similarity search for Postgres",
+   "pgvector/pgvector 저장소",
+   "uses: pgvector/pgvector@v0.8"
+  ],
+  "cited mentioned github:acme/only-named": [
+   "GitHub - acme/only-named: a tool"
+  ],
+  "known identifier iso:15415": [
+   "ISO/IEC 15415:2011",
+   "ISO 15415",
+   "iso:15415"
+  ],
+  "known identifier iso:15426-1": [
+   "ISO/IEC 15426-1"
+  ],
+  "possible related iso:15426-1": [
+   "ISO/IEC 15426-2:2023",
+   "ISO/IEC 15426"
+  ],
+  "possible mentioned iso:15415": [
+   "ISO 15415 grade B",
+   "KS X ISO/IEC 15415 개정판을 봤나요"
+  ],
+  "possible related url:https://example.org/guide": [
+   "ISO/IEC 15416:2025"
+  ],
+  "cited identifier iso:9001": [
+   "ISO 9001",
+   "ISO 9001:2015"
+  ],
+  "cited mentioned iso:9001": [
+   "ISO 9001 certified"
+  ],
+  "cited related name:iso 13485 fda 21 cfr part 11": [
+   "ISO 13485:2016"
+  ],
+  "not_found - -": [
+   "Nobody paper",
+   "Nobody 논문을 이미 참고했나요?",
+   "Data Matrix paper",
+   "source code",
+   "논문",
+   "and/or",
+   "read/write 저장소",
+   "GitHub - nobody/nothing: a tool",
+   "mirror.example.net/r/pgvector/pgvector/tags",
+   "ISO 2024",
+   "ISO 18004",
+   "ISO 90011 certified"
+  ],
+  "cited name name:memgpt": [
+   "MemGPT 논문"
+  ]
+ }
+}

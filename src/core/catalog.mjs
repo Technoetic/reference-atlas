@@ -14,7 +14,7 @@ for (const row of releases) for (const id of row.added) if (!added.has(id)) adde
 export const addedIn = id => added.get(id);
 
 /** The current name of a topic; links made with the old names keep working. */
-export const canonicalTag = (catalog, tag) => catalog.tagAliases?.[tag] ?? tag;
+export const canonicalTag = ({ tagAliases = {} }, tag) => (Object.hasOwn(tagAliases, tag) ? tagAliases[tag] : tag);
 
 const lines = source => source.uses.reduce((sum, use) => sum + (use.count ?? use.evidence?.length ?? 0), 0);
 const byTitle = (a, b) => a.title.localeCompare(b.title, 'ko', { sensitivity: 'base' });
@@ -91,7 +91,7 @@ export function filterSources(catalog, { query = '', plugin = 'all', compare = '
     if (release === 'recent') return added.has(source.id);
     return !batch || batch.has(source.id);
   });
-  const order = ORDERS[sort];
+  const order = Object.hasOwn(ORDERS, sort) && ORDERS[sort];
   if (order) rows.sort((a, b) => order(a, b) || byTitle(a, b));
   else if (found.scores) rows.sort((a, b) => found.scores.get(b) - found.scores.get(a) || b.uses.length - a.uses.length || byTitle(a, b));
   else if (!found.ranked) rows.sort(byTitle);

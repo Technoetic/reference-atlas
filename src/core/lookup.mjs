@@ -1,15 +1,20 @@
 // Answers one question: is this source already in the catalogue?
 // scripts/reference_identity.py gives the same answers from the same steps.
 import { canonicalKey, editionKey, foldKey, nameKey, tidy } from './identity.mjs';
+import rules from './identity-rules.mjs';
 import { OWNER, repositories } from './plugins.mjs';
 
 const STOP = new Set('a an and are as at by for from in into is it of on or the to via with'.split(' '));
+const ORDINARY = new RegExp(`^(?:${rules.ordinary.join('|')})$`);
+const MOST_ORDINARY = 8;
 // Addresses and numbers inside a sentence or a citation.
 const ADDRESS = /https?:\/\/[^\s<>"'`]+/gi;
+const STANDARD = /\b(?:iso|iec)(?:[/ -](?:iso|iec|ieee|astm|cie|ts|tr|pas|dis|fdis|cd)){0,3}[ :-]{0,2}\d{3,5}(?:-\d{1,4})*(?::\d{4})?\b/gi;
 const MENTION = new RegExp([ADDRESS.source, /\b10\.\d{4,9}\/[^\s"'`]+/, /\bgithub\.com\/[\w.-]+\/[\w.-]+/, /\barxiv[: ]*\d{4}\.\d{4,5}/, /\b\d{4}\.\d{4,5}\b/,
   /\brfc[ -]?\d{3,5}\b/, /\bdraft-[a-z0-9]+-[a-z0-9-]+/, /\bfips(?: pub)?[ -]?\d{2,3}(?:-\d)?\b/, /\b(?:nist[ -]sp|nist|sp)[ -]?(?:800|1800)-\d+[a-z]?(?:-\d+)?\b(?: part \d\b)?(?: rev\.? ?\d\b)?/,
-  /\bcve-\d{4}-\d{4,}/, /\bghsa(?:-[a-z0-9]{4}){3}/].map(part => part.source ?? part).join('|'), 'gi');
-const LABELLED = new RegExp(`(?:(?:url|link|doi|see|source|available|from|via|at|출처|링크|참고|주소|원문)[\\s:=]*)*${ADDRESS.source}`, 'gi');
+  /\bcve-\d{4}-\d{4,}/, /\bghsa(?:-[a-z0-9]{4}){3}/, STANDARD.source].map(part => part.source ?? part).join('|'), 'gi');
+const LABELLED = new RegExp(`(?:(?:url|link|doi|see|source|available|from|via|at|출처|링크|참고|주소|원문)[\\s:=]*){0,5}${ADDRESS.source}`, 'gi');
+const REPOSITORY = /(?<![\w./-])[\w.-]+\/[\w.-]+(?![\w/-])/g;
 const VULNERABILITY = /\bcve-\d{4}-\d{4,}|\bghsa(?:-[a-z0-9]{4}){3}/gi;
 // The catalogue describes what these repositories cite, not the repositories themselves.
 const CITING = new Set(repositories.flatMap(({ slug, former }) => [slug, ...former.filter(name => !/[ &]/.test(name))])
@@ -33,6 +38,9 @@ const push = (map, key, value) => {
   else if (!list.includes(value)) list.push(value);
 };
 
+/** "A-MEM: Agentic Memory for LLM Agents" is called A-MEM. */
+const shortName = title => nameKey(title.split(/:|\s[-–—]\s/)[0]);
+
 /** The identifiers a text mentions, each once, in order. */
 function mentionsIn(text) {
   const keys = new Map();
@@ -43,9 +51,11 @@ function mentionsIn(text) {
   return [...keys.values()];
 }
 
-const vulnerabilities = text => (text.match(VULNERABILITY) ?? []).map(id => id.toLowerCase());
+/** What a text is about: a vulnerability, or a standard whatever its part and year. */
+const subjects = text => [...(text.match(VULNERABILITY) ?? []).map(id => id.toLowerCase()),
+  ...(text.match(STANDARD) ?? []).flatMap(part => strongKey(part)?.match(/^iso:\d+/) ?? [])];
 
-/** Looser ties between addresses: a fork, a project page, a package, a publisher's number, a page about a vulnerability. */
+/** Looser ties between addresses: a fork, a project page, a package, a publisher's number, a page about the same subject. */
 function relations(folded, text) {
   const out = [];
   const repo = folded.match(/^github:([^/]+)\/(.+)$/);
@@ -59,7 +69,7 @@ function relations(folded, text) {
   if (numbered) out.push(`ieee:${numbered[1]}`);
   const article = folded.match(/^(?:doi:10\.1609\/([a-z]+)\..+\.|url:ojs\.aaai\.org\/index\.php\/([a-z]+)\/article\/(?:view|download)\/)(\d+)(?:\/\d+)?$/);
   if (article) out.push(`aaai:${article[1] ?? article[2]}/${article[3]}`);
-  return [...out, ...vulnerabilities(text)];
+  return [...out, ...subjects(text)];
 }
 
 function buildIndex(catalog) {
@@ -86,10 +96,12 @@ function buildIndex(catalog) {
   for (const name of index.names) name.weight = name.words.reduce((sum, word) => sum + rarity(index, word), 0);
   for (const row of index.rows) for (const key of row.keys) {
     const folded = strongKey(key);
-    if (!folded) continue;
-    index.cited.set(folded, row);
-    for (const near of [editionKey(folded), ...vulnerabilities(folded)]) push(index.nearRows, near, row);
+    if (folded) index.cited.set(folded, row);
+    for (const near of folded ? [editionKey(folded), ...subjects(folded)] : subjects(row.title)) push(index.nearRows, near, row);
   }
+  const titles = [...sources.flatMap(source => [source.title, ...(source.aliases ?? [])]), ...index.rows.map(row => row.title)].filter(text => typeof text === 'string');
+  index.known = new Set([...index.names.map(name => name.key), ...titles.flatMap(title => [nameKey(title), shortName(title)])]);
+  index.known.delete('');
   // Identifiers without editions share nothing.
   index.editions.delete(null);
   index.nearRows.delete(null);
@@ -168,7 +180,7 @@ function lookUp(index, key, text) {
   if (ties.length) return answer('possible', key, 'related', ties);
   const rows = index.nearRows.get(edition);
   if (rows) return answer('cited', key, 'version', [], rows);
-  const about = vulnerabilities(folded).flatMap(id => index.nearRows.get(id) ?? []);
+  const about = subjects(folded).flatMap(id => index.nearRows.get(id) ?? []);
   return about.length ? answer('cited', key, 'related', [], about) : null;
 }
 
@@ -194,6 +206,22 @@ function findMentioned(index, text) {
   return first ? findName(index, text, first) : answer('invalid', null, null);
 }
 
+/** The names left when ordinary words before and after are dropped, as few as possible first: "the a mem paper" -> "a mem". */
+function* bareNames(key) {
+  const all = key.split(' ');
+  const first = all.findIndex(word => !ORDINARY.test(word));
+  if (first < 0) return;
+  const after = all.length - 1 - all.findLastIndex(word => !ORDINARY.test(word));
+  const [most, last] = [Math.min(first, MOST_ORDINARY), Math.min(after, MOST_ORDINARY)];
+  for (let dropped = 1; dropped <= most + last; dropped += 1) {
+    for (let head = Math.max(0, dropped - last); head <= Math.min(most, dropped); head += 1) yield all.slice(head, all.length - dropped + head).join(' ');
+  }
+}
+
+/** "owner/repository" inside a text counts only when the catalogue knows it: "and/or" looks the same. */
+const repositoriesIn = (index, text) => (text.match(REPOSITORY) ?? []).map(pair => strongKey(`github:${pair}`))
+  .filter(folded => index.strong.has(folded) || index.cited.has(folded));
+
 function findName(index, text, key) {
   // "owner/repository" and "example.org" are identifiers only when the catalogue knows them.
   for (const guess of [`github:${text}`, `https://${text}`]) {
@@ -201,7 +229,12 @@ function findName(index, text, key) {
     const folded = strongKey(guess);
     if (folded && (index.strong.has(folded) || index.cited.has(folded) || CITING.has(folded))) return lookUp(index, canonicalKey(guess).key, text);
   }
-  const answers = mentionsIn(text).map(mention => lookUp(index, mention, mention)).filter(Boolean);
+  const answers = [...mentionsIn(text), ...repositoriesIn(index, text)].map(mention => lookUp(index, mention, mention)).filter(Boolean);
+  const wanted = nameKey(text);
+  if (!answers.length && !index.known.has(wanted)) {
+    const name = [...bareNames(wanted)].find(bare => index.known.has(bare));
+    if (name) return findName(index, name, `name:${name}`);
+  }
   const pick = status => answers.filter(row => row.status === status);
   const mentioned = pick('known').flatMap(row => row.matches);
   // An address decides. A number ranks above a name inside the text and below a name that is the whole text.
@@ -211,9 +244,7 @@ function findName(index, text, key) {
   if (named.length) return answer('possible', key, mentioned.length ? 'mentioned' : 'name', named.map(([source]) => source));
   const near = pick('possible').flatMap(row => row.matches);
   if (near.length) return answer('possible', key, 'related', near);
-  const wanted = nameKey(text);
-  // "MemGPT: Towards LLMs as Operating Systems" is the row called MemGPT.
-  const short = nameKey(text.split(/:|\s[-–—]\s/)[0]);
+  const short = shortName(text);
   const cited = [...pick('cited').flatMap(row => row.cited), ...index.rows.filter(({ title }) => wanted.length > 3
     && (nameKey(title).includes(wanted) || nameKey(title) === short))];
   return cited.length ? answer('cited', key, 'name', [], [...new Set(cited)]) : answer('not_found', key, null);

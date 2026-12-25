@@ -33,7 +33,7 @@ def repository(plugin):
 
 
 # What JavaScript means by \s; Python's own set differs in a few characters.
-SPACE = '\\t\\n\\x0b\\f\\r \\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff'
+SPACE = '\t\n\x0b\f\r \u00a0\u1680' + ''.join(map(chr, range(0x2000, 0x200b))) + '\u2028\u2029\u202f\u205f\u3000\ufeff'
 SPACES = re.compile(f'[{SPACE}]+')
 ANY_CASE = re.ASCII | re.IGNORECASE
 
@@ -61,8 +61,8 @@ URL_PARTS = re.compile(r'(https?)://([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#.*)?', AN
 AUTHORITY = _pattern(r'[^\s:@\[\]/\\]+(?::\d{1,5})?')
 BARE_HOST = _pattern(r'(?:[a-z0-9-]+\.)+[a-z]{2,24}(?::\d{1,5})?/\S*')
 NIST_STATUS = re.compile(r'final|draft|archive|errata.*|(?:[0-9]|i|f|ir)?p(?:r)?d(?:-.*)?|upd[0-9]*|download')
-MARKDOWN = _pattern(r'!?\[[^\]]*\]\((https?://[^\s)]+(?:\([^\s)]*\)[^\s)]*)*)(?:\s+"[^"]*")?\)')
-SSH = _pattern(r'(?:ssh://)?git@([\w.-]+)[:/](.+)')
+MARKDOWN = _pattern(r'!?\[[^\]]*\]\((https?://[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)(?:\s+"[^"]*")?\)')
+SSH = _pattern(r'(?:(?:git\+)?ssh://)?git@([\w.-]+)[:/](.+)')
 WWW = _pattern(r'www\.\S+')
 # A Korean ending belongs to the noun before it only when that noun is written in ASCII or stands in quotes.
 PARTICLES = f"(?:{'|'.join(_TABLE['particles'])})"
@@ -72,11 +72,11 @@ CLOSERS = {')': '(', ']': '[', '}': '{', '>': '<'}
 WRAPPERS = ['()', '[]', '<>', '""', "''", '``', '“”', '‘’', '「」', '『』']
 KINDS = {'arxiv': ('paper', 'https://arxiv.org/abs/{}'), 'doi': ('paper', 'https://doi.org/{}'),
          'github': ('project', 'https://github.com/{}'), 'cve': ('reference', 'https://www.cve.org/CVERecord?id={}'),
-         'ghsa': ('reference', 'https://github.com/advisories/{}')}
+         'ghsa': ('reference', 'https://github.com/advisories/{}'), 'iso': ('reference', 'https://www.iso.org/search.html?q={}')}
 
 
 def _trim(text):
-    return re.sub(f'^[{SPACE}]+|[{SPACE}]+$', '', text)
+    return text.strip(SPACE)
 
 
 def _trim_end(text):
@@ -107,6 +107,8 @@ def _nist(text):
 
 
 FILTERS = {'lower': str.lower, 'upper': str.upper, 'pad3': lambda text: text.rjust(3, '0'), 'pad4': lambda text: text.rjust(4, '0'),
+           # Google writes www.example-site.org as www-example--site-org.
+           'host': lambda text: text.replace('-', '.').replace('..', '-'),
            'package': lambda text: re.sub('[-_.]+', '-', text.lower()), 'doi': lambda text: _trim_end(text.lower()), 'nist': _nist}
 UNKNOWN = object()
 
@@ -140,7 +142,7 @@ def name_key(value):
 
 def _unquote(text):
     for opening, closing in WRAPPERS:
-        body = re.sub(f'[{SPACE}.,;:!?]+$', '', text)
+        body = text.rstrip(SPACE + '.,;:!?')
         if len(body) > 2 and body.startswith(opening) and body.endswith(closing):
             text = _trim(body[1:-1])
     return text
@@ -153,7 +155,7 @@ def tidy(value):
     if markdown:
         return markdown[1]
     text = _unquote(line)
-    bare = re.sub(f'[{SPACE}.,;:!?]+$', '', text)
+    bare = text.rstrip(SPACE + '.,;:!?')
     noun = LAST_ENDING.sub('', bare)
     return text if noun == bare else _unquote(noun)
 
@@ -271,15 +273,20 @@ def edition_key(folded):
 # --- looking a source up -----------------------------------------------------
 
 STOP = set('a an and are as at by for from in into is it of on or the to via with'.split())
+ORDINARY = _pattern('|'.join(_TABLE['ordinary']))
+MOST_ORDINARY = 8
 # Addresses and numbers inside a sentence or a citation.
 ADDRESS = r"""https?://[^\s<>"'`]+"""
+STANDARD = r'\b(?:iso|iec)(?:[/ -](?:iso|iec|ieee|astm|cie|ts|tr|pas|dis|fdis|cd)){0,3}[ :-]{0,2}\d{3,5}(?:-\d{1,4})*(?::\d{4})?\b'
 MENTION = _pattern('|'.join([
     ADDRESS, r"""\b10\.\d{4,9}/[^\s"'`]+""", r'\bgithub\.com/[\w.-]+/[\w.-]+', r'\barxiv[: ]*\d{4}\.\d{4,5}', r'\b\d{4}\.\d{4,5}\b',
     r'\brfc[ -]?\d{3,5}\b', r'\bdraft-[a-z0-9]+-[a-z0-9-]+', r'\bfips(?: pub)?[ -]?\d{2,3}(?:-\d)?\b',
     r'\b(?:nist[ -]sp|nist|sp)[ -]?(?:800|1800)-\d+[a-z]?(?:-\d+)?\b(?: part \d\b)?(?: rev\.? ?\d\b)?',
-    r'\bcve-\d{4}-\d{4,}', r'\bghsa(?:-[a-z0-9]{4}){3}']))
-LABELLED = _pattern(r'(?:(?:url|link|doi|see|source|available|from|via|at|출처|링크|참고|주소|원문)[\s:=]*)*' + ADDRESS)
+    r'\bcve-\d{4}-\d{4,}', r'\bghsa(?:-[a-z0-9]{4}){3}', STANDARD]))
+LABELLED = _pattern(r'(?:(?:url|link|doi|see|source|available|from|via|at|출처|링크|참고|주소|원문)[\s:=]*){0,5}' + ADDRESS)
+REPOSITORY = re.compile(r'(?<![\w./-])[\w.-]+/[\w.-]+(?![\w/-])', re.ASCII)
 VULNERABILITY = _pattern(r'\bcve-\d{4}-\d{4,}|\bghsa(?:-[a-z0-9]{4}){3}')
+STANDARDS = _pattern(STANDARD)
 # The catalogue describes what these repositories cite, not the repositories themselves.
 CITING = {f'github:{OWNER}/{name}'.lower() for row in REPOSITORY_LIST for name in [row['slug'], *row['former']] if not re.search('[ &]', name)}
 MAX_MATCHES = 20
@@ -297,6 +304,11 @@ def _words(key):
     return [word for word in every if word not in STOP] or every
 
 
+def _short_name(title):
+    """'A-MEM: Agentic Memory for LLM Agents' is called A-MEM."""
+    return name_key(re.split(f':|[{SPACE}][-–—][{SPACE}]', title)[0])
+
+
 def _mentions(text):
     """The identifiers a text mentions, each once, in order."""
     keys = {}
@@ -307,12 +319,14 @@ def _mentions(text):
     return list(keys.values())
 
 
-def _vulnerabilities(text):
-    return [found.lower() for found in VULNERABILITY.findall(text)]
+def _subjects(text):
+    """What a text is about: a vulnerability, or a standard whatever its part and year."""
+    standards = [re.match('iso:[0-9]+', _strong(part) or '') for part in STANDARDS.findall(text)]
+    return [found.lower() for found in VULNERABILITY.findall(text)] + [found[0] for found in standards if found]
 
 
 def _relations(folded, text):
-    """Looser ties between addresses: a fork, a project page, a package, a publisher's number, a page about a vulnerability."""
+    """Looser ties between addresses: a fork, a project page, a package, a publisher's number, a page about the same subject."""
     out = []
     repo = re.fullmatch('github:([^/]+)/(.+)', folded)
     if repo:
@@ -331,7 +345,7 @@ def _relations(folded, text):
     article = re.fullmatch(r'(?:doi:10\.1609/([a-z]+)\..+\.|url:ojs\.aaai\.org/index\.php/([a-z]+)/article/(?:view|download)/)([0-9]+)(?:/[0-9]+)?', folded)
     if article:
         out.append(f'aaai:{article[1] or article[2]}/{article[3]}')
-    return out + _vulnerabilities(text)
+    return out + _subjects(text)
 
 
 class Index:
@@ -381,12 +395,13 @@ class Index:
         for row in self.rows:
             for key in row['keys']:
                 folded = _strong(key)
-                if not folded:
-                    continue
-                self.cited[folded] = row
-                for near in [edition_key(folded), *_vulnerabilities(folded)]:
+                if folded:
+                    self.cited[folded] = row
+                for near in [edition_key(folded), *_subjects(folded)] if folded else _subjects(row['title']):
                     if near:
                         self._push(self.near_rows, near, row)
+        titles = [text for source in self.sources for text in [source.get('title'), *source.get('aliases', [])] if isinstance(text, str)] + [row['title'] for row in self.rows]
+        self.known = {name['key'] for name in self.names} | {name for title in titles for name in (name_key(title), _short_name(title))} - {''}
 
     def _keep(self, key, source):
         if key:
@@ -505,7 +520,7 @@ def _look_up(index, key, text):
         return _answer('possible', key, 'related', ties)
     if edition in index.near_rows:
         return _answer('cited', key, 'version', [], index.near_rows[edition])
-    about = [row for found in _vulnerabilities(folded) for row in index.near_rows.get(found, [])]
+    about = [row for found in _subjects(folded) for row in index.near_rows.get(found, [])]
     return _answer('cited', key, 'related', [], about) if about else None
 
 
@@ -543,6 +558,24 @@ def _once(rows):
     return out
 
 
+def _bare_names(key):
+    """The names left when ordinary words before and after are dropped, as few as possible first: 'the a mem paper' -> 'a mem'."""
+    every = key.split(' ')
+    kept = [at for at, word in enumerate(every) if not ORDINARY.fullmatch(word)]
+    if not kept:
+        return
+    most, last = min(kept[0], MOST_ORDINARY), min(len(every) - 1 - kept[-1], MOST_ORDINARY)
+    for dropped in range(1, most + last + 1):
+        for head in range(max(0, dropped - last), min(most, dropped) + 1):
+            yield ' '.join(every[head:len(every) - dropped + head])
+
+
+def _repositories(index, text):
+    """'owner/repository' inside a text counts only when the catalogue knows it: 'and/or' looks the same."""
+    keys = [_strong(f'github:{pair}') for pair in REPOSITORY.findall(text)]
+    return [key for key in keys if key in index.strong or key in index.cited]
+
+
 def _find_name(index, text, key):
     # "owner/repository" and "example.org" are identifiers only when the catalogue knows them.
     if re.fullmatch(r'[\w.-]+(?:/[\w.-]+)?', text, re.ASCII):
@@ -550,7 +583,12 @@ def _find_name(index, text, key):
             folded = _strong(guess)
             if folded and (folded in index.strong or folded in index.cited or folded in CITING):
                 return _look_up(index, canonical_key(guess)['key'], text)
-    answers = [found for found in (_look_up(index, mention, mention) for mention in _mentions(text)) if found]
+    answers = [found for found in (_look_up(index, mention, mention) for mention in _mentions(text) + _repositories(index, text)) if found]
+    wanted = name_key(text)
+    if not answers and wanted not in index.known:
+        name = next((bare for bare in _bare_names(wanted) if bare in index.known), None)
+        if name:
+            return _find_name(index, name, f'name:{name}')
     mentioned = [source for found in answers if found['status'] == 'known' for source in found['matches']]
     # An address decides. A number ranks above a name inside the text and below a name that is the whole text.
     named = _by_name(index, name_key(LABELLED.sub(' ', text)), mentioned, 1000001 if re.search('https?://', text, ANY_CASE) else SURE)
@@ -563,9 +601,7 @@ def _find_name(index, text, key):
     near = [source for found in answers if found['status'] == 'possible' for source in found['matches']]
     if near:
         return _answer('possible', key, 'related', near)
-    wanted = name_key(text)
-    # "MemGPT: Towards LLMs as Operating Systems" is the row called MemGPT.
-    short = name_key(re.split(f':|[{SPACE}][-–—][{SPACE}]', text)[0])
+    short = _short_name(text)
     rows = _once([row for found in cited for row in found['cited']]
                  + [row for row in index.rows if len(wanted) > 3 and (wanted in name_key(row['title']) or name_key(row['title']) == short)])
     return _answer('cited', key, 'name', [], rows) if rows else _answer('not_found', key, None)

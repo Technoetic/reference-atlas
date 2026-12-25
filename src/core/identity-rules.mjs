@@ -5,20 +5,32 @@ export default {
     "{1} is a captured group, {1|lower} passes it through a named filter, and null means the address names no source.",
     "links see 'host/path?query' without scheme, 'www.' or a final slash, percent-decoded. texts see plain input.",
     "keys rewrite one identifier into the one used for the same work. editions name the document behind its versions;",
-    "for other addresses, drops take the language and the version out of the path. particles are Korean endings of a noun."
+    "for other addresses, drops take the language and the version out of the path. particles are Korean endings of a noun.",
+    "ordinary words say nothing about which source is meant: 'A-MEM paper' asks about A-MEM."
   ],
   "particles": ["을", "를", "은", "는", "이", "가", "의", "에", "에서", "에게", "에는", "에도", "에서는", "에서도", "에서의", "로", "으로", "로는", "으로는", "로서", "으로서", "로써", "으로써", "와", "과", "와의", "과의", "랑", "이랑", "도", "만", "만의", "부터", "까지", "까지의", "보다", "처럼", "마다", "대로", "이나", "나", "이란", "란", "이라는", "라는", "이라고", "라고", "이다", "입니다", "이며", "이고"],
-  "tracking": ["utm_.*", "gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "yclid", "mc_cid", "mc_eid", "igshid", "_hsenc", "_hsmi", "ref_src", "ref_url", "hl"],
+  "ordinary": [
+    "papers?", "articles?", "repos?", "repositor(?:y|ies)", "github", "codes?", "sources?", "librar(?:y|ies)", "packages?", "tools?", "projects?", "datasets?", "benchmarks?", "docs?", "documentation",
+    "official", "specs?", "specifications?", "standards?", "arxiv", "pdf", "links?", "an?", "the", "this", "that", "of", "for", "about", "on", "in", "at", "to", "is", "are", "was", "it", "has", "have", "had", "been",
+    "do", "does", "did", "we", "you", "i", "any", "ever", "already", "yet", "before", "here", "there", "use[ds]?", "using", "cite[ds]?", "citing", "read", "seen?", "know", "known", "look(?:ed)?", "refer(?:ence|enced|red)?s?", "listed", "mentioned",
+    "(?:논문|저장소|깃허브|자료|문서|글|규격|표준|도구|벤치마크|데이터셋|코드|소스|오픈소스|라이브러리|패키지|프로젝트|공식|원문|링크|목록)(?:을|를|은|는|이|가|의|도|에|에도|에서|로|으로|인|인가|인가요|인지|입니까|이야|야|예요|이에요)?",
+    "이|그|이거|이것|우리|우리가|혹시|이미|벌써|전에|예전에|기존에|지금|아직|여기|여기에|어디|어디에|어디서|적|적이|적은|적도",
+    "(?:참고|인용|사용|활용|검토|등록|언급|반영)(?:한|된|할|했|됐|하였|되었|하|되)?(?:나|나요|니|냐|어|어요|는가|는지|습니까|던가|을까|을까요|던|지|죠|음|다|고|돼)?",
+    "(?:봤|보았|썼|쓰|읽었|넣었|있|있었|없|없었)(?:나|나요|니|냐|어|어요|는가|는지|는|습니까|던가|을까|을까요|던|지|죠|음|다)", "본|쓴|읽은"
+  ],
+  "tracking": ["utm_.*", "gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "yclid", "mc_cid", "mc_eid", "igshid", "_hsenc", "_hsmi", "ref_src", "ref_url", "hl", "_x_tr_.*"],
   "unwrap": [
     ["web\\.archive\\.org/web/[^/]+/(https?:/{1,2}.+)", "{1}"],
     ["r\\.jina\\.ai/(https?:/{1,2}.+)", "{1}"],
-    ["google\\.[a-z.]+/url\\?(?:.*&)?(?:q|url)=(https?:[^&]+).*", "{1}"]
+    ["google\\.[a-z.]+/url\\?(?:.*&)?(?:q|url)=(https?:[^&]+).*", "{1}"],
+    ["([a-z0-9-]+)\\.translate\\.goog(/.*)?", "https://{1|host}{2}"]
   ],
   "links": [
-    ["(?:(?:export|browse)\\.)?arxiv\\.org/(?:abs|pdf|html|ps|e-print|src|format|tb)/(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf|\\.ps)?(?:[/?].*)?", "arxiv:{1}"],
-    ["(?:(?:export|browse)\\.)?arxiv\\.org/(?:abs|pdf|html|ps|e-print|src|format|tb)/([a-z-]+)(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?(?:\\.pdf|\\.ps)?(?:[/?].*)?", "arxiv:{1|lower}/{2}"],
-    ["(?:(?:export|browse)\\.)?arxiv\\.org/(?:abs|pdf|html|ps|e-print|src|format|tb)(?:/.*)?", null],
-    ["(?:ar5iv\\.labs\\.arxiv\\.org|ar5iv\\.org|alphaxiv\\.org|xxx\\.lanl\\.gov|huggingface\\.co/papers|hf\\.co/papers|scirate\\.com|papers\\.cool|emergentmind\\.com|arxiv-vanity\\.com|semanticscholar\\.org|api\\.semanticscholar\\.org|catalyzex\\.com|scholar\\.archive\\.org)/(?:[^?]*/)?(?:arxiv[:.])?(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf)?(?:[/?].*)?", "arxiv:{1}"],
+    ["(?:(?:[a-z0-9-]+\\.)?arxiv\\.org|xxx\\.lanl\\.gov)/(?:abs|pdf|html|ps|e-print|src|format|tb|bibtex)/(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf|\\.ps)?(?:[/?].*)?", "arxiv:{1}"],
+    ["(?:(?:[a-z0-9-]+\\.)?arxiv\\.org|xxx\\.lanl\\.gov)/(?:abs|pdf|html|ps|e-print|src|format|tb|bibtex)/([a-z-]+)(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?(?:\\.pdf|\\.ps)?(?:[/?].*)?", "arxiv:{1|lower}/{2}"],
+    ["(?:(?:[a-z0-9-]+\\.)?arxiv\\.org|xxx\\.lanl\\.gov)/(?:abs|pdf|html|ps|e-print|src|format|tb|bibtex)(?:/.*)?", null],
+    ["(?:ar5iv\\.labs\\.arxiv\\.org|ar5iv\\.org|alphaxiv\\.org|huggingface\\.co/papers|hf\\.co/papers|scirate\\.com|papers\\.cool|emergentmind\\.com|arxiv-vanity\\.com|semanticscholar\\.org|api\\.semanticscholar\\.org|catalyzex\\.com|scholar\\.archive\\.org)/(?:[^?]*/)?(?:arxiv[:.])?(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf)?(?:[/?].*)?", "arxiv:{1}"],
+    ["dblp\\.(?:org|uni-trier\\.de)/rec/(?:[a-z]+/)?journals/corr/abs-(\\d{2}(?:0[1-9]|1[0-2]))-(\\d{4,5})(?:\\.[a-z]+)?(?:[/?].*)?", "arxiv:{1}.{2}"],
 
     ["(?:dx\\.)?doi\\.org/(10\\.\\d{4,9}/[^?]+)(?:\\?.*)?", "doi:{1|doi}"],
     ["(?:dx\\.)?doi\\.org(?:/.*)?", null],
@@ -42,7 +54,7 @@ export default {
 
     ["gist\\.github\\.com/(?:[^/]+/)?([0-9a-f]{20,40})(?:[/?.].*)?", "url:https://gist.github.com/{1|lower}"],
     ["github\\.com(?:/(?:login|logout|join|settings|features|marketplace|topics|collections|orgs|users|sponsors|about|pricing|security|enterprise|readme|trending|explore|notifications|new|search|apps|codespaces|contact|site|resources|solutions|team|events|advisories|customer-stories)(?:[/?].*)?)?", null],
-    ["(?:github\\.com|raw\\.githubusercontent\\.com|raw\\.github\\.com|codeload\\.github\\.com|api\\.github\\.com/repos|github1s\\.com|github\\.dev|deepwiki\\.com|gitingest\\.com)/([a-z0-9_-][\\w.-]*)/([\\w.-]+?)(?:\\.git)?(?:[/?].*)?", "github:{1|lower}/{2|lower}"],
+    ["(?:github\\.com|raw\\.githubusercontent\\.com|raw\\.github\\.com|codeload\\.github\\.com|api\\.github\\.com/repos|github1s\\.com|github\\.dev|deepwiki\\.com|gitingest\\.com)/([a-z0-9_-][\\w.-]*)/([\\w.-]+?)(?:\\.git)?(?:[/?@].*)?", "github:{1|lower}/{2|lower}"],
     ["github\\.com/([\\w-]+)(?:\\?.*)?", "url:https://github.com/{1|lower}"],
     ["github\\.com/.*", null],
 
@@ -82,7 +94,7 @@ export default {
 
     ["nature\\.com/articles/((?:[ds]\\d+-|nature|n[a-z]+)[a-z0-9.-]*?)(?:\\.pdf)?(?:[/?].*)?", "doi:10.1038/{1|lower}"],
     ["[^/?]+/[^?]*\\?(?:.*&)?(?:id|doi)=(10\\.\\d{4,9}/[^&]+)(?:&.*)?", "doi:{1|doi}"],
-    ["[^/?]+/(?:[^?]*/)?(10\\.\\d{4,9}/[^?]+?)(?:/(?:full|fulltext|abstract|abs|pdf|epdf|pdfft|html|meta|summary|references|figures|tables|citations?|issuetoc|suppl[a-z_]*))?(?:\\.(?:full|abstract|full-text|article-info))*(?:\\.pdf)?(?:\\?.*)?", "doi:{1|doi}"]
+    ["[^/?]+/(?:[^?]*/)?(?:doi:)?(10\\.\\d{4,9}/[^?]+?)(?:/(?:full|fulltext|abstract|abs|pdf|epdf|pdfft|html|meta|summary|references|figures|tables|citations?|issuetoc|suppl[a-z_]*))?(?:\\.(?:full|abstract|full-text|article-info))*(?:\\.pdf)?(?:\\?.*)?", "doi:{1|doi}"]
   ],
   "texts": [
     ["(?:arxiv(?: preprint)?(?: arxiv)?[: ] ?)?(\\d{2}(?:0[1-9]|1[0-2])\\.\\d{4,5})(?:v\\d+)?(?:\\.pdf)?(?: ?\\[[\\w.-]+\\])?", "arxiv:{1}"],
@@ -101,6 +113,7 @@ export default {
     ["(?:(?:nist )?(?:sp|special publication)[ -]?|nist[ -])((?:800|1800|500)-\\d+) part (\\d)", "doi:10.6028/nist.sp.{1}pt{2}"],
     ["nist ?ir[ -]?(\\d{4}[a-z]?)", "doi:10.6028/nist.ir.{1|lower}"],
     ["(?:nist )?cswp[ -]?(\\d+)", "doi:10.6028/nist.cswp.{1}"],
+    ["(?:(?:(?:ks|jis) [a-z]|ansi|incits|bs|din|en|nf|une|nen)[ /-]){0,3}(?:iso|iec)(?:[ /-](?:iso|iec|ieee|astm|cie|ts|tr|pas|dis|fdis|cd)){0,3}[ :-]{0,2}(\\d{3,5}(?:-(?!(?:19|20)\\d\\d(?!\\d))\\d{1,4})*)(?:[:-](?:19|20)\\d\\d)?(?: ?\\([a-z]{1,2}\\))?", "iso:{1}"],
     ["(?:iacr )?(?:cryptology )?eprint(?: archive)?[,:]?(?: (?:paper|report))?[ :]?(\\d{4})/0*(\\d+)", "url:https://eprint.iacr.org/{1}/{2|pad3}"],
     ["(?:cve:)?(cve-\\d{4}-\\d{4,})", "cve:{1|upper}"],
     ["(?:ghsa:)?(ghsa(?:-[23456789cfghjmpqrvwx]{4}){3})", "ghsa:{1|upper}"],

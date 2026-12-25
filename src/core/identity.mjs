@@ -15,6 +15,9 @@ const ENDINGS = new RegExp(`(?<=[a-z0-9)\\]>"'”’」』])${PARTICLES}(?![\\p{
 const URL_PARTS = /^(https?):\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#.*)?$/i;
 const AUTHORITY = /^[^\s:@[\]/\\]+(?::\d{1,5})?$/;
 const BARE_HOST = /^(?:[a-z0-9-]+\.)+[a-z]{2,24}(?::\d{1,5})?\/\S*$/i;
+// Only the start of a run is tried, or a long run in the middle of a text would take a second.
+const TRAILING = /(?<![\s.,;:!?])[\s.,;:!?]+$/;
+const BRACKETS = [['(', ')'], ['[', ']'], ['{', '}'], ['<', '>']];
 const NIST_STATUS = /^(?:final|draft|archive|errata.*|(?:\d|i|f|ir)?p(?:r)?d(?:-.*)?|upd\d*|download)$/;
 
 const FILTERS = {
@@ -22,6 +25,8 @@ const FILTERS = {
   upper: text => text.toUpperCase(),
   pad3: text => text.padStart(3, '0'),
   pad4: text => text.padStart(4, '0'),
+  // Google writes www.example-site.org as www-example--site-org.
+  host: text => text.replace(/-/g, '.').replace(/\.\./g, '-'),
   package: text => text.toLowerCase().replace(/[-_.]+/g, '-'),
   doi: text => trimEnd(text.toLowerCase()),
   // 800/63/b/4/final, 800-57-part-1/rev-5/final and 800-63b-4.pdf -> 800-63b-4 and the like
@@ -57,14 +62,14 @@ function decode(text) {
 
 /** Drop sentence punctuation and a closing bracket that was never opened. */
 function trimEnd(text) {
-  let out = text;
-  for (;;) {
-    const last = out.at(-1);
-    const open = { ')': '(', ']': '[', '}': '{', '>': '<' }[last];
-    const stray = open && out.split(last).length > out.split(open).length;
-    if (!stray && !/[.,;:!?'"`*]/.test(last ?? '')) return out;
-    out = out.slice(0, -1);
+  const stray = new Map(BRACKETS.map(([open, close]) => [close, text.split(close).length - text.split(open).length]));
+  let end = text.length;
+  for (; end; end -= 1) {
+    const last = text[end - 1];
+    if (stray.get(last) > 0) stray.set(last, stray.get(last) - 1);
+    else if (!/[.,;:!?'"`*]/.test(last)) break;
   }
+  return text.slice(0, end);
 }
 
 export function nameKey(value) {
@@ -74,7 +79,7 @@ export function nameKey(value) {
 function unquote(text) {
   let inner = text;
   for (const [open, close] of ['()', '[]', '<>', '""', "''", '``', '“”', '‘’', '「」', '『』']) {
-    const body = inner.replace(/[\s.,;:!?]+$/, '');
+    const body = inner.replace(TRAILING, '');
     if (body.length > 2 && body.startsWith(open) && body.endsWith(close)) inner = body.slice(1, -1).trim();
   }
   return inner;
@@ -83,10 +88,10 @@ function unquote(text) {
 /** Remove what surrounds an identifier when it is copied out of a page or a sentence. */
 export function tidy(input) {
   const line = input.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').replace(/[\t\r\n]+/g, ' ').trim();
-  const markdown = line.match(/^!?\[[^\]]*\]\((https?:\/\/[^\s)]+(?:\([^\s)]*\)[^\s)]*)*)(?:\s+"[^"]*")?\)$/i);
+  const markdown = line.match(/^!?\[[^\]]*\]\((https?:\/\/[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)(?:\s+"[^"]*")?\)$/i);
   if (markdown) return markdown[1];
   const text = unquote(line);
-  const bare = text.replace(/[\s.,;:!?]+$/, '');
+  const bare = text.replace(TRAILING, '');
   const noun = bare.replace(LAST_ENDING, '');
   return noun === bare ? text : unquote(noun);
 }
@@ -106,7 +111,7 @@ function parseURL(text) {
 const linkText = ({ host, path, query }, read = decode) => host.replace(/^www\./, '') + read(path) + read(query);
 
 function asURL(text) {
-  const ssh = text.match(/^(?:ssh:\/\/)?git@([\w.-]+)[:/](.+)$/i);
+  const ssh = text.match(/^(?:(?:git\+)?ssh:\/\/)?git@([\w.-]+)[:/](.+)$/i);
   if (ssh) return `https://${ssh[1]}/${ssh[2]}`;
   if (/^(?:git\+)?https?:\/\//i.test(text)) return text.replace(/^git\+/i, '');
   if (/^git:\/\//i.test(text)) return text.replace(/^git/i, 'https');
@@ -123,6 +128,7 @@ function identity(key, original) {
   if (type === 'github') return make('project', `https://github.com/${value}`);
   if (type === 'cve') return make('reference', `https://www.cve.org/CVERecord?id=${value}`);
   if (type === 'ghsa') return make('reference', `https://github.com/advisories/${value}`);
+  if (type === 'iso') return make('reference', `https://www.iso.org/search.html?q=${value}`);
   return make('reference', original ?? value);
 }
 
