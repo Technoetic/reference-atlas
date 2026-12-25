@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: To cite the atlas itself, use this entry. To cite a paper or project listed in it, cite the original.
+title: Reference Atlas
+abstract: A public catalogue of the papers, open-source projects, standards and official documents that six repositories cite, with the quoted lines and what each source was used for.
+type: dataset
+authors:
+  - name: Technoetic
+url: https://technoetic.github.io/reference-atlas/
+repository-code: https://github.com/Technoetic/reference-atlas
+license: MIT
