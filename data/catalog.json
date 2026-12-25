@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T08:27:29+00:00",
+  "updatedAt": "2026-12-25T08:45:11+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/LICENSE",
@@ -9609,7 +9609,7 @@
       "title": "Patroni: A Template for PostgreSQL HA with ZooKeeper, etcd or Consul",
       "url": "https://patroni.readthedocs.io/",
       "year": null,
-      "summary": "PostgreSQL 서버 여러 대를 묶어 장애에 대비하게 하는 Patroni의 공식 문서",
+      "summary": "PostgreSQL 서버 여러 대를 묶어 고가용성(장애가 나도 이어서 쓰는 것)을 갖추게 하는 Patroni의 공식 문서",
       "tags": [
         "데이터베이스 운영"
       ],
@@ -9755,7 +9755,7 @@
       "title": "pgBackRest — Configuration Reference",
       "url": "https://pgbackrest.org/configuration.html",
       "year": null,
-      "summary": "PostgreSQL 백업 도구 pgBackRest의 모든 설정 옵션을 설명한 공식 문서",
+      "summary": "PostgreSQL 백업·복구 도구 pgBackRest의 모든 설정 옵션을 설명한 공식 문서",
       "tags": [
         "데이터베이스 운영"
       ],
@@ -10229,7 +10229,7 @@
       "title": "PostgreSQL 17 Documentation — 27.2. The Cumulative Statistics System",
       "url": "https://www.postgresql.org/docs/17/monitoring-stats.html",
       "year": null,
-      "summary": "PostgreSQL이 모으는 활동 통계와 이를 보는 뷰를 설명한 공식 문서",
+      "summary": "PostgreSQL이 모으는 활동 통계와 모니터링에 쓰는 뷰를 설명한 공식 문서",
       "tags": [
         "데이터베이스 운영"
       ],
@@ -11260,7 +11260,7 @@
       "title": "PostgreSQL 17 Documentation — 7.8. WITH Queries (Common Table Expressions)",
       "url": "https://www.postgresql.org/docs/17/queries-with.html",
       "year": null,
-      "summary": "중간 결과에 이름을 붙여 쓰고 되풀이해 따라가는 WITH 구문을 설명한 PostgreSQL 공식 문서",
+      "summary": "중간 결과에 이름을 붙이는 WITH 구문과 결과를 되풀이해 따라가는 재귀 쿼리를 설명한 PostgreSQL 공식 문서",
       "tags": [
         "데이터베이스 운영"
       ],
@@ -11766,7 +11766,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "같은 설비의 교정 기간이 서로 겹치지 않게 막는 제약과, 이를 확인하는 점검 항목의 근거로 썼습니다.",
+          "purpose": "같은 설비의 교정 기간이 서로 겹치지 않게 막는 배제 제약(EXCLUDE)과, 이를 확인하는 점검 항목의 근거로 썼습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -20863,7 +20863,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "불량 원료가 퍼지는 정도를 보는 관점을 참고해 제품·출하·고객·배송지를 나누어 셉니다. 논문의 최적화 모형은 채택하지 않았습니다.",
+          "purpose": "불량 원료가 퍼지는 정도를 보는 관점을 참고해, 리콜할 범위를 제품·출하·고객·배송지로 나누어 셉니다. 논문의 최적화 모형은 채택하지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -25756,7 +25756,7 @@
       "yearBasis": "published",
       "firstAuthor": "Collin Lee",
       "authorCount": 5,
-      "summary": "큰 시스템의 요청이 하나씩 차례로 처리된 것처럼 보이도록 빠르게 보장하는 방법을 다룬 논문",
+      "summary": "대규모 시스템에서 요청을 되풀이해 보내도 한 번만 처리되게 하는(멱등성) 방법 RIFL을 다룬 논문",
       "tags": [
         "파일·동시성",
         "데이터베이스 운영"
@@ -26834,7 +26834,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "계획한 자재표와 실제로 쓴 이력을 구분하는 관점을 가져왔습니다. 분할·배정·장착 기록을 이어 앞뒤 양방향으로 추적합니다.",
+          "purpose": "계획한 자재표(BOM)와 실제로 쓴 이력을 구분하는 관점을 가져왔습니다. 분할·배정·장착 기록을 이어 로트 계보를 앞뒤 양방향으로 추적합니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -35463,7 +35463,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "같은 요청인지 가리는 키와 요청 내용 검사를 나누는 방식을 가져와 키는 같고 내용이 다른 재전송을 SQL에서 찾아 격리합니다.",
+          "purpose": "멱등성 키와 요청 내용 검사를 나누는 방식을 가져와, 키는 같고 내용이 다른 재전송을 SQL에서 찾아 격리합니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -42410,7 +42410,7 @@
       "url": "https://github.com/prometheus-community/postgres_exporter",
       "year": 2015,
       "yearBasis": "created",
-      "summary": "PostgreSQL의 상태 지표를 감시 도구 Prometheus로 내보내는 프로그램",
+      "summary": "PostgreSQL의 상태 지표를 모니터링 도구 Prometheus로 내보내는 프로그램",
       "tags": [
         "데이터베이스 운영"
       ],
@@ -45604,7 +45604,7 @@
       "url": "https://github.com/xocolatl/periods",
       "year": 2019,
       "yearBasis": "created",
-      "summary": "PostgreSQL에서 기간 열과 행의 지난 판을 다루게 해 주는 확장",
+      "summary": "PostgreSQL에서 기간 열과 기간 외래 키, 행의 지난 판을 다루게 해 주는 확장",
       "tags": [
         "데이터베이스 운영"
       ],

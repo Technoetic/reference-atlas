@@ -162,7 +162,8 @@ def _github(name, get):
 
 
 def _page(url, get):
-    text = get(re.sub('^http:', 'https:', url), 'text/html')
+    # A drawing inside the page has a title of its own.
+    text = re.sub(r'<svg\b.*?</svg>', '', get(re.sub('^http:', 'https:', url), 'text/html'), flags=re.I | re.S)
     title = re.search(r'<title[^>]*>(.*?)</title>', text, re.I | re.S)
     date = re.search(r'(?:datePublished"\s*:\s*"|article:published_time"\s+content=")(\d{4})', text)
     return _facts('article', title[1] if title else '', date and date[1], 'published')
@@ -245,6 +246,12 @@ def same_title(one, other):
 
 # --- what a card says and what its publisher says -------------------------------
 
+def _names_page(source, title):
+    """A page puts the name of its site before or after its own, and a card may hold its title as another name."""
+    ours, theirs = (set(name_key(text).split()) for text in (source['title'], title))
+    return ours <= theirs or theirs <= ours or any(same_title(name, title) for name in source['aliases'])
+
+
 def differences(source, get=fetch):
     """[(field, the card's value, the publisher's value)], or None when nobody answers."""
     numbers = [key for key in [source['id'], *source['keys']] if key.startswith(NUMBERS)]
@@ -252,9 +259,7 @@ def differences(source, get=fetch):
     if not facts:
         return None
     rows, page = [], facts['kind'] == 'article'
-    ours, theirs = name_key(source['title']), name_key(facts['title'])
-    # The title of a web page also names the site.
-    if ours != theirs and not (page and (ours in theirs or theirs in ours)):
+    if not (_names_page(source, facts['title']) if page else same_title(source['title'], facts['title'])):
         rows.append(('title', source['title'], facts['title']))
     if facts['year'] and facts['yearBasis'] == source.get('yearBasis', '' if page else facts['yearBasis']) and facts['year'] != source.get('year'):
         rows.append(('year', source.get('year'), facts['year']))

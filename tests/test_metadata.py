@@ -78,6 +78,11 @@ class Official(unittest.TestCase):
         self.assertEqual(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': page}), {'kind': 'article', 'title': 'Free guide – Example', 'year': 2024, 'yearBasis': 'published'})
         self.assertEqual(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': '<title>Guide</title>'}), {'kind': 'article', 'title': 'Guide', 'year': None})
 
+    def test_the_title_of_a_drawing_is_not_the_title_of_the_page(self):
+        icon = '<svg viewBox="0 0 1 1">\n<title>GitHub</title><path/></svg>'
+        self.assertEqual(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': f'<body>{icon}<title>Guide</title>'})['title'], 'Guide')
+        self.assertIsNone(self.ask('https://www.example.net/guide', {'https://www.example.net/guide': f'<body>{icon}'}))
+
     def test_no_answer_is_none(self):
         for address in ('arXiv:2506.19990', '10.1145/3143561', 'RFC 8785', 'https://github.com/some/tool', 'https://www.example.net/guide', 'Only a title', ''):
             with self.subTest(address):
@@ -143,9 +148,11 @@ class Differences(unittest.TestCase):
 
     def test_the_name_of_the_site_is_no_difference(self):
         page = {'https://www.example.net/guide': '<title>Free guide | Example Net</title>'}
-        card = {'id': 'url:https://www.example.net/guide', 'kind': 'article', 'title': 'Free guide', 'url': 'https://www.example.net/guide', 'year': None, 'keys': ['url:https://example.net/guide']}
+        card = {'id': 'url:https://www.example.net/guide', 'kind': 'article', 'title': 'Free guide', 'url': 'https://www.example.net/guide', 'year': None, 'keys': ['url:https://example.net/guide'], 'aliases': []}
         self.assertEqual(differences(card, Publishers(page)), [])
+        self.assertEqual(differences({**card, 'title': 'Example Net — Free guide'}, Publishers(page)), [])
         self.assertEqual(differences({**card, 'title': 'Free giude'}, Publishers(page)), [('title', 'Free giude', 'Free guide | Example Net')])
+        self.assertEqual(differences({**card, 'title': 'A guide for nothing', 'aliases': ['Free guide - Example Net']}, Publishers(page)), [])
 
     def test_a_repository_that_moved_is_told(self):
         page = {'https://api.github.com/repos/old/tool': {'full_name': 'other/tool', 'created_at': '2024-01-08T09:21:47Z', 'html_url': 'https://github.com/other/tool'}}
