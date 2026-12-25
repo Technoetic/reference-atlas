@@ -3,6 +3,21 @@ export const releases = [
   {
     "date": "2026-12-25",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.64.0",
+        "v0.65.0"
+      ]
+    },
+    "added": [
+      "github:cube-js/cube",
+      "github:mapping-commons/sssom"
+    ],
+    "removed": 0,
+    "total": 857
+  },
+  {
+    "date": "2026-12-25",
+    "versions": {
       "epcis": [
         "v0.13.0",
         "v0.14.1"
@@ -268,35 +283,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 787
-  },
-  {
-    "date": "2026-12-20",
-    "versions": {
-      "epcis": [
-        "v0.8.0",
-        "v0.9.0"
-      ]
-    },
-    "added": [
-      "arxiv:1207.5578",
-      "arxiv:2007.08615",
-      "arxiv:2510.19610",
-      "doi:10.1016/j.eswa.2020.113287",
-      "doi:10.1145/1559845.1559901",
-      "doi:10.1155/2014/535690",
-      "doi:10.3233/sw-180310",
-      "github:dagrejs/graphlib",
-      "github:ift-gftc/opentraceability",
-      "github:iitdbgroup/pug",
-      "github:lightkurve/lightkurve",
-      "github:mgh128/unitunity",
-      "github:openlineage/openlineage",
-      "github:qudt/qudt-public-repo",
-      "url:https://qudt.org/vocab/unit/V.html",
-      "url:https://ref.gs1.org/guidelines/epcis-cbv/2.0.0",
-      "url:https://service.unece.org/trade/uncefact/vocabulary/rec20"
-    ],
-    "removed": 0,
-    "total": 779
   }
 ];

@@ -13,7 +13,7 @@ from update_npd0300_references import AFTER as CURRENT
 NPD = 'node-pg-defense'
 COMMIT = '7bbb17b50ec08d6c8cf1fda53f72e74cd0b3c77a'
 NPD_COUNTS = (51, 60, 90, 43, 244, 325, 47)
-CATALOG_COUNTS = (841, 1654)  # +10 sources / +12 citations from epcis v0.14.1 sync
+CATALOG_COUNTS = (843, 1659)  # +2 sources / +5 citations from semantic v0.65.0 sync
 REFERENCE_SHIFT = 18  # New evidence guidance precedes the unchanged v0.27 section.
 
 NEW = {
