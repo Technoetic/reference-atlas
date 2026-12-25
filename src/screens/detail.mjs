@@ -5,7 +5,7 @@ import { sourcePath } from '../core/slug.mjs';
 import { sourceLink } from './answer.mjs';
 import { artworkCover } from './art.mjs';
 import { dot } from './cards.mjs';
-import { breakable, cautionNote, citationCount, citedPlace, escapeHTML as esc, externalLink, link, pluginLabel, reportURL, safeURL, shownKey } from './util.mjs';
+import { breakable, cautionNote, citationCount, citedPlace, escapeHTML as esc, externalLink, langOf, link, pluginLabel, reportURL, safeURL, shownKey } from './util.mjs';
 
 const OPEN_QUOTES = 2;
 
@@ -22,8 +22,9 @@ const authors = ({ firstAuthor, authorCount }) =>
 
 const quotation = row => {
   const { label, url } = citedPlace(row);
+  const text = plainExcerpt(row.excerpt);
   return `<li>${row.historical ? `<span class="archive-stamp">이전 판 ${esc(row.version)}</span> ` : ''}${safeURL(url) ? externalLink(url, breakable(label)) : breakable(label)}
-    <blockquote>${esc(plainExcerpt(row.excerpt))}</blockquote></li>`;
+    <blockquote${langOf(text)}>${esc(text)}</blockquote></li>`;
 };
 
 export function evidenceMarkup(use, { failed = false } = {}) {
@@ -75,18 +76,19 @@ const closeButton = '<button class="detail-close" type="button" data-close-detai
 
 export function detailMarkup(catalog, source, state) {
   const url = safeURL(source.url);
+  const original = url ? externalLink(url, '원문 열기', 'button button-lime') : '';
   const about = [
     kindLabel(source.kind),
     source.year && `${source.year}년${yearNote(source) ? ` (${yearNote(source)})` : ''}`,
     authors(source),
   ].filter(Boolean).map(text => `<li>${text}</li>`).join('');
   return `${closeButton}<article class="detail-body">
-    <header><p class="eyebrow">${kindCaption(source.kind)} / SOURCE DETAIL</p>
-      <h2 id="detail-title" tabindex="-1">${breakable(source.title)}</h2>
-      <p class="detail-summary">${esc(source.summary)}</p><ul class="detail-about">${about}</ul></header>
+    <header><p class="eyebrow" lang="en">${kindCaption(source.kind)} / SOURCE DETAIL</p>
+      <h2 id="detail-title" tabindex="-1"${langOf(source.title)}>${breakable(source.title)}</h2>
+      <p class="detail-summary">${esc(source.summary)}</p><ul class="detail-about">${about}</ul>${original && `\n      <p class="detail-open">${original}</p>`}</header>
     <section class="detail-uses"><h3>어디에 썼나</h3>${useGroups(source, state)}</section>
     <aside class="detail-side" aria-label="자료 정보">
-      <div class="detail-actions">${url ? externalLink(url, '원문 열기', 'button button-lime') : ''}
+      <div class="detail-actions">${original}
         <button type="button" class="button button-line" data-copy="${esc(sourcePath(source.id))}">이 카드 주소 복사</button>
         <p id="copy-result" role="status"></p></div>
       ${facts(catalog, source)}

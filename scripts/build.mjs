@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { artworkIndex } from '../src/screens/artwork-index.mjs';
 import { sourcePath } from '../src/core/slug.mjs';
+import { footerLinks } from '../src/screens/util.mjs';
 import { calculateBuildIdentity, sha256, unixText } from './build-identity.mjs';
 import { collectAssets } from './pages/assets.mjs';
 import { assertLinks } from './pages/audit.mjs';
@@ -54,6 +55,7 @@ function entryPage(template, names, identities) {
   for (const [file, name] of names) {
     for (const prefix of ['./', SITE]) html = html.replaceAll(`"${prefix}${file}"`, `"${prefix}${name}"`);
   }
+  for (const [id, links] of Object.entries(footerLinks())) html = html.replace(new RegExp(`(?<=id="${id}"[^>]*>)(?=</)`), () => links);
   return html;
 }
 

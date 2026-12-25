@@ -42,7 +42,7 @@ export function listPage(sources, stylesheet) {
     stylesheet,
     home: '../',
     body: `    <h1>모든 자료 목록</h1>
-    <p class="summary">${summary} 검색과 거르기는 <a href="../?view=sources">출처 탐색</a>에 있습니다.</p>
+    <p class="summary">${summary} 검색과 필터는 <a href="../?view=sources">출처 탐색</a>에 있습니다.</p>
     <ul class="chips">${jumps.join('')}</ul>
 ${groups.map(([kind, rows]) => group(kind, rows)).join('\n')}`,
   });

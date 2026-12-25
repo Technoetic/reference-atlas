@@ -23,6 +23,9 @@ export function filterFields(catalog) {
   ].join('');
 }
 
+/** Only the last rounds of additions are kept. A link to an older one still says what it was. */
+export const isPastRelease = id => Boolean(id) && id !== 'recent' && !releases.some(row => releaseId(row) === id);
+
 // What the reader has narrowed the list by, in words, each removable on its own.
 export function activeFilters(catalog, state) {
   const batch = releases.find(row => releaseId(row) === state.release);
@@ -32,7 +35,7 @@ export function activeFilters(catalog, state) {
     ['kind', state.kind !== 'all' && (KINDS[state.kind]?.label ?? state.kind), { kind: null }],
     ['status', state.status !== 'all' && (STATUSES[state.status]?.label ?? state.status), { status: null }],
     ['tag', state.tag && canonicalTag(catalog, state.tag), { tag: null }],
-    ['release', state.release && (state.release === 'recent' ? '최근 등록' : `${batch?.date ?? '알 수 없는 날'} 등록`), { release: null }],
+    ['release', state.release && (state.release === 'recent' ? '최근 등록' : batch ? `${batch.date} 등록` : '지난 회차'), { release: null }],
   ];
   return rows.filter(([, label]) => label).map(([key, label, patch]) => ({ key, label, patch }));
 }
@@ -40,8 +43,8 @@ export function activeFilters(catalog, state) {
 export function filterChips(active, state) {
   const chip = (patch, label, className = 'chip') => `<li><a class="${className}" href="${esc(linkFrom(patch))}" data-nav>${label}</a></li>`;
   const chips = active.map(({ label, patch }) =>
-    chip(patch, `<span class="sr-only">거르기 빼기: </span>${esc(label)} <span aria-hidden="true">×</span>`));
-  if (active.length > 1) chips.push(chip({ ...FILTERS_CLEARED, q: state.q, sort: state.sort }, '모두 빼기', 'chip chip-clear'));
+    chip(patch, `<span class="sr-only">필터 지우기: </span>${esc(label)} <span aria-hidden="true">×</span>`));
+  if (active.length > 1) chips.push(chip({ ...FILTERS_CLEARED, q: state.q, sort: state.sort }, '모두 지우기', 'chip chip-clear'));
   return chips.join('');
 }
 

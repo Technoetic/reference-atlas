@@ -1,9 +1,12 @@
-import { PLUGINS, canonicalPlugin } from '../core/plugins.mjs';
+import { PLUGINS, canonicalPlugin, repositories, repositoryURL } from '../core/plugins.mjs';
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ENTITIES[char]);
 // Repository names, paths and addresses hold no spaces. Where one does not fit, it breaks after a slash.
 export const breakable = value => escapeHTML(value).replace(/([^/])\/(?=[^/\s])/g, '$1/<wbr>');
+
+// Screen readers switch voice for a text that holds no Korean at all.
+export const langOf = text => (/[a-z]/i.test(text) && !/[^\u0000-\u024f\u2000-\u22ff]/.test(text) ? ' lang="en"' : '');
 
 export function safeURL(value) {
   try {
@@ -96,3 +99,9 @@ export function reportURL(source) {
 }
 export const externalLink = (href, text, className = '') =>
   `<a${className ? ` class="${className}"` : ''} href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${text} <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>`;
+
+/** Links at the foot of every screen. The build writes them into index.html, so they are there without scripts too. */
+export const footerLinks = () => ({
+  'footer-repositories': repositories.map(({ id, label }) => `<li>${externalLink(repositoryURL(id), escapeHTML(label))}</li>`).join(''),
+  'footer-report': `${externalLink(SITE, '이 앱의 저장소')}${externalLink(reportURL(), '틀린 내용 알리기')}`,
+});

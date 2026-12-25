@@ -22,7 +22,7 @@
   line-height: .84;
   letter-spacing: -.077em;
 }
-.hero h1 > span { color: var(--lime); }
+.hero h1 [lang] > span { color: var(--lime); }
 .hero .hero-period { color: var(--violet); }
 .hero-korean { margin-top: 24px; font-size: clamp(20px, 1.65vw, 25px); line-height: 1.45; letter-spacing: -.04em; }
 .hero-description { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.75; }

@@ -3,7 +3,7 @@
   html { color-scheme: light; }
   body * { color: #111 !important; }
   .skip-link, .site-header, .version-notice, .site-footer, .scroll-cue, .hero-map, .hero-search, .sync-tools, .search-form,
-  .shelves, .filter-row, #filter-toggle, #comparison, .layout-toggle, .source-pages, .detail-close, .detail-actions,
+  .shelves, .filter-row, #filter-toggle, #comparison, .layout-toggle, .source-pages, .detail-close, .detail-open, .detail-actions,
   .source-art, .detail-art { display: none !important; }
   .hero { display: block; min-height: 0; }
   .hero-stats { margin-top: 24px; }

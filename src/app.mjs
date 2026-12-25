@@ -1,9 +1,8 @@
-import { repositories, repositoryURL } from './core/plugins.mjs';
 import { AboutScreen } from './screens/about.mjs';
 import { AtlasScreen } from './screens/atlas.mjs';
 import { DetailDialog, findSource } from './screens/detail.mjs';
 import { SourcesScreen } from './screens/sources.mjs';
-import { escapeHTML, externalLink, link, readState, reportURL, routeURL, SITE } from './screens/util.mjs';
+import { escapeHTML, footerLinks, link, readState, routeURL } from './screens/util.mjs';
 import { CatalogService } from './services/catalog.mjs';
 import { VersionService } from './services/version.mjs';
 
@@ -12,7 +11,7 @@ const SCREENS = { atlas: AtlasScreen, sources: SourcesScreen, about: AboutScreen
 const LOADING = '<div class="loading-screen" role="status"><span class="loading-orbit" aria-hidden="true"></span><p>연구의 연결망을 펼치는 중입니다.</p></div>';
 
 const problem = ({ eyebrow, title, text, action, alert = false }) =>
-  `<section class="load-error"${alert ? ' role="alert"' : ''}><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${text}</p><div class="actions">${action}</div></section>`;
+  `<section class="load-error"${alert ? ' role="alert"' : ''}><p class="eyebrow" lang="en">${eyebrow}</p><h1>${title}</h1><p>${text}</p><div class="actions">${action}</div></section>`;
 
 export class ReferenceAtlasApp {
   constructor() {
@@ -218,9 +217,7 @@ export class ReferenceAtlasApp {
   }
 
   renderFooter() {
-    document.querySelector('#footer-repositories').innerHTML = repositories
-      .map(({ id, label }) => `<li>${externalLink(repositoryURL(id), escapeHTML(label))}</li>`).join('');
-    document.querySelector('#footer-report').innerHTML = `${externalLink(SITE, '이 앱의 저장소')}${externalLink(reportURL(), '틀린 내용 알리기')}`;
+    for (const [id, links] of Object.entries(footerLinks())) document.querySelector(`#${id}`).innerHTML = links;
   }
 
   destroy() {

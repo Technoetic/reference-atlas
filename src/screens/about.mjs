@@ -9,7 +9,7 @@ const terms = (rows, key) => `<dl class="terms">${rows.map(([value, label, text]
 
 const KIND_TEXT = {
   paper: '학술지·학회 논문과 arXiv 같은 공개 원고입니다.',
-  project: '코드를 볼 수 있는 저장소입니다.',
+  project: '코드를 볼 수 있는 소프트웨어와 그 저장소입니다.',
   article: '공식 설명서, 기술 블로그, 기사입니다.',
   format: 'RFC, W3C, GS1, ISO, FIPS처럼 정해진 규격입니다.',
 };
@@ -34,7 +34,7 @@ export function aboutMarkup(catalog, status = null) {
   const count = repositories.length;
   const { total, papers, projects, articles } = catalogStats(catalog);
   const example = EXAMPLES[1];
-  return `<article class="about-page"><p class="eyebrow">ABOUT THIS ATLAS / 안내</p><h1>READ THE <span>MAP.</span></h1>
+  return `<article class="about-page"><p class="eyebrow"><span lang="en">ABOUT THIS ATLAS</span> / 안내</p><h1><span class="sr-only">안내</span> <span lang="en">READ THE <span>MAP.</span></span></h1>
     <p class="lead">공개 저장소 ${count}곳이 문서에 적은 논문·오픈소스·표준·공식 문서 ${total.toLocaleString('ko-KR')}건을 모아, 어디에 어떻게 썼는지 보여 주는 지도입니다. 새 자료를 볼 때 이미 참고한 것인지 먼저 확인하는 데 씁니다.</p>
     <nav class="about-index" aria-label="안내 차례"><ul>
       <li><a href="#about-find">찾는 법</a></li><li><a href="#about-words">말의 뜻</a></li><li><a href="#about-limits">한계</a></li>
@@ -53,15 +53,15 @@ export function aboutMarkup(catalog, status = null) {
       ${terms(Object.entries(KINDS).map(([id, { label }]) => [id, label, KIND_TEXT[id]]), 'kind')}
       <h3>쓰임</h3><p>저장소 문서의 인용 줄을 읽고 나눈 것입니다. 상세 화면에서 그 줄을 바로 확인할 수 있습니다.</p>
       ${terms(Object.entries(STATUSES).map(([id, { label, text }]) => [id, label, text]), 'status')}
-      <h3>카드 없이 문서에만 나온 주소</h3><p>취약점 번호, 실행 도구, 이제 열리지 않는 주소, 주소 없이 이름만 적힌 자료처럼 카드를 만들지 않은 것이 ${(catalog.cited ?? []).length}건 있습니다. 이런 것을 찾아도 어느 저장소 문서의 몇째 줄에 나오는지 답합니다.</p>
-      <h3>연도</h3><p>논문은 첫 공개판이 나온 해, 문서와 규격은 발행된 해, 오픈소스는 저장소를 만든 해입니다. 확인하지 못한 자료에는 연도를 적지 않습니다.</p></section>
+      <h3>카드 없이 문서에만 나온 주소</h3><p>취약점 번호, 설치·실행 방법에만 나온 도구, 이제 열리지 않는 주소, 주소 없이 이름만 적힌 자료 ${(catalog.cited ?? []).length}건은 카드를 만들지 않았습니다. 이런 것을 찾아도 어느 저장소 문서의 몇째 줄에 나오는지 답합니다. 취약점 번호로 된 카드는 이 기준을 정하기 전에 만든 것입니다.</p>
+      <h3>연도</h3><p>논문은 첫 공개판이 나온 해이거나 학술지·학회에 실린 해입니다. 문서와 규격은 발행된 해, 오픈소스는 저장소를 만든 해입니다. 상세 화면에 어느 쪽인지 적혀 있습니다. 계속 바뀌는 문서와 확인하지 못한 자료에는 연도를 적지 않습니다.</p></section>
 
     <section id="about-limits"><h2>한계</h2><ul>
       <li>저장소 ${count}곳의 문서에 적힌 것만 있습니다. 읽었지만 적지 않은 자료는 없습니다.</li>
       <li>‘목록에 없다’는 답은 새로운 자료라는 증거가 아닙니다.</li>
       <li>인용한 기록은 코드를 가져왔거나 결과를 재현했다는 증거가 아닙니다.</li>
-      <li>요약과 쓰임 설명은 이 지도를 만들며 쓴 글입니다. 틀릴 수 있으니 원문을 함께 확인하세요.</li>
-      <li>카드 그림은 이해를 돕기 위해 만든 그림입니다. 자료의 실제 모습이나 논문의 그림이 아닙니다.</li></ul></section>
+      <li>요약과 쓰임 설명은 AI 모델이 저장소의 인용 줄과 자료 소개를 읽고 썼습니다. 자료의 저자가 검토한 글이 아니고 틀릴 수 있으니, 인용문과 원문을 먼저 믿으세요.</li>
+      <li>카드 그림은 이해를 돕기 위해 만든 그림입니다. 자료의 실제 모습이나 논문의 그림이 아닙니다. 그림 위의 영어 낱말은 그림의 이름입니다.</li></ul></section>
 
     <section id="about-pins"><h2>기준 판</h2>
       <p>아래 판의 문서를 읽어 만들었습니다. 인용 링크는 그 판의 커밋을 가리키므로 저장소가 바뀌어도 같은 줄을 엽니다. 새 판의 문서에서 사라진 글에는 ‘이전 판’ 표시를 붙이고, 그 글이 있던 판으로 잇습니다.</p>

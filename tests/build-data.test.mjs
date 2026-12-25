@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { repositories, repositoryURL } from '../src/core/plugins.mjs';
+import { indexJSON } from '../scripts/pages/data.mjs';
 import { Site, sampleCatalog } from './build-fixture.mjs';
 
 test('the catalog is published unchanged and the index only drops the quotations', async t => {
@@ -17,6 +19,30 @@ test('the catalog is published unchanged and the index only drops the quotations
   }
   assert.deepEqual(JSON.parse(text), expected);
   assert.equal(text, JSON.stringify(expected), 'no spare whitespace');
+});
+
+test('the light list counts the quotations of every use', async t => {
+  const site = await Site.create(t);
+  const small = sampleCatalog();
+  const [first] = small.sources[1].uses[0].evidence;
+  small.sources[1].uses[0].evidence = [first, first, first];
+  await site.writeCatalog(small);
+  await site.build();
+  const counts = ({ sources }) => sources.flatMap(({ id, uses }) => uses.map(use => [id, use.plugin, use.count ?? use.evidence.length]));
+  assert.deepEqual(counts(JSON.parse(await site.published('data/index.json', 'utf8'))), counts(small));
+  const real = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
+  assert.deepEqual(counts(JSON.parse(indexJSON(real))), counts(real));
+});
+
+test('the repositories stand at the foot of the entry page before any script runs', async t => {
+  const site = await Site.create(t);
+  await site.build();
+  const html = await site.published('index.html', 'utf8');
+  const list = html.match(/<ul id="footer-repositories"[^>]*>([^]*?)<\/ul>/)[1];
+  assert.deepEqual([...list.matchAll(/<li><a href="([^"]+)"/g)].map(match => match[1]), repositories.map(({ id }) => repositoryURL(id)));
+  assert.match(html, /<span class="x" id="footer-report"><a href="https:\/\/github\.com\/Technoetic\/reference-atlas"/);
+  const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  for (const id of ['footer-repositories', 'footer-report']) assert.match(page, new RegExp(`id="${id}"[^>]*></`), 'the place the build fills');
 });
 
 test('the entry page and version.json name the same build and data', async t => {

@@ -34,6 +34,9 @@ test('a source page says what the source is, where it was used and how to get on
     'href="../../?view=sources&amp;source=arxiv%3A2502.12110"',
     '인용은 코드 도입이나 성능 재현의 증거가 아닙니다.',
     '틀린 내용 알리기',
+    '>앱에서 보기</a>',
+    '<p>요약과 쓰임 설명은 AI 모델이 썼고 틀릴 수 있으니 인용문과 원문을 먼저 믿으세요. 요약, 쓰임 설명, 그림은 MIT 조건으로',
+    'href="https://github.com/Technoetic/reference-atlas/blob/main/LICENSE"',
   ]) assert.ok(html.includes(expected), expected);
 });
 
@@ -80,6 +83,7 @@ test('text from outside cannot become markup or script', async t => {
   assert.equal(name, title);
   assert.equal(mainEntity['@type'], 'SoftwareSourceCode');
   assert.equal(mainEntity.datePublished, undefined, 'an unknown year is left out');
+  assert.ok(html.includes('<dd>적지 않음 (계속 바뀌는 문서이거나 확인하지 못함)</dd>'));
 });
 
 test('a source without its own picture claims none', async t => {

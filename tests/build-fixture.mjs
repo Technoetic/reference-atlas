@@ -52,6 +52,7 @@ export const sampleCatalog = () => ({
 const INDEX = `<meta name="build-id" content="__BUILD_ID__">
 <meta name="data-id" content="__DATA_ID__">
 <link rel="stylesheet" href="./styles/main.css">
+<ul id="footer-repositories" class="x"></ul><span class="x" id="footer-report"></span>
 <script type="module" src="./src/app.mjs"></script>
 `;
 

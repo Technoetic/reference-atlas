@@ -2,7 +2,7 @@ import { plainExcerpt } from '../../src/core/excerpt.mjs';
 import { STATUSES, kindLabel, statusLabel, yearNote } from '../../src/core/labels.mjs';
 import { PLUGINS } from '../../src/core/plugins.mjs';
 import { sourcePath } from '../../src/core/slug.mjs';
-import { cautionNote, citedPlace, reportURL, shownKey } from '../../src/screens/util.mjs';
+import { SITE as REPOSITORY, cautionNote, citedPlace, reportURL, shownKey } from '../../src/screens/util.mjs';
 import { breakable, escapeHTML, jsonLD, langOf, page, webLink } from './html.mjs';
 import { SITE, SITE_NAME } from './site.mjs';
 import { structuredData } from './source-jsonld.mjs';
@@ -28,7 +28,7 @@ function facts(source) {
   const note = yearNote(source);
   const rows = [
     ['종류', kindLabel(source.kind)],
-    ['연도', source.year == null ? '확인하지 못했습니다' : `${source.year}년${note ? ` (${note})` : ''}`],
+    ['연도', source.year == null ? '적지 않음 (계속 바뀌는 문서이거나 확인하지 못함)' : `${source.year}년${note ? ` (${note})` : ''}`],
     ['저자', authors(source)],
   ].filter(([, value]) => value);
   const items = rows.map(([name, value]) => `<div><dt>${name}</dt><dd>${escapeHTML(value)}</dd></div>`);
@@ -143,7 +143,7 @@ export function sourcePage(source, { catalog, byID, image, stylesheet }) {
     facts(source),
     `    <p class="actions">
       ${webLink(source.url, '원문 열기', ' class="button"')}
-      <a class="button button-quiet" href="${appLink({ source: source.id })}">지도에서 보기</a>
+      <a class="button button-quiet" href="${appLink({ source: source.id })}">앱에서 보기</a>
     </p>`,
     usages(source, catalog.snapshots),
     pairs(source, byID),
@@ -151,7 +151,7 @@ export function sourcePage(source, { catalog, byID, image, stylesheet }) {
     names(source),
     `    <footer>
       <p>${webLink(reportURL(source), '틀린 내용 알리기')} · <a href="../">모든 자료 목록</a></p>
-      <p>요약, 쓰임 설명, 그림은 MIT 조건으로 쓸 수 있습니다. 제목과 인용문은 원저작자의 것입니다. <a href="${HOME}?view=about#about-terms">이용 조건</a></p>
+      <p>요약과 쓰임 설명은 AI 모델이 썼고 틀릴 수 있으니 인용문과 원문을 먼저 믿으세요. 요약, 쓰임 설명, 그림은 MIT 조건으로 쓸 수 있습니다. 제목과 인용문은 원저작자의 것입니다. ${webLink(`${REPOSITORY}/blob/main/LICENSE`, '이용 조건')}</p>
     </footer>`,
   ].filter(Boolean).join('\n');
   return page({

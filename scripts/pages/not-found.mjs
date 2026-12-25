@@ -8,7 +8,7 @@ export const notFoundPage = stylesheet => page({
   stylesheet,
   home: BASE_PATH,
   body: `    <div class="not-found">
-      <p class="eyebrow">404 / NOT FOUND</p>
+      <p class="eyebrow" lang="en">404 / NOT FOUND</p>
       <h1>이 주소에는 파일이 없습니다.</h1>
       <p>주소가 바뀌었거나 잘못 적힌 것일 수 있습니다. 찾던 자료는 제목이나 주소로 다시 찾을 수 있습니다.</p>
       <p class="actions">

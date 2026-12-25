@@ -1,7 +1,7 @@
-import { LIST_SIZE, PAGE_SIZE, canonicalTag, citedMatches, explainMatch, filterSources, sourcePage } from '../core/catalog.mjs';
+import { LIST_SIZE, PAGE_SIZE, canonicalTag, citedMatches, explainMatch, filterSources, isIdentifier, sourcePage } from '../core/catalog.mjs';
 import { EXAMPLES, FORMS, answerFor, citedRow } from './answer.mjs';
 import { sourceCard, sourceRow } from './cards.mjs';
-import { activeFilters, comparisonOptions, filterChips, filterFields, pagination, releaseHistory, repositoryNote } from './library.mjs';
+import { activeFilters, comparisonOptions, filterChips, filterFields, isPastRelease, pagination, releaseHistory, repositoryNote } from './library.mjs';
 import { FILTERS_CLEARED, escapeHTML as esc, link, linkFrom } from './util.mjs';
 
 const TYPING_MS = 120;
@@ -13,6 +13,7 @@ const REFRESHED = {
   source: '배포하지 않은 화면이라 확인할 판이 없습니다.',
 };
 const PARTIAL = '모든 낱말이 든 자료는 없습니다. 일부 낱말이 맞는 자료를 보여 줍니다.';
+const RECENT = link({ view: 'sources', release: 'recent', sort: 'recent' });
 const day = value => (value ? new Date(value).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }) : '');
 
 export class SourcesScreen {
@@ -24,7 +25,7 @@ export class SourcesScreen {
   mount() {
     this.element.innerHTML = `<section class="library-page">
       <div class="page-heading">
-        <div><p class="eyebrow">REFERENCE LIBRARY / 출처 탐색</p><h1>IDEAS HAVE <span>ORIGINS.</span></h1></div>
+        <div><p class="eyebrow"><span lang="en">REFERENCE LIBRARY</span> / 출처 탐색</p><h1><span class="sr-only">출처 탐색</span> <span lang="en">IDEAS HAVE <span>ORIGINS.</span></span></h1></div>
         <div class="sync-tools"><time>${esc(day(this.catalog.updatedAt))} 기준</time>
           <button type="button" id="check-version">새 판 확인 <span aria-hidden="true">↻</span></button>
           <span id="check-result" role="status"></span></div>
@@ -36,24 +37,23 @@ export class SourcesScreen {
       </form>
       <nav class="shelves" aria-label="목록 고르기">
         <a href="${link({ view: 'sources' })}" data-nav data-shelf="all">전체</a>
-        <a href="${link({ view: 'sources', release: 'recent', sort: 'recent' })}" data-nav data-shelf="recent">최근 등록</a>
-        <a href="${link({ view: 'sources', plugin: 'shared' })}" data-nav data-shelf="shared">공통 참조</a>
+        <a href="${RECENT}" data-nav data-shelf="recent">최근 등록</a>
+        <a href="${link({ view: 'sources', plugin: 'shared' })}" data-nav data-shelf="shared">두 곳 이상이 참고</a>
         <button type="button" id="history-toggle" aria-controls="catalog-history" aria-expanded="false">변경 이력 <span aria-hidden="true">＋</span></button>
       </nav>
       <ol id="catalog-history" hidden>${releaseHistory()}</ol>
-      <button type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">거르기·정렬 <b></b></button>
+      <button type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">필터·정렬 <b></b></button>
       <div class="filter-row" id="filters">${filterFields(this.catalog)}</div>
       <div id="comparison"></div>
       <p class="library-note" id="repository-note"></p>
-      <ul class="chips" id="filter-chips" aria-label="걸린 거르기"></ul>
+      <ul class="chips" id="filter-chips" aria-label="적용한 필터"></ul>
       <div id="answer"></div>
       <div class="result-meta" id="result-meta" tabindex="-1">
-        <h2><b id="result-count">0</b>건 <span id="result-context"></span></h2>
+        <h2><span id="result-label"></span><b id="result-count">0</b>건 <span id="result-context"></span></h2>
         <div class="layout-toggle" role="group" aria-label="보기 방식">
           <button type="button" data-layout="cards">카드</button><button type="button" data-layout="list">목록</button></div>
       </div>
       <p class="sr-only" id="result-status" role="status"></p>
-      <p class="partial-note" id="partial-note"></p>
       <div id="source-results"></div>
       <nav class="source-pages" aria-label="쪽 고르기"></nav>
       <section class="cited-group" id="cited-group"></section>
@@ -154,7 +154,7 @@ export class SourcesScreen {
     chips.hidden = !active.length;
     if (focused) (chips.querySelector('a') ?? this.$('#result-meta')).focus();
     const total = active.length;
-    this.$('#filter-toggle b').textContent = total ? `${total}개 걸림` : '';
+    this.$('#filter-toggle b').textContent = total ? `${total}개 적용` : '';
 
     const comparison = this.$('#comparison');
     if (shared && !comparison.innerHTML) comparison.innerHTML = comparisonOptions(this.catalog.sources);
@@ -180,21 +180,21 @@ export class SourcesScreen {
     const list = state.layout === 'list';
     const sources = filterSources(catalog, { query: q, plugin, compare, kind, status, tag, release, sort: this.sort() });
     const { page, pages, rows } = sourcePage(sources, state.page, list ? LIST_SIZE : PAGE_SIZE);
-    const partial = sources.partial && sources.length ? PARTIAL : '';
-    const answer = answerFor(catalog, q);
-    const cited = answer ? [] : q.trim() ? citedMatches(catalog, q) : [];
+    const partial = Boolean(sources.partial && sources.length);
+    const answer = answerFor(catalog, q, { partial });
+    // Rows that stand in the box are not repeated below the cards.
+    const cited = isIdentifier(q) ? [] : citedMatches(catalog, q).filter(row => !answer?.cited.includes(row));
     const draw = list ? sourceRow : sourceCard;
     const focused = document.activeElement?.dataset?.source;
 
     this.$('#answer').innerHTML = answer
       ? `<section class="answer" data-status="${answer.status}"><h2>${esc(answer.title)}</h2>${answer.body}</section>` : '';
+    this.$('#result-label').textContent = partial ? '일부 낱말이 맞는 자료 ' : '';
     this.$('#result-count').textContent = sources.length.toLocaleString('ko-KR');
     this.$('#result-context').textContent = [
-      q.trim() && `‘${q.trim()}’ 찾은 결과`,
+      q.trim() && !partial && `‘${q.trim()}’ 찾은 결과`,
       pages > 1 && `${page}/${pages}쪽`,
     ].filter(Boolean).join(' · ');
-    this.$('#partial-note').textContent = partial;
-    this.$('#partial-note').hidden = !partial;
     this.$('#source-results').innerHTML = rows.length
       ? `<ul class="${list ? 'source-rows' : 'source-grid'}">${rows.map(source => draw(source, { match: q ? explainMatch(source, q) : null })).join('')}</ul>`
       : this.emptyState(answer);
@@ -204,7 +204,8 @@ export class SourcesScreen {
       ? `<h2>카드는 없지만 저장소 문서에 나온 것 ${cited.length}건</h2><ul class="cited-list">${cited.map(row => citedRow(catalog, row)).join('')}</ul>` : '';
     this.$('#cited-group').hidden = !cited.length;
     if (focused) this.focusSource(focused);
-    this.announce([answer && `${answer.title}.`, partial, `자료 ${sources.length}건`].filter(Boolean).join(' '));
+    const missed = partial && answer?.status === 'not_found';
+    this.announce([answer && !missed && `${answer.title}.`, partial && PARTIAL, `자료 ${sources.length}건`].filter(Boolean).join(' '));
   }
 
   announce(text) {
@@ -214,10 +215,13 @@ export class SourcesScreen {
 
   emptyState(answer) {
     const filtered = activeFilters(this.catalog, this.state).length > 0;
+    const past = isPastRelease(this.state.release);
     const actions = [
-      filtered && this.state.q && `<a class="button button-lime" href="${esc(linkFrom({ ...FILTERS_CLEARED, q: this.state.q }))}" data-nav>거르기를 빼고 다시 찾기</a>`,
+      filtered && this.state.q && `<a class="button button-lime" href="${esc(linkFrom({ ...FILTERS_CLEARED, q: this.state.q }))}" data-nav>필터를 지우고 다시 찾기</a>`,
+      past && `<a class="button button-line" href="${RECENT}" data-nav>최근 등록</a>`,
       `<a class="text-link" href="${link({ view: 'sources' })}" data-nav>전체 목록 보기</a>`,
     ].filter(Boolean).join('');
+    if (past) return `<div class="empty-state"><h3>이 회차의 기록은 더 이상 남아 있지 않습니다.</h3><div>${actions}</div></div>`;
     const title = answer?.status === 'cited' ? '카드로 만든 자료는 없습니다.' : '조건에 맞는 자료가 없습니다.';
     const advice = answer ? '' : '<p>제목의 일부나 다른 말로 찾아보세요.<br>여기에 없다는 것이 새로운 자료라는 뜻은 아닙니다.</p>';
     return `<div class="empty-state"><h3>${title}</h3>${advice}<div>${actions}</div></div>`;

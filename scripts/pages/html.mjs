@@ -1,16 +1,13 @@
-import { breakable, escapeHTML } from '../../src/screens/util.mjs';
+import { breakable, escapeHTML, langOf } from '../../src/screens/util.mjs';
 import { FAVICON, SITE_NAME, THEME_COLOR } from './site.mjs';
 
-export { breakable, escapeHTML };
+export { breakable, escapeHTML, langOf };
 
 // Escaping cannot make "javascript:" safe, so only web addresses pass.
 export function webLink(url, text, attributes = '') {
   if (!/^https?:\/\//i.test(url)) throw new Error(`Not a web address: ${url}`);
   return `<a${attributes} href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${breakable(text)}<span class="sr-only"> (새 탭)</span></a>`;
 }
-
-// Screen readers switch voice for titles that hold no Korean at all.
-export const langOf = text => (/[a-z]/i.test(text) && !/[^\u0000-\u024f\u2000-\u22ff]/.test(text) ? ' lang="en"' : '');
 
 // A JSON-LD block ends at the first "</script", so no "<" may survive inside it.
 export const jsonLD = value => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,

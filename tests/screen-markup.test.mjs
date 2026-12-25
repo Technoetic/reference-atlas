@@ -68,15 +68,82 @@ test('an address gets a yes-or-no answer, a plain search does not', () => {
   assert.match(answerFor(catalog, 'https://github.com/example/tool').body, /README\.md:7[^]*관련 카드[^]*A-MEM/);
   assert.match(answerFor(catalog, 'javascript:alert(1)').body, /arXiv 2502\.12110/);
   assert.match(answerFor(catalog, 'arXiv 1901.00001').body, /새로운 자료라는 증거는 아닙니다/);
-  for (const words of ['', '  ', 'A-MEM', 'memory']) assert.equal(answerFor(catalog, words), null);
+  for (const words of ['', '  ', 'memory']) assert.equal(answerFor(catalog, words), null);
+});
+
+const NAMED = '이름이 같거나 비슷한 자료가 있습니다 — 같은 것인지 확인하세요';
+test('a name gets an answer too, and a word that only stands in names does not', () => {
+  const cases = {
+    'A-MEM': ['possible', NAMED],
+    'wujiangxu/a-mem': ['known', '이미 참고한 자료입니다'],
+    'Example Tool': ['cited', '카드는 없지만 저장소 문서에 나온 자료입니다'],
+    'Example Tool: A Longer Title': ['cited', '카드는 없지만 저장소 문서에 나온 자료입니다'],
+  };
+  for (const [query, expected] of Object.entries(cases)) {
+    const answer = answerFor(catalog, query);
+    assert.deepEqual([answer?.status, answer?.title], expected, query);
+  }
+  assert.match(unbroken(answerFor(catalog, 'Example Tool').body), /README\.md:7–9/);
+  for (const words of ['Paper', 'code', '메모 잇기', 'zzzqqq']) assert.equal(answerFor(catalog, words), null, words);
+  const missed = answerFor(catalog, '메모 잇기 바나나', { partial: true });
+  assert.deepEqual([missed.status, missed.title], ['not_found', '이 이름이나 말과 다 맞는 자료는 없습니다']);
+  assert.match(missed.body, /새로운 자료라는 증거는 아닙니다\. 아래는 일부 낱말만 맞는 자료입니다\./);
+});
+
+test('of many cards with the same name three are listed, and a name that is a common word asks for none', () => {
+  const [, tool, ...others] = sampleCatalog().sources;
+  const named = { ...catalog, sources: others.slice(0, 5).map(source => ({ ...source, title: 'Same Name' })) };
+  assert.equal(answerFor(named, 'same name').body.match(/data-source=/g).length, 3);
+  const python = { ...tool, id: 'github:betacal/python', keys: ['github:betacal/python'], title: 'betacal/python', summary: '보정 도구' };
+  const about = others.slice(0, 5).map(source => ({ ...source, summary: 'Python으로 만든 도구' }));
+  assert.equal(answerFor({ ...catalog, sources: [python, ...others] }, 'python')?.status, 'possible');
+  assert.equal(answerFor({ ...catalog, sources: [python, ...about] }, 'python'), null);
+});
+
+test('the address or the name of one of the six repositories says what the list below holds', () => {
+  const own = { ...paper, id: 'github:technoetic/agentic-vault', keys: ['github:technoetic/agentic-vault'], title: 'Technoetic/agentic-vault', aliases: ['agentic-vault'] };
+  const withOwn = { ...catalog, sources: [...catalog.sources, own] };
+  const sentence = '아래에는 이 저장소의 카드와, 이 저장소가 참고한 자료가 함께 나옵니다.';
+  for (const query of ['https://github.com/Technoetic/agentic-vault', 'Technoetic/agentic-vault', 'Agentic Vault']) assert.ok(answerFor(withOwn, query).body.includes(sentence), query);
+  for (const query of ['https://arxiv.org/abs/2502.12110', 'A-MEM', 'https://github.com/Technoetic/bqa']) assert.ok(!answerFor(withOwn, query).body.includes(sentence), query);
 });
 
 test('a source explains itself before its identifiers: what, where used, then the original', () => {
   const html = detailMarkup(catalog, paper, state(''));
   inOrder(html, 'A-MEM', 'A-MEM 요약', '논문', '2025년 (', 'Wujiang Xu 외 3명', '어디에 썼나',
-    '메모 잇기에 썼습니다.', '원문 열기', '이 카드 주소 복사', '짝 자료', '주제', '식별자', '틀린 내용 알리기');
+    '메모 잇기에 썼습니다.', '<aside', '원문 열기', '이 카드 주소 복사', '짝 자료', '주제', '식별자', '틀린 내용 알리기');
   assert.match(html, new RegExp(STATUSES.applied.text.slice(0, 12)));
   assert.match(html, /data-copy="s\/[^"]+\/"/);
+});
+
+test('in one column the original is one step below the summary, and only one of its two links exists for the keyboard', async () => {
+  const html = detailMarkup(catalog, paper, state(''));
+  inOrder(html, 'A-MEM 요약', '<p class="detail-open"><a class="button button-lime"', '원문 열기', '어디에 썼나', '<div class="detail-actions"><a class="button button-lime"');
+  const css = await readFile(new URL('../styles/detail.css', import.meta.url), 'utf8');
+  const [wide, narrow] = css.split('@media (max-width: 900px)');
+  assert.match(wide, /\.detail-open \{ display: none; \}/);
+  assert.doesNotMatch(wide, /\.detail-actions > \.button-lime/);
+  assert.match(narrow, /\.detail-open \{ display: grid;/);
+  assert.match(narrow, /\.detail-actions > \.button-lime \{ display: none; \}/);
+  assert.doesNotMatch(detailMarkup(catalog, { ...paper, url: null }, state('')), /원문 열기|detail-open/);
+});
+
+test('English is marked as English and each screen starts with a Korean name', async t => {
+  const english = 'data-source="arxiv:2502.12110" lang="en">A-MEM</a>';
+  for (const html of [sourceCard(paper), sourceRow(paper), answerFor(catalog, 'A-MEM').body]) assert.ok(html.includes(english));
+  const korean = { ...paper, title: '바코드 안내서', uses: [{ ...paper.uses[0], evidence: [{ ...paper.uses[0].evidence[0], excerpt: 'Notes are linked.' }, paper.uses[0].evidence[1]] }] };
+  assert.doesNotMatch(sourceRow(korean), /lang=/);
+  const detail = detailMarkup(catalog, korean, state(''));
+  assert.match(detail, /<h2 id="detail-title" tabindex="-1">바코드 안내서/);
+  assert.match(detail, /<blockquote lang="en">Notes are linked\.<\/blockquote>[^]*<blockquote>인용 2</);
+  assert.match(detailMarkup(catalog, paper, state('')), /<h2 id="detail-title" tabindex="-1" lang="en">A-MEM/);
+  const page = await openApp(t, { path: '', catalog });
+  for (const [path, name] of [['?view=atlas', '연구 지도'], ['?view=sources', '출처 탐색'], ['?view=about', '안내']]) {
+    page.follow(path);
+    const html = page.app.main.innerHTML;
+    assert.match(html, new RegExp(`<h1><span class="sr-only">${name}</span> <span lang="en">[^]*</span></h1>`), path);
+    for (const [line] of html.matchAll(/<p class="eyebrow"[^>]*>(?:<span[^>]*>)?/g)) assert.match(line, /lang="en"/, path);
+  }
 });
 
 // Without ?plain=1 GitHub shows a Markdown file as a page and opens it at the top.
@@ -168,22 +235,43 @@ test('the list layout holds more rows than the cards, and an empty result offers
   assert.equal(count(), 50);
   assert.ok(cards < 50);
   page.app.screen.change({ q: 'zzzqqq', kind: 'format' });
-  assert.match(page.inside('#source-results').innerHTML, /조건에 맞는 자료가 없습니다[^]*거르기를 빼고 다시 찾기/);
+  assert.match(page.inside('#source-results').innerHTML, /조건에 맞는 자료가 없습니다[^]*필터를 지우고 다시 찾기/);
 });
 
 test('a list of near misses says so, above the rows and aloud', async t => {
   const page = await openApp(t, { path: '?view=sources&q=메모 잇기 바나나', catalog });
-  const note = page.inside('#partial-note');
-  assert.equal(page.inside('#result-count').textContent, '1');
-  assert.equal(note.hidden, false);
-  assert.match(note.textContent, /모든 낱말이 든 자료는 없습니다/);
-  inOrder(page.app.main.innerHTML, 'id="partial-note"', 'id="source-results"');
+  const line = () => ['label', 'count', 'context'].map(part => page.inside(`#result-${part}`).textContent);
+  assert.deepEqual(line(), ['일부 낱말이 맞는 자료 ', '1', '']);
+  assert.match(page.inside('#answer').innerHTML, /data-status="not_found"><h2>이 이름이나 말과 다 맞는 자료는 없습니다<\/h2>/);
+  inOrder(page.app.main.innerHTML, 'id="answer"', 'id="result-label"', 'id="result-count"', 'id="source-results"');
   await new Promise(resolve => setTimeout(resolve, 760));
   assert.match(page.inside('#result-status').textContent, /모든 낱말이 든 자료는 없습니다[^]*자료 1건/);
   for (const q of ['메모 잇기', 'zzzqqq', '']) {
     page.app.screen.change({ q });
-    assert.deepEqual([note.hidden, note.textContent], [true, ''], q);
+    assert.equal(line()[0], '', q);
+    assert.equal(page.inside('#answer').innerHTML, '', q);
   }
+});
+
+test('a name that stands in a document is answered above the cards and not repeated below them', async t => {
+  const withTool = sampleCatalog();
+  for (const source of withTool.sources.slice(2, 6)) source.summary = 'Tool for tests';
+  const page = await openApp(t, { path: '?view=sources&q=Example Tool', catalog: withTool });
+  assert.match(page.inside('#answer').innerHTML, /저장소 문서에 나온 자료입니다[^]*Example Tool/);
+  assert.equal(page.inside('#cited-group').innerHTML, '');
+  // A plain search still lists such rows below the cards.
+  page.app.screen.change({ q: 'Tool' });
+  assert.equal(page.inside('#answer').innerHTML, '');
+  assert.match(page.inside('#cited-group').innerHTML, /Example Tool/);
+});
+
+test('a round of additions that is no longer kept says so and leads to the last ones', async t => {
+  const page = await openApp(t, { path: '?view=sources&release=2020-01-02-787-v0.60.0', catalog });
+  assert.match(page.inside('#filter-chips').innerHTML, /지난 회차/);
+  assert.match(page.inside('#source-results').innerHTML, /<h3>이 회차의 기록은 더 이상 남아 있지 않습니다\.<\/h3>[^]*href="\?view=sources&release=recent&sort=recent"[^>]*>최근 등록</);
+  page.app.screen.change({ release: 'recent' });
+  assert.match(page.inside('#filter-chips').innerHTML, /최근 등록/);
+  assert.doesNotMatch(page.inside('#source-results').innerHTML, /이 회차의 기록/);
 });
 
 test('an address that only stands in a document is not followed by "nothing fits"', async t => {
@@ -193,7 +281,17 @@ test('an address that only stands in a document is not followed by "nothing fits
 });
 
 test('the about page says what has no card, how much of it there is, and that it can be looked up', () => {
-  inOrder(aboutMarkup(catalog), '카드 없이 문서에만 나온 주소', '취약점 번호', '이제 열리지 않는 주소', '이름만 적힌', '1건 있습니다', '몇째 줄');
+  inOrder(aboutMarkup(catalog), '카드 없이 문서에만 나온 주소', '취약점 번호', '이제 열리지 않는 주소', '이름만 적힌 자료 1건은 카드를 만들지 않았습니다', '몇째 줄', '이 기준을 정하기 전에');
+  inOrder(aboutMarkup(catalog), 'AI 모델이 저장소의 인용 줄과 자료 소개를 읽고 썼습니다.', '그림의 이름입니다.');
+});
+
+test('the citing repositories are called one thing, and a filter is called a filter', async t => {
+  const page = await openApp(t, { path: '?view=atlas', catalog });
+  assert.match(page.app.main.innerHTML, /저장소 여섯 곳이 참고한 논문과 오픈소스, 공식 문서\./);
+  for (const path of ['?view=atlas', '?view=sources&kind=paper&tag=SQL', '?view=about']) {
+    page.follow(path);
+    assert.doesNotMatch(page.app.main.markup(), /프로젝트|거르기|걸[림린]|공통 참조/, path);
+  }
 });
 
 test('the plain list of everything is one link away: without scripts, on the about page and at the foot', async () => {
