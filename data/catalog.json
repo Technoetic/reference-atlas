@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T06:28:42+00:00",
+  "updatedAt": "2026-12-25T08:27:29+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/LICENSE",
@@ -55,10 +55,11 @@
   },
   "method": {
     "identity": "논문 번호(arXiv·DOI), 저장소 주소, 규격 번호, 정리한 주소가 같으면 한 자료로 봅니다. 제목이 비슷하다는 이유만으로 합치지 않습니다.",
-    "scope": "여섯 저장소의 공개 문서와 코드가 참고했다고 적은 자료입니다. 실행이나 시험에만 쓰는 프로그램은 카드로 만들지 않고 따로 적습니다. 참고했다는 말은 코드를 베꼈거나 연구 결과를 재현했다는 뜻이 아닙니다.",
-    "year": "논문은 첫 판, 규격과 글은 발행한 해, 저장소는 만든 해입니다. 계속 바뀌는 문서에는 연도를 적지 않습니다.",
+    "scope": "여섯 저장소의 공개 문서와 코드가 참고했다고 적은 자료입니다. 시험이나 대조에 실제로 돌린 도구도 카드로 두고, 설치하고 실행하는 방법에만 나오는 프로그램은 카드로 만들지 않고 따로 적습니다. 참고했다는 말은 코드를 베꼈거나 연구 결과를 재현했다는 뜻이 아닙니다.",
+    "year": "논문은 첫 판이 나온 해 또는 발행된 해, 규격과 글은 발행된 해, 저장소는 만든 해입니다. 어느 해인지는 카드마다 적습니다. 계속 바뀌는 문서에는 연도를 적지 않습니다.",
     "absence": "이 목록에 없다고 해서 새로운 연구이거나 검토한 적이 없다는 뜻은 아닙니다.",
-    "delta": "이미 있는 자료라도 새 판이나 새로운 쓰임이 있으면 차이를 적고 다시 검토할 수 있습니다."
+    "delta": "이미 있는 자료라도 새 판이나 새로운 쓰임이 있으면 차이를 적고 다시 검토할 수 있습니다.",
+    "writing": "한국어 설명은 AI 모델이 인용한 줄을 읽고 썼습니다. 틀릴 수 있으니 문서에서 그대로 옮긴 인용문을 먼저 믿어 주세요."
   },
   "topics": [
     {
@@ -75,7 +76,7 @@
     },
     {
       "name": "온톨로지·규칙 검증",
-      "text": "RDF·OWL·SHACL, 의미 계층, 데이터 계약"
+      "text": "RDF·OWL·SHACL, 시맨틱 레이어, 데이터 계약"
     },
     {
       "name": "데이터 계보·출처",
@@ -99,7 +100,7 @@
     },
     {
       "name": "모델 선택·판단",
-      "text": "라우팅, 단계 올림, 판단 전용 모델, 도구 찾기, 의도 분류"
+      "text": "라우팅, 상위 모델로 넘기기(에스컬레이션), 판단 전용 모델, 도구 찾기, 의도 분류"
     },
     {
       "name": "통계·실험 설계",
@@ -213,40 +214,47 @@
     "프로토콜": "암호·통신 규약",
     "형식": "데이터 형식·문자",
     "호스트 통합": "에이전트 설계·운영",
-    "훅": "에이전트 설계·운영"
+    "훅": "에이전트 설계·운영",
+    "서명": "암호·통신 규약",
+    "시계열": "통계·실험 설계",
+    "이상 탐지": "통계·실험 설계",
+    "단위": "데이터 형식·문자",
+    "통계": "통계·실험 설계",
+    "시맨틱 레이어": "온톨로지·규칙 검증",
+    "provenance": "데이터 계보·출처"
   },
   "counts": {
-    "paper": 351,
-    "project": 271,
-    "article": 263,
-    "format": 108,
-    "total": 993,
+    "paper": 358,
+    "project": 268,
+    "article": 270,
+    "format": 114,
+    "total": 1010,
     "shared": 93,
-    "citations": 1874
+    "citations": 1899
   },
   "countsByPlugin": {
     "agentic-vault": {
       "paper": 126,
-      "project": 87,
-      "article": 80,
+      "project": 86,
+      "article": 85,
       "format": 12,
-      "total": 305,
+      "total": 309,
       "shared": 56,
-      "citations": 637
+      "citations": 641
     },
     "semantic-crosscheck": {
-      "paper": 84,
+      "paper": 91,
       "project": 80,
       "article": 45,
       "format": 18,
-      "total": 227,
+      "total": 234,
       "shared": 55,
-      "citations": 409
+      "citations": 416
     },
     "node-pg-defense": {
       "paper": 50,
-      "project": 67,
-      "article": 117,
+      "project": 66,
+      "article": 118,
       "format": 56,
       "total": 290,
       "shared": 50,
@@ -272,12 +280,12 @@
     },
     "bqa": {
       "paper": 26,
-      "project": 21,
-      "article": 27,
-      "format": 11,
-      "total": 85,
+      "project": 20,
+      "article": 28,
+      "format": 17,
+      "total": 91,
       "shared": 18,
-      "citations": 96
+      "citations": 110
     }
   },
   "cited": [
@@ -2023,7 +2031,186 @@
     },
     {
       "keys": [
-        "name:eu battery regulation eu 2023 1542"
+        "url:https://openssl-library.org/"
+      ],
+      "title": "OpenSSL Library",
+      "reason": "front",
+      "see": "url:https://openssl-library.org/news/vulnerabilities-3.5",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 107,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L107"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://cyclonedx.org/"
+      ],
+      "title": "CycloneDX",
+      "reason": "front",
+      "see": "url:https://cyclonedx.org/docs/1.6/json",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 110,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L110"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://www.nis.go.kr/"
+      ],
+      "title": "국가정보원",
+      "reason": "front",
+      "see": "url:https://www.ncsc.go.kr/",
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 111,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L111"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "iso:8601",
+        "url:https://iso.org/standard/70907"
+      ],
+      "title": "ISO 8601-1:2019 — Date and time — Representations for information interchange — Part 1: Basic rules",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "evidence": [
+            {
+              "file": "assets/templates/frontmatter-schema.md",
+              "line": 54,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/assets/templates/frontmatter-schema.md#L54"
+            },
+            {
+              "file": "commands/vault-ingest.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/commands/vault-ingest.md#L34"
+            },
+            {
+              "file": "docs/lesson-proposals.md",
+              "line": 102,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/lesson-proposals.md#L102"
+            },
+            {
+              "file": "docs/releases/v0.71.0.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/releases/v0.71.0.md#L13"
+            },
+            {
+              "file": "docs/releases/v0.71.0.md",
+              "line": 27,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/releases/v0.71.0.md#L27"
+            },
+            {
+              "file": "docs/verification/v0.71.0.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/verification/v0.71.0.md#L8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "iso:8601-2",
+        "url:https://iso.org/standard/70908"
+      ],
+      "title": "ISO 8601-2:2019 — Date and time — Representations for information interchange — Part 2: Extensions",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "evidence": [
+            {
+              "file": "docs/hardening.md",
+              "line": 477,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/hardening.md#L477"
+            },
+            {
+              "file": "docs/hardening.md",
+              "line": 480,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/hardening.md#L480"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "iso:15426-1",
+        "iso:15426-2",
+        "url:https://iso.org/standard/43643",
+        "url:https://iso.org/standard/82440"
+      ],
+      "title": "ISO/IEC 15426 — Bar code verifier conformance specification (Parts 1 and 2)",
+      "reason": "mentioned",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "docs/verification.md",
+              "line": 94,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L94"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "name:ecma 262",
+        "url:https://ecma-international.org/publications-and-standards/standards/ecma-262",
+        "url:https://tc39.es/ecma262"
+      ],
+      "title": "ECMA-262 (ECMAScript)",
+      "reason": "named",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "evidence": [
+            {
+              "file": "docs/evaluation-stability.md",
+              "line": 212,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/evaluation-stability.md#L212",
+              "lineEnd": 214
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "name:eu battery regulation eu 2023 1542",
+        "url:https://eur-lex.europa.eu/eli/reg/2023/1542/oj"
       ],
       "title": "EU Battery Regulation (EU) 2023/1542",
       "reason": "named",
@@ -2083,7 +2270,8 @@
     },
     {
       "keys": [
-        "name:isa 95 iec 62264"
+        "name:isa 95 iec 62264",
+        "iso:62264"
       ],
       "title": "ISA-95 / IEC 62264",
       "reason": "named",
@@ -2103,7 +2291,8 @@
     },
     {
       "keys": [
-        "name:iso 13485 fda 21 cfr part 11"
+        "name:iso 13485 fda 21 cfr part 11",
+        "iso:13485"
       ],
       "title": "ISO 13485 & FDA 21 CFR Part 11",
       "reason": "named",
@@ -2170,7 +2359,8 @@
     },
     {
       "keys": [
-        "name:memgpt"
+        "name:memgpt",
+        "arxiv:2310.08560"
       ],
       "title": "MemGPT",
       "reason": "named",
@@ -2192,7 +2382,8 @@
     },
     {
       "keys": [
-        "name:nomiracl"
+        "name:nomiracl",
+        "arxiv:2312.11361"
       ],
       "title": "NoMIRACL",
       "reason": "named",
@@ -2253,6 +2444,39 @@
     }
   ],
   "sources": [
+    {
+      "id": "url:https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191",
+      "kind": "article",
+      "title": "Accelerating Solana Turbine: Galois Field GF(2^8) Arithmetic via ARM NEON 4-Bit Nibble Permutations",
+      "url": "https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191",
+      "year": null,
+      "summary": "유한체 GF(2^8) 계산을 ARM 프로세서의 묶음 처리 명령으로 빠르게 하는 방법을 적은 공개 글",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "url:https://gist.github.com/d2c65b043dac6692ce2935d1d2d9b191"
+      ],
+      "aliases": [
+        "ARM64 NEON 4-bit split-table GF(2^8) benchmark (gist)"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "background",
+          "purpose": "유한체 계산 속도를 잰 자료로 참고 문헌 목록에 올렸습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 48,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L48",
+              "excerpt": "39. **ARM64 NEON 4-bit Split-Table GF(2^8) Benchmark** — https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "url:https://adoptium.net/support",
       "kind": "article",
@@ -3320,6 +3544,76 @@
       ]
     },
     {
+      "id": "url:https://code.claude.com/docs/en/permission-modes",
+      "kind": "article",
+      "title": "Claude Code Docs — Choose a permission mode",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "year": null,
+      "summary": "Claude Code가 일할 때 얼마나 자주 물어볼지 정하는 권한 모드들을 설명한 공식 문서",
+      "tags": [
+        "에이전트 보안",
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "url:https://code.claude.com/docs/en/permission-modes"
+      ],
+      "aliases": [
+        "Choose a permission mode - Claude Code Docs"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "role": "background",
+          "status": "background",
+          "purpose": "금지 구역을 지키는 훅 deny-guard의 설명서에서 어느 모드에서도 저절로 승인되지 않는 일이 무엇인지 이 문서로 확인했습니다.",
+          "evidence": [
+            {
+              "file": "assets/adapters/deny-guard/guide.md",
+              "line": 329,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/assets/adapters/deny-guard/guide.md#L329",
+              "excerpt": "- Claude Code 권한 문서(`code.claude.com/docs/en/permissions`, `code.claude.com/docs/en/permission-modes`, 2026-11-07에 읽은 판): 와일드카드 규칙 문법, Compound commands(\"Deny and ask rules apply when any subcommand matches them\"), Wrappers, What a Bash rule doesn't match(\"isn't a security boundary around the …",
+              "lineEnd": 331
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://code.claude.com/docs/en/permissions",
+      "kind": "article",
+      "title": "Claude Code Docs — Configure permissions",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "year": null,
+      "summary": "Claude Code에서 도구와 명령을 허용하거나 막는 권한 규칙의 문법을 설명한 공식 문서",
+      "tags": [
+        "에이전트 보안",
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "url:https://code.claude.com/docs/en/permissions"
+      ],
+      "aliases": [
+        "Configure permissions - Claude Code Docs"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "role": "background",
+          "status": "background",
+          "purpose": "금지 구역을 지키는 훅 deny-guard의 설명서에서 권한 규칙의 문법과 우선순위, 규칙이 막지 못하는 것을 이 문서로 확인했습니다.",
+          "evidence": [
+            {
+              "file": "assets/adapters/deny-guard/guide.md",
+              "line": 329,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/assets/adapters/deny-guard/guide.md#L329",
+              "excerpt": "- Claude Code 권한 문서(`code.claude.com/docs/en/permissions`, `code.claude.com/docs/en/permission-modes`, 2026-11-07에 읽은 판): 와일드카드 규칙 문법, Compound commands(\"Deny and ask rules apply when any subcommand matches them\"), Wrappers, What a Bash rule doesn't match(\"isn't a security boundary around the …",
+              "lineEnd": 331
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://code.claude.com/docs/en/skills",
       "kind": "article",
       "title": "Claude Code Docs — Extend Claude with skills",
@@ -3530,6 +3824,40 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/releases/v0.43.0.md#L376",
               "excerpt": "- [Claude Code worktrees documentation](https://code.claude.com/docs/en/worktrees), fetched 2026-11-07: the default location and the facts the guard relies on.",
               "lineEnd": 377
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://code.claude.com/docs/en/tools-reference",
+      "kind": "article",
+      "title": "Claude Code Docs — Tools reference",
+      "url": "https://code.claude.com/docs/en/tools-reference",
+      "year": null,
+      "summary": "Claude Code에 들어 있는 도구들의 이름과 하는 일, 필요한 권한을 정리한 공식 문서",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "url:https://code.claude.com/docs/en/tools-reference"
+      ],
+      "aliases": [
+        "Tools reference - Claude Code Docs"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "금지 구역을 지키는 훅 deny-guard가 살필 도구 이름과, 명령을 뒤에서 돌리는 Monitor 도구의 입력 형식을 이 문서에서 확인해 썼습니다.",
+          "evidence": [
+            {
+              "file": "assets/adapters/deny-guard/guide.md",
+              "line": 333,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/assets/adapters/deny-guard/guide.md#L333",
+              "excerpt": "- Claude Code 도구 참조(`code.claude.com/docs/en/tools-reference`): 도구 이름은 훅 matcher에 쓰는 글자이고, `Monitor`는 명령을 백그라운드에서 실행하며 Bash와 같은 권한 규칙을 쓰고(Windows에서는 Git Bash가 있어야 한다), WebSocket 감시는 `command` 대신 `ws`를 받는다. …",
+              "lineEnd": 334
             }
           ]
         }
@@ -7705,7 +8033,6 @@
         "url:https://knexjs.org/guide/query-builder.html"
       ],
       "aliases": [
-        "Knex.js Guide — Raw · Query Builder",
         "Raw | Knex.js"
       ],
       "related": [
@@ -8055,6 +8382,41 @@
               "line": 523,
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/evaluation-stability.md#L523",
               "excerpt": "- [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122) §4.2.2.13, [Graceful Shutdown, Linger Options, and Socket Closure](https://learn.microsoft.com/en-us/windows/win32/winsock/graceful-shutdown-linger-options-and-socket-closure-2): 읽지 않은 수신 데이터가 남은 채 닫으면 RST를 보낸다는 규칙과, 명시적 shutdown 뒤 남은 데이터를 받는 종료 순서의 근거. RST 규칙은 RFC에만 있고 Microsoft 문서는 RST나 읽지 않은 수신 데이터를 다루지 않는다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://learn.microsoft.com/dotnet/api/system.management.automation.language.parser.parseinput",
+      "kind": "article",
+      "title": "Microsoft Learn — Parser.ParseInput Method (System.Management.Automation.Language)",
+      "url": "https://learn.microsoft.com/dotnet/api/system.management.automation.language.parser.parseinput",
+      "year": null,
+      "summary": "PowerShell 명령을 실행하지 않고 구문 트리로 바꾸는 .NET 메서드를 설명한 Microsoft 공식 문서",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://learn.microsoft.com/dotnet/api/system.management.automation.language.parser.parseinput",
+        "url:https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.language.parser.parseinput"
+      ],
+      "aliases": [
+        "Parser.ParseInput Method (System.Management.Automation.Language) | Microsoft Learn"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "금지 구역을 지키는 훅 deny-guard에서 PowerShell 명령을 살피는 스크립트(ps-parse.ps1)가 이 메서드로 구문 트리를 얻습니다.",
+          "evidence": [
+            {
+              "file": "assets/adapters/deny-guard/guide.md",
+              "line": 350,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/assets/adapters/deny-guard/guide.md#L350",
+              "excerpt": "- Microsoft Learn `System.Management.Automation.Language.Parser.ParseInput` (`learn.microsoft.com/dotnet/api/system.management.automation.language.parser.parseinput`): 파일이 아닌 입력을 구문 분석해 토큰, `ParseError[]`, `ScriptBlockAst`를 돌려준다(\"Parse input that does not come from a file.\"). …",
+              "lineEnd": 352
             }
           ]
         }
@@ -8508,8 +8870,7 @@
       "aliases": [
         "Node.js Crypto",
         "Node.js Crypto — ML-DSA keys and signatures",
-        "Crypto | Node.js v26.15.1 Documentation",
-        "Node.js v26.15.1 documentation"
+        "Crypto | Node.js v26.15.1 Documentation"
       ],
       "uses": [
         {
@@ -8555,10 +8916,8 @@
       ],
       "aliases": [
         "Node.js Permission Model",
-        "--permission",
         "Node.js Documentation — Permissions (Permission Model)",
-        "Permissions | Node.js v26.15.1 Documentation",
-        "Node.js v26.15.1 documentation"
+        "Permissions | Node.js v26.15.1 Documentation"
       ],
       "uses": [
         {
@@ -8594,8 +8953,7 @@
       "aliases": [
         "node:sqlite",
         "Node.js SQLite — DatabaseSync",
-        "SQLite | Node.js v26.15.1 Documentation",
-        "Node.js v26.15.1 documentation"
+        "SQLite | Node.js v26.15.1 Documentation"
       ],
       "uses": [
         {
@@ -8631,8 +8989,7 @@
       "aliases": [
         "Node.js TLS API",
         "Node.js tls — getEphemeralKeyInfo and checkServerIdentity",
-        "TLS (SSL) | Node.js v26.15.1 Documentation",
-        "Node.js v26.15.1 documentation"
+        "TLS (SSL) | Node.js v26.15.1 Documentation"
       ],
       "uses": [
         {
@@ -8674,8 +9031,7 @@
       "aliases": [
         "Node.js WebCrypto API",
         "Node.js WebCrypto — encapsulate, getPublicKey, supports",
-        "Web Crypto API | Node.js v26.15.1 Documentation",
-        "Node.js v26.15.1 documentation"
+        "Web Crypto API | Node.js v26.15.1 Documentation"
       ],
       "uses": [
         {
@@ -8967,8 +9323,7 @@
       ],
       "aliases": [
         "CMVP #5586 Security Policy",
-        "OpenSSL FIPS Provider 3.5.9 (CMVP #5586)",
-        "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included · OpenSSL Corporation"
+        "OpenSSL FIPS Provider 3.5.9 (CMVP #5586)"
       ],
       "uses": [
         {
@@ -9009,8 +9364,7 @@
         "cve:CVE-2026-88823",
         "cve:CVE-2026-35190",
         "cve:CVE-2026-120665",
-        "cve:CVE-2026-84786",
-        "url:https://openssl-library.org/"
+        "cve:CVE-2026-84786"
       ],
       "aliases": [
         "OpenSSL 3.5 Vulnerabilities",
@@ -9222,8 +9576,7 @@
         "ASI06",
         "OWASP Top 10 for Agentic Applications",
         "OWASP Top 10 for Agentic Applications 2026 (ASI06)",
-        "OWASP Top 10 for Agentic Applications for 2026 - OWASP Gen AI Security Project",
-        "Join us in London, Black Hat Week on 12/9/2026 – Agentic AI Security Summit Europe 2026"
+        "OWASP Top 10 for Agentic Applications for 2026 - OWASP Gen AI Security Project"
       ],
       "uses": [
         {
@@ -9264,9 +9617,6 @@
         "url:https://patroni.readthedocs.io/"
       ],
       "aliases": [
-        "고가용성",
-        "DCS",
-        "basebackup",
         "Patroni Documentation",
         "Patroni: A Template for PostgreSQL HA with ZooKeeper, etcd or Consul — Patroni 5.0.0 documentation"
       ],
@@ -9303,8 +9653,7 @@
       ],
       "aliases": [
         "PEP 664",
-        "PEP 664 – Python 3.11 Release Schedule | peps.python.org",
-        "Python Enhancement Proposals"
+        "PEP 664 – Python 3.11 Release Schedule | peps.python.org"
       ],
       "uses": [
         {
@@ -9413,11 +9762,7 @@
       "keys": [
         "url:https://pgbackrest.org/configuration.html"
       ],
-      "aliases": [
-        "백업",
-        "복구",
-        "zst"
-      ],
+      "aliases": [],
       "uses": [
         {
           "plugin": "epcis",
@@ -9523,9 +9868,7 @@
       "aliases": [
         "pgbouncer.ini",
         "auth_query",
-        "연결 풀",
-        "PgBouncer config",
-        "Documentation"
+        "PgBouncer config"
       ],
       "uses": [
         {
@@ -9621,7 +9964,6 @@
       ],
       "aliases": [
         "pg_advisory_xact_lock",
-        "권고 잠금",
         "PostgreSQL 17 — Explicit Locking"
       ],
       "uses": [
@@ -9897,7 +10239,6 @@
       "aliases": [
         "pg_stat_io",
         "pg_stat_checkpointer",
-        "모니터링",
         "PostgreSQL 17 — The Cumulative Statistics System"
       ],
       "uses": [
@@ -10927,10 +11268,7 @@
         "url:https://www.postgresql.org/docs/17/queries-with.html"
       ],
       "aliases": [
-        "재귀 쿼리",
         "recursive CTE",
-        "CYCLE",
-        "SEARCH",
         "PostgreSQL 17 — WITH Queries (Common Table Expressions)"
       ],
       "uses": [
@@ -11227,8 +11565,6 @@
         "url:https://www.postgresql.org/docs/17/sql-createtrigger.html"
       ],
       "aliases": [
-        "트리거",
-        "멱등성",
         "PostgreSQL 17 — CREATE TRIGGER"
       ],
       "uses": [
@@ -11423,8 +11759,6 @@
       ],
       "aliases": [
         "GiST",
-        "배제 제약",
-        "EXCLUDE",
         "PostgreSQL 17 — btree_gist"
       ],
       "uses": [
@@ -11831,9 +12165,6 @@
         "url:https://www.postgresql.org/docs/18/sql-createtable.html"
       ],
       "aliases": [
-        "PERIOD",
-        "기간 외래 키",
-        "교정 기록",
         "PostgreSQL 18 — CREATE TABLE"
       ],
       "uses": [
@@ -12425,9 +12756,6 @@
       ],
       "aliases": [
         "psycopg3",
-        "COPY",
-        "set_config",
-        "connect_timeout",
         "Psycopg 3 Documentation",
         "psycopg 3.4.0.dev1 documentation"
       ],
@@ -12780,6 +13108,49 @@
       ]
     },
     {
+      "id": "url:https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html",
+      "kind": "article",
+      "title": "reprotest(1)",
+      "url": "https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html",
+      "year": null,
+      "summary": "빌드 환경을 바꿔 가며 같은 결과물이 나오는지 확인하는 reprotest의 사용 설명서",
+      "tags": [
+        "공급망·배포 무결성",
+        "시험 기법"
+      ],
+      "keys": [
+        "url:https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html"
+      ],
+      "aliases": [
+        "reprotest 0.7.33 manual",
+        "reprotest"
+      ],
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "기준 실행을 먼저 되풀이한 뒤 환경을 바꿔 시험을 다시 돌리고, 하나씩 켜 보며 원인을 찾는 절차를 이 도구의 방법대로 만들었습니다. 코드는 가져오지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.43.0.md",
+              "line": 360,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/releases/v0.43.0.md#L360",
+              "excerpt": "- [reprotest 0.7.33 manual](https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html): the control, variation and blame order. Its code is GPL and none of it is used. The encoding CI leg is not new: earlier research already covered it and found that a `PYTHONUTF8=0` leg on an English locale tests only the cp1252 path. …",
+              "lineEnd": 363
+            },
+            {
+              "file": "docs/verifier-fidelity.md",
+              "line": 169,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/verifier-fidelity.md#L169",
+              "excerpt": "A test can pass because of something the runner happens to provide. The tool reruns selected tests in fresh interpreters and compares their results. The procedure follows `check_auto` in reprotest ([manual](https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html), version 0.7.33; the method only, as its code is GPL and none of it is copied):",
+              "lineEnd": 173
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://openai.com/index/scaling-git-at-openai",
       "kind": "article",
       "title": "Scaling Git at OpenAI",
@@ -13009,8 +13380,7 @@
       ],
       "aliases": [
         "SQLite atomic commit",
-        "Atomic Commit in SQLite",
-        "1. Introduction"
+        "Atomic Commit in SQLite"
       ],
       "uses": [
         {
@@ -13045,8 +13415,7 @@
       ],
       "aliases": [
         "SQLite transaction control",
-        "SQLite — Transactions",
-        "1. Transaction Control Syntax"
+        "SQLite — Transactions"
       ],
       "uses": [
         {
@@ -13080,10 +13449,7 @@
         "url:https://www.sqlite.org/wal.html"
       ],
       "aliases": [
-        "SQLite WAL",
-        "busy_timeout",
-        "BEGIN IMMEDIATE",
-        "1. Overview"
+        "SQLite WAL"
       ],
       "uses": [
         {
@@ -13493,8 +13859,7 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://www.ncsc.go.kr/",
-        "url:https://www.nis.go.kr/"
+        "url:https://www.ncsc.go.kr/"
       ],
       "aliases": [
         "국가사이버안보센터",
@@ -13523,6 +13888,44 @@
             }
           ],
           "caution": "문서가 적은 두 주소는 모두 기관의 첫 화면이고, 가이드북 본문으로 바로 이어지지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.kpqc.or.kr/",
+      "kind": "article",
+      "title": "양자내성암호연구단 (KpqC)",
+      "url": "https://www.kpqc.or.kr/",
+      "year": null,
+      "summary": "한국 양자내성암호(KpqC)를 연구하는 양자내성암호연구단의 공식 누리집",
+      "tags": [
+        "양자내성암호"
+      ],
+      "keys": [
+        "url:https://www.kpqc.or.kr/"
+      ],
+      "aliases": [
+        "KpqC",
+        "SMAUG-T",
+        "NTRU+",
+        "HAETAE",
+        "AIMer",
+        "KpqC (Korean post-quantum cryptography)"
+      ],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "background",
+          "purpose": "한국형 알고리즘 네 가지의 사양이 표준화 도중에 바뀐다는 점을 설명하는 출처로 들었습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 171,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L171",
+              "excerpt": "| 46 · 한국 전환 | [NCSC 양자내성암호 전환 가이드북 초안 (2026-11-16)](https://www.ncsc.go.kr/) · [KpqC 연구단](https://www.kpqc.or.kr/) | 핵심 시스템 2031년·고전 단독 금지 2036년, KpqC 4종은 표준화 중 사양이 바뀐다(AIMer AIM2→AIM3) |"
+            }
+          ]
         }
       ]
     },
@@ -13729,8 +14132,7 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://cyclonedx.org/docs/1.6/json",
-        "url:https://cyclonedx.org/"
+        "url:https://cyclonedx.org/docs/1.6/json"
       ],
       "aliases": [
         "CycloneDX CBOM",
@@ -14638,6 +15040,12 @@
           "purpose": "식별 코드의 길이, 구분 문자, 검사 숫자, 날짜와 막대 폭 조건을 따지는 데 이 규격의 일부를 반영했습니다.",
           "evidence": [
             {
+              "file": "docs/standards-and-math.md",
+              "line": 16,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L16",
+              "excerpt": "| **GS1 General Specs** | **Release 26.0 (2026-01)** | Supported subset of Table 7-6 predefined-length AIs, `0x1D` variable-length AI separation, Mod-10 GTIN/SSCC/GLN, YYMMDD date checks, SST 1/2/4/5 constraints. |"
+            },
+            {
               "file": "docs/references.md",
               "line": 9,
               "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L9",
@@ -14713,9 +15121,244 @@
       ]
     },
     {
+      "id": "iso:15415",
+      "kind": "format",
+      "title": "ISO/IEC 15415:2024 — Bar code symbol print quality test specification — Two-dimensional symbols",
+      "url": "https://www.iso.org/standard/76876.html",
+      "year": 2024,
+      "yearBasis": "published",
+      "summary": "2차원 코드의 인쇄 품질을 재고 등급을 매기는 방법을 정한 국제 규격",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "iso:15415",
+        "url:https://iso.org/standard/76876"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "41단계 연속 등급과 인쇄 번짐(PGH·PGV), 대비 균일도(CU)를 검증기 기록에 담고, 남은 오류 정정 여유(UEC)로 등급을 계산합니다. 인쇄 전에 어림한 값은 예측값이라고 표시합니다.",
+          "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 10,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L10",
+              "excerpt": "| **ISO/IEC 15415** | **2024 (3rd ed.)** | Continuous 0.1 grading (41 bands), PGH/PGV & CU metadata storage in `verify-results`. |"
+            },
+            {
+              "file": "README.md",
+              "line": 72,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/README.md#L72",
+              "excerpt": "- **순수 JS GF(256) Reed-Solomon 소거 복호화 + ISO/IEC 15415 UEC & 2024 정밀 지표 + 열전사 방향 물리**(`lib/core/rs-erasure.mjs`, `lib/core/artwork.mjs`, `lib/core/degradations.mjs`): QR(`0x11d/fcr=0`)과 Data Matrix(`0x12d/fcr=1`) 모두에서 `2e + s <= ecCount`(소거 시 최대 2배 복원) + UEC 등급을 계산하며, …"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 91,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L91",
+              "excerpt": "… Nonuniformity (ANU/GNU), Combined Modulation/Reflectance Margin (MOD-RM), and Unused Error Correction (UEC)* — https://www.cognex.com/resources/interactive-tools/free-barcode-generator and ISO/IEC 15415:2024 — Opt-in pre-print ISO 2024 heuristic metrics and exact GF(256) RS error-and-erasure UEC …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso:15416",
+      "kind": "format",
+      "title": "ISO/IEC 15416:2025 — Bar code print quality test specification — Linear symbols",
+      "url": "https://www.iso.org/standard/83390.html",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "선형 바코드의 인쇄 품질을 재고 등급을 매기는 방법을 정한 국제 규격",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "iso:15416",
+        "url:https://iso.org/standard/83390"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "등급을 0.1 단위로 적는 점검과, 합성 그림을 읽은 결과를 이 규격의 등급으로 받지 않는 점검을 넣었습니다. 막대 폭을 지나치게 보정하면 규격에 어긋난다는 점검 항목도 있습니다.",
+          "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L9",
+              "excerpt": "| **ISO/IEC 15416** | **2025 (3rd ed.)** | Continuous 0.1 grading (0.0–4.0) logged via `validateIsoVerifierRecord()`; synthetic decode explicitly refused as ISO grade. |"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 10,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L10",
+              "excerpt": "| **B04** | **P0** | Print & Geometry | Unsafe 1px Default BWR on 203 dpi / Thin Modules | Subtracting 1 full pixel on 203 dpi 2-dot (`0.25 mm`) reduces bars by −50%, failing ISO/IEC 15416. Tune printer darkness/speed first; allow software BWR only when `bwrDots / moduleDots <= 0.20`. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso:15417",
+      "kind": "format",
+      "title": "ISO/IEC 15417:2007 — Code 128 bar code symbology specification",
+      "url": "https://www.iso.org/standard/43896.html",
+      "year": 2007,
+      "yearBasis": "published",
+      "summary": "선형 바코드 Code 128의 문자 부호화와 검사 숫자, 크기를 정한 국제 규격",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "iso:15417",
+        "url:https://iso.org/standard/43896",
+        "url:https://iso.org/standard/87124"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "Code 128의 문자 집합 A·B·C를 가장 짧게 고르는 부호기와 해독기를 이 규격과 2026년 개정판에 맞춰 만들고, 좌우 여백이 막대 폭의 10배보다 좁은지 점검합니다.",
+          "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 12,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L12",
+              "excerpt": "| **ISO/IEC 15417** | **2007 + Amd 1:2026** | DP-optimal Code 128 Set A/B/C encoder, `11n + 35` body + 20X QZ, Mod-103, T-distance decoder (`5,6,4,2,2` Stop). |"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L7",
+              "excerpt": "| **B01** | **P0** | Print & Geometry | Zero/Insufficient Quiet Zone in Barcode Rendering | ISO/IEC 15417 requires ≥ 10X Quiet Zone left and right (`JsBarcode(..., { margin: 0 })` causes immediate no-reads). Replace with `renderApprovedSvg()`. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso:16022",
+      "kind": "format",
+      "title": "ISO/IEC 16022:2024 — Data Matrix bar code symbology specification",
+      "url": "https://www.iso.org/standard/80926.html",
+      "year": 2024,
+      "yearBasis": "published",
+      "summary": "2차원 코드 Data Matrix의 구조와 부호화, 오류 정정을 정한 국제 규격",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "iso:16022",
+        "url:https://iso.org/standard/80926"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "10×10부터 44×44까지의 Data Matrix와 GS1 DataMatrix를 만드는 부호기와, 오류 정정 값을 따로 확인하는 검사기를 이 규격대로 만들었습니다.",
+          "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 15,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L15",
+              "excerpt": "| **ISO/IEC 16022** | **2024 (3rd ed.)** | Data Matrix ECC200 & GS1 DataMatrix (`10×10`–`44×44` single & `2×2` multi-region) encoder (GF(256) `0x12D` RS + Utah placement + FNC1) + independent RS syndrome verifier with 1X quiet zone. |"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L23",
+              "excerpt": "| **B17** | **P1** | Print & Geometry | Non-Standard / Placeholder Hash-Grid 2D Barcode Matrix | Fake decorative hash grids are unscannable and mask missing barcode specs. Replace with real ISO 18004 QR (`encodeQrCode`) or ISO 16022 Data Matrix ECC200 (`encodeDataMatrix`). |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso:16388",
+      "kind": "format",
+      "title": "ISO/IEC 16388:2023 — Code 39 bar code symbology specification",
+      "url": "https://www.iso.org/standard/77799.html",
+      "year": 2023,
+      "yearBasis": "published",
+      "summary": "선형 바코드 Code 39의 문자 부호화와 크기를 정한 국제 규격",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "iso:16388",
+        "url:https://iso.org/standard/77799"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "Code 39 부호기를 이 규격대로 만들었습니다. 검사 문자(Mod 43)는 골라 쓰고, 굵은 막대와 가는 막대의 비율이 인쇄 점 수로 나누어떨어지게 합니다.",
+          "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L13",
+              "excerpt": "| **ISO/IEC 16388** | **2023** | Code 39 encoder with optional Mod-43 check character and integer wide-to-narrow dot enforcement. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso:18004",
+      "kind": "format",
+      "title": "ISO/IEC 18004:2024 — QR code bar code symbology specification",
+      "url": "https://www.iso.org/standard/83389.html",
+      "year": 2024,
+      "yearBasis": "published",
+      "summary": "QR 코드의 구조와 부호화, 오류 정정을 정한 국제 규격",
+      "tags": [
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "iso:18004",
+        "url:https://iso.org/standard/83389"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "버전 1부터 10까지의 QR 코드를 만드는 부호기와, 오류 정정 값과 위치 무늬, 형식 정보를 따로 확인하는 검사기를 이 규격대로 만들었습니다.",
+          "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 14,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L14",
+              "excerpt": "| **ISO/IEC 18004** | **2024** | QR Code v1–v10 (L/M/Q/H) encoder (GF(256) `0x11D` RS + 8-mask ISO penalty + BCH format/version) + independent RS syndrome & finder/format/version bitmap verifier with 4X quiet zone. |"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L23",
+              "excerpt": "| **B17** | **P1** | Print & Geometry | Non-Standard / Placeholder Hash-Grid 2D Barcode Matrix | Fake decorative hash grids are unscannable and mask missing barcode specs. Replace with real ISO 18004 QR (`encodeQrCode`) or ISO 16022 Data Matrix ECC200 (`encodeDataMatrix`). |"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://www.iso.org/standard/78819.html",
       "kind": "format",
-      "title": "ISO/IEC 24458:2022 · Barcode printer and reader testing",
+      "title": "ISO/IEC 24458:2022 — Bar code printer and bar code reader performance testing specification",
       "url": "https://www.iso.org/standard/78819.html",
       "year": 2022,
       "yearBasis": "published",
@@ -14724,9 +15367,12 @@
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://iso.org/standard/78819"
+        "url:https://iso.org/standard/78819",
+        "iso:24458"
       ],
-      "aliases": [],
+      "aliases": [
+        "ISO/IEC 24458:2022 · Barcode printer and reader testing"
+      ],
       "uses": [
         {
           "plugin": "bqa",
@@ -14747,27 +15393,35 @@
     {
       "id": "url:https://cdn.standards.iteh.ai/samples/87123/95e7f4c6516b436685501fe759e0b8be/ISO-IEC-29158-2025.pdf",
       "kind": "format",
-      "title": "ISO/IEC 29158:2025 Direct part mark (DPM) quality — public sample",
+      "title": "ISO/IEC 29158:2025 — Bar code symbol quality test specification — Direct part mark (DPM)",
       "url": "https://cdn.standards.iteh.ai/samples/87123/95e7f4c6516b436685501fe759e0b8be/ISO-IEC-29158-2025.pdf",
       "year": 2025,
       "yearBasis": "published",
-      "summary": "부품에 직접 새긴 코드의 품질을 평가하는 국제 규격 ISO/IEC 29158의 공개 견본",
+      "summary": "부품에 직접 새긴 코드의 품질을 재고 등급을 매기는 방법을 정한 국제 규격(주소는 공개 견본)",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://cdn.standards.iteh.ai/samples/87123/95e7f4c6516b436685501fe759e0b8be/ISO-IEC-29158-2025.pdf"
+        "url:https://cdn.standards.iteh.ai/samples/87123/95e7f4c6516b436685501fe759e0b8be/ISO-IEC-29158-2025.pdf",
+        "iso:29158",
+        "url:https://iso.org/standard/87123"
       ],
       "aliases": [
-        "ISO/IEC 29158:2025"
+        "ISO/IEC 29158:2025 Direct part mark (DPM) quality — public sample"
       ],
       "uses": [
         {
           "plugin": "bqa",
           "role": "reference",
-          "status": "partial",
-          "purpose": "직접 새긴 코드의 등급을 항상 내려 적는 규칙과 검증기 기록 점검에 이 규격의 일부를 반영했습니다. 참고 문헌에는 공개 견본을 올렸습니다.",
+          "status": "applied",
+          "purpose": "직접 새긴 코드의 등급을 0.1 단위로 항상 내려 적는 규칙과 검증기 기록 점검을 이 규격에 맞춰 넣었습니다. 참고 문헌에는 공개 견본을 올렸습니다.",
           "evidence": [
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 11,
+              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L11",
+              "excerpt": "| **ISO/IEC 29158** | **2025 (2nd ed.)** | DPM continuous grading with mandatory **always-round-down** (`Math.floor(g * 10) / 10`). |"
+            },
             {
               "file": "docs/references.md",
               "line": 8,
@@ -15901,7 +16555,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "해시 나무의 잎과 가지를 서로 다른 머리값으로 구분하는 규칙을 덧붙이기만 하는 기록 기능에 넣었습니다.",
+          "purpose": "머클 트리의 잎과 가지를 해시할 때 앞에 서로 다른 바이트를 붙여 구분하는 규칙을 덧붙이기만 하는 기록 기능에 넣었습니다.",
           "evidence": [
             {
               "file": "docs/releases/v0.14.0.md",
@@ -16277,7 +16931,7 @@
           "plugin": "agentic-vault",
           "role": "reference",
           "status": "applied",
-          "purpose": "덧붙이기만 하는 로컬 로그와 그 증명을 이 규격의 해시 나무(Merkle tree) 방식으로 만들었습니다. 지난 기록이 바뀌었는지는 노트 폴더 밖에 보관한 이전 값이 있어야 알 수 있고, 서명은 외부 도구에 맡깁니다.",
+          "purpose": "덧붙이기만 하는 로컬 로그와 그 증명을 이 규격의 머클 트리(Merkle tree) 방식으로 만들었습니다. 지난 기록이 바뀌었는지는 노트 폴더 밖에 보관한 이전 값이 있어야 알 수 있고, 서명은 외부 도구에 맡깁니다.",
           "evidence": [
             {
               "file": "docs/README.md",
@@ -16310,7 +16964,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "해시 나무의 잎과 가지를 서로 다른 머리값으로 구분하는 규칙을 덧붙이기만 하는 기록 기능에 넣었습니다.",
+          "purpose": "머클 트리의 잎과 가지를 해시할 때 앞에 서로 다른 바이트를 붙여 구분하는 규칙을 덧붙이기만 하는 기록 기능에 넣었습니다.",
           "evidence": [
             {
               "file": "docs/releases/v0.14.0.md",
@@ -18124,12 +18778,15 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
       "year": 2009,
       "yearBasis": "published",
+      "firstAuthor": "Ender Tekin",
+      "authorCount": 2,
       "summary": "휴대용 카메라로 찍은 막대형 바코드를 베이즈 추론으로 읽는 알고리즘을 다룬 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730"
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
+        "doi:10.1109/crv.2009.31"
       ],
       "aliases": [],
       "uses": [
@@ -18325,7 +18982,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:1309.7129"
+        "arxiv:1309.7129",
+        "doi:10.1051/0004-6361/201322334"
       ],
       "aliases": [
         "radio source position error assessment"
@@ -18539,6 +19197,8 @@
       "url": "https://www.jstor.org/stable/4615733",
       "year": 1979,
       "yearBasis": "published",
+      "firstAuthor": "Sture Holm",
+      "authorCount": 1,
       "summary": "여러 가설을 한꺼번에 검정할 때 잘못된 발견이 섞일 확률을 단계적으로 억제하는 보정법을 제안한 논문",
       "tags": [
         "통계·실험 설계"
@@ -18571,7 +19231,8 @@
               "historical": true,
               "version": "v0.68.0"
             }
-          ]
+          ],
+          "caution": "문서가 적은 DOI 10.2307/4615733은 등록되지 않은 번호라 열리지 않습니다. 이 카드의 원문 주소는 JSTOR입니다."
         },
         {
           "plugin": "semantic-crosscheck",
@@ -18682,7 +19343,8 @@
         "정형 검증·증명"
       ],
       "keys": [
-        "arxiv:2004.00481"
+        "arxiv:2004.00481",
+        "doi:10.1109/icde53745.2022.00250"
       ],
       "aliases": [
         "SPES",
@@ -18728,7 +19390,12 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2410.10347"
+        "arxiv:2410.10347",
+        "url:https://proceedings.mlr.press/v267/dekoninck25a",
+        "url:https://openreview.net/forum?id=iQm8WrVuzF",
+        "url:https://openreview.net/forum?id=AAl89VNNy1",
+        "url:https://openreview.net/forum?id=qe8BfREMrb",
+        "url:https://openreview.net/forum?id=rgDwRdMwoS"
       ],
       "aliases": [
         "Unified Approach to Routing and Cascading for LLMs"
@@ -18757,12 +19424,15 @@
       "url": "https://www.di.ens.fr/umut.simsekli/resources/icassp2015_simsekli_birdal.pdf",
       "year": 2015,
       "yearBasis": "published",
+      "firstAuthor": "Umut Simsekli",
+      "authorCount": 2,
       "summary": "막대형 바코드를 나쁜 조건에서도 읽어 내는 통합 확률 모형을 제안한 학회 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://www.di.ens.fr/umut.simsekli/resources/icassp2015_simsekli_birdal.pdf"
+        "url:https://www.di.ens.fr/umut.simsekli/resources/icassp2015_simsekli_birdal.pdf",
+        "doi:10.1109/icassp.2015.7178310"
       ],
       "aliases": [],
       "uses": [
@@ -18796,7 +19466,9 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2502.12110"
+        "arxiv:2502.12110",
+        "url:https://openreview.net/forum?id=FiM0M8gcct",
+        "doi:10.52202/085713-0593"
       ],
       "aliases": [
         "A-MEM 논문"
@@ -18875,7 +19547,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2106.00170"
+        "arxiv:2106.00170",
+        "url:https://papers.neurips.cc/paper/0d441de75945e5acbc865406fc9a2559"
       ],
       "aliases": [
         "Adaptive Conformal Inference",
@@ -18912,7 +19585,9 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2508.21141"
+        "arxiv:2508.21141",
+        "url:https://openreview.net/forum?id=zc2KvVwqG6",
+        "url:https://aclanthology.org/2025.findings-emnlp.1301"
       ],
       "aliases": [],
       "uses": [
@@ -18991,7 +19666,10 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2406.13352"
+        "arxiv:2406.13352",
+        "url:https://papers.neurips.cc/paper/97091a5177d8dc64b1da8bf3e1f6fb54",
+        "url:https://openreview.net/forum?id=m1YYAQjO3w",
+        "doi:10.52202/079017-2636"
       ],
       "aliases": [
         "AgentDojo"
@@ -19115,7 +19793,10 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2407.12784"
+        "arxiv:2407.12784",
+        "url:https://papers.neurips.cc/paper/eb113910e9c3f6242541c1652e30dfd6",
+        "url:https://openreview.net/forum?id=Y841BRW9rY",
+        "doi:10.52202/079017-4136"
       ],
       "aliases": [
         "AgentPoison paper"
@@ -19200,7 +19881,8 @@
         "온톨로지·규칙 검증"
       ],
       "keys": [
-        "arxiv:2307.00417"
+        "arxiv:2307.00417",
+        "doi:10.1145/3597465.3605224"
       ],
       "aliases": [
         "Aggregation Consistency Errors in Semantic Layers",
@@ -19288,7 +19970,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2407.02348"
+        "arxiv:2407.02348",
+        "url:https://openreview.net/forum?id=jn9B7LMlzk"
       ],
       "aliases": [],
       "uses": [
@@ -19329,6 +20012,8 @@
       "url": "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.2003270/full",
       "year": 2026,
       "yearBasis": "published",
+      "firstAuthor": "Ivan Bergier",
+      "authorCount": 9,
       "summary": "유럽연합의 산림파괴 방지 규정과 브라질 법규를 함께 따지는 의미·지리 정보 틀을 제안한 논문",
       "tags": [
         "온톨로지·규칙 검증",
@@ -19408,12 +20093,15 @@
       "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai",
       "year": 2014,
       "yearBasis": "published",
+      "firstAuthor": "Thanumalayan Sankaranarayana Pillai",
+      "authorCount": 6,
       "summary": "파일 시스템마다 동작이 달라 갑자기 멈춰도 자료가 온전한 프로그램을 만들기 어렵다는 점을 분석한 논문",
       "tags": [
         "파일·동시성"
       ],
       "keys": [
-        "url:https://usenix.org/conference/osdi14/presentation/pillai"
+        "url:https://usenix.org/conference/osdi14/presentation/pillai",
+        "url:https://openreview.net/forum?id=g89O7W4DaP"
       ],
       "aliases": [],
       "related": [
@@ -19491,10 +20179,12 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "doi:10.1287/opre.2021.2135"
+        "doi:10.1287/opre.2021.2135",
+        "arxiv:1512.04922"
       ],
       "aliases": [
-        "Always Valid Inference"
+        "Always Valid Inference",
+        "Always Valid Inference: Bringing Sequential Analysis to A/B Testing"
       ],
       "uses": [
         {
@@ -19534,7 +20224,9 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2210.11934"
+        "arxiv:2210.11934",
+        "doi:10.1145/3596512",
+        "url:https://openreview.net/forum?id=I2vO25jqoD"
       ],
       "aliases": [
         "Fusion Functions for Hybrid Retrieval"
@@ -19576,7 +20268,8 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2101.09077"
+        "arxiv:2101.09077",
+        "doi:10.1109/icst49551.2021.00026"
       ],
       "aliases": [],
       "uses": [
@@ -19611,7 +20304,9 @@
         "모델 평가"
       ],
       "keys": [
-        "url:https://aclanthology.org/d19-1131"
+        "url:https://aclanthology.org/d19-1131",
+        "arxiv:1909.02027",
+        "url:https://aclanthology.org/D19-1131"
       ],
       "aliases": [
         "CLINC150"
@@ -19780,7 +20475,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2210.10768"
+        "arxiv:2210.10768",
+        "doi:10.1145/3643693"
       ],
       "aliases": [
         "Anytime-valid off-policy inference"
@@ -19872,7 +20568,8 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2612.06851"
+        "arxiv:2612.06851",
+        "url:https://openreview.net/forum?id=MGAeMt2GKk"
       ],
       "aliases": [],
       "uses": [
@@ -19906,7 +20603,8 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2611.17052"
+        "arxiv:2611.17052",
+        "url:https://openreview.net/forum?id=Pf1SuIB41Z"
       ],
       "aliases": [
         "Auditing AI Peer Reviewers"
@@ -20021,7 +20719,11 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2310.12963"
+        "arxiv:2310.12963",
+        "url:https://papers.neurips.cc/paper/ecda225cb187b40ea8edc1f46b03ffda",
+        "url:https://openreview.net/forum?id=xk6itpqnvU",
+        "url:https://openreview.net/forum?id=e6WrwIvgzX",
+        "doi:10.52202/079017-4164"
       ],
       "aliases": [
         "AutoMix"
@@ -20058,7 +20760,8 @@
         "데이터 형식·문자"
       ],
       "keys": [
-        "arxiv:2106.09898"
+        "arxiv:2106.09898",
+        "doi:10.1109/sp46214.2022.9833641"
       ],
       "aliases": [
         "Bad Characters",
@@ -20153,9 +20856,7 @@
         "doi:10.1016/j.jfoodeng.2004.05.074"
       ],
       "aliases": [
-        "Dupuy",
-        "리콜",
-        "로트 분산"
+        "Dupuy"
       ],
       "uses": [
         {
@@ -20271,10 +20972,12 @@
       ],
       "keys": [
         "arxiv:2005.04118",
-        "url:https://aclanthology.org/2020.acl-main.442"
+        "url:https://aclanthology.org/2020.acl-main.442",
+        "doi:10.24963/ijcai.2021/659"
       ],
       "aliases": [
-        "CheckList"
+        "CheckList",
+        "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList (Extended Abstract)"
       ],
       "uses": [
         {
@@ -20415,7 +21118,9 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2601.07782"
+        "arxiv:2601.07782",
+        "url:https://openreview.net/forum?id=hsxGpkxVM9",
+        "url:https://aclanthology.org/2026.findings-acl.2090"
       ],
       "aliases": [
         "ToolQP",
@@ -20473,7 +21178,7 @@
           "plugin": "semantic-crosscheck",
           "role": "reference",
           "status": "partial",
-          "purpose": "정렬 유무와 집합 연산, 외부 조인에 따라 질의 비교 유형을 나누는 원리만 가져왔습니다. 풀이기 연결부와 원본 코드는 뺐습니다.",
+          "purpose": "정렬 유무와 집합 연산, 외부 조인에 따라 질의 비교 유형을 나누는 원리만 가져왔습니다. 솔버 연결부와 원본 코드는 뺐습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -20500,7 +21205,8 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2020/1525"
+        "url:https://eprint.iacr.org/2020/1525",
+        "doi:10.1109/sp40001.2021.00093"
       ],
       "aliases": [
         "BUFF",
@@ -20539,7 +21245,8 @@
         "온톨로지·규칙 검증"
       ],
       "keys": [
-        "doi:10.1109/rfid64926.2025.11015538"
+        "doi:10.1109/rfid64926.2025.11015538",
+        "url:https://openreview.net/forum?id=rtiBFH7gT3"
       ],
       "aliases": [
         "EPCIS 2.0 Meets Knowledge Graphs"
@@ -20570,13 +21277,16 @@
       "yearBasis": "first-version",
       "firstAuthor": "Antonios Valkanas",
       "authorCount": 5,
-      "summary": "정답 없는 자료로 비용 한도를 지키며 큰 모델로 올릴 때를 정하는 방법을 제안한 논문",
+      "summary": "정답 없는 자료로 비용 한도를 지키며 큰 모델로 넘길 때를 정하는 방법을 제안한 논문",
       "tags": [
         "모델 선택·판단",
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2511.07396"
+        "arxiv:2511.07396",
+        "url:https://openreview.net/forum?id=h6sgrnEQdL",
+        "url:https://openreview.net/forum?id=e4IlBqhbTO",
+        "doi:10.52202/085713-2832"
       ],
       "aliases": [
         "C3PO",
@@ -20587,7 +21297,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "정답 표시가 없는 기록에서 단계 올림 비율 한도에 맞는 기준값을 찾는 선택 기능으로 일부 넣었습니다. 결과에는 보장이 없다고 표시합니다.",
+          "purpose": "정답 표시가 없는 기록에서 상위 모델로 넘기는 비율의 한도에 맞는 기준값을 찾는 선택 기능으로 일부 넣었습니다. 결과에는 보장이 없다고 표시합니다.",
           "evidence": [
             {
               "file": "docs/deviations.md",
@@ -20620,7 +21330,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2402.19313"
+        "arxiv:2402.19313",
+        "doi:10.1103/physrevd.109.123027"
       ],
       "aliases": [],
       "uses": [
@@ -20649,7 +21360,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Yilin Zhang",
       "authorCount": 5,
-      "summary": "서로 다른 모델의 확신 점수를 각각 보정해 같은 잣대로 놓고 단계 올림을 정하는 방법을 제안한 논문",
+      "summary": "서로 다른 모델의 확신 점수를 각각 보정해 같은 잣대로 놓고 상위 모델로 넘길지를 정하는 방법을 제안한 논문",
       "tags": [
         "모델 선택·판단",
         "통계·실험 설계"
@@ -20782,7 +21493,8 @@
         "제조 이력 추적"
       ],
       "keys": [
-        "doi:10.5281/zenodo.24270285"
+        "doi:10.5281/zenodo.24270285",
+        "doi:10.5281/zenodo.24270286"
       ],
       "aliases": [],
       "uses": [
@@ -20820,7 +21532,6 @@
         "arxiv:2607.08044"
       ],
       "aliases": [
-        "open-set rejection",
         "Open-set rejection (arXiv:2607.08044)"
       ],
       "uses": [
@@ -20927,12 +21638,15 @@
       "url": "https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/nikitin",
       "year": 2017,
       "yearBasis": "published",
+      "firstAuthor": "Kirill Nikitin",
+      "authorCount": 8,
       "summary": "여러 곳의 공동 서명과 확인된 빌드로 소프트웨어 업데이트를 투명하게 하는 방법을 제안한 논문",
       "tags": [
         "공급망·배포 무결성"
       ],
       "keys": [
-        "url:https://usenix.org/conference/usenixsecurity17/presentation/nikitin"
+        "url:https://usenix.org/conference/usenixsecurity17/presentation/nikitin",
+        "url:https://openreview.net/forum?id=ZRZQu2Kf4w"
       ],
       "aliases": [
         "CHAINIAC (USENIX Security 2017)"
@@ -21168,10 +21882,10 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2607.07272"
+        "arxiv:2607.07272",
+        "doi:10.1103/x9zk-lszn"
       ],
       "aliases": [
-        "conformal abstention",
         "Conformal abstention (arXiv:2607.07272)"
       ],
       "uses": [
@@ -21405,7 +22119,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:1806.04649"
+        "arxiv:1806.04649",
+        "doi:10.1103/physrevd.99.043506"
       ],
       "aliases": [
         "Raveri & Hu 2019"
@@ -21441,7 +22156,8 @@
         "에이전트 설계·운영"
       ],
       "keys": [
-        "arxiv:2606.15828"
+        "arxiv:2606.15828",
+        "doi:10.1109/scam71261.2026.00028"
       ],
       "aliases": [
         "Configuration Smells in AGENTS.md Files"
@@ -21492,7 +22208,9 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2506.00911"
+        "arxiv:2506.00911",
+        "url:https://openreview.net/forum?id=dX2BTCD02T",
+        "doi:10.52202/085713-2364"
       ],
       "aliases": [
         "Conformal Arbitrage"
@@ -21502,7 +22220,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "확률 범위가 너무 넓거나 아래쪽 값이 낮으면 첫 판단을 다음 모델로 올리는 선택 기능에 일부 썼습니다. 기존 올림 예산 안에서만 움직입니다.",
+          "purpose": "확률 범위가 너무 넓거나 아래쪽 값이 낮으면 첫 판단을 다음 모델로 넘기는 선택 기능에 일부 썼습니다. 상위 모델로 넘기는 기존 예산 안에서만 움직입니다.",
           "evidence": [
             {
               "file": "docs/deviations.md",
@@ -21534,7 +22252,10 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2307.16895"
+        "arxiv:2307.16895",
+        "url:https://papers.neurips.cc/paper/47f2fad8c1111d07f83c91be7870f8db",
+        "url:https://openreview.net/forum?id=zPYeYv6YYs",
+        "doi:10.52202/075280-1000"
       ],
       "aliases": [
         "Conformal PID Control"
@@ -21571,7 +22292,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:2412.10544"
+        "arxiv:2412.10544",
+        "doi:10.1093/mnras/staf515"
       ],
       "aliases": [
         "Giertych et al. 2024",
@@ -21668,7 +22390,8 @@
       ],
       "keys": [
         "arxiv:2610.07907",
-        "github:sakanaai/continuous-memory-machines"
+        "github:sakanaai/continuous-memory-machines",
+        "url:https://openreview.net/forum?id=s9LSaIzOxu"
       ],
       "aliases": [
         "SakanaAI/continuous-memory-machines",
@@ -21754,7 +22477,9 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2505.19970"
+        "arxiv:2505.19970",
+        "url:https://openreview.net/forum?id=RN6PyrmNKL",
+        "doi:10.1609/aaai.v40i39.40589"
       ],
       "aliases": [
         "CP-Router"
@@ -21790,7 +22515,9 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2112.12777"
+        "arxiv:2112.12777",
+        "doi:10.1109/cvpr52688.2022.00513",
+        "url:https://openreview.net/forum?id=4FuyTrVFAU"
       ],
       "aliases": [
         "QB-Norm",
@@ -21857,6 +22584,44 @@
       ]
     },
     {
+      "id": "arxiv:1703.02300",
+      "kind": "paper",
+      "title": "C³: A Command-line Catalogue Cross-matching tool for modern astrophysical survey data",
+      "url": "https://arxiv.org/abs/1703.02300",
+      "year": 2017,
+      "yearBasis": "first-version",
+      "firstAuthor": "Giuseppe Riccio",
+      "authorCount": 6,
+      "summary": "명령줄에서 대규모 천체 목록 두 개를 서로 맞춰 보는 도구 C3를 소개한 논문",
+      "tags": [
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1703.02300",
+        "doi:10.1017/s1743921316013120"
+      ],
+      "aliases": [
+        "C3 cross-matching tool"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 셋 이상을 견줘 어긋나는 쪽을 가려내는 기능(v0.45.0)을 만들 때 살펴본 천체 목록 대조 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.45.0.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.45.0.md#L99",
+              "excerpt": "- **AstroQ** `https://astroq.ai3discovery.com/api/v1/literature/search` (local arXiv astro-ph FTS5) for the cross-calibration and cross-match papers: 2110.09316, 1309.7129, 1703.02300 (C³), 1808.09151 (Gaia DR2 cross-match), 1601.02491 (IVOA Provenance), 1709.09665 (DESCQA).",
+              "lineEnd": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2610.03447",
       "kind": "paper",
       "title": "Dark Energy Survey Year 6 Results: fast and interpretable posterior predictive checks for correlated cosmic probes",
@@ -21908,7 +22673,8 @@
         "에이전트 설계·운영"
       ],
       "keys": [
-        "arxiv:2505.22954"
+        "arxiv:2505.22954",
+        "doi:10.70777/si.v2i3.15063"
       ],
       "aliases": [
         "DGM v3"
@@ -21982,7 +22748,8 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:1411.6704"
+        "arxiv:1411.6704",
+        "doi:10.1007/s00778-015-0395-0"
       ],
       "aliases": [
         "XData",
@@ -22041,12 +22808,13 @@
         "데이터베이스 운영"
       ],
       "keys": [
-        "doi:10.4230/lipics.time.2018.2"
+        "doi:10.4230/lipics.time.2018.2",
+        "url:https://openreview.net/forum?id=NBEQ6CBoth",
+        "url:https://openreview.net/forum?id=Al4ZBbG0Gs"
       ],
       "aliases": [
         "Böhlen",
         "TIME 2018",
-        "시간 데이터베이스",
         "Database Technology for Processing Temporal Data"
       ],
       "uses": [
@@ -22069,24 +22837,28 @@
     {
       "id": "url:https://essay.utwente.nl/fileshare/file/88947/Svarnovics_MA_EEMCS.pdf",
       "kind": "paper",
-      "title": "DataMatrix Barcode Read Rate Improvement Using Image Restoration",
+      "title": "DataMatrix Barcode Read Rate Improvement Using Image Enhancement",
       "url": "https://essay.utwente.nl/fileshare/file/88947/Svarnovics_MA_EEMCS.pdf",
       "year": 2021,
       "yearBasis": "published",
-      "summary": "사진을 복원해 DataMatrix 바코드의 판독률을 높이는 방법을 다룬 대학 학위 논문",
+      "firstAuthor": "Vladislavs Svarnovics",
+      "authorCount": 1,
+      "summary": "사진을 보정해 DataMatrix 바코드의 판독률을 높이는 방법을 다룬 대학 학위 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
         "url:https://essay.utwente.nl/fileshare/file/88947/Svarnovics_MA_EEMCS.pdf"
       ],
-      "aliases": [],
+      "aliases": [
+        "DataMatrix Barcode Read Rate Improvement Using Image Restoration"
+      ],
       "uses": [
         {
           "plugin": "bqa",
           "role": "reference",
           "status": "background",
-          "purpose": "사진 복원으로 판독률을 높이는 연구로 참고 문헌 목록에 올렸습니다.",
+          "purpose": "사진을 보정해 판독률을 높이는 연구로 참고 문헌 목록에 올렸습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -22183,7 +22955,8 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2503.18813"
+        "arxiv:2503.18813",
+        "doi:10.1109/satml68715.2026.00040"
       ],
       "aliases": [
         "CaMeL",
@@ -22220,7 +22993,8 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2403.14720"
+        "arxiv:2403.14720",
+        "url:https://openreview.net/forum?id=SFuu7IxPvO"
       ],
       "aliases": [
         "Spotlighting"
@@ -22330,6 +23104,44 @@
       ]
     },
     {
+      "id": "arxiv:1709.09665",
+      "kind": "paper",
+      "title": "DESCQA: An Automated Validation Framework for Synthetic Sky Catalogs",
+      "url": "https://arxiv.org/abs/1709.09665",
+      "year": 2017,
+      "yearBasis": "first-version",
+      "firstAuthor": "Yao-Yuan Mao",
+      "authorCount": 27,
+      "summary": "모의 하늘 목록의 품질을 관측 자료와 견줘 자동으로 검사하는 도구 DESCQA를 소개한 논문",
+      "tags": [
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1709.09665",
+        "doi:10.3847/1538-4365/aaa6c3"
+      ],
+      "aliases": [
+        "DESCQA"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 셋 이상을 견줘 어긋나는 쪽을 가려내는 기능(v0.45.0)을 만들 때 살펴본 자료 검증 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.45.0.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.45.0.md#L99",
+              "excerpt": "- **AstroQ** `https://astroq.ai3discovery.com/api/v1/literature/search` (local arXiv astro-ph FTS5) for the cross-calibration and cross-match papers: 2110.09316, 1309.7129, 1703.02300 (C³), 1808.09151 (Gaia DR2 cross-match), 1601.02491 (IVOA Provenance), 1709.09665 (DESCQA).",
+              "lineEnd": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2506.08837",
       "kind": "paper",
       "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
@@ -22379,10 +23191,11 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2609.00095"
+        "arxiv:2609.00095",
+        "doi:10.5281/zenodo.21993620",
+        "doi:10.5281/zenodo.21993621"
       ],
       "aliases": [
-        "detectability floor",
         "Detectability floor (arXiv:2609.00095)"
       ],
       "uses": [
@@ -22409,6 +23222,8 @@
       "url": "https://www.usenix.org/conference/osdi24/presentation/jiang",
       "year": 2024,
       "yearBasis": "published",
+      "firstAuthor": "Zu-Ming Jiang",
+      "authorCount": 2,
       "summary": "질의 속 식을 뜻이 같은 다른 식으로 바꿔 보며 데이터베이스 엔진의 논리 오류를 찾는 방법을 제안한 논문",
       "tags": [
         "질의 동치·정합성",
@@ -22467,7 +23282,8 @@
         "시험 기법"
       ],
       "keys": [
-        "doi:10.14778/3659437.3659445"
+        "doi:10.14778/3659437.3659445",
+        "url:https://openreview.net/forum?id=Joi6jXVA6j"
       ],
       "aliases": [
         "Radar",
@@ -22512,7 +23328,9 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2007.08292"
+        "arxiv:2007.08292",
+        "doi:10.1145/3368089.3409710",
+        "url:https://openreview.net/forum?id=QG9UIebvp8"
       ],
       "aliases": [
         "NoREC"
@@ -22779,7 +23597,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2105.01714"
+        "arxiv:2105.01714",
+        "doi:10.1051/0004-6361/202141247"
       ],
       "aliases": [
         "Drifting Features"
@@ -22815,7 +23634,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2203.03532"
+        "arxiv:2203.03532",
+        "doi:10.51387/23-nejsds51"
       ],
       "aliases": [
         "E-detectors"
@@ -22871,7 +23691,8 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2509.10540"
+        "arxiv:2509.10540",
+        "doi:10.1609/aaaiss.v7i1.36899"
       ],
       "aliases": [
         "EchoLeak Paper"
@@ -22916,7 +23737,8 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2610.22442"
+        "arxiv:2610.22442",
+        "doi:10.1145/3856332"
       ],
       "aliases": [
         "SQLWitness (An & Rigger)",
@@ -22930,7 +23752,7 @@
           "plugin": "semantic-crosscheck",
           "role": "reference",
           "status": "partial",
-          "purpose": "질의 속 값의 경계 후보를 뽑고 더 찾아볼 필요가 있는지 통계로 어림하는 원리만 새로 구현했습니다. 원본 풀이기와 시험 문제는 뺐습니다.",
+          "purpose": "질의 속 값의 경계 후보를 뽑고 더 찾아볼 필요가 있는지 통계로 어림하는 원리만 새로 구현했습니다. 원본 솔버와 시험 문제는 뺐습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -22956,7 +23778,8 @@
         "암호·통신 규약"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2022/268"
+        "url:https://eprint.iacr.org/2022/268",
+        "doi:10.1007/978-3-031-07085-3_29"
       ],
       "aliases": [
         "CTX",
@@ -23033,8 +23856,7 @@
       ],
       "aliases": [
         "EPCIS-MutBench",
-        "Alwash",
-        "이벤트 정정"
+        "Alwash"
       ],
       "uses": [
         {
@@ -23068,7 +23890,9 @@
         "시험 기법"
       ],
       "keys": [
-        "doi:10.1145/3802053"
+        "doi:10.1145/3802053",
+        "url:https://openreview.net/forum?id=UwSYrnBvxD",
+        "url:https://openreview.net/forum?id=LVtIZpkNqy"
       ],
       "aliases": [
         "EPSC"
@@ -23098,6 +23922,43 @@
       ]
     },
     {
+      "id": "arxiv:2509.06805",
+      "kind": "paper",
+      "title": "Euclid preparation. XCI. Validation method for the detections in the Euclid Catalogue of Galaxy Clusters using external data",
+      "url": "https://arxiv.org/abs/2509.06805",
+      "year": 2025,
+      "yearBasis": "first-version",
+      "firstAuthor": "Euclid Collaboration",
+      "authorCount": 318,
+      "summary": "유클리드 위성이 찾은 은하단을 이미 알려진 은하단 목록과 맞춰 확인하는 방법을 적은 논문",
+      "tags": [
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:2509.06805"
+      ],
+      "aliases": [
+        "Euclid XCI"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 사이의 차이를 불확실성에 견줘 판단하는 기능(v0.46.0)을 만들 때 살펴본 외부 자료 대조 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.46.0.md",
+              "line": 123,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.46.0.md#L123",
+              "excerpt": "… (local arXiv astro-ph FTS5) for the cross-calibration direction: 2110.09316 (already cited), 2611.07936 (new), 2509.06805 (Euclid XCI, external-data validation of catalogue detections), 1409.6543 (Good/Bad/Ugly, three-method classification agreement), astro-ph/0505431 (van …",
+              "lineEnd": 126
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2610.07354",
       "kind": "paper",
       "title": "Evaluating Escalation Signals for LLM Routing: Targets, Controls, and Five Ways to Fool Yourself",
@@ -23106,7 +23967,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Ramin Pishehvar",
       "authorCount": 3,
-      "summary": "작은 모델에서 큰 모델로 올릴 때를 알리는 신호를 제대로 평가하는 법을 따진 논문",
+      "summary": "작은 모델에서 큰 모델로 넘길 때를 알리는 신호를 제대로 평가하는 법을 따진 논문",
       "tags": [
         "모델 선택·판단",
         "모델 평가"
@@ -23122,7 +23983,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "applied",
-          "purpose": "단계 올림 평가에 질문의 겉보기 난이도만 쓰는 비교 기준과, 나아질 여지가 남아 있는지 보는 점검을 넣었습니다.",
+          "purpose": "상위 모델로 넘기는 기준을 평가할 때 질문의 겉보기 난이도만 쓰는 비교 기준과, 나아질 여지가 남아 있는지 보는 점검을 넣었습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -23149,7 +24010,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "doi:10.1145/3243734.3243804"
+        "doi:10.1145/3243734.3243804",
+        "arxiv:1808.09700"
       ],
       "aliases": [
         "Klees et al. (CCS 2018)",
@@ -23199,7 +24061,9 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2507.05257"
+        "arxiv:2507.05257",
+        "url:https://openreview.net/forum?id=DT7JyQC3MR",
+        "url:https://openreview.net/forum?id=ZgQ0t3zYTQ"
       ],
       "aliases": [
         "MemoryAgentBench"
@@ -23315,7 +24179,8 @@
         "코드 분석·개발 도구"
       ],
       "keys": [
-        "arxiv:2601.04689"
+        "arxiv:2601.04689",
+        "doi:10.1109/ccwc67433.2026.11393800"
       ],
       "aliases": [
         "DDMIN-LOC",
@@ -23424,12 +24289,15 @@
       "url": "https://www.researchgate.net/publication/224257638_Fast_Chase_Decoding_Algorithms_and_Architectures_for_Reed-Solomon_Codes",
       "year": 2012,
       "yearBasis": "published",
+      "firstAuthor": "Yingquan Wu",
+      "authorCount": 1,
       "summary": "오류 정정에 쓰는 Reed-Solomon 부호를 빠르게 풀어내는 알고리즘과 계산 구조를 다룬 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://researchgate.net/publication/224257638"
+        "url:https://researchgate.net/publication/224257638",
+        "doi:10.1109/tit.2011.2165524"
       ],
       "aliases": [],
       "uses": [
@@ -23586,12 +24454,13 @@
       "yearBasis": "first-version",
       "firstAuthor": "Julius Hermelink",
       "authorCount": 3,
-      "summary": "비밀값을 나눠 가린 ML-DSA 구현에서 가장 약한 지점을 찾아 부채널 공격과 보호 방법을 다룬 논문",
+      "summary": "비밀값을 난수로 마스킹한 ML-DSA 구현에서 가장 약한 지점을 찾아 부채널 공격과 보호 방법을 다룬 논문",
       "tags": [
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2025/276"
+        "url:https://eprint.iacr.org/2025/276",
+        "doi:10.1007/978-3-032-01901-1_1"
       ],
       "aliases": [],
       "uses": [
@@ -23599,7 +24468,7 @@
           "plugin": "node-pg-defense",
           "role": "reference",
           "status": "applied",
-          "purpose": "가린 구현에서도 비밀이 새는 이 연구를 근거로, JavaScript만으로 만든 ML-DSA 패키지를 빼고 실행 시간 검사 증거를 남기게 하는 점검 항목을 두었습니다.",
+          "purpose": "마스킹한(비밀값을 난수로 가린) 구현에서도 비밀이 새는 이 연구를 근거로, JavaScript만으로 만든 ML-DSA 패키지를 빼고 실행 시간 검사 증거를 남기게 하는 점검 항목을 두었습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -23705,7 +24574,9 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2502.14802"
+        "arxiv:2502.14802",
+        "url:https://proceedings.mlr.press/v267/gutierrez25a",
+        "url:https://openreview.net/forum?id=LWH8yn4HS2"
       ],
       "aliases": [
         "HippoRAG 2 논문"
@@ -23745,7 +24616,8 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2604.20006"
+        "arxiv:2604.20006",
+        "url:https://aclanthology.org/2026.findings-acl.1337"
       ],
       "aliases": [
         "Memora"
@@ -23783,7 +24655,8 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2606.04329"
+        "arxiv:2606.04329",
+        "url:https://openreview.net/forum?id=5cgg9yenCZ"
       ],
       "aliases": [
         "MPBench"
@@ -23820,7 +24693,9 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2305.05176"
+        "arxiv:2305.05176",
+        "url:https://openreview.net/forum?id=cSimKw5p6R",
+        "url:https://openreview.net/forum?id=XUZ2S0JVJP"
       ],
       "aliases": [
         "FrugalGPT"
@@ -23837,6 +24712,44 @@
               "line": 15,
               "url": "https://github.com/Technoetic/decision-router/blob/185919741e487f9dc541a5bd202d1e9ac4b666d5/docs/references.md#L15",
               "excerpt": "[FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (Chen, Zaharia & Zou, arXiv:2305.05176)](https://arxiv.org/abs/2305.05176) … `decision_router/calibration.py` (`escalation_thresholds`, `max_escalations`, `cost_budget`, `should_escalate`), `decision_router/router.py` (`_route` ladder)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:1808.09151",
+      "kind": "paper",
+      "title": "Gaia Data Release 2. Cross-match with external catalogues - Algorithms and results",
+      "url": "https://arxiv.org/abs/1808.09151",
+      "year": 2018,
+      "yearBasis": "first-version",
+      "firstAuthor": "P. M. Marrese",
+      "authorCount": 4,
+      "summary": "가이아 위성의 두 번째 별 목록을 다른 탐사의 목록들과 맞춰 본 알고리즘과 결과를 적은 논문",
+      "tags": [
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1808.09151",
+        "doi:10.1051/0004-6361/201834142"
+      ],
+      "aliases": [
+        "Gaia DR2 cross-match"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 셋 이상을 견줘 어긋나는 쪽을 가려내는 기능(v0.45.0)을 만들 때 살펴본 천체 목록 대조 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.45.0.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.45.0.md#L99",
+              "excerpt": "- **AstroQ** `https://astroq.ai3discovery.com/api/v1/literature/search` (local arXiv astro-ph FTS5) for the cross-calibration and cross-match papers: 2110.09316, 1309.7129, 1703.02300 (C³), 1808.09151 (Gaia DR2 cross-match), 1601.02491 (IVOA Provenance), 1709.09665 (DESCQA).",
+              "lineEnd": 102
             }
           ]
         }
@@ -23893,7 +24806,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2608.16654"
+        "arxiv:2608.16654",
+        "doi:10.1016/j.ascom.2026.101180"
       ],
       "aliases": [
         "Galaxy Morphology Classification",
@@ -24044,7 +24958,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:2312.08817"
+        "arxiv:2312.08817",
+        "doi:10.3847/1538-4357/ad15ff"
       ],
       "aliases": [
         "Poisson-FOCuS"
@@ -24241,7 +25156,8 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2511.03506"
+        "arxiv:2511.03506",
+        "doi:10.18653/2026.emnlp-main.220"
       ],
       "aliases": [
         "HaluMem"
@@ -24407,7 +25323,11 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2507.06185"
+        "arxiv:2507.06185",
+        "doi:10.1145/3779116",
+        "doi:10.31234/osf.io/nea5u_v3",
+        "doi:10.31234/osf.io/nea5u_v2",
+        "doi:10.31234/osf.io/nea5u_v1"
       ],
       "aliases": [
         "Hidden Prompts in Manuscripts"
@@ -24488,7 +25408,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2606.00920"
+        "arxiv:2606.00920",
+        "url:https://openreview.net/forum?id=lhd1qggg7p"
       ],
       "aliases": [
         "Evaluation variance"
@@ -24648,7 +25569,9 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2404.14618"
+        "arxiv:2404.14618",
+        "url:https://openreview.net/forum?id=ynk65iw3vu",
+        "url:https://openreview.net/forum?id=02f3mUtqnM"
       ],
       "aliases": [
         "Hybrid LLM"
@@ -24658,7 +25581,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "품질 조절값 하나로 판단 기준값과 단계 올림 예산을 함께 움직이게 하고, 그에 따른 품질 차이를 재는 평가를 넣었습니다.",
+          "purpose": "품질 조절값 하나로 판단 기준값과 상위 모델로 넘기는 예산을 함께 움직이게 하고, 그에 따른 품질 차이를 재는 평가를 넣었습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -24677,12 +25600,15 @@
       "url": "https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
       "year": 2026,
       "yearBasis": "published",
+      "firstAuthor": "Arnav Gudibande",
+      "authorCount": 10,
       "summary": "조사·연구를 맡는 여러 에이전트를 강화학습으로 훈련하는 방법을 다룬 기술 보고서",
       "tags": [
         "에이전트 설계·운영"
       ],
       "keys": [
-        "url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf"
+        "url:https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
+        "arxiv:2612.35149"
       ],
       "aliases": [
         "Perplexity Hydra technical report",
@@ -24752,7 +25678,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "정해 둔 씨앗값으로 만든 무작위 입력에서 성질을 확인하고, 실패한 입력을 줄여 보고하는 시험 방식만 가져왔습니다. 이 도구 자체는 쓰지 않습니다.",
+          "purpose": "정해 둔 시드로 만든 무작위 입력에서 성질을 확인하고, 실패한 입력을 줄여 보고하는 시험 방식만 가져왔습니다. 이 도구 자체는 쓰지 않습니다.",
           "evidence": [
             {
               "file": "docs/deviations.md",
@@ -24772,7 +25698,7 @@
           "plugin": "bqa",
           "role": "reference",
           "status": "applied",
-          "purpose": "정해 둔 씨앗값으로 만든 무작위 입력을 시험하고, 실패한 입력을 더 작게 줄여 보는 방법을 시험에 넣었습니다.",
+          "purpose": "정해 둔 시드로 만든 무작위 입력을 시험하고, 실패한 입력을 더 작게 줄여 보는 방법을 시험에 넣었습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -24840,8 +25766,7 @@
       ],
       "aliases": [
         "RIFL",
-        "Lee et al.",
-        "멱등성"
+        "Lee et al."
       ],
       "uses": [
         {
@@ -24874,7 +25799,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.0.co;2-c"
+        "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.0.co;2-c",
+        "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.3.co;2-3"
       ],
       "aliases": [
         "Newcombe (1998)",
@@ -24913,18 +25839,23 @@
     {
       "id": "url:https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf",
       "kind": "paper",
-      "title": "Improving Data Matrix mobile recognition via fast Hough transform and cascaded grid extractors",
+      "title": "Improving Data Matrix mobile recognition via fast Hough transform and adaptive grid extractors",
       "url": "https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf",
       "year": 2025,
       "yearBasis": "published",
-      "summary": "빠른 허프 변환과 단계별 격자 추출로 휴대 기기의 Data Matrix 인식을 높이는 방법을 다룬 논문",
+      "firstAuthor": "E. O. Rybakova",
+      "authorCount": 3,
+      "summary": "빠른 허프 변환과 상황에 맞춘 격자 추출로 휴대 기기의 Data Matrix 인식을 높이는 방법을 다룬 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf"
+        "url:https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf",
+        "doi:10.18287/coj1804"
       ],
-      "aliases": [],
+      "aliases": [
+        "Improving Data Matrix mobile recognition via fast Hough transform and cascaded grid extractors"
+      ],
       "uses": [
         {
           "plugin": "bqa",
@@ -24949,6 +25880,8 @@
       "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
       "year": 2019,
       "yearBasis": "published",
+      "firstAuthor": "Santiago Torres-Arias",
+      "authorCount": 5,
       "summary": "소프트웨어가 만들어져 전달되기까지 모든 단계를 확인하게 하는 체계 in-toto를 소개한 논문",
       "tags": [
         "공급망·배포 무결성"
@@ -25095,6 +26028,44 @@
       ]
     },
     {
+      "id": "arxiv:1601.02491",
+      "kind": "paper",
+      "title": "IVOA Provenance data model: hints from the CTA Provenance prototype",
+      "url": "https://arxiv.org/abs/1601.02491",
+      "year": 2016,
+      "yearBasis": "first-version",
+      "firstAuthor": "Michèle Sanguillon",
+      "authorCount": 6,
+      "summary": "천문 자료의 처리 과정과 출처를 기록하는 IVOA 모델을 체렌코프 망원경 사례로 다듬은 논문",
+      "tags": [
+        "데이터 계보·출처",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1601.02491"
+      ],
+      "aliases": [
+        "IVOA Provenance data model"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 셋 이상을 견줘 어긋나는 쪽을 가려내는 기능(v0.45.0)을 만들 때 살펴본 자료의 출처 기록 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.45.0.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.45.0.md#L99",
+              "excerpt": "- **AstroQ** `https://astroq.ai3discovery.com/api/v1/literature/search` (local arXiv astro-ph FTS5) for the cross-calibration and cross-match papers: 2110.09316, 1309.7129, 1703.02300 (C³), 1808.09151 (Gaia DR2 cross-match), 1601.02491 (IVOA Provenance), 1709.09665 (DESCQA).",
+              "lineEnd": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:1509.07267",
       "kind": "paper",
       "title": "IVOA recommendation: Units in the VO",
@@ -25110,11 +26081,13 @@
       ],
       "keys": [
         "arxiv:1509.07267",
-        "url:https://www.ivoa.net/documents/VOUnits"
+        "url:https://www.ivoa.net/documents/VOUnits",
+        "doi:10.5479/ads/bib/2014ivoa.spec.0523d"
       ],
       "aliases": [
         "VOUnits",
-        "IVOA VOUnits"
+        "IVOA VOUnits",
+        "Units in the VO Version 1.0"
       ],
       "uses": [
         {
@@ -25149,7 +26122,8 @@
       ],
       "keys": [
         "doi:10.1145/3654991",
-        "name:dqp"
+        "name:dqp",
+        "url:https://openreview.net/forum?id=Rr1vn8gPlA"
       ],
       "aliases": [
         "DQP",
@@ -25201,7 +26175,8 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2023/1933"
+        "url:https://eprint.iacr.org/2023/1933",
+        "doi:10.1145/3658644.3670283"
       ],
       "aliases": [
         "Cremers Dax Medinger 2024",
@@ -25232,6 +26207,8 @@
       "url": "https://doi.org/10.23287/KJDH.2024.1.1.6",
       "year": 2024,
       "yearBasis": "published",
+      "firstAuthor": "이민철",
+      "authorCount": 1,
       "summary": "한국어 문장을 형태소로 나누는 분석기 Kiwi를 다룬 논문",
       "tags": [
         "한국어·언어",
@@ -25241,7 +26218,8 @@
         "doi:10.23287/kjdh.2024.1.1.6"
       ],
       "aliases": [
-        "Kiwi"
+        "Kiwi",
+        "Kiwi: Developing a Korean Morphological Analyzer Based on Statistical Language Models and Skip-Bigram"
       ],
       "related": [
         "github:bab2min/kiwipiepy"
@@ -25277,7 +26255,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:1511.00213"
+        "arxiv:1511.00213",
+        "url:https://papers.neurips.cc/paper/a9a1d5317a33ae8cef33961c34144f84"
       ],
       "aliases": [
         "Inductive Venn-Abers"
@@ -25312,12 +26291,15 @@
       "url": "https://papers.voltropy.com/LCM",
       "year": 2026,
       "yearBasis": "published",
+      "firstAuthor": "Clint Ehrlich",
+      "authorCount": 2,
       "summary": "원본 기록은 그대로 두고 요약은 다시 만들 수 있는 사본으로 다루는 문맥 관리 방법을 제안한 논문",
       "tags": [
         "에이전트 기억·검색"
       ],
       "keys": [
-        "url:https://papers.voltropy.com/LCM"
+        "url:https://papers.voltropy.com/LCM",
+        "arxiv:2605.04050"
       ],
       "aliases": [
         "LCM"
@@ -25363,7 +26345,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2110.01052"
+        "arxiv:2110.01052",
+        "doi:10.1214/24-aoas1998"
       ],
       "aliases": [
         "Learn then Test"
@@ -25394,7 +26377,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "오류율과 단계 올림 비율을 함께 통제하는 문턱값을 인증하는 선택 기능에 일부를 가져왔습니다.",
+          "purpose": "오류율과 상위 모델로 넘기는 비율을 함께 통제하는 문턱값을 인증하는 선택 기능에 일부를 가져왔습니다.",
           "evidence": [
             {
               "file": "docs/deviations.md",
@@ -25465,7 +26448,9 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:2612.04426"
+        "arxiv:2612.04426",
+        "doi:10.5281/zenodo.24734525",
+        "doi:10.5281/zenodo.24734526"
       ],
       "aliases": [
         "LensAudit"
@@ -25502,7 +26487,9 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2601.07206"
+        "arxiv:2601.07206",
+        "url:https://openreview.net/forum?id=8XkhyZ7ecZ",
+        "url:https://aclanthology.org/2026.findings-acl.1881"
       ],
       "aliases": [
         "LLMRouterBench"
@@ -25612,7 +26599,8 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2610.36108"
+        "arxiv:2610.36108",
+        "doi:10.1145/3847320.3847399"
       ],
       "aliases": [
         "Log-To-Leak"
@@ -25759,7 +26747,9 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2410.10813"
+        "arxiv:2410.10813",
+        "url:https://openreview.net/forum?id=pZiyCaVuti",
+        "url:https://openreview.net/forum?id=wIonk5yTDq"
       ],
       "aliases": [
         "LongMemEval"
@@ -25796,7 +26786,9 @@
         "한국어·언어"
       ],
       "keys": [
-        "arxiv:2601.05366"
+        "arxiv:2601.05366",
+        "url:https://openreview.net/forum?id=zA2D6jNaVp",
+        "url:https://aclanthology.org/2026.acl-long.2039"
       ],
       "aliases": [
         "MLCL"
@@ -25835,10 +26827,7 @@
         "doi:10.1016/s0268-4012(03)00066-5"
       ],
       "aliases": [
-        "Jansen-Vullers",
-        "로트 계보",
-        "BOM",
-        "MES"
+        "Jansen-Vullers"
       ],
       "uses": [
         {
@@ -25955,7 +26944,8 @@
         "시험 기법"
       ],
       "keys": [
-        "doi:10.1007/s11334-015-0266-2"
+        "doi:10.1007/s11334-015-0266-2",
+        "url:https://openreview.net/forum?id=o8t0VaT0dP"
       ],
       "aliases": [
         "Kuhn, Kacker and Lei — measuring combinatorial coverage"
@@ -25998,7 +26988,9 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2605.12477"
+        "arxiv:2605.12477",
+        "url:https://openreview.net/forum?id=x8PWJGhSCu",
+        "url:https://openreview.net/forum?id=MukRW3i9US"
       ],
       "aliases": [
         "MEME",
@@ -26042,7 +27034,10 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2503.03704"
+        "arxiv:2503.03704",
+        "doi:10.52202/085713-1554",
+        "url:https://openreview.net/forum?id=QINnsnppv8",
+        "url:https://openreview.net/forum?id=i7J62t2wtV"
       ],
       "aliases": [
         "MINJA 논문"
@@ -26088,10 +27083,13 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2602.16313"
+        "arxiv:2602.16313",
+        "url:https://proceedings.mlr.press/v306/he26am",
+        "url:https://openreview.net/forum?id=JI6lVgLPjp"
       ],
       "aliases": [
-        "MemoryArena 논문"
+        "MemoryArena 논문",
+        "Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks"
       ],
       "related": [
         "github:zexuehe/memoryarena"
@@ -26245,8 +27243,7 @@
         "arxiv:2612.15556"
       ],
       "aliases": [
-        "Merge Accountability Criteria",
-        "MAC"
+        "Merge Accountability Criteria"
       ],
       "uses": [
         {
@@ -26287,7 +27284,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2407.10834"
+        "arxiv:2407.10834",
+        "url:https://openreview.net/forum?id=TOo0XuWwZe"
       ],
       "aliases": [
         "MetaLLM",
@@ -26325,7 +27323,8 @@
         "시험 기법"
       ],
       "keys": [
-        "doi:10.1145/3143561"
+        "doi:10.1145/3143561",
+        "url:https://openreview.net/forum?id=A2UMb2F3d7"
       ],
       "aliases": [
         "Metamorphic Testing"
@@ -26382,7 +27381,10 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2402.14480"
+        "arxiv:2402.14480",
+        "doi:10.1145/3650105.3652297",
+        "url:https://openreview.net/forum?id=lQ44nCoVU7",
+        "url:https://openreview.net/forum?id=PF3ftXxWlH"
       ],
       "aliases": [
         "MeTMaP"
@@ -26455,11 +27457,13 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2024/1522"
+        "url:https://eprint.iacr.org/2024/1522",
+        "doi:10.1109/tifs.2025.3607242"
       ],
       "aliases": [
         "Mind the Faulty Keccak",
-        "Faulty Keccak"
+        "Faulty Keccak",
+        "Mind the Faulty Keccak: A Practical Fault Injection Attack Scheme Applied to All Phases of ML-KEM and ML-DSA"
       ],
       "uses": [
         {
@@ -26492,7 +27496,9 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2606.13949"
+        "arxiv:2606.13949",
+        "url:https://proceedings.mlr.press/v306/yu26bq",
+        "url:https://openreview.net/forum?id=rW2xHmYrZA"
       ],
       "aliases": [
         "Minim"
@@ -26528,7 +27534,9 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2606.01926"
+        "arxiv:2606.01926",
+        "url:https://proceedings.mlr.press/v306/dang26c",
+        "url:https://openreview.net/forum?id=LYBs6f3jlK"
       ],
       "aliases": [
         "Mitigating Bias in Locally Constrained Decoding"
@@ -26564,7 +27572,9 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2407.09435"
+        "arxiv:2407.09435",
+        "url:https://openreview.net/forum?id=Ovz9MTSqPS",
+        "url:https://aclanthology.org/2024.findings-emnlp.430"
       ],
       "aliases": [
         "MUSCLE"
@@ -26602,7 +27612,10 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2502.05167"
+        "arxiv:2502.05167",
+        "url:https://proceedings.mlr.press/v267/modarressi25a",
+        "url:https://openreview.net/forum?id=aUyyiBBaaP",
+        "url:https://openreview.net/forum?id=0OshX1hiSa"
       ],
       "aliases": [
         "NoLiMa"
@@ -26711,7 +27724,8 @@
         "제조 이력 추적"
       ],
       "keys": [
-        "doi:10.1016/j.eswa.2020.113287"
+        "doi:10.1016/j.eswa.2020.113287",
+        "url:https://openreview.net/forum?id=MtYua08f6x"
       ],
       "aliases": [
         "Object traceability graph",
@@ -26748,7 +27762,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2102.09540"
+        "arxiv:2102.09540",
+        "url:https://proceedings.mlr.press/v139/karampatziakis21a"
       ],
       "aliases": [],
       "uses": [
@@ -26868,7 +27883,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:1612.01205"
+        "arxiv:1612.01205",
+        "url:https://proceedings.mlr.press/v70/wang17a"
       ],
       "aliases": [
         "SWITCH-DR"
@@ -26921,7 +27937,7 @@
           "plugin": "decision-router",
           "role": "background",
           "status": "background",
-          "purpose": "수요가 변할 때 예산 속도 조절과 배우기를 함께 다루는 배경으로 참고했습니다. 구현한 것은 단계 올림 기준값을 조절하는 선택 기능뿐입니다.",
+          "purpose": "수요가 변할 때 예산 속도 조절과 배우기를 함께 다루는 배경으로 참고했습니다. 구현한 것은 상위 모델로 넘기는 기준값을 조절하는 선택 기능뿐입니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -26984,7 +28000,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:1507.02646"
+        "arxiv:1507.02646",
+        "url:https://openreview.net/forum?id=3bBqvPNzv0"
       ],
       "aliases": [
         "PSIS"
@@ -27157,7 +28174,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2611.05835"
+        "arxiv:2611.05835",
+        "doi:10.66977/xsci.2611.002o"
       ],
       "aliases": [
         "Pathwise-Budgeted LLM Routing"
@@ -27167,7 +28185,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "그날 남은 예산이 지금까지 든 단계 올림 비용의 높은 쪽 값보다 적으면 올림을 건너뛰는 선택 기능으로 일부 넣었습니다.",
+          "purpose": "그날 남은 예산이 상위 모델로 넘기는 데 지금까지 든 비용의 높은 쪽 값보다 적으면 넘기지 않는 선택 기능으로 일부 넣었습니다.",
           "evidence": [
             {
               "file": "docs/deviations.md",
@@ -27192,12 +28210,15 @@
       "url": "https://www.researchgate.net/publication/45629690_Patient_Misidentifications_Caused_by_Errors_in_Standard_Bar_Code_Technology",
       "year": 2010,
       "yearBasis": "published",
+      "firstAuthor": "Marion L Snyder",
+      "authorCount": 4,
       "summary": "표준 바코드 기술의 오류로 환자가 잘못 식별된 문제를 다룬 의료 분야 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://researchgate.net/publication/45629690"
+        "url:https://researchgate.net/publication/45629690",
+        "doi:10.1373/clinchem.2010.150094"
       ],
       "aliases": [],
       "uses": [
@@ -27233,7 +28254,8 @@
       ],
       "keys": [
         "url:https://aclanthology.org/d19-1382",
-        "arxiv:1908.11828"
+        "arxiv:1908.11828",
+        "url:https://aclanthology.org/D19-1382"
       ],
       "aliases": [
         "PAWS-X",
@@ -27272,12 +28294,16 @@
       "url": "https://www.mdpi.com/1424-8220/22/19/7230",
       "year": 2022,
       "yearBasis": "published",
+      "firstAuthor": "Przemysław Skurowski",
+      "authorCount": 4,
       "summary": "사진 속에 아주 작게 찍힌 QR 코드를 검출기들이 어디까지 찾아내는지 다룬 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://www.mdpi.com/1424-8220/22/19/7230"
+        "url:https://www.mdpi.com/1424-8220/22/19/7230",
+        "url:https://openreview.net/forum?id=x9JbZUIrL7",
+        "doi:10.3390/s22197230"
       ],
       "aliases": [],
       "uses": [
@@ -27447,7 +28473,9 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:2604.25345"
+        "arxiv:2604.25345",
+        "url:https://openreview.net/forum?id=GPCdVV3vMj",
+        "doi:10.47363/jaicc/2026(5)539"
       ],
       "aliases": [
         "Plausible-wrong cohort",
@@ -27491,7 +28519,8 @@
         "정형 검증·증명"
       ],
       "keys": [
-        "arxiv:2504.06542"
+        "arxiv:2504.06542",
+        "doi:10.1145/3729303"
       ],
       "aliases": [
         "Polygon"
@@ -27501,7 +28530,7 @@
           "plugin": "semantic-crosscheck",
           "role": "reference",
           "status": "partial",
-          "purpose": "두 질의의 결과가 달라지는 입력을 찾는 원리를 빌려 시험 자료를 만듭니다. 풀이기나 원본 코드는 담지 않았습니다.",
+          "purpose": "두 질의의 결과가 달라지는 입력을 찾는 원리를 빌려 시험 자료를 만듭니다. 솔버나 원본 코드는 담지 않았습니다.",
           "evidence": [
             {
               "file": "THIRD_PARTY.md",
@@ -27536,11 +28565,11 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2503.01747"
+        "arxiv:2503.01747",
+        "url:https://proceedings.mlr.press/v267/bowyer25a",
+        "url:https://openreview.net/forum?id=YhZ2PY2nZa"
       ],
-      "aliases": [
-        "Position"
-      ],
+      "aliases": [],
       "uses": [
         {
           "plugin": "agentic-vault",
@@ -27586,7 +28615,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2311.01453"
+        "arxiv:2311.01453",
+        "doi:10.1214/26-aoas2215"
       ],
       "aliases": [
         "PPI++"
@@ -27703,7 +28733,10 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2601.18777"
+        "arxiv:2601.18777",
+        "url:https://openreview.net/forum?id=XYt1jy0vy4",
+        "url:https://openreview.net/forum?id=QZpGa5wkXC",
+        "doi:10.1609/aaai.v40i47.41427"
       ],
       "aliases": [
         "PRECISE"
@@ -27740,12 +28773,15 @@
       "url": "https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html",
       "year": 2018,
       "yearBasis": "published",
+      "firstAuthor": "Nesime Tatbul",
+      "authorCount": 5,
       "summary": "시계열에서 구간 단위로 맞힌 정도를 재는 정밀도·재현율 계산법을 다룬 논문",
       "tags": [
         "통계·실험 설계"
       ],
       "keys": [
-        "url:https://papers.neurips.cc/paper/8f468c873a32bb0619eaeb2050ba45d1"
+        "url:https://papers.neurips.cc/paper/8f468c873a32bb0619eaeb2050ba45d1",
+        "arxiv:1803.03639"
       ],
       "aliases": [
         "Tatbul et al. 2018",
@@ -27782,7 +28818,9 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "doi:10.1126/science.adi6000"
+        "doi:10.1126/science.adi6000",
+        "arxiv:2301.09633",
+        "url:https://openreview.net/forum?id=zQJSBlpLKo"
       ],
       "aliases": [
         "PPI (Science 2023)"
@@ -28008,7 +29046,9 @@
         "에이전트 보안"
       ],
       "keys": [
-        "arxiv:2603.12277"
+        "arxiv:2603.12277",
+        "url:https://proceedings.mlr.press/v306/ye26b",
+        "url:https://openreview.net/forum?id=Lm3DQDyIsI"
       ],
       "aliases": [],
       "uses": [
@@ -28051,7 +29091,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2504.19793"
+        "arxiv:2504.19793",
+        "doi:10.14722/ndss.2026.230675"
       ],
       "aliases": [
         "ToolHijacker"
@@ -28155,12 +29196,15 @@
       "url": "https://repository.upenn.edu/handle/20.500.14332/8764",
       "year": 2007,
       "yearBasis": "published",
+      "firstAuthor": "Todd J. Green",
+      "authorCount": 3,
       "summary": "질의 결과가 어떤 원본 자료에서 어떻게 나왔는지를 대수 규칙으로 나타내는 이론을 다룬 논문",
       "tags": [
         "데이터 계보·출처"
       ],
       "keys": [
-        "url:https://repository.upenn.edu/handle/20.500.14332/8764"
+        "url:https://repository.upenn.edu/handle/20.500.14332/8764",
+        "doi:10.1145/1265530.1265535"
       ],
       "aliases": [],
       "uses": [
@@ -28196,7 +29240,9 @@
         "데이터베이스 운영"
       ],
       "keys": [
-        "arxiv:2504.12058"
+        "arxiv:2504.12058",
+        "doi:10.1109/icde65706.2026.00098",
+        "url:https://openreview.net/forum?id=NTBkOO1Xpf"
       ],
       "aliases": [
         "ProvSQL provenance formalization paper"
@@ -28241,7 +29287,9 @@
         "코드 분석·개발 도구"
       ],
       "keys": [
-        "doi:10.1145/3586049"
+        "doi:10.1145/3586049",
+        "url:https://openreview.net/forum?id=5zPhjiT5eg",
+        "url:https://openreview.net/forum?id=a5JFK7a26E"
       ],
       "aliases": [
         "Vulcan",
@@ -28279,12 +29327,15 @@
       "url": "https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/mehta",
       "year": 2017,
       "yearBasis": "published",
+      "firstAuthor": "Aastha Mehta",
+      "authorCount": 5,
       "summary": "데이터베이스를 쓰는 시스템이 접근 정책을 지키게 하는 방법을 다룬 논문",
       "tags": [
         "데이터베이스 보안"
       ],
       "keys": [
-        "url:https://usenix.org/conference/usenixsecurity17/presentation/mehta"
+        "url:https://usenix.org/conference/usenixsecurity17/presentation/mehta",
+        "url:https://openreview.net/forum?id=ylJssXL712"
       ],
       "aliases": [
         "Qapla",
@@ -28314,13 +29365,16 @@
       "url": "https://www.microsoft.com/en-us/research/publication/qex-symbolic-sql-query-explorer/",
       "year": 2009,
       "yearBasis": "published",
+      "firstAuthor": "Margus Veanes",
+      "authorCount": 3,
       "summary": "SQL 질의를 시험할 입력 표와 매개변수 값을 논리식 풀이로 만들어 내는 도구 Qex를 설명한 논문",
       "tags": [
         "질의 동치·정합성",
         "시험 기법"
       ],
       "keys": [
-        "url:https://www.microsoft.com/en-us/research/publication/qex-symbolic-sql-query-explorer"
+        "url:https://www.microsoft.com/en-us/research/publication/qex-symbolic-sql-query-explorer",
+        "doi:10.1007/978-3-642-17511-4_24"
       ],
       "aliases": [
         "Qex",
@@ -28366,7 +29420,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:1910.07820"
+        "arxiv:1910.07820",
+        "doi:10.1093/mnras/staa1836"
       ],
       "aliases": [
         "Lemos et al. 2021",
@@ -28405,11 +29460,13 @@
         "데이터 계보·출처"
       ],
       "keys": [
-        "arxiv:2605.11154"
+        "arxiv:2605.11154",
+        "doi:10.1088/1538-3873/ae768e"
       ],
       "aliases": [
         "Reconstructability",
-        "Quantifying Reconstructability with Information Theory"
+        "Quantifying Reconstructability with Information Theory",
+        "Quantifying the Reproducibility of Astrophysical Methods with Large Language Models and Information Theory: A Case Study in Spectral Reconstruction"
       ],
       "uses": [
         {
@@ -28530,7 +29587,8 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2407.17941"
+        "arxiv:2407.17941",
+        "doi:10.1007/978-981-95-5009-8_8"
       ],
       "aliases": [
         "RDFGraphGen"
@@ -28569,7 +29627,10 @@
       ],
       "keys": [
         "doi:10.5281/zenodo.23927631",
-        "doi:10.5281/zenodo.23963055"
+        "doi:10.5281/zenodo.23963055",
+        "doi:10.5281/zenodo.23927632",
+        "doi:10.5281/zenodo.23930932",
+        "doi:10.5281/zenodo.23959389"
       ],
       "aliases": [
         "Read-Only Protection in MCP Database Servers",
@@ -28683,12 +29744,15 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12192636",
       "year": 2025,
       "yearBasis": "published",
+      "firstAuthor": "Yasin Sancar",
+      "authorCount": 1,
       "summary": "해상도가 낮거나 돌아가 읽히지 않는 QR 코드를 딥러닝으로 되살리는 방법을 제안한 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC12192636"
+        "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC12192636",
+        "doi:10.7717/peerj-cs.2841"
       ],
       "aliases": [
         "Reconstructing unreadable QR codes: a deep learning based super-resolution approach"
@@ -28791,12 +29855,15 @@
       "url": "https://pubs.sciepub.com/jbms/6/3/1/index.html",
       "year": 2018,
       "yearBasis": "published",
+      "firstAuthor": "Kevin Berisso",
+      "authorCount": 1,
       "summary": "오류 정정이 있는 바코드 네 종류를 대량으로 읽혀 글자가 바뀌어 읽히는 비율을 잰 논문",
       "tags": [
         "바코드 품질·판독"
       ],
       "keys": [
-        "url:https://pubs.sciepub.com/jbms/6/3/1/index.html"
+        "url:https://pubs.sciepub.com/jbms/6/3/1/index.html",
+        "doi:10.12691/jbms-6-3-1"
       ],
       "aliases": [],
       "uses": [
@@ -28830,7 +29897,8 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2025/214"
+        "url:https://eprint.iacr.org/2025/214",
+        "doi:10.46586/tches.v2025.i4.817-847"
       ],
       "aliases": [
         "Rejected Signatures Challenges"
@@ -28866,7 +29934,8 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2606.01435"
+        "arxiv:2606.01435",
+        "url:https://openreview.net/forum?id=U1hQG8a2dS"
       ],
       "aliases": [
         "Reliable Post-Retrieval Assembly"
@@ -28955,7 +30024,8 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2503.01763"
+        "arxiv:2503.01763",
+        "url:https://openreview.net/forum?id=MVd6uovVVC"
       ],
       "aliases": [
         "ToolRet"
@@ -29009,6 +30079,44 @@
               "line": 133,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L133",
               "excerpt": "| 56 · 역방향 패딩 오라클 | [Reverse-Bleichenbacher Attack (ePrint 2026/2414)](https://eprint.iacr.org/2026/2414) | 레거시 `RSA_PKCS1_PADDING` 사용 시 약 1,801회 질의 복구 위험 탐지 및 `RSA_PKCS1_OAEP_PADDING`/ML-KEM 전환 안내(`lib/pqc-scan.cjs`) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:astro-ph/0505431",
+      "kind": "paper",
+      "title": "Rights and wrongs of the Hipparcos data: A critical assessment of the Hipparcos catalogue",
+      "url": "https://arxiv.org/abs/astro-ph/0505431",
+      "year": 2005,
+      "yearBasis": "first-version",
+      "firstAuthor": "Floor van Leeuwen",
+      "authorCount": 1,
+      "summary": "히파르코스 위성의 별 위치 목록을 원자료부터 다시 처리해 결함을 찾아낸 논문",
+      "tags": [
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:astro-ph/0505431",
+        "doi:10.1051/0004-6361:20053192"
+      ],
+      "aliases": [
+        "Hipparcos reassessment"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 사이의 차이를 불확실성에 견줘 판단하는 기능(v0.46.0)을 만들 때 살펴본 자료 재검토 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.46.0.md",
+              "line": 123,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.46.0.md#L123",
+              "excerpt": "… arXiv astro-ph FTS5) for the cross-calibration direction: 2110.09316 (already cited), 2611.07936 (new), 2509.06805 (Euclid XCI, external-data validation of catalogue detections), 1409.6543 (Good/Bad/Ugly, three-method classification agreement), astro-ph/0505431 (van Leeuwen, Hipparcos reassessment).",
+              "lineEnd": 127
             }
           ]
         }
@@ -29102,7 +30210,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2510.00202"
+        "arxiv:2510.00202",
+        "url:https://openreview.net/forum?id=9HsaIi4ngF"
       ],
       "aliases": [
         "RouterArena paper"
@@ -29148,7 +30257,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2403.12031"
+        "arxiv:2403.12031",
+        "url:https://openreview.net/forum?id=IVXmV8Uxwh"
       ],
       "aliases": [
         "RouterBench paper"
@@ -29228,7 +30338,8 @@
       ],
       "keys": [
         "doi:10.1093/jrsssb/qkae011",
-        "arxiv:1906.07801"
+        "arxiv:1906.07801",
+        "doi:10.1109/ita50056.2020.9244948"
       ],
       "aliases": [
         "Grünwald, de Heide & Koolen (2024)",
@@ -29343,7 +30454,8 @@
         "에이전트 설계·운영"
       ],
       "keys": [
-        "arxiv:2505.06416"
+        "arxiv:2505.06416",
+        "doi:10.1007/978-3-032-15632-7_2"
       ],
       "aliases": [
         "ScaleMCP",
@@ -29526,7 +30638,9 @@
         "온톨로지·규칙 검증"
       ],
       "keys": [
-        "arxiv:2507.12286"
+        "arxiv:2507.12286",
+        "doi:10.1016/j.artint.2026.104483",
+        "url:https://openreview.net/forum?id=sts2xouudU"
       ],
       "aliases": [
         "OWL×SHACL hazards",
@@ -29563,7 +30677,8 @@
         "온톨로지·규칙 검증"
       ],
       "keys": [
-        "arxiv:2508.00137"
+        "arxiv:2508.00137",
+        "doi:10.1007/978-3-032-09527-5_8"
       ],
       "aliases": [
         "SHACL Validation under Graph Updates"
@@ -29654,7 +30769,8 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2609.05944"
+        "arxiv:2609.05944",
+        "doi:10.83095/ceurws_04322_013"
       ],
       "aliases": [
         "sheval"
@@ -29778,7 +30894,11 @@
         "데이터베이스 보안"
       ],
       "keys": [
-        "arxiv:2207.11171"
+        "arxiv:2207.11171",
+        "url:https://usenix.org/conference/usenixsecurity23/presentation/shcherbakov",
+        "doi:10.60882/cispa.24614625",
+        "doi:10.60882/cispa.24614625.v1",
+        "url:https://openreview.net/forum?id=tDHr3JaR7h"
       ],
       "aliases": [
         "Silent Spring"
@@ -29814,7 +30934,12 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2601.02553"
+        "arxiv:2601.02553",
+        "url:https://proceedings.mlr.press/v306/liu26dx",
+        "url:https://openreview.net/forum?id=oBgLvd5YC6",
+        "url:https://openreview.net/forum?id=CMveUVer0m",
+        "url:https://openreview.net/forum?id=dbZAi4hmwg",
+        "url:https://openreview.net/forum?id=oYHelQ3Edd"
       ],
       "aliases": [
         "SimpleMem 논문"
@@ -29898,7 +31023,9 @@
         "에이전트 설계·운영"
       ],
       "keys": [
-        "arxiv:2603.22455"
+        "arxiv:2603.22455",
+        "url:https://openreview.net/forum?id=BNK5MVRRpJ",
+        "doi:10.52202/087202-0422"
       ],
       "aliases": [
         "SkillRouter"
@@ -29940,7 +31067,9 @@
         "질의 동치·정합성"
       ],
       "keys": [
-        "doi:10.14778/3311880.3311882"
+        "doi:10.14778/3311880.3311882",
+        "arxiv:1902.04938",
+        "doi:10.5167/uzh-179710"
       ],
       "aliases": [
         "Dignös et al. — temporal multiset snapshot semantics"
@@ -29977,12 +31106,15 @@
       "yearBasis": "first-version",
       "firstAuthor": "Simon Damm",
       "authorCount": 9,
-      "summary": "비밀값을 나눠 가린 ML-DSA(Dilithium) 구현을 부채널 정보와 수학적 풀이로 깨는 방법을 제시한 논문",
+      "summary": "비밀값을 난수로 마스킹한 ML-DSA(Dilithium) 구현을 부채널 정보와 수학적 풀이로 깨는 방법을 제시한 논문",
       "tags": [
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2025/1629"
+        "url:https://eprint.iacr.org/2025/1629",
+        "url:https://openreview.net/forum?id=JACVqWFGTs",
+        "url:https://openreview.net/forum?id=2Z6KjwCCkf",
+        "doi:10.1007/978-981-95-5096-8_19"
       ],
       "aliases": [
         "Concealed ILWE"
@@ -29992,7 +31124,7 @@
           "plugin": "node-pg-defense",
           "role": "reference",
           "status": "applied",
-          "purpose": "가린 구현도 깨지는 이 공격 연구를 근거로, JavaScript만으로 만든 ML-DSA 패키지를 빼고 실행 시간 검사 증거를 남기게 하는 점검 항목을 두었습니다.",
+          "purpose": "마스킹한(비밀값을 난수로 가린) 구현도 깨지는 이 공격 연구를 근거로, JavaScript만으로 만든 ML-DSA 패키지를 빼고 실행 시간 검사 증거를 남기게 하는 점검 항목을 두었습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -30019,7 +31151,8 @@
         "에이전트 설계·운영"
       ],
       "keys": [
-        "arxiv:2608.10866"
+        "arxiv:2608.10866",
+        "doi:10.33232/001c.172821"
       ],
       "aliases": [
         "Spectroscopic Binary Detection as Agent-Callable Tools"
@@ -30063,7 +31196,8 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2605.16491"
+        "arxiv:2605.16491",
+        "doi:10.1051/0004-6361/202558650"
       ],
       "aliases": [],
       "uses": [
@@ -30180,7 +31314,8 @@
       ],
       "keys": [
         "doi:10.1016/j.engappai.2025.110259",
-        "url:https://iris.unimore.it/retrieve/handle/11380/1372451/747770/1-s2.0-S0952197625002593-main.pdf"
+        "url:https://iris.unimore.it/retrieve/handle/11380/1372451/747770/1-s2.0-S0952197625002593-main.pdf",
+        "url:https://openreview.net/forum?id=bOdxyOiC1B"
       ],
       "aliases": [
         "BarBeR"
@@ -30253,9 +31388,13 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:1905.11096"
+        "arxiv:1905.11096",
+        "doi:10.1145/3331184.3331259",
+        "url:https://openreview.net/forum?id=EOG9Py8XvF"
       ],
-      "aliases": [],
+      "aliases": [
+        "Statistical Significance Testing in Information Retrieval"
+      ],
       "uses": [
         {
           "plugin": "agentic-vault",
@@ -30287,9 +31426,15 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "doi:10.1186/s13643-020-01521-4"
+        "doi:10.1186/s13643-020-01521-4",
+        "doi:10.21203/rs.2.18218/v2",
+        "doi:10.21203/rs.2.18218/v1",
+        "doi:10.34657/9283",
+        "url:https://openreview.net/forum?id=i3a02BVu3W"
       ],
-      "aliases": [],
+      "aliases": [
+        "Robust Statistical Stopping Criteria for Automated Screening in Systematic Reviews"
+      ],
       "uses": [
         {
           "plugin": "agentic-vault",
@@ -30374,7 +31519,8 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2411.06037"
+        "arxiv:2411.06037",
+        "url:https://openreview.net/forum?id=Jjr2Odj8DJ"
       ],
       "aliases": [
         "Sufficient Context"
@@ -30462,7 +31608,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:2611.07936"
+        "arxiv:2611.07936",
+        "doi:10.1051/0004-6361/202662005"
       ],
       "aliases": [
         "SoS DR3",
@@ -30502,12 +31649,14 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2110.09316"
+        "arxiv:2110.09316",
+        "doi:10.1051/0004-6361/202141702"
       ],
       "aliases": [
         "SoS I",
         "Survey of Surveys",
-        "Tsantaki et al. 2021"
+        "Tsantaki et al. 2021",
+        "Survey of Surveys: I. The largest compilation of radial velocities for the Galaxy"
       ],
       "uses": [
         {
@@ -30554,6 +31703,8 @@
       "url": "https://theupdateframework.github.io/papers/survivable-key-compromise-ccs2010.pdf",
       "year": 2010,
       "yearBasis": "published",
+      "firstAuthor": "Justin Samuel",
+      "authorCount": 4,
       "summary": "서명 키가 유출돼도 소프트웨어 업데이트가 안전하게 버티도록 하는 설계를 제안한 논문",
       "tags": [
         "공급망·배포 무결성"
@@ -30642,7 +31793,9 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2104.08279"
+        "arxiv:2104.08279",
+        "doi:10.1214/22-aos2244",
+        "url:https://openreview.net/forum?id=yl6HfHFney"
       ],
       "aliases": [],
       "uses": [
@@ -30684,7 +31837,9 @@
         "모델 평가"
       ],
       "keys": [
-        "arxiv:2510.09023"
+        "arxiv:2510.09023",
+        "url:https://usenix.org/conference/usenixsecurity26/presentation/nasr",
+        "url:https://openreview.net/forum?id=7B9mTg7z25"
       ],
       "aliases": [
         "The Attacker Moves Second"
@@ -30761,13 +31916,17 @@
       "url": "https://proceedings.mlr.press/v267/patil25a.html",
       "year": 2025,
       "yearBasis": "published",
+      "firstAuthor": "Shishir G Patil",
+      "authorCount": 7,
       "summary": "LLM이 도구(함수)를 제대로 부르는지 견주는 순위표 BFCL을 소개한 논문",
       "tags": [
         "모델 평가",
         "에이전트 설계·운영"
       ],
       "keys": [
-        "url:https://proceedings.mlr.press/v267/patil25a"
+        "url:https://proceedings.mlr.press/v267/patil25a",
+        "url:https://openreview.net/forum?id=74FxUSetuK",
+        "url:https://openreview.net/forum?id=2GmDdhBdDk"
       ],
       "aliases": [
         "BFCL"
@@ -30804,7 +31963,9 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2011.10124"
+        "arxiv:2011.10124",
+        "url:https://openreview.net/forum?id=5oNNVU01ni",
+        "doi:10.1287/opre.2021.2242"
       ],
       "aliases": [
         "Dual Mirror Descent"
@@ -30814,7 +31975,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "partial",
-          "purpose": "하루 예산을 시간 흐름보다 앞서 쓰면 단계 올림 기준값을 서서히 낮추는 선택 기능에 일부 썼습니다.",
+          "purpose": "하루 예산을 시간 흐름보다 앞서 쓰면 상위 모델로 넘기는 기준값을 서서히 낮추는 선택 기능에 일부 썼습니다.",
           "evidence": [
             {
               "file": "docs/deviations.md",
@@ -30906,6 +32067,44 @@
       ]
     },
     {
+      "id": "arxiv:1409.6543",
+      "kind": "paper",
+      "title": "The Good, the Bad and the Ugly: Statistical quality assessment of SZ detections",
+      "url": "https://arxiv.org/abs/1409.6543",
+      "year": 2014,
+      "yearBasis": "first-version",
+      "firstAuthor": "N. Aghanim",
+      "authorCount": 9,
+      "summary": "천체 목록의 후보를 세 가지 분류 방법으로 나눠 보고 결과가 서로 맞는지 살핀 논문",
+      "tags": [
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1409.6543",
+        "doi:10.1051/0004-6361/201424963"
+      ],
+      "aliases": [
+        "The Good, the Bad and the Ugly"
+      ],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "background",
+          "status": "background",
+          "purpose": "출처 사이의 차이를 불확실성에 견줘 판단하는 기능(v0.46.0)을 만들 때 살펴본 분류 결과 비교 논문으로, 배포 글의 조사 배경에 적었습니다.",
+          "evidence": [
+            {
+              "file": "docs/releases/v0.46.0.md",
+              "line": 123,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.46.0.md#L123",
+              "excerpt": "… arXiv astro-ph FTS5) for the cross-calibration direction: 2110.09316 (already cited), 2611.07936 (new), 2509.06805 (Euclid XCI, external-data validation of catalogue detections), 1409.6543 (Good/Bad/Ugly, three-method classification agreement), astro-ph/0505431 (van Leeuwen, Hipparcos reassessment).",
+              "lineEnd": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "doi:10.1186/1471-2288-13-91",
       "kind": "paper",
       "title": "The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional",
@@ -30969,7 +32168,8 @@
         "양자내성암호"
       ],
       "keys": [
-        "url:https://eprint.iacr.org/2025/904"
+        "url:https://eprint.iacr.org/2025/904",
+        "doi:10.1007/978-981-95-5096-8_20"
       ],
       "aliases": [
         "ML-DSA Fault Attacks"
@@ -31078,7 +32278,8 @@
         "모델 선택·판단"
       ],
       "keys": [
-        "arxiv:2510.02554"
+        "arxiv:2510.02554",
+        "url:https://openreview.net/forum?id=dQXa5jvpQN"
       ],
       "aliases": [
         "ToolTweak"
@@ -31188,7 +32389,9 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2402.12997"
+        "arxiv:2402.12997",
+        "url:https://openreview.net/forum?id=iMKUMWfRIj",
+        "url:https://openreview.net/forum?id=bW4BQNXiPN"
       ],
       "aliases": [
         "Towards Trustworthy Reranking"
@@ -31268,13 +32471,16 @@
       "url": "https://www.usenix.org/conference/usenixsecurity23/presentation/boucher",
       "year": 2023,
       "yearBasis": "published",
+      "firstAuthor": "Nicholas Boucher",
+      "authorCount": 2,
       "summary": "양방향 유니코드 제어 문자로 코드의 보이는 순서와 실제 순서를 다르게 만드는 취약점을 다룬 논문",
       "tags": [
         "데이터 형식·문자",
         "코드 분석·개발 도구"
       ],
       "keys": [
-        "url:https://usenix.org/conference/usenixsecurity23/presentation/boucher"
+        "url:https://usenix.org/conference/usenixsecurity23/presentation/boucher",
+        "arxiv:2111.00169"
       ],
       "aliases": [
         "Trojan Source",
@@ -31354,7 +32560,9 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2407.18370"
+        "arxiv:2407.18370",
+        "url:https://openreview.net/forum?id=e4tpo98WdG",
+        "url:https://openreview.net/forum?id=UHPnqSTBPO"
       ],
       "aliases": [
         "Trust or Escalate"
@@ -31389,12 +32597,15 @@
       "url": "https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf",
       "year": 2022,
       "yearBasis": "published",
+      "firstAuthor": "John Paparrizos",
+      "authorCount": 6,
       "summary": "변수가 하나인 시계열에서 이상을 찾는 방법들을 견주는 벤치마크 모음을 소개한 논문",
       "tags": [
         "통계·실험 설계"
       ],
       "keys": [
-        "url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf"
+        "url:https://www.vldb.org/pvldb/vol15/p1697-paparrizos.pdf",
+        "doi:10.14778/3529337.3529354"
       ],
       "aliases": [
         "TSB-UAD",
@@ -31473,7 +32684,9 @@
         "시험 기법"
       ],
       "keys": [
-        "doi:10.1145/3689031.3696064"
+        "doi:10.1145/3689031.3696064",
+        "url:https://openreview.net/forum?id=vQREkWUmCy",
+        "url:https://openreview.net/forum?id=er66Lkz0my"
       ],
       "aliases": [
         "Fu et al. (EuroSys 2025)",
@@ -31613,7 +32826,8 @@
         "온톨로지·규칙 검증"
       ],
       "keys": [
-        "arxiv:2109.11216"
+        "arxiv:2109.11216",
+        "doi:10.1007/978-3-031-06981-9_4"
       ],
       "aliases": [],
       "uses": [
@@ -31887,6 +33101,8 @@
       "url": "https://www.usenix.org/conference/osdi26/presentation/lin-li",
       "year": 2026,
       "yearBasis": "published",
+      "firstAuthor": "Li Lin",
+      "authorCount": 3,
       "summary": "값의 뜻을 따져 질의를 바꿔 보며 데이터베이스 엔진의 논리 오류를 찾는 시험 방법을 제안한 논문",
       "tags": [
         "질의 동치·정합성",
@@ -31938,7 +33154,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2502.03771"
+        "arxiv:2502.03771",
+        "url:https://openreview.net/forum?id=zF0A0xw3HZ"
       ],
       "aliases": [
         "vCache"
@@ -32015,7 +33232,8 @@
         "정형 검증·증명"
       ],
       "keys": [
-        "doi:10.1145/3649849"
+        "doi:10.1145/3649849",
+        "arxiv:2403.03193"
       ],
       "aliases": [
         "VeriEQL"
@@ -32052,12 +33270,15 @@
       "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/li-yeting",
       "year": 2025,
       "yearBasis": "published",
+      "firstAuthor": "Yeting Li",
+      "authorCount": 12,
       "summary": "입력에 따라 처리 시간이 폭주하는 정규식(ReDoS)을 안전하게 고치는 방법을 다룬 보안 학회 논문",
       "tags": [
         "코드 분석·개발 도구"
       ],
       "keys": [
-        "url:https://usenix.org/conference/usenixsecurity25/presentation/li-yeting"
+        "url:https://usenix.org/conference/usenixsecurity25/presentation/li-yeting",
+        "url:https://openreview.net/forum?id=cDxg5RE7O0"
       ],
       "aliases": [
         "VULCANBOOST"
@@ -32095,9 +33316,12 @@
         "시험 기법"
       ],
       "keys": [
-        "arxiv:2506.19990"
+        "arxiv:2506.19990",
+        "doi:10.1103/rkgr-psrt"
       ],
-      "aliases": [],
+      "aliases": [
+        "Results from an injection and recovery study involving 35 numerical relativity simulations and three waveform models"
+      ],
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -32136,7 +33360,8 @@
         "과학 데이터"
       ],
       "keys": [
-        "arxiv:1304.6616"
+        "arxiv:1304.6616",
+        "doi:10.1093/mnras/stt1864"
       ],
       "aliases": [],
       "uses": [
@@ -32182,7 +33407,8 @@
         "에이전트 설계·운영"
       ],
       "keys": [
-        "arxiv:2608.08453"
+        "arxiv:2608.08453",
+        "url:https://openreview.net/forum?id=n0AIlfxDU0"
       ],
       "aliases": [
         "Skill file metadata"
@@ -32422,7 +33648,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Hariprasad Kelassery Valsaraj",
       "authorCount": 4,
-      "summary": "ML-KEM·ML-DSA가 난수 씨앗을 읽는 주소를 망가뜨려 보안을 무너뜨리는 결함 주입 공격을 보인 논문",
+      "summary": "ML-KEM·ML-DSA가 난수 시드를 읽는 주소를 망가뜨려 보안을 무너뜨리는 결함 주입 공격을 보인 논문",
       "tags": [
         "양자내성암호"
       ],
@@ -32437,7 +33663,7 @@
           "plugin": "node-pg-defense",
           "role": "reference",
           "status": "applied",
-          "purpose": "난수 씨앗의 길이와 고른 정도를 검사하고, 씨앗에서 만든 공개키가 맞는지 대조하는 기능을 넣었습니다.",
+          "purpose": "난수 시드의 길이와 고른 정도를 검사하고, 시드에서 만든 공개키가 맞는지 대조하는 기능을 넣었습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -32508,7 +33734,8 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2611.17338"
+        "arxiv:2611.17338",
+        "doi:10.18653/2026.realm-1.16"
       ],
       "aliases": [
         "When Should LLM Agents Forget?"
@@ -32906,7 +34133,8 @@
         "질의 동치·정합성"
       ],
       "keys": [
-        "doi:10.24963/kr.2026/19"
+        "doi:10.24963/kr.2026/19",
+        "url:https://openreview.net/forum?id=CY6yw2RsIu"
       ],
       "aliases": [
         "Why-Not provenance (KR 2026)"
@@ -32943,7 +34171,8 @@
         "에이전트 기억·검색"
       ],
       "keys": [
-        "arxiv:2608.27454"
+        "arxiv:2608.27454",
+        "url:https://openreview.net/forum?id=eENzccuqfn"
       ],
       "aliases": [],
       "uses": [
@@ -33114,7 +34343,8 @@
         "양자내성암호"
       ],
       "keys": [
-        "doi:10.5281/zenodo.21910571"
+        "doi:10.5281/zenodo.21910571",
+        "doi:10.5281/zenodo.21910570"
       ],
       "aliases": [
         "Zenodo 21910571",
@@ -33170,39 +34400,6 @@
               "line": 41,
               "url": "https://github.com/Technoetic/decision-router/blob/185919741e487f9dc541a5bd202d1e9ac4b666d5/docs/references.md#L41",
               "excerpt": "| [aangelopoulos/ltt (MIT)](https://github.com/aangelopoulos/ltt) | Design background (Learn then Test reference repository; no code copied or depended on) | `decision_router/certify.py` (`certify_multi_risk`) |"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "url:https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191",
-      "kind": "project",
-      "title": "Accelerating Solana Turbine: Galois Field GF(2^8) Arithmetic via ARM NEON 4-Bit Nibble Permutations",
-      "url": "https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191",
-      "year": null,
-      "summary": "유한체 GF(2^8) 계산을 ARM 프로세서의 묶음 처리 명령으로 빠르게 하는 방법을 적은 공개 글",
-      "tags": [
-        "바코드 품질·판독"
-      ],
-      "keys": [
-        "url:https://gist.github.com/d2c65b043dac6692ce2935d1d2d9b191"
-      ],
-      "aliases": [
-        "ARM64 NEON 4-bit split-table GF(2^8) benchmark (gist)"
-      ],
-      "uses": [
-        {
-          "plugin": "bqa",
-          "role": "reference",
-          "status": "background",
-          "purpose": "유한체 계산 속도를 잰 자료로 참고 문헌 목록에 올렸습니다.",
-          "evidence": [
-            {
-              "file": "docs/references.md",
-              "line": 48,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L48",
-              "excerpt": "39. **ARM64 NEON 4-bit Split-Table GF(2^8) Benchmark** — https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191"
             }
           ]
         }
@@ -34258,7 +35455,6 @@
       ],
       "aliases": [
         "AWS Powertools for Python",
-        "멱등성",
         "powertools-lambda-python",
         "AWS Lambda Powertools for Python"
       ],
@@ -35207,7 +36403,8 @@
       "keys": [
         "doi:10.5281/zenodo.24361690",
         "doi:10.5281/zenodo.24355565",
-        "github:ai3inc/connectome-cognition-benchmark"
+        "github:ai3inc/connectome-cognition-benchmark",
+        "doi:10.5281/zenodo.24355566"
       ],
       "aliases": [
         "connectome-cognition-benchmark",
@@ -35273,7 +36470,7 @@
       "url": "https://github.com/cube-js/cube",
       "year": 2018,
       "yearBasis": "created",
-      "summary": "지표의 뜻과 계산을 한곳에 정의해 두고 데이터베이스에 물어보게 해 주는 의미 계층 도구",
+      "summary": "지표의 뜻과 계산을 한곳에 정의해 두고 데이터베이스에 물어보게 해 주는 시맨틱 레이어 도구",
       "tags": [
         "온톨로지·규칙 검증",
         "데이터베이스 보안"
@@ -37335,8 +38532,6 @@
         "github:inventree/inventree"
       ],
       "aliases": [
-        "재고 관리",
-        "로트 분할",
         "InvenTree"
       ],
       "uses": [
@@ -38009,7 +39204,7 @@
           "plugin": "decision-router",
           "role": "reference",
           "status": "background",
-          "purpose": "모델을 단계적으로 올리는 방식을 평가할 때 정답률과 강한 모델 호출 비율을 함께 보는 관점을 참고했습니다.",
+          "purpose": "상위 모델로 넘기는 방식을 평가할 때 정답률과 강한 모델 호출 비율을 함께 보는 관점을 참고했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -38962,7 +40157,7 @@
       "url": "https://github.com/MotleyAI/slayer",
       "year": 2026,
       "yearBasis": "created",
-      "summary": "AI 에이전트와 사람이 함께 쓰도록 프로그램에 넣는 의미 계층(지표 정의 층) 도구",
+      "summary": "AI 에이전트와 사람이 함께 쓰도록 프로그램에 넣는 시맨틱 레이어(지표 정의 층) 도구",
       "tags": [
         "온톨로지·규칙 검증"
       ],
@@ -39848,7 +41043,6 @@
       ],
       "aliases": [
         "TransformationEvent profile",
-        "현장 검증",
         "OpenEPCIS Event Sentry"
       ],
       "uses": [
@@ -39884,7 +41078,6 @@
       ],
       "aliases": [
         "TransformationEvent",
-        "변환 이벤트",
         "OpenEPCIS Test Resources"
       ],
       "uses": [
@@ -40727,7 +41920,6 @@
       ],
       "aliases": [
         "pgpartman",
-        "파티션 관리",
         "pg_partman"
       ],
       "uses": [
@@ -41227,7 +42419,6 @@
       ],
       "aliases": [
         "postgres_exporter",
-        "모니터링",
         "pg_replication_lag_seconds",
         "Prometheus PostgreSQL Exporter"
       ],
@@ -41875,49 +43066,6 @@
               "line": 34,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.40.0.md#L34",
               "excerpt": "- [SQLLineage](https://github.com/reata/sqllineage) documents multi-statement source, intermediate and target relations. This informed the local dependency walk across declared views."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "url:https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html",
-      "kind": "project",
-      "title": "reprotest(1)",
-      "url": "https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html",
-      "year": null,
-      "summary": "빌드 환경을 바꿔 가며 같은 결과물이 나오는지 확인하는 reprotest의 사용 설명서",
-      "tags": [
-        "공급망·배포 무결성",
-        "시험 기법"
-      ],
-      "keys": [
-        "url:https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html"
-      ],
-      "aliases": [
-        "reprotest 0.7.33 manual",
-        "reprotest"
-      ],
-      "uses": [
-        {
-          "plugin": "agentic-vault",
-          "role": "reference",
-          "status": "applied",
-          "purpose": "기준 실행을 먼저 되풀이한 뒤 환경을 바꿔 시험을 다시 돌리고, 하나씩 켜 보며 원인을 찾는 절차를 이 도구의 방법대로 만들었습니다. 코드는 가져오지 않았습니다.",
-          "evidence": [
-            {
-              "file": "docs/releases/v0.43.0.md",
-              "line": 360,
-              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/releases/v0.43.0.md#L360",
-              "excerpt": "- [reprotest 0.7.33 manual](https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html): the control, variation and blame order. Its code is GPL and none of it is used. The encoding CI leg is not new: earlier research already covered it and found that a `PYTHONUTF8=0` leg on an English locale tests only the cp1252 path. …",
-              "lineEnd": 363
-            },
-            {
-              "file": "docs/verifier-fidelity.md",
-              "line": 169,
-              "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/verifier-fidelity.md#L169",
-              "excerpt": "A test can pass because of something the runner happens to provide. The tool reruns selected tests in fresh interpreters and compares their results. The procedure follows `check_auto` in reprotest ([manual](https://manpages.debian.org/unstable/reprotest/reprotest.1.en.html), version 0.7.33; the method only, as its code is GPL and none of it is copied):",
-              "lineEnd": 173
             }
           ]
         }
@@ -44233,7 +45381,7 @@
           "plugin": "semantic-crosscheck",
           "role": "reference",
           "status": "partial",
-          "purpose": "논문의 알고리즘 원리만 표준 라이브러리로 새로 구현했습니다. 이 저장소의 풀이기와 시험 문제는 가져오지 않았습니다.",
+          "purpose": "논문의 알고리즘 원리만 표준 라이브러리로 새로 구현했습니다. 이 저장소의 솔버와 시험 문제는 가져오지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -44464,8 +45612,7 @@
         "github:xocolatl/periods"
       ],
       "aliases": [
-        "periods",
-        "기간 외래 키"
+        "periods"
       ],
       "uses": [
         {
@@ -44757,44 +45904,6 @@
               "line": 57,
               "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L57",
               "excerpt": "46. **ZXing (Java, Maintenance Mode)** (Apache-2.0) — https://github.com/zxing/zxing"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "url:https://www.kpqc.or.kr/",
-      "kind": "project",
-      "title": "양자내성암호연구단 (KpqC)",
-      "url": "https://www.kpqc.or.kr/",
-      "year": null,
-      "summary": "한국 양자내성암호(KpqC)를 연구하는 양자내성암호연구단의 공식 누리집",
-      "tags": [
-        "양자내성암호"
-      ],
-      "keys": [
-        "url:https://www.kpqc.or.kr/"
-      ],
-      "aliases": [
-        "KpqC",
-        "SMAUG-T",
-        "NTRU+",
-        "HAETAE",
-        "AIMer",
-        "KpqC (Korean post-quantum cryptography)"
-      ],
-      "uses": [
-        {
-          "plugin": "node-pg-defense",
-          "role": "reference",
-          "status": "background",
-          "purpose": "한국형 알고리즘 네 가지의 사양이 표준화 도중에 바뀐다는 점을 설명하는 출처로 들었습니다.",
-          "evidence": [
-            {
-              "file": "docs/references.md",
-              "line": 171,
-              "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L171",
-              "excerpt": "| 46 · 한국 전환 | [NCSC 양자내성암호 전환 가이드북 초안 (2026-11-16)](https://www.ncsc.go.kr/) · [KpqC 연구단](https://www.kpqc.or.kr/) | 핵심 시스템 2031년·고전 단독 금지 2036년, KpqC 4종은 표준화 중 사양이 바뀐다(AIMer AIM2→AIM3) |"
             }
           ]
         }

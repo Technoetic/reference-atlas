@@ -21,10 +21,17 @@ export const releases = [
       ]
     },
     "added": [
+      "arxiv:1409.6543",
+      "arxiv:1601.02491",
+      "arxiv:1703.02300",
+      "arxiv:1709.09665",
+      "arxiv:1808.09151",
       "arxiv:2506.19990",
+      "arxiv:2509.06805",
       "arxiv:2605.16491",
       "arxiv:2611.16741",
       "arxiv:2612.10543",
+      "arxiv:astro-ph/0505431",
       "doi:10.1016/j.engappai.2025.110259",
       "doi:10.1109/oncon68412.2025.11384492",
       "doi:10.14778/3734839.3734861",
@@ -62,6 +69,12 @@ export const releases = [
       "github:trulyfinal/barcode-grader",
       "github:z3prover/z3",
       "github:zxing/zxing",
+      "iso:15415",
+      "iso:15416",
+      "iso:15417",
+      "iso:16022",
+      "iso:16388",
+      "iso:18004",
       "url:https://automation.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/campaigns/swiftdecoder/documents/sps-ast-swiftdecoder-datasheet.pdf",
       "url:https://aws.amazon.com/about-aws/whats-new/2026/09/postgresql-post-quantum-tls-key-exchange",
       "url:https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum",
@@ -70,7 +83,10 @@ export const releases = [
       "url:https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_Spec_2nd.pdf",
       "url:https://cdn.standards.iteh.ai/samples/87123/95e7f4c6516b436685501fe759e0b8be/ISO-IEC-29158-2025.pdf",
       "url:https://claude.dev/blog/getting-the-most-out-of-opus-5-6",
+      "url:https://code.claude.com/docs/en/permission-modes",
+      "url:https://code.claude.com/docs/en/permissions",
       "url:https://code.claude.com/docs/en/plugins/loading",
+      "url:https://code.claude.com/docs/en/tools-reference",
       "url:https://comcomponent.com/en/blog/qr-decoded-value-validation",
       "url:https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf",
       "url:https://developers.openai.com/plugins/build/plugins",
@@ -89,6 +105,7 @@ export const releases = [
       "url:https://knexjs.org/guide/raw.html",
       "url:https://learn.chatgpt.com/docs/agent-configuration/agents-md",
       "url:https://learn.chatgpt.com/docs/build-skills",
+      "url:https://learn.microsoft.com/dotnet/api/system.management.automation.language.parser.parseinput",
       "url:https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilew",
       "url:https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times",
       "url:https://learn.microsoft.com/en-us/windows/win32/winsock/graceful-shutdown-linger-options-and-socket-closure-2",
@@ -161,7 +178,7 @@ export const releases = [
       "url:https://zeroday.cloud/blog/postgresql-cve-2026-2005-deep-dive"
     ],
     "removed": 2,
-    "total": 993
+    "total": 1010
   },
   {
     "date": "2026-12-25",
