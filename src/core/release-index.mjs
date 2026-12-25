@@ -7,10 +7,6 @@ export const releases = [
         "v0.85.0",
         "v0.86.0"
       ],
-      "semantic-crosscheck": [
-        "v0.64.0",
-        "v0.65.0"
-      ],
       "node-pg-defense": [
         "v0.30.0",
         "v0.31.0"
@@ -19,20 +15,12 @@ export const releases = [
         "v0.22.0",
         "v0.25.0"
       ],
-      "epcis": [
-        "v0.13.0",
-        "v0.14.1"
-      ],
       "bqa": [
         "v0.2.0",
         "v0.5.0"
       ]
     },
     "added": [
-      "arxiv:1304.6616",
-      "arxiv:1509.07267",
-      "arxiv:2110.08205",
-      "arxiv:2312.08817",
       "arxiv:2506.19990",
       "arxiv:2605.16491",
       "arxiv:2611.16741",
@@ -41,9 +29,6 @@ export const releases = [
       "doi:10.1109/oncon68412.2025.11384492",
       "doi:10.14778/3734839.3734861",
       "doi:10.17487/rfc6962",
-      "doi:10.17487/rfc8785",
-      "doi:10.17487/rfc9942",
-      "doi:10.17487/rfc9943",
       "doi:10.18653/v1/d19-1131",
       "doi:10.21203/rs.3.rs-7398424/v1",
       "doi:10.21203/rs.3.rs-9784665/v1",
@@ -57,14 +42,12 @@ export const releases = [
       "github:arisk/aidc",
       "github:bashrc2/datamatrix",
       "github:bwipp/postscriptbarcode",
-      "github:cube-js/cube",
       "github:dev-sec/postgres-baseline",
       "github:docker-library/postgres",
       "github:evotecit/codeglyphx",
       "github:hexacluster/pgdsat",
       "github:libscanner/datamatrix-benchmark",
       "github:lindell/jsbarcode",
-      "github:mapping-commons/sssom",
       "github:mchehab/zbar",
       "github:moby/buildkit",
       "github:motleyai/slayer",
@@ -77,7 +60,6 @@ export const releases = [
       "github:sec-ant/zxing-wasm",
       "github:shinyorg/controls",
       "github:trulyfinal/barcode-grader",
-      "github:ucum-org/ucum",
       "github:z3prover/z3",
       "github:zxing/zxing",
       "url:https://automation.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/campaigns/swiftdecoder/documents/sps-ast-swiftdecoder-datasheet.pdf",
@@ -128,8 +110,6 @@ export const releases = [
       "url:https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference",
       "url:https://typescript-eslint.io/packages/typescript-estree",
       "url:https://vitaly-t.github.io/pg-promise/formatting.html",
-      "url:https://w3.org/tr/vc-data-integrity",
-      "url:https://w3.org/tr/vc-di-eddsa",
       "url:https://www.cognex.com/en/tools-and-resources/whitepapers/powergrid-white-paper",
       "url:https://www.cognex.com/resources/interactive-tools/free-barcode-generator",
       "url:https://www.di.ens.fr/umut.simsekli/resources/icassp2015_simsekli_birdal.pdf",
@@ -182,6 +162,44 @@ export const releases = [
     ],
     "removed": 2,
     "total": 993
+  },
+  {
+    "date": "2026-12-25",
+    "versions": {
+      "semantic-crosscheck": [
+        "v0.64.0",
+        "v0.65.0"
+      ]
+    },
+    "added": [
+      "github:cube-js/cube",
+      "github:mapping-commons/sssom"
+    ],
+    "removed": 0,
+    "total": 857
+  },
+  {
+    "date": "2026-12-25",
+    "versions": {
+      "epcis": [
+        "v0.13.0",
+        "v0.14.1"
+      ]
+    },
+    "added": [
+      "arxiv:1304.6616",
+      "arxiv:1509.07267",
+      "arxiv:2110.08205",
+      "arxiv:2312.08817",
+      "doi:10.17487/rfc8785",
+      "doi:10.17487/rfc9942",
+      "doi:10.17487/rfc9943",
+      "github:ucum-org/ucum",
+      "url:https://w3.org/tr/vc-data-integrity",
+      "url:https://w3.org/tr/vc-di-eddsa"
+    ],
+    "removed": 0,
+    "total": 855
   },
   {
     "date": "2026-12-24",
@@ -407,56 +425,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 790
-  },
-  {
-    "date": "2026-12-20",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.59.0",
-        "v0.60.0"
-      ]
-    },
-    "added": [
-      "arxiv:2402.14480",
-      "arxiv:2502.20812",
-      "arxiv:2506.02617",
-      "arxiv:2601.11415",
-      "arxiv:2608.25185",
-      "arxiv:2611.05251",
-      "github:rivestack/pgvector-bench",
-      "github:security-pride/vdbfuzz"
-    ],
-    "removed": 0,
-    "total": 787
-  },
-  {
-    "date": "2026-12-20",
-    "versions": {
-      "epcis": [
-        "v0.8.0",
-        "v0.9.0"
-      ]
-    },
-    "added": [
-      "arxiv:1207.5578",
-      "arxiv:2007.08615",
-      "arxiv:2510.19610",
-      "doi:10.1016/j.eswa.2020.113287",
-      "doi:10.1145/1559845.1559901",
-      "doi:10.1155/2014/535690",
-      "doi:10.3233/sw-180310",
-      "github:dagrejs/graphlib",
-      "github:ift-gftc/opentraceability",
-      "github:iitdbgroup/pug",
-      "github:lightkurve/lightkurve",
-      "github:mgh128/unitunity",
-      "github:openlineage/openlineage",
-      "github:qudt/qudt-public-repo",
-      "url:https://qudt.org/vocab/unit/V.html",
-      "url:https://ref.gs1.org/guidelines/epcis-cbv/2.0.0",
-      "url:https://service.unece.org/trade/uncefact/vocabulary/rec20"
-    ],
-    "removed": 0,
-    "total": 779
   }
 ];
