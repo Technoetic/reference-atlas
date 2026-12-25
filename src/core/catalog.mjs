@@ -1,5 +1,5 @@
 // The questions a screen asks of the catalogue: which cards, in what order, on which page.
-import { canonicalKey } from './identity.mjs';
+import { canonicalKey, nameKey } from './identity.mjs';
 import { findMatches, isIdentifier } from './lookup.mjs';
 import { OWNER, PLUGINS, canonicalPlugin, repository } from './plugins.mjs';
 import { releases } from './release-index.mjs';
@@ -42,15 +42,25 @@ function citingRepository(query) {
   return Object.keys(PLUGINS).find(id => name === repository(id) || canonicalPlugin(name) === id || name === PLUGINS[id].label.toLowerCase());
 }
 
+/** What a repository cites. "EPCIS" is also the name of a standard, so the cards called so come first. */
+function citedBy(all, citing) {
+  const cites = all.filter(source => source.uses.some(use => use.plugin === citing)).sort(byTitle);
+  const heads = new Map(cites.map(source => [{ id: '', keys: [], tags: [], uses: [], title: source.title, aliases: source.aliases, summary: source.summary }, source]));
+  // The id is the shorter name: few cards hold both words of "EPCIS & CBV".
+  const named = [PLUGINS[citing].label, citing].flatMap(text => {
+    const { scores, partial } = searchSources({ sources: [...heads.keys()] }, nameKey(text));
+    return partial ? [] : [...scores.keys()].sort((a, b) => scores.get(b) - scores.get(a)).map(head => heads.get(head));
+  });
+  // One repository may cite another, which then has a card of its own.
+  const own = all.filter(source => source.keys.includes(`github:${OWNED}${repository(citing)}`));
+  return { rows: [...new Set([...own, ...named, ...cites])], ranked: true, citing: { id: citing, own, named: named.filter(source => !own.includes(source)) } };
+}
+
 /** What the words in the search box select: a repository's cards, one known source, or cards rated by fit. */
 function select(catalog, query) {
   const all = catalog.sources ?? [];
   const citing = citingRepository(query);
-  if (citing) {
-    // One repository may cite another, which then has a card of its own.
-    const own = all.filter(source => source.keys.includes(`github:${OWNED}${repository(citing)}`));
-    return { rows: [...own, ...all.filter(source => source.uses.some(use => use.plugin === citing)).sort(byTitle)], ranked: true };
-  }
+  if (citing) return citedBy(all, citing);
   const { matches, basis } = isIdentifier(query) ? findMatches(catalog, query) : { matches: [] };
   if (matches.length && basis !== 'mentioned') return { rows: matches, ranked: true };
   const { scores, partial } = searchSources(catalog, query);
@@ -68,7 +78,9 @@ function select(catalog, query) {
 
 /**
  * Cards after every filter, in order. The list carries `partial: true` when no card
- * holds all the words and the nearest ones are shown instead.
+ * holds all the words and the nearest ones are shown instead, and `citing` when the
+ * words name one of the six repositories: its id, whether its own card is in the list,
+ * and whether cards called by that name come first.
  */
 export function filterSources(catalog, { query = '', plugin = 'all', compare = '', kind = 'all', status = 'all', tag = 'all', release = '', sort = '' } = {}) {
   const only = canonicalPlugin(plugin) || 'all';
@@ -96,6 +108,10 @@ export function filterSources(catalog, { query = '', plugin = 'all', compare = '
   else if (found.scores) rows.sort((a, b) => found.scores.get(b) - found.scores.get(a) || b.uses.length - a.uses.length || byTitle(a, b));
   else if (!found.ranked) rows.sort(byTitle);
   if (found.partial) rows.partial = true;
+  if (found.citing) {
+    const { id, own, named } = found.citing;
+    rows.citing = { id, own: rows.some(row => own.includes(row)), named: !order && rows.some(row => named.includes(row)) };
+  }
   return rows;
 }
 

@@ -368,6 +368,20 @@ test('a repository in the search box selects what it cites, with its own card fi
   for (const query of ['pg-traceability', 'https://github.com/Technoetic/pg-traceability']) assert.deepEqual(search(MIXED, query), ['etcd', 'RFC 9846'], query);
 });
 
+test('cards called like the repository come before the others it cites, whatever name was typed', () => {
+  const by = (title, more) => card(title, { uses: [use('epcis')], ...more });
+  const guide = by('Guide to EPCIS and CBV');
+  const sources = [by('Alpha', { uses: [use('epcis', { purpose: 'EPCIS 비교' })] }), by('zeta/tool', { summary: 'EPCIS 사건 검증기' }), by('Nu', { aliases: ['EPCIS core'] }), guide, card('EPCIS elsewhere')];
+  assert.deepEqual(search(sources, 'EPCIS'), ['Guide to EPCIS and CBV', 'Nu', 'zeta/tool', 'Alpha']);
+  for (const query of ['EPCIS & CBV', 'epcis-cbv', 'https://github.com/Technoetic/epcis-cbv']) {
+    assert.deepEqual(search(sources, query), ['Guide to EPCIS and CBV', 'Nu', 'zeta/tool', 'Alpha'], query);
+  }
+  const said = options => filterSources({ sources }, { query: 'EPCIS', ...options }).citing;
+  assert.deepEqual(said(), { id: 'epcis', own: false, named: true });
+  assert.equal(said({ sort: 'title' }).named, false, 'another order puts nothing first');
+  assert.equal(filterSources({ sources }, { query: 'Alpha' }).citing, undefined);
+});
+
 test('a release link shows the cards that came with that release, and an unknown one shows none', () => {
   const [first, second] = releases.filter(row => row.added.length);
   const sources = [card('Newest', { id: first.added[0] }), card('Before', { id: second.added[0] }), card('Without a date')];

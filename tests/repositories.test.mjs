@@ -92,7 +92,9 @@ test('a repository answers to its name, its address and its former names', () =>
     assert.ok(cited.length, id);
     const addresses = former.filter(name => !name.includes(' ')).map(name => `https://github.com/${OWNER}/${name}`);
     for (const name of [id, label, slug, address, `${address}/tree/main/docs`, ...former, ...addresses]) {
-      assert.deepEqual(ids(filterSources(catalog, { query: name })), ids([...new Set([...card, ...cited])]), name);
+      const found = ids(filterSources(catalog, { query: name }));
+      assert.deepEqual(found.slice(0, card.length), ids(card), name);
+      assert.deepEqual([...found].sort(), ids([...new Set([...card, ...cited])]).sort(), name);
     }
   }
 });

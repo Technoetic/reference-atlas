@@ -181,7 +181,7 @@ export class SourcesScreen {
     const sources = filterSources(catalog, { query: q, plugin, compare, kind, status, tag, release, sort: this.sort() });
     const { page, pages, rows } = sourcePage(sources, state.page, list ? LIST_SIZE : PAGE_SIZE);
     const partial = Boolean(sources.partial && sources.length);
-    const answer = answerFor(catalog, q, { partial });
+    const answer = answerFor(catalog, q, { partial, citing: sources.citing });
     // Rows that stand in the box are not repeated below the cards.
     const cited = isIdentifier(q) ? [] : citedMatches(catalog, q).filter(row => !answer?.cited.includes(row));
     const draw = list ? sourceRow : sourceCard;

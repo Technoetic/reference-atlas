@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { KINDS, STATUSES } from '../src/core/labels.mjs';
 import { repositories } from '../src/core/plugins.mjs';
+import { filterSources } from '../src/core/catalog.mjs';
 import { aboutMarkup } from '../src/screens/about.mjs';
 import { answerFor } from '../src/screens/answer.mjs';
 import { AtlasScreen } from '../src/screens/atlas.mjs';
@@ -55,7 +56,6 @@ test('an address gets a yes-or-no answer, a plain search does not', () => {
     'https://arxiv.org/abs/2502.12110v2': ['known', '이미 참고한 자료입니다'],
     'https://www.rfc-editor.org/rfc/rfc1': ['not_found', '이 목록에는 없습니다'],
     'https://github.com/example/tool': ['cited', '카드는 없지만 저장소 문서에 나온 주소입니다'],
-    'https://github.com/Technoetic/agentic-vault': ['citing', '이 목록을 만든 저장소의 주소입니다'],
     'Xu et al. 2025, arXiv:2502.12110': ['possible', '글에 든 주소나 번호는 이미 참고한 자료입니다'],
     'the tool at https://github.com/example/tool': ['cited', '카드는 없지만 글에 든 주소나 번호가 저장소 문서에 나옵니다'],
     'javascript:alert(1)': ['invalid', '알아볼 수 없는 주소입니다'],
@@ -75,6 +75,8 @@ const NAMED = '이름이 같거나 비슷한 자료가 있습니다 — 같은 �
 test('a name gets an answer too, and a word that only stands in names does not', () => {
   const cases = {
     'A-MEM': ['possible', NAMED],
+    amem: ['possible', NAMED],
+    'a mem': ['possible', NAMED],
     'wujiangxu/a-mem': ['known', '이미 참고한 자료입니다'],
     'Example Tool': ['cited', '카드는 없지만 저장소 문서에 나온 자료입니다'],
     'Example Tool: A Longer Title': ['cited', '카드는 없지만 저장소 문서에 나온 자료입니다'],
@@ -103,9 +105,19 @@ test('of many cards with the same name three are listed, and a name that is a co
 test('the address or the name of one of the six repositories says what the list below holds', () => {
   const own = { ...paper, id: 'github:technoetic/agentic-vault', keys: ['github:technoetic/agentic-vault'], title: 'Technoetic/agentic-vault', aliases: ['agentic-vault'] };
   const withOwn = { ...catalog, sources: [...catalog.sources, own] };
-  const sentence = '아래에는 이 저장소의 카드와, 이 저장소가 참고한 자료가 함께 나옵니다.';
-  for (const query of ['https://github.com/Technoetic/agentic-vault', 'Technoetic/agentic-vault', 'Agentic Vault']) assert.ok(answerFor(withOwn, query).body.includes(sentence), query);
-  for (const query of ['https://arxiv.org/abs/2502.12110', 'A-MEM', 'https://github.com/Technoetic/bqa']) assert.ok(!answerFor(withOwn, query).body.includes(sentence), query);
+  const ask = (atlas, query) => answerFor(atlas, query, filterSources(atlas, { query }));
+  for (const query of ['https://github.com/Technoetic/agentic-vault', 'Technoetic/agentic-vault', 'Agentic Vault']) {
+    assert.match(ask(withOwn, query).body, /<\/ul><p>아래는 ‘Agentic Vault’ 저장소의 카드와 이 저장소가 참고한 자료입니다\.<\/p>$/, query);
+  }
+  for (const query of ['https://arxiv.org/abs/2502.12110', 'A-MEM']) assert.doesNotMatch(ask(withOwn, query).body, /저장소가 참고한/, query);
+  const cases = { 'https://github.com/Technoetic/bqa': '주소', 'Technoetic/agentic-vault': '주소', BarcodeQA: '이름', 'agentic-vault': '이름' };
+  for (const [query, word] of Object.entries(cases)) {
+    const { status, title, body } = ask(catalog, query);
+    assert.deepEqual([status, title], ['citing', `이 목록을 만든 저장소의 ${word}입니다`], query);
+    assert.match(body, /^<p>아래는 ‘(BarcodeQA|Agentic Vault)’ 저장소가 참고한 자료입니다\.<\/p>$/);
+  }
+  const named = { ...catalog, sources: [...catalog.sources, { ...paper, id: 'x', keys: ['x'], title: 'BarcodeQA notes' }] };
+  assert.match(ask(named, 'BarcodeQA').body, /참고한 자료입니다\. 이름에 맞는 자료를 먼저 보여 줍니다\./);
 });
 
 test('a source explains itself before its identifiers: what, where used, then the original', () => {
@@ -119,7 +131,6 @@ test('a source explains itself before its identifiers: what, where used, then th
 test('a source says last who wrote its summary, in the words of its own page', () => {
   inOrder(detailMarkup(catalog, paper, state('')), '</aside>', '인용한 기록입니다', AI_NOTE, '설명을 돕는 생성 그림', '</article>');
 });
-
 
 test('in one column the original is one step below the summary, and only one of its two links exists for the keyboard', async () => {
   const html = detailMarkup(catalog, paper, state(''));
@@ -213,7 +224,6 @@ test('on paper the first row of repositories is low enough for the first sheet',
   assert.match(css, /\.system-grid \{ grid-template-columns: repeat\(3,/);
   assert.match(css, /\.system-icon \{ display: none; \}/);
 });
-
 
 test('each narrowing is named and can be removed alone; removing all keeps the search', t => {
   t.after(() => { delete globalThis.location; });

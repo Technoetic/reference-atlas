@@ -2,7 +2,6 @@ import { findMatches, isIdentifier } from '../core/catalog.mjs';
 import { nameKey } from '../core/identity.mjs';
 import { reasonText } from '../core/labels.mjs';
 import { almostSame } from '../core/lookup.mjs';
-import { OWNER, repositories } from '../core/plugins.mjs';
 import { searchSources } from '../core/search.mjs';
 import { dot } from './cards.mjs';
 import { breakable, citedPlace, escapeHTML as esc, externalLink, langOf, link, pluginLabel, safeURL, sourceHref } from './util.mjs';
@@ -40,18 +39,14 @@ const CITED = {
   mentioned: '카드는 없지만 글에 든 주소나 번호가 저장소 문서에 나옵니다',
 };
 
-// The list under the box then holds everything that repository cites.
-const ownCard = '<p>아래에는 이 저장소의 카드와, 이 저장소가 참고한 자료가 함께 나옵니다.</p>';
-function asksForRepository(query, { status, matches: [first] }) {
-  const row = first && repositories.find(({ slug }) => first.keys.includes(`github:${OWNER}/${slug}`.toLowerCase()));
-  return Boolean(row) && (status === 'known' || [row.slug, row.label, ...row.former].some(name => nameKey(name) === nameKey(query)));
-}
+/** What the list under the box holds when the words name one of the six repositories. */
+const citingNote = ({ id, own, named }) => `<p>아래는 ‘${esc(pluginLabel(id))}’ 저장소${own ? '의 카드와 이 저장소' : ''}가 참고한 자료입니다.${named ? ' 이름에 맞는 자료를 먼저 보여 줍니다.' : ''}</p>`;
 
-function words(catalog, query, found) {
+function words(catalog, query, found, note) {
   const { status, basis, matches, cited } = found;
-  if (basis === 'citing') return ['이 목록을 만든 저장소의 주소입니다', '<p>아래는 그 저장소가 참고한 자료입니다.</p>'];
+  if (status === 'citing') return [`이 목록을 만든 저장소의 ${basis === 'citing' ? '주소' : '이름'}입니다`, note];
   if (basis === 'partial') return ['이 이름이나 말과 다 맞는 자료는 없습니다', '<p>새로운 자료라는 증거는 아닙니다. 아래는 일부 낱말만 맞는 자료입니다.</p>'];
-  const cards = sourceList(matches, basis === 'name' ? 3 : 5) + (asksForRepository(query, found) ? ownCard : '');
+  const cards = sourceList(matches, basis === 'name' ? 3 : 5) + note;
   switch (status) {
     case 'known': return ['이미 참고한 자료입니다', cards];
     case 'possible': return [POSSIBLE[basis] ?? '비슷한 자료가 있습니다 — 같은 것인지 확인하세요', cards];
@@ -63,6 +58,7 @@ function words(catalog, query, found) {
 }
 
 const wordsOf = text => new Set(nameKey(text).split(' '));
+const joined = text => nameKey(text).replaceAll(' ', '');
 
 // "python" is a repository's name and a word in many cards. Whoever types it alone looks for the subject.
 const texts = new WeakMap();
@@ -74,6 +70,7 @@ function isCommon(catalog, name) {
 // A name is asked for when all of it stands in the words typed, or when nearly all words of the two are the same.
 // In a long name one wrong letter in a word does not matter. A short one may then be another name.
 function isLike(name, query) {
+  if (joined(name) === joined(query)) return true;
   const [typed, own] = [wordsOf(query), wordsOf(name)];
   const same = [...own].filter(word => typed.has(word) || (typed.size > 2 && [...typed].some(other => almostSame(other, word)))).length;
   return (nameKey(name).length > 4 && ` ${nameKey(query)} `.includes(` ${nameKey(name)} `)) || 2 * same / (typed.size + own.size) > 0.8;
@@ -93,13 +90,17 @@ function askedByName(catalog, query, found, partial) {
   return scores.size && !incomplete ? null : found;
 }
 
-/** The answer to "is this already here?", or null when the words are a plain search. `partial`: no card holds all of them. */
-export function answerFor(catalog, query, { partial = false } = {}) {
+/**
+ * The answer to "is this already here?", or null when the words are a plain search.
+ * `partial` and `citing` are what filterSources() says about the list below.
+ */
+export function answerFor(catalog, query, { partial = false, citing = null } = {}) {
   if (!query.trim()) return null;
   let found = findMatches(catalog, query);
   const byName = found.basis === 'name' || (found.status === 'not_found' && !found.basis);
   if (byName && !isIdentifier(query)) found = askedByName(catalog, query, found, partial);
+  if (citing && !found?.matches.length) found = { status: 'citing', basis: found?.basis, cited: [] };
   if (!found) return null;
-  const [title, body] = words(catalog, query, found);
-  return { status: found.basis === 'citing' ? 'citing' : found.status, title, body, cited: found.cited };
+  const [title, body] = words(catalog, query, found, citing ? citingNote(citing) : '');
+  return { status: found.status, title, body, cited: found.cited };
 }
