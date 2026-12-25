@@ -14,7 +14,8 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('pages-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  # The protection rule of main requires a check with this exact name.
+  # The protection rule of main requires finished checks with these exact names, build and windows. The daily
+  # update has them, too: maintenance.yml starts this workflow on its branch, and promote waits for both jobs.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -25,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - name: Verify registry tools
@@ -57,7 +58,7 @@ jobs:
           node scripts/build.mjs
           echo "build=$(jq -r .buildId dist/version.json)" >> "$GITHUB_OUTPUT"
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
   windows:
@@ -72,9 +73,13 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # The oldest version that README promises. The build job uses the one of the runner.
+          python-version: '3.10'
       - name: Verify registry tools
         run: python -m unittest discover -s tests -p 'test_*.py'
   promote:

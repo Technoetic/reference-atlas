@@ -27,6 +27,26 @@ test('the Windows job tests what a Korean Windows reader has', () => {
   assert.match(jobs.windows, /python -m unittest discover/);
 });
 
+test('both required checks exist on every run, also on the branch of the daily update', () => {
+  for (const name of ['build', 'windows']) {
+    // Another name, a matrix or a condition would leave main without the check that its rule asks for.
+    assert.doesNotMatch(jobs[name], /^ {4}(?:if|name|strategy):/m);
+  }
+  assert.match(jobs.promote, /-f sha="\$GITHUB_SHA"/);
+});
+
+test('one job runs the oldest Python that the README promises', async () => {
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const oldest = readme.match(/Python (3\.\d+) or later/)[1];
+  assert.match(jobs.windows, new RegExp(`python-version: '${oldest.replace('.', '\\.')}'`));
+});
+
+test('somebody tells when a pinned action gets old', async () => {
+  const wanted = await readFile(new URL('../.github/dependabot.yml', import.meta.url), 'utf8');
+  assert.match(wanted, /package-ecosystem: github-actions[^]*interval: monthly[^]*groups:/);
+  for (const [line] of workflow.matchAll(/uses: .*/g)) assert.match(line, /@[a-f0-9]{40} # v\d+\.\d+\.\d+$/);
+});
+
 test('actions are pinned to commits and only two jobs may write', () => {
   const actions = [...workflow.matchAll(/uses: (\S+)/g)].map(match => match[1]);
   assert.ok(actions.length >= 6);

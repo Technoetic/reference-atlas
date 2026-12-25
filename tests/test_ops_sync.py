@@ -156,7 +156,7 @@ class Quotations(Case):
         for place, old in (('gone', ['Other words.']), ('one line off', ['', PAPER])):
             with self.subTest(place):
                 result, report = self.run_plan(registry(), World(old=old, new=[PAPER]))
-                self.assertIn({'kind': 'quotation_missing', 'url': blob(AV, OLD, FILE, 1)}, report['repositories'][AV]['problems'])
+                self.assertIn({'kind': 'quotation_missing', 'id': 'arxiv:2601.00012', 'url': blob(AV, OLD, FILE, 1)}, report['repositories'][AV]['problems'])
                 self.assertEqual((report['quotations'], report['repositories'][AV]['verified']), ({'checked': 1, 'missing': 1}, 0))
                 self.assertEqual((report['status'], report['changed'], self.rows(result)[0]['url']), ('attention', True, blob(AV, NEW, FILE, 1)))
         _, report = self.run_plan(registry(quoted(1, ' '.join(WRAPPED), lineEnd=2)), World(old=WRAPPED, new=WRAPPED))

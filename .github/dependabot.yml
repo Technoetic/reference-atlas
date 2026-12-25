@@ -1,0 +1,10 @@
+# Actions are pinned to a commit, so nobody would notice that a newer release exists.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

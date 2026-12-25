@@ -57,9 +57,9 @@ def _commit(row):
 def verify(registry, plugin, documents):
     """Look up every quotation at its own commit: (number checked, problems)."""
     by_commit, checked, problems = {}, 0, []
-    for _, use in _uses(registry['sources'], plugin):
+    for record, use in _uses(registry['sources'], plugin):
         for row in use['evidence']:
-            by_commit.setdefault(_commit(row), []).append(row)
+            by_commit.setdefault(_commit(row), []).append((record['id'], row))
     for commit, rows in by_commit.items():
         try:
             files = documents.at(plugin, commit)
@@ -67,10 +67,10 @@ def verify(registry, plugin, documents):
             problems.append(failure(error))
             continue
         checked += len(rows)
-        for row in rows:
+        for key, row in rows:
             place = locate(files.get(row['file'], []), row['excerpt'], row['file'], near=row['line'])
             if place != (row['line'], row.get('lineEnd', row['line'])):
-                problems.append({'kind': 'quotation_missing', 'url': row['url']})
+                problems.append({'kind': 'quotation_missing', 'id': key, 'url': row['url']})
     return checked, problems
 
 
@@ -164,7 +164,7 @@ def _follow(registry, plugin, documents, latest):
         validate_catalog(changed)
         return changed, moved, history, []
     except CatalogError as error:
-        return registry, 0, 0, [{'kind': 'invalid', 'version': target['version'], 'detail': str(error)}]
+        return registry, 0, 0, [{'kind': 'invalid', 'id': error.problems[0][0] if error.problems else '', 'version': target['version'], 'detail': str(error)}]
     except Exception as error:
         return registry, 0, 0, [failure(error)]
 

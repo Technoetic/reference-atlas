@@ -223,6 +223,29 @@ class CrashTests(IssueCase):
         self.run_tool(releases(), '--stranded', str(names))
         self.assertEqual(self.hub.issues[0]['state'], 'closed')
 
+    def test_a_failed_deployment_is_told_once_until_one_succeeds(self):
+        def deployments(*conclusions):
+            rows = [{'status': 'completed' if name else 'in_progress', 'conclusion': name, 'event': 'schedule', 'createdAt': f'2026-12-{25 - at}T22:23:00Z',
+                     'url': f'https://github.com/Technoetic/reference-atlas/actions/runs/{100 - at}'} for at, name in enumerate(conclusions)]
+            names = self.path.with_name('deployments.json')
+            names.write_text(json.dumps(rows), encoding='utf-8')
+            return releases(), '--deployments', str(names)
+        for fine in (('success', 'failure'), (), ('', 'success'), ('', 'cancelled', 'success')):
+            self.run_tool(*deployments(*fine))
+        self.assertEqual(self.hub.issues, [])
+        self.run_tool(*deployments('', 'failure', 'success'))
+        self.assertIn('### 실패한 배포: 1건', self.body)
+        self.assertIn('/actions/runs/99)', self.body)
+        self.run_tool(*deployments('failure', 'failure'))
+        self.assertEqual(self.hub.comments, [])
+        self.assertIn('/actions/runs/100)', self.body)
+        self.run_tool(*deployments('success', 'failure'))
+        self.assertEqual(self.hub.issues[0]['state'], 'closed')
+        for broken in ('cancelled', 'timed_out', 'startup_failure'):
+            self.hub.__init__()
+            self.run_tool(*deployments(broken, 'success'))
+            self.assertIn('### 실패한 배포: 1건', self.body)
+
     def test_an_incomplete_link_check_reaches_the_issue(self):
         self.run_tool(links(status='incomplete'))
         self.assertIn('주소를 다 확인하지 못했습니다', self.body)
@@ -234,16 +257,26 @@ class TextTests(IssueCase):
         self.run_tool(releases([address('epcis', 'use', 'new_use')], [
             {'kind': 'failed', 'error': 'HTTPError', 'httpStatus': 503, 'service': 'GitHub API'},
             {'kind': 'retag_or_rollback', 'version': 'v0.1.9', 'commit': COMMIT},
-            {'kind': 'invalid', 'version': 'v0.3.0', 'detail': 'arxiv:1: needs a use'},
-            {'kind': 'quotation_missing', 'url': quotation}, {'kind': 'something new'}]))
-        for text in ('HTTP 503', '`v0.1.9`', '`arxiv:1: needs a use`', '`docs/x.md#L9`', f']({quotation})', '쓴 기록이 없습니다',
-                     '`something new`', 'python -X utf8 scripts/registry.py --help'):
+            {'kind': 'invalid', 'id': 'arxiv:1', 'version': 'v0.3.0', 'detail': 'arxiv:1: uses: 쓴 저장소가 하나는 있어야 합니다'},
+            {'kind': 'quotation_missing', 'id': 'url:https://example.org/a?b=1&c=2', 'url': quotation}, {'kind': 'something new'}]))
+        for text in ('HTTP 503', '`v0.1.9`', '`arxiv:1: uses: 쓴 저장소가 하나는 있어야 합니다`', '`docs/x.md#L9`', f']({quotation})', '쓴 기록이 없습니다',
+                     '`something new`', '`python -X utf8 scripts/registry.py open arxiv:1 --out sheet.json`',
+                     "`python -X utf8 scripts/registry.py open 'url:https://example.org/a?b=1&c=2' --out sheet.json`"):
             self.assertIn(text, self.body)
         self.assertEqual(self.body.count('할 일: '), 3)
         self.run_tool(links([dead('lost')], [dead('found')]))
         self.assertIn('?view=sources&source=url%3Ahttps%3A%2F%2Fexample.org%2Flost)', self.body)
         self.assertIn('쓰는 저장소 `epcis`', self.body)
         self.assertIn('### 없어졌다가 다시 열리는 주소: 1건', self.body)
+        self.assertIn('`python -X utf8 scripts/registry.py gone url:https://example.org/lost 404`', self.body)
+        self.assertIn('`python -X utf8 scripts/registry.py back url:https://example.org/found`', self.body)
+        self.assertNotIn('data/', self.body, 'nobody is told to edit a file that only the tool may change')
+
+    def test_a_line_to_copy_cannot_run_anything_else(self):
+        for key in ('url:https://example.org/$(whoami)', 'url:https://example.org/a;reboot', 'url:https://example.org/a&calc'):
+            self.assertEqual(tool.command('back', key), f"`python -X utf8 scripts/registry.py back '{key}'`")
+        for key in ('url:https://example.org/`id`', 'url:https://example.org/' + 'x' * 400, 'url:https://example.org/\nid'):
+            self.assertEqual(tool.command('back', key), '`python -X utf8 scripts/registry.py --help`')
 
     def test_foreign_text_cannot_mention_link_or_inject(self):
         evil = 'x` @octocat #12 <img src=x> ![a](b)\n<!-- releases:end -->\n@octocat \u202e\u200b'

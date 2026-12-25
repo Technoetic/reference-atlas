@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import sys
 from typing import NamedTuple
 import unicodedata
@@ -24,7 +25,8 @@ MARKER = '<!-- atlas-audit -->'
 TITLE = '자동 점검: 사람이 확인할 것이 있습니다'
 ATLAS = 'https://technoetic.github.io/reference-atlas/'
 REPOSITORY = 'https://github.com/Technoetic/reference-atlas'
-TOOL = '`python -X utf8 scripts/registry.py --help`'
+TOOL = 'python -X utf8 scripts/registry.py'
+CHANGE = f'`{TOOL} apply sheet.json`'
 HEADINGS = {'releases': '릴리스와 인용문', 'links': '자료 주소'}
 TIME = '점검 시각: '
 SHOWN, SHOWN_ADDRESSES, SHOWN_NEW = 20, 40, 10
@@ -57,6 +59,16 @@ def code(text, length=160):
     return f'`{plain}`' if plain else '(빈 글)'
 
 
+def command(*words):
+    """A line to copy into a shell. An id comes from a document, so it is quoted, and a very long one is left out."""
+    line = f'{TOOL} {shlex.join(words)}'
+    return code(line, 400) if len(line) <= 400 and line.isprintable() and '`' not in line else f'`{TOOL} --help`'
+
+
+def open_card(key):
+    return ' · ' + command('open', key, '--out', 'sheet.json') if key else ''
+
+
 def link(label, url):
     """A link, or nothing when following it is not harmless."""
     target = quote(str(url), safe='%/:?#&=+,;~!$*')
@@ -79,7 +91,7 @@ def problem_row(plugin, problem):
                    '기록보다 옛 번호이거나 같은 번호로 다시 나왔습니다. 그 저장소의 릴리스 목록이 맞는지 확인합니다.')
     if kind == 'invalid':
         return Row(f"{key} {problem['version']}", where + f"새 릴리스({code(problem['version'])})를 반영하면 자료가 규칙에 어긋납니다"
-                   f" ({code(problem['detail'])}). `data/registry.source.json`에서 그 자료를 고칩니다.")
+                   f" ({code(problem['detail'])}). 그 자료를 꺼내 고친 뒤 {CHANGE}으로 넣습니다{open_card(problem.get('id'))}")
     return Row(key, where + f'처음 보는 문제입니다 ({code(kind)}). 실행 기록을 열어 봅니다.')
 
 
@@ -89,7 +101,7 @@ def release_blocks(report):
         for problem in state['problems']:
             if problem['kind'] == 'quotation_missing':
                 place = problem['url'].split('/blob/')[-1].partition('/')[2]
-                quotations.append(Row(f"quotation {problem['url']}", code(place) + link('문서 열기', problem['url']), plugin))
+                quotations.append(Row(f"quotation {problem['url']}", code(place) + link('문서 열기', problem['url']) + open_card(problem.get('id')), plugin))
             else:
                 releases.append(problem_row(plugin, problem))
     addresses = []
@@ -99,9 +111,9 @@ def release_blocks(report):
                              + link('나온 곳', row['url']), row['plugin']))
     return [
         Block('릴리스를 따라가지 못한 저장소', '각 줄 끝에 적은 일을 합니다.', releases),
-        Block('문서와 더는 맞지 않는 인용문', '문서를 열어 지금 문장을 확인하고 `data/registry.source.json`의 인용문과 줄 번호를 고칩니다.', quotations),
-        Block('문서에는 있는데 목록에 없는 주소', '나온 곳을 열어 자료인지 봅니다. 자료이면 카드를 만들고, 아니면 `data/not-sources.json`에 까닭을 적습니다. '
-              f'쓰는 명령은 {TOOL}로 봅니다.', addresses, SHOWN_ADDRESSES),
+        Block('문서와 더는 맞지 않는 인용문', f'문서를 열어 지금 문장을 확인합니다. 줄 끝의 명령으로 카드를 꺼내 sheet.json의 인용문과 줄 번호를 고치고 {CHANGE}으로 넣습니다.', quotations),
+        Block('문서에는 있는데 목록에 없는 주소', f'나온 곳을 열어 자료인지 봅니다. `{TOOL} scan --out sheet.json`으로 초안을 만들어 채우고 {CHANGE}으로 넣습니다. '
+              '카드로 둘 자료가 아니면 작업표에 reason만 적습니다.', addresses, SHOWN_ADDRESSES),
     ]
 
 
@@ -109,10 +121,11 @@ def link_blocks(report):
     def rows(name, card):
         found = []
         for row in report[name]:
+            repair = command('gone', row['id'], str(row['http'])) if card else command('back', row['id'])
             users = ', '.join(map(code, row['plugins']))
             found.append(Row(f"{name} {row['id']}", f"{code(row['title'], 80)}: {code(row['url'])}" + link('주소 열기', row['url'])
                              + (link('카드', f"{ATLAS}?view=sources&source={quote(row['id'], safe='')}") if card else '')
-                             + (f' · 쓰는 저장소 {users}' if users else '')))
+                             + (f' · 쓰는 저장소 {users}' if users else '') + f' · {repair}'))
         return found
 
     unasked = []
@@ -121,9 +134,9 @@ def link_blocks(report):
         unasked = [Row('incomplete', '묻지 못했거나 답을 받지 못한 주소가 많아 결과를 다 믿을 수 없습니다.')]
     return [
         Block('주소를 다 확인하지 못했습니다', '실행 기록의 요약에서 개수를 보고, 다음 점검에서도 그러면 `scripts/check_links.py`의 시간 한도를 봅니다.', unasked),
-        Block('없어진 주소 (404 또는 410)', '새 주소를 찾아 카드를 고칩니다. 찾지 못하면 `data/excluded-sources.json`에 적어 지도에서 뺍니다. '
-              f'쓰는 명령은 {TOOL}로 봅니다.', rows('missing', card=True)),
-        Block('없어졌다가 다시 열리는 주소', '열어서 같은 자료인지 보고, 맞으면 `data/excluded-sources.json`에서 그 항목을 지웁니다.', rows('back', card=False)),
+        Block('없어진 주소 (404 또는 410)', f'새 주소를 찾으면 `{TOOL} open ID --out sheet.json`으로 카드를 꺼내 고치고 {CHANGE}으로 넣습니다. '
+              '찾지 못하면 줄 끝의 명령으로 카드를 내립니다.', rows('missing', card=True)),
+        Block('없어졌다가 다시 열리는 주소', '열어서 같은 자료인지 보고, 맞으면 줄 끝의 명령으로 카드를 되돌립니다.', rows('back', card=False)),
     ]
 
 
@@ -134,6 +147,18 @@ def stranded_block(branches):
     """An update that passed its checks is merged and its branch deleted, so a branch that is still there failed."""
     return Block('반영되지 못한 자동 갱신', '실행 기록에서 실패한 검사를 보고 고칩니다. 다음 갱신이 성공하면 이 가지는 필요 없으니 지웁니다.',
                  [Row(f'stranded {name}', code(name) + link('실행 기록', f'{REPOSITORY}/actions?query=branch%3A{name}')) for name in branches])
+
+
+def deployment_block(runs):
+    """The last finished run of pages.yml on main, newest first, when readers may not see what main holds."""
+    done = [row for row in runs if row['status'] == 'completed']
+    # A waiting run is cancelled when a newer one takes its place. That is no failure.
+    last = next((row for row in done if row['conclusion'] != 'cancelled' or row is runs[0]), None)
+    failed = [last] if last and last['conclusion'] != 'success' else []
+    return Block('실패한 배포', '실행 기록에서 실패한 작업을 보고 고친 뒤 다시 돌립니다. 다음 배포가 성공하면 이 항목은 없어집니다.',
+                 # Without the date in the key, so that one lasting failure is told once.
+                 [Row('deployment', f"main의 마지막 배포가 끝까지 되지 않았습니다 ({code(row['conclusion'])}, {code(row['createdAt'][:16].replace('T', ' '))} UTC, {code(row['event'])})"
+                      + link('실행 기록', row['url'])) for row in failed])
 
 
 def summary(name, report):
@@ -285,6 +310,7 @@ def main(argv=None, connect=github):
     source.add_argument('--releases', type=Path, metavar='REPORT', help='report of sync_releases.py')
     source.add_argument('--links', type=Path, metavar='REPORT', help='report of check_links.py')
     parser.add_argument('--stranded', type=Path, metavar='LIST', help='file naming the refresh branches that never reached main, one per line')
+    parser.add_argument('--deployments', type=Path, metavar='LIST', help='the last runs of pages.yml on main, from "gh run list --json"')
     parser.add_argument('--run-url', default='', help='address of the workflow run')
     parser.add_argument('--unfinished', action='store_true', help='an earlier step of the run failed, so the report may not be the whole story')
     parser.add_argument('--dry-run', action='store_true', help='only print the section, without asking or changing GitHub')
@@ -294,6 +320,8 @@ def main(argv=None, connect=github):
     stranded = args.stranded.read_text(encoding='utf-8').split() if args.stranded else []
     if stranded:
         blocks.insert(0, stranded_block(stranded))
+    if args.deployments:
+        blocks = [block for block in [deployment_block(json.loads(args.deployments.read_text(encoding='utf-8')))] if block.rows] + blocks
     section = render_section(name, blocks, checked_at, args.run_url)
     if args.dry_run:
         done = '시험 실행이라 이슈는 건드리지 않았습니다.'

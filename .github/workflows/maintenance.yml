@@ -62,6 +62,14 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           gh workflow run pages.yml --ref "$branch"
+      - name: Look at the last deployments of main
+        # Nobody else reads them: pages.yml has no way to write to the issue.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow pages.yml --branch main --limit 5 --json conclusion,status,url,createdAt,event > "$RUNNER_TEMP/list.json"
+          mv "$RUNNER_TEMP/list.json" "$RUNNER_TEMP/deployments.json"
       - name: Tell a person through the issue
         if: always()
         env:
@@ -73,10 +81,11 @@ jobs:
           set -euo pipefail
           options=(--releases "$RUNNER_TEMP/releases.json" --run-url "$RUN_URL")
           if [[ -f "$RUNNER_TEMP/stranded.txt" ]]; then options+=(--stranded "$RUNNER_TEMP/stranded.txt"); fi
+          if [[ -f "$RUNNER_TEMP/deployments.json" ]]; then options+=(--deployments "$RUNNER_TEMP/deployments.json"); fi
           if [[ "$UNFINISHED" == true ]]; then options+=(--unfinished); fi
           if [[ "$ON_MAIN" != true ]]; then options+=(--dry-run); fi
           python3 -B scripts/report_issue.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: release-review
@@ -112,7 +121,7 @@ jobs:
           options=(--links "$RUNNER_TEMP/links.json" --run-url "$RUN_URL")
           if [[ "$UNFINISHED" == true ]]; then options+=(--unfinished); fi
           python3 -B scripts/report_issue.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: link-health

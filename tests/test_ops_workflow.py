@@ -72,6 +72,13 @@ class WorkflowTests(unittest.TestCase):
         build = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
         self.assertIn('gh api --method DELETE "$repo/git/refs/heads/$GITHUB_REF_NAME"', build)
 
+    def test_a_failed_deployment_is_looked_up_every_day(self):
+        looked, step = self.step('releases', 'gh run list')
+        self.assertLess(looked, self.step('releases', 'report_issue.py')[0])
+        self.assertIn('--workflow pages.yml --branch main --limit 5 --json conclusion,status,url,createdAt,event', step)
+        self.assertRegex(step, r'(?m)^ {8}if: always\(\)$')
+        self.assertIn('--deployments "$RUNNER_TEMP/deployments.json"', self.step('releases', 'report_issue.py')[1])
+
     def test_a_trial_on_another_branch_leaves_the_issue_alone(self):
         _, step = self.step('releases', 'report_issue.py')
         self.assertIn("ON_MAIN: ${{ github.ref == 'refs/heads/main' }}", step)
@@ -106,6 +113,7 @@ class WorkflowTests(unittest.TestCase):
     def test_every_action_is_pinned(self):
         actions = re.findall(r'uses: *(\S+)', WORKFLOW)
         self.assertEqual(len(actions), 4)
+        self.assertEqual(len(re.findall(r'uses: \S+ # v\d+\.\d+\.\d+\n', WORKFLOW)), 4)
         for action in actions:
             self.assertRegex(action, r'^actions/[\w-]+@[0-9a-f]{40}$')
 
