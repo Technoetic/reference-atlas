@@ -63,9 +63,9 @@ class Records(unittest.TestCase):
     def test_purposes_are_korean_sentences(self):
         for text in ('', '기능에 넣음', '지난 기록에서 필요한 노트를 골라 오는 기능에 넣었음', 'It was used for the search over notes.', '지난 기록에서 필요한 노트를 골라 오는 기능에 넣었습니다. ' * 6 + '넣었습니다.'):
             with self.subTest(text):
-                self.broken(lambda source, _: source['uses'][0].update(purpose=text), f'purpose of {AV}')
-        self.broken(lambda source, _: source['uses'][0].update(caution='주소가 다르다'), f'caution of {AV}')
-        self.broken(lambda source, _: source['uses'][0].pop('status'), f'purpose of {AV}')
+                self.broken(lambda source, _: source['uses'][0].update(purpose=text), f'uses[{AV}].purpose')
+        self.broken(lambda source, _: source['uses'][0].update(caution='주소가 다르다'), f'uses[{AV}].caution')
+        self.broken(lambda source, _: source['uses'][0].pop('status'), f'uses[{AV}].status')
 
     def test_titles_are_whole_and_plain(self):
         for title in ('Example <i>Memory</i>', 'Example \\textsc{Memory}', 'Example $x$ Memory', '**Example** Memory', 'Example Memory of …', 'Example Memory...', 'Example  Memory', ' Example Memory'):
@@ -110,7 +110,7 @@ class Records(unittest.TestCase):
         self.assertEqual([at for _, at, _ in record_problems(data)], ['related'])
 
     def test_one_line_is_quoted_once(self):
-        self.broken(lambda source, _: source['uses'][0]['evidence'].append(row(3, 'keeps every note.')), f'evidence of {AV}')
+        self.broken(lambda source, _: source['uses'][0]['evidence'].append(row(3, 'keeps every note.')), f'uses[{AV}].evidence')
 
     def test_nothing_private_gets_out(self):
         for text in ('C:\\work\\notes', 'D:/notes/file.md', '/home/someone/notes', 'someone@mail.example'):
@@ -133,30 +133,30 @@ class InTheDocuments(unittest.TestCase):
         self.assertEqual(self.check(), [])
 
     def test_quotations_stand_where_they_say(self):
-        self.assertEqual(self.check(lines=['', *LINES])[0], ('docs/references.md:3', 'the quotation stands at (4, 4)'))
+        self.assertEqual(self.check(lines=['', *LINES])[0], ('docs/references.md:3', '인용문이 4행에 있습니다'))
         gone = [*LINES]
         gone[2] = gone[2].replace('every', 'each')
-        self.assertEqual(self.check(lines=gone), [('docs/references.md:3', 'the quotation is not in the document')])
+        self.assertEqual(self.check(lines=gone), [('docs/references.md:3', '인용문이 문서에 없습니다')])
 
     def test_a_cut_is_marked(self):
         def cut(text):
             return lambda data: data['sources'][0]['uses'][0]['evidence'].append(row(7, text))
-        self.assertEqual(self.check(cut('Another sentence that is long')), [('docs/references.md:7', 'the quotation is cut without …')])
+        self.assertEqual(self.check(cut('Another sentence that is long')), [('docs/references.md:7', '자른 자리에 …가 없습니다')])
         self.assertEqual(self.check(cut('Another sentence that is long …')), [])
 
     def test_a_cut_keeps_links_and_code_whole(self):
         place, lines = (len(LINES) + 2, [*LINES, '', 'Read [Who said that? Identity](https://arxiv.org/abs/2601.00012) first.'])
         def quoting(text):
             return lambda data: data['sources'][0]['uses'][0]['evidence'].append(row(place, text))
-        self.assertEqual(self.check(quoting('Read [Who said that? …'), lines), [(f'docs/references.md:{place}', 'the quotation is cut inside a link or a code span')])
+        self.assertEqual(self.check(quoting('Read [Who said that? …'), lines), [(f'docs/references.md:{place}', '링크나 코드 가운데에서 잘렸습니다')])
         self.assertEqual(self.check(quoting('Read …'), lines), [])
 
     def test_address_rows_point_at_the_address(self):
-        self.assertEqual(self.check(lambda data: data['cited'][0]['uses'][0]['evidence'][0].update(row(7, None))), [('docs/references.md:7', 'the address is not on this line')])
+        self.assertEqual(self.check(lambda data: data['cited'][0]['uses'][0]['evidence'][0].update(row(7, None))), [('docs/references.md:7', '이 줄에 그 주소가 없습니다')])
 
     def test_every_address_has_a_decision(self):
         found = self.check(lines=[*LINES, '', 'See also https://doi.org/10.1000/new and CVE-2026-1001.'])
-        self.assertEqual(found, [(f'{AV} docs/references.md:9', 'has no card, no cited row and no exclusion')] * 2)
+        self.assertEqual(found, [(f'{AV} docs/references.md:9', '카드도, cited 행도, 뺀 까닭도 없습니다')] * 2)
 
     def test_old_versions_are_read_on_request(self):
         def old(data):
@@ -167,7 +167,7 @@ class InTheDocuments(unittest.TestCase):
         old(data)
         validate_catalog(data)
         self.assertEqual(document_problems(data, Documents(old=['Nothing.'])), [])
-        self.assertEqual([problem for *_, problem in document_problems(data, Documents(old=['Nothing.']), history=True)], ['the quotation is not in the document'])
+        self.assertEqual([problem for *_, problem in document_problems(data, Documents(old=['Nothing.']), history=True)], ['인용문이 문서에 없습니다'])
 
 
 class TheRealRegistry(unittest.TestCase):

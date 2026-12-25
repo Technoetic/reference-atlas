@@ -32,7 +32,7 @@ def exclusions(root=ROOT):
     entries = read_json(root / 'data/excluded-sources.json')['sources']
     for entry in entries:
         if entry.get('reason') not in GONE or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(entry.get('checkedAt'))):
-            raise CatalogError(f"excluded {entry.get('id')}: needs http-404 or http-410 and a date")
+            raise CatalogError(f"{entry.get('id')}: 내린 까닭(http-404, http-410)과 날짜가 있어야 합니다")
     return {entry['id']: entry for entry in entries}
 
 
@@ -60,7 +60,7 @@ def publish(registry, gone):
     records = {source['id']: source for source in registry['sources']}
     for key, entry in gone.items():
         if key not in records or (entry.get('url'), entry.get('title')) != (records[key]['url'], records[key]['title']):
-            raise CatalogError(f'excluded {key}: does not match the registry')
+            raise CatalogError(f'{key}: 내린 카드의 주소나 제목이 대장과 다릅니다')
     named = {key for key, source in records.items() if source['kind'] == 'research-name'}
     hidden = named | set(gone)
     sources = []

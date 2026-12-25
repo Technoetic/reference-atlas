@@ -3,17 +3,24 @@
 Citations often shorten or misquote a title, so a card takes these facts from arXiv, Crossref,
 DataCite, the RFC editor, the W3C or GitHub, and only then from the page itself.
 """
+from collections import Counter
+from http.client import HTTPException
 import html
 import json
 import os
 import re
+import ssl
+import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.parse import quote, urljoin, urlsplit
 
-from reference_identity import canonical_key
+from check_links import GONE, REFUSALS, PublicHTTPS, destination, pause_of
+from reference_identity import canonical_key, fold_key, name_key
 
-LIMIT = 4 << 20
+LIMIT, SECONDS, REDIRECTS = 4 << 20, 40, 5
+# What a host that refuses, stumbles or answers something else can raise.
+TROUBLE = (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError)
+NUMBERS = ('arxiv', 'doi', 'github')
 MARKUP = [
     (r'\\(?:textsc|textbf|textit|emph|texttt|text|mathrm|mathcal|mathbb|mathsf|bf|it|tt|sc)\s*\{([^{}]*)\}', r'\1'),
     (r'\$\^?\{?\\?(?:circ|deg)\}?\$', '°'), (r'\\alpha', 'α'), (r'\\beta', 'β'), (r'\\tau', 'τ'), (r'\\(?:var)?epsilon', 'ε'),
@@ -23,11 +30,63 @@ MARKUP = [
 
 
 def fetch(url, accept='*/*'):
-    headers = {'User-Agent': 'ReferenceAtlas/3 (+https://github.com/Technoetic/reference-atlas)', 'Accept': accept}
-    if urlsplit(url).hostname == 'api.github.com' and os.environ.get('GH_TOKEN'):
-        headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
-    with urlopen(Request(url, headers=headers), timeout=30) as response:
-        return response.read(LIMIT).decode('utf-8', 'replace')
+    """GET one public page. An address in a document, or a redirect, must not lead into the local network."""
+    for _ in range(REDIRECTS + 1):
+        host, target = destination(url)
+        headers = {'User-Agent': 'ReferenceAtlas/3 (+https://github.com/Technoetic/reference-atlas)', 'Accept': accept}
+        if host == 'api.github.com' and os.environ.get('GH_TOKEN'):
+            headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+        connection = PublicHTTPS(host, timeout=SECONDS, context=ssl.create_default_context())
+        try:
+            connection.request('GET', target, headers=headers)
+            with connection.getresponse() as response:
+                if response.status == 200:
+                    return response.read(LIMIT).decode('utf-8', 'replace')
+                if response.status not in (301, 302, 303, 307, 308) or not response.getheader('Location'):
+                    raise HTTPError(url, response.status, response.reason, response.headers, None)
+                url = urljoin(url, response.getheader('Location'))
+        finally:
+            connection.close()
+    raise URLError(f'more than {REDIRECTS} redirects')
+
+
+class Asker:
+    """fetch() for many questions in a row: a pause for every host, each page once, and no more questions
+    for a host that refused several times in a row. `unanswered` counts what nobody answered."""
+
+    def __init__(self, get=fetch, clock=time):
+        self._get, self._clock = get, clock
+        self._pages, self._earliest, self._refused, self.unanswered = {}, {}, Counter(), Counter()
+
+    def _once(self, host, url, accept):
+        self._clock.sleep(max(0, self._earliest.get(host, 0) - self._clock.monotonic()))
+        try:
+            page = self._get(url, accept)
+        except TROUBLE as error:
+            code = getattr(error, 'code', None)
+            self._refused[host] = 0 if code in GONE else self._refused[host] + 1
+            if code != 429 or self._refused[host] >= REFUSALS:
+                raise
+        else:
+            self._refused[host] = 0
+            return page
+        finally:
+            self._earliest[host] = self._clock.monotonic() + pause_of(host) * (1 + 9 * self._refused[host])
+
+    def __call__(self, url, accept='*/*'):
+        host = urlsplit(url).hostname
+        while url not in self._pages:
+            try:
+                if self._refused[host] >= REFUSALS:
+                    raise URLError(f'{host} refused {REFUSALS} times in a row')
+                page = self._once(host, url, accept)
+            except TROUBLE as error:
+                if getattr(error, 'code', None) not in GONE:
+                    self.unanswered[host] += 1
+                raise
+            if page is not None:
+                self._pages[url] = page
+        return self._pages[url]
 
 
 def clean(text):
@@ -95,7 +154,7 @@ def _github(name, get):
 
 
 def _page(url, get):
-    text = get(url, 'text/html')
+    text = get(re.sub('^http:', 'https:', url), 'text/html')
     title = re.search(r'<title[^>]*>(.*?)</title>', text, re.I | re.S)
     date = re.search(r'(?:datePublished"\s*:\s*"|article:published_time"\s+content=")(\d{4})', text)
     return _facts('article', title[1] if title else '', date and date[1], 'published')
@@ -120,8 +179,83 @@ def official(address, get=fetch):
     for ask in askers:
         try:
             facts = ask()
-        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
+        except TROUBLE:
             continue
         if facts and facts['title']:
             return facts
     return None
+
+
+# --- one paper, two official numbers --------------------------------------------
+
+def _journal(number, get):
+    """(title of the record, the DOI that the authors wrote into their arXiv record)"""
+    page = get(f'https://arxiv.org/abs/{number}', 'text/html')
+    return _arxiv(number, get)['title'], re.findall('<meta name="citation_doi" content="([^"]+)"', page)
+
+
+def _semantic_scholar(name, get):
+    row = json.loads(get(f'https://api.semanticscholar.org/graph/v1/paper/{quote(name, safe=":/")}?fields=title,externalIds'))
+    return clean(row['title']), [f'{scheme}:{row["externalIds"][name]}' for scheme, name in (('arxiv', 'ArXiv'), ('doi', 'DOI')) if row['externalIds'].get(name)]
+
+
+def _openalex(doi, get):
+    """Only the arXiv numbers: OpenAlex joins wrong records now and then."""
+    row = json.loads(get(f'https://api.openalex.org/works/doi:{quote(doi, safe="/")}?select=title,locations'))
+    return clean(row['title']), re.findall(r'https?://arxiv\.org/abs/[\w./-]+', ' '.join(place.get('landing_page_url') or '' for place in row['locations']))
+
+
+def twins(keys, get=fetch):
+    """[(number, title)]: the DOI of a paper that is known by its arXiv number, or the other way round.
+
+    The title tells the caller whether it is the same paper. It is what the publisher of that number says or,
+    while the publisher does not answer, what the record says that names the number.
+    """
+    schemes, found = {key.partition(':')[0] for key in keys}, {}
+    for key in keys:
+        scheme, _, number = key.partition(':')
+        askers = []
+        if scheme == 'arxiv' and 'doi' not in schemes:
+            askers = [lambda: _journal(number, get), lambda: _semantic_scholar(f'ARXIV:{number}', get)]
+        elif scheme == 'doi' and 'arxiv' not in schemes:
+            askers = [lambda: _semantic_scholar(f'DOI:{number}', get), lambda: _openalex(number, get)]
+        for ask in askers:
+            try:
+                title, numbers = ask()
+            except TROUBLE:
+                continue
+            for known in filter(None, map(canonical_key, numbers)):
+                found.setdefault(known['key'], title)
+    own = set(map(fold_key, keys))
+    return [(key, (official(key, get) or {'title': title})['title']) for key, title in found.items() if fold_key(key) not in own]
+
+
+def same_title(one, other):
+    """Equal once case and punctuation are dropped."""
+    return name_key(one) == name_key(other)
+
+
+# --- what a card says and what its publisher says -------------------------------
+
+def differences(source, get=fetch):
+    """[(field, the card's value, the publisher's value)], or None when nobody answers."""
+    numbers = [key for key in [source['id'], *source['keys']] if key.startswith(NUMBERS)]
+    facts = official(numbers[0] if numbers else source['url'], get)
+    if not facts:
+        return None
+    rows, page = [], facts['kind'] == 'article'
+    ours, theirs = name_key(source['title']), name_key(facts['title'])
+    # The title of a web page also names the site.
+    if ours != theirs and not (page and (ours in theirs or theirs in ours)):
+        rows.append(('title', source['title'], facts['title']))
+    if facts['year'] and facts['yearBasis'] == source.get('yearBasis', '' if page else facts['yearBasis']) and facts['year'] != source.get('year'):
+        rows.append(('year', source.get('year'), facts['year']))
+    if facts.get('firstAuthor') and not same_title(facts['firstAuthor'], source.get('firstAuthor') or ''):
+        rows.append(('firstAuthor', source.get('firstAuthor'), facts['firstAuthor']))
+    if facts.get('authorCount', source.get('authorCount')) != source.get('authorCount'):
+        rows.append(('authorCount', source.get('authorCount'), facts['authorCount']))
+    if 'url' in facts and fold_key(canonical_key(facts['url'])['key']) != fold_key(canonical_key(source['url'])['key']):
+        rows.append(('url', source['url'], facts['url']))
+    if source['kind'] == 'paper':
+        rows += [('keys', None, key if same_title(title, source['title']) else f'{key} (제목이 다름: {title})') for key, title in twins(source['keys'], get)]
+    return rows

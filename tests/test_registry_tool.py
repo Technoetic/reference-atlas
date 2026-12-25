@@ -7,12 +7,13 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import registry as tool
-from catalog_rules import CatalogError
 from documents import blob
+from metadata import Asker
 from reference_identity import find_matches, repository
 
 COMMITS = {'agentic-vault': 'a' * 40, 'epcis': 'b' * 40}
@@ -26,7 +27,20 @@ DOCUMENTS = {
         'docs/releases/v1.md': ['This release adds arXiv:2602.00034.']},
     'epcis': {'README.md': ['Events are sorted as in arXiv:2602.00034.', '', 'They are kept as in arXiv:2601.00012.', '', 'Install it with https://github.com/some/tool first.']}}
 FACTS = {'kind': 'paper', 'title': 'New Search', 'year': 2026, 'yearBasis': 'first-version', 'firstAuthor': 'Ada Lovelace', 'authorCount': 2}
+JOURNAL = '10.1145/3000001.3000002'
+ARXIV_PAGE = ('<meta name="citation_title" content="New Search" /><meta name="citation_author" content="Lovelace, Ada" /><meta name="citation_author" content="Hopper, Grace" />'
+              '<meta name="citation_date" content="2026/02/03" />')
 SUMMARY, PURPOSE = '노트에서 필요한 부분을 찾아 순서대로 늘어놓는 방법을 제안한 논문', '노트를 찾아 순서대로 보여 주는 기능에 이 방법을 넣었습니다.'
+
+
+class NoTime:
+    """A clock that never makes a test wait."""
+
+    def monotonic(self):
+        return 0
+
+    def sleep(self, seconds):
+        pass
 
 
 class Documents:
@@ -68,7 +82,7 @@ class Case(unittest.TestCase):
             target = patch(f'registry.{name}', stand_in)
             target.start()
             self.addCleanup(target.stop)
-        self.lists, self.asked = [], []
+        self.lists, self.asked, self.pages = [], [], {}
 
     def write(self, name, value):
         (self.root / name).write_text(json.dumps(value, ensure_ascii=False), encoding='utf-8')
@@ -76,14 +90,18 @@ class Case(unittest.TestCase):
     def read(self, name):
         return json.loads((self.root / name).read_text(encoding='utf-8'))
 
-    def ask(self, address):
-        self.asked.append(address)
-        return FACTS if '2602.00034' in address else None
+    def get(self, url, accept='*/*'):
+        """The publishers: one arXiv record, and whatever a test puts into self.pages."""
+        self.asked.append(url)
+        page = {'https://arxiv.org/abs/2602.00034': ARXIV_PAGE, **self.pages}.get(url)
+        if page is None:
+            raise HTTPError(url, 404, 'no', {}, None)
+        return page if isinstance(page, str) else json.dumps(page)
 
     def run_tool(self, *words):
         out, err = io.StringIO(), io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
-            code = tool.main([*map(str, words)], self.root, self.ask)
+            code = tool.main([*map(str, words)], self.root, Asker(self.get, NoTime()))
         return code, out.getvalue() + err.getvalue()
 
     def cards(self, *command):
@@ -114,7 +132,28 @@ class Scan(Case):
         # The reference list first, one line per file, three at most, so the release note stays out.
         self.assertEqual([(row['file'], row['line']) for row in draft['uses'][0]['evidence']], [('docs/references.md', 3), ('docs/guide.md', 1), ('docs/more.md', 1)])
         self.assertEqual(draft['uses'][1]['evidence'], [quoted('epcis', 'README.md', 1)])
-        self.assertEqual(len(self.asked), 2)
+        self.assertEqual(self.asked.count('https://api.github.com/repos/some/tool'), 1)
+
+    def test_a_paper_gets_its_other_official_number(self):
+        self.pages = {'https://arxiv.org/abs/2602.00034': ARXIV_PAGE + f'<meta name="citation_doi" content="{JOURNAL}" />',
+                      'https://api.crossref.org/works/10.1145%2F3000001.3000002': {'message': {'title': ['New search.']}}}
+        self.assertEqual(self.cards('scan')[NEW]['keys'], [NEW, 'doi:' + JOURNAL])
+        self.pages['https://api.crossref.org/works/10.1145%2F3000001.3000002']['message']['title'] = ['Another paper']
+        self.assertEqual(self.cards('scan')[NEW]['keys'], [NEW])
+
+    def test_two_numbers_of_one_paper_make_one_draft_or_lead_to_the_card(self):
+        self.pages = {'https://arxiv.org/abs/2602.00034': ARXIV_PAGE + f'<meta name="citation_doi" content="{JOURNAL}" />',
+                      'https://api.crossref.org/works/10.1145%2F3000001.3000002': {'message': {'title': ['New Search']}},
+                      f'https://api.semanticscholar.org/graph/v1/paper/DOI:{JOURNAL}?fields=title,externalIds': {'title': 'New Search', 'externalIds': {'ArXiv': '2602.00034', 'DOI': JOURNAL}}}
+        cites = {**DOCUMENTS, 'epcis': {'README.md': [f'Events are sorted as in https://doi.org/{JOURNAL}.']}}
+        with patch.dict(DOCUMENTS, cites):
+            draft = self.cards('scan')[NEW]
+            self.assertEqual([use['plugin'] for use in draft['uses']], ['agentic-vault', 'epcis'])
+            data = registry()
+            data['sources'][0].update(id=NEW, keys=[NEW], url='https://arxiv.org/abs/2602.00034')
+            data['sources'][0]['uses'][0]['evidence'] = [quoted('agentic-vault', 'docs/references.md', 3)]
+            self.write('data/registry.source.json', data)
+            self.assertEqual(self.cards('scan')['doi:' + JOURNAL]['see'], NEW)
 
     def test_a_known_source_gets_a_blank_use_and_keeps_its_text(self):
         card = self.cards('scan')[OLD]
@@ -167,14 +206,22 @@ class Apply(Case):
                          [{'keys': ['github:some/tool'], 'title': 'some/tool', 'reason': 'tool', 'see': None, 'uses': [{'plugin': 'epcis', 'evidence': [address]}]}])
 
     def test_blanks_are_refused(self):
-        for name, value, say in (('summary', '', 'empty summary'), ('tags', [], 'one to three known topics'), ('tags', ['없는 주제'], 'one to three known topics'), ('title', '', 'empty title')):
+        for name, value, say in (('summary', '', 'summary: 비어 있습니다'), ('tags', [], '서로 다른 주제를 1~3개'), ('tags', ['모르는 주제'], '없는 주제입니다: 모르는 주제'), ('title', '', 'title: 비어 있습니다')):
             with self.subTest(name):
                 cards = self.filled()
                 cards[NEW][name] = value
                 self.refused(*cards.values(), say=say)
         cards = self.filled()
         cards[NEW]['uses'][0]['purpose'] = ''
-        self.refused(*cards.values(), say='empty purpose')
+        self.refused(*cards.values(), say='uses[agentic-vault].purpose: 비어 있습니다')
+
+    def test_every_problem_of_every_card_is_listed_at_once(self):
+        cards = self.cards('scan')
+        cards[NEW]['tags'] = ['없던 주제']
+        said = self.apply(*cards.values())[1]
+        for text in (f'  {NEW}\n', '  github:some/tool\n', f'  {OLD}\n', '없는 주제입니다: 없던 주제', 'summary: 비어 있습니다', 'title: 비어 있습니다', 'uses[epcis].purpose: 비어 있습니다', 'uses[epcis].status: 비어 있습니다'):
+            self.assertIn(text, said)
+        self.assertNotRegex(said, r'(?i)\b(is|has|needs|must|unknown|empty)\b')
 
     def test_poor_words_are_listed(self):
         cards = self.filled()
@@ -184,9 +231,32 @@ class Apply(Case):
 
     def test_unknown_fields_and_a_reason_on_a_card_are_refused(self):
         cards = self.filled()
-        self.refused({**cards[NEW], 'notes': 'x'}, say='unknown field notes')
-        self.refused({**cards[OLD], 'reason': 'tool'}, say='already has a card')
-        self.refused({**cards[NEW], 'see': 'arxiv:2603.00001'}, say='arxiv:2603.00001')
+        self.refused({**cards[NEW], 'notes': 'x'}, say='notes: 모르는 칸입니다: "x"')
+        self.refused({**cards[OLD], 'reason': 'tool'}, say='이미 카드가 있는 자료입니다')
+        self.refused({**cards[NEW], 'see': 'arxiv:2603.00001'}, say='이어 붙일 카드가 없습니다: arxiv:2603.00001')
+        self.refused({**cards[NEW], 'reason': 'tool'}, say='카드의 글도 적혀 있습니다(summary, tags')
+
+    def test_a_broken_sheet_is_named_with_the_place(self):
+        for text, say in (('{"cards": [\n  {"id": "a",}]}', 'sheet.json 2행'), ('{}', 'sheet.json: cards 목록이 없습니다'), ('{"cards": [{}]}', 'sheet.json: cards의 항목마다 id')):
+            with self.subTest(text):
+                self.sheet.write_text(text, encoding='utf-8')
+                code, said = self.run_tool('apply', self.sheet)
+                self.assertEqual(code, 2)
+                self.assertIn(say, said)
+
+    def test_a_sheet_from_before_a_release_moves_to_the_new_lines(self):
+        cards, data = self.filled(), registry()
+        old, new = COMMITS['epcis'], 'c' * 40
+        self.addCleanup(patch.dict(COMMITS, {'epcis': new}).stop)
+        patch.dict(COMMITS, {'epcis': new}).start()
+        with patch.dict(DOCUMENTS, {'epcis': {'README.md': ['A new first line.', '', *DOCUMENTS['epcis']['README.md']]}}):
+            data['snapshots']['epcis'].update(version='v1.1.0', commit=new, url=data['snapshots']['epcis']['url'].replace(old, new))
+            self.write('data/registry.source.json', data)
+            code, said = self.apply(*cards.values())
+            self.assertEqual(code, 0, said)
+            self.assertIn('인용문 3곳을 새 릴리스의 줄로', said)
+            records = {source['id']: source for source in self.read('data/registry.source.json')['sources']}
+            self.assertEqual(records[NEW]['uses'][1]['evidence'], [quoted('epcis', 'README.md', 3)])
 
 
 class SameSource(Case):
@@ -218,7 +288,7 @@ class SameSource(Case):
         card['see'] = OLD
         code, said = self.apply(card)
         self.assertEqual(code, 1, 'the card it joined does not point back yet')
-        self.assertIn('does not point back', said)
+        self.assertIn('그 카드의 related에 이 카드가 없습니다', said)
         old = self.cards('open', OLD)[OLD]
         old['related'] = [NEW]
         code, said = self.apply(old, card)
@@ -234,6 +304,27 @@ class Existing(Case):
         self.assertEqual(self.apply(card)[0], 0)
         expected = registry()['sources'][0] | {'summary': SUMMARY}
         self.assertEqual(self.read('data/registry.source.json')['sources'], [expected])
+
+    def test_changed_facts_are_printed(self):
+        card = self.cards('open', 'https://arxiv.org/pdf/2601.00012v3')[OLD]
+        self.assertNotIn('이미 있던 카드에서', self.apply(card)[1])
+        card.update(title='Example Memorry', firstAuthor='Ada Lovelace', keys=[OLD, HOME])
+        card['uses'][0]['status'] = 'partial'
+        said = self.apply(card)[1]
+        for text in ('title: Example Memory → Example Memorry', 'firstAuthor: (없음) → Ada Lovelace', f'keys: {OLD} → {OLD}, {HOME}', 'uses[agentic-vault].status: applied → partial'):
+            self.assertIn(text, said)
+
+    def test_the_publisher_is_asked_again(self):
+        page = '<meta name="citation_title" content="Example Memory" /><meta name="citation_author" content="Hopper, Grace" /><meta name="citation_date" content="2026/01/02" /><meta name="citation_doi" content="{}" />'
+        self.pages = {'https://arxiv.org/abs/2601.00012': page.format(JOURNAL), 'https://api.crossref.org/works/10.1145%2F3000001.3000002': {'message': {'title': ['Example memory']}}}
+        code, said = self.run_tool('check', '--facts', OLD)
+        self.assertEqual(code, 0, 'a difference is for a person to judge')
+        for text in ('firstAuthor: (없음) → Grace Hopper', f'keys: 빠진 번호 doi:{JOURNAL}', '카드 1장: 다른 것 1장'):
+            self.assertIn(text, said)
+        self.assertNotIn('title:', said)
+        self.pages = {}
+        said = self.run_tool('check', '--facts')[1]
+        self.assertIn(f'다른 것 0장(대장 → 발행처), 확인하지 못함 1장\n  {OLD}\n', said)
 
     def test_an_unknown_name(self):
         code, said = self.run_tool('open', 'arxiv:2603.00001')
@@ -258,14 +349,12 @@ class Existing(Case):
         self.assertEqual(self.run_tool('check')[0], 0)
         code, said = self.run_tool('check', '--quotations')
         self.assertEqual(code, 1)
-        self.assertIn('the quotation is not in the document', said)
+        self.assertIn('인용문이 문서에 없습니다', said)
 
 
-class Joining(unittest.TestCase):
+class Joining(Case):
     def test_a_missing_partner_is_refused(self):
-        card = registry()['sources'][0] | {'related': ['arxiv:2603.00001']}
-        with self.assertRaises(CatalogError):
-            tool.merge(registry(), [card])
+        self.refused(registry()['sources'][0] | {'related': ['arxiv:2603.00001']}, say='다른 카드의 id만 적습니다')
 
 
 if __name__ == '__main__':

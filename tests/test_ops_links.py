@@ -8,6 +8,7 @@ import ssl
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit
@@ -126,7 +127,7 @@ class DestinationTests(OfflineCase):
             self.assertEqual(links.destination('https://example.org/a?' + query), ('example.org', '/a?' + query))
 
     def test_one_private_answer_among_public_ones_is_enough_to_refuse(self):
-        for family, ip in [(socket.AF_INET, '10.0.0.1'), (socket.AF_INET, '169.254.169.254'), (socket.AF_INET, '224.0.0.1'),
+        for family, ip in [(socket.AF_INET, '10.0.0.1'), (socket.AF_INET, '169.254.169.254'), (socket.AF_INET, '224.0.0.1'), (socket.AF_INET, '168.63.129.16'),
                            (socket.AF_INET6, '::1'), (socket.AF_INET6, '::ffff:127.0.0.1')]:
             records = [PUBLIC, (family, socket.SOCK_STREAM, 6, '', (ip, 443))]
             with self.subTest(ip=ip), patch.object(socket, 'getaddrinfo', return_value=records):
@@ -154,6 +155,39 @@ class DestinationTests(OfflineCase):
         web = Web(clock)
         links.audit({'sources': [row, {**source('x'), 'url': None}]}, [], None, web, clock)
         self.assertEqual([(host, target, method) for _, host, target, method in web.asked], [('example.org', '/a', 'HEAD')])
+
+
+class SlowServerTests(unittest.TestCase):
+    def test_one_byte_now_and_then_does_not_hold_us(self):
+        class Plain(links.Hurried, socket.socket):
+            pass
+        ours, theirs = socket.socketpair()
+        stop = threading.Event()
+
+        def drip():
+            while not stop.wait(0.05):
+                theirs.send(b'x')
+        reader = Plain(fileno=ours.detach())
+        reader.end = time.monotonic() + 0.4
+        sender = threading.Thread(target=drip)
+        sender.start()
+        started = time.monotonic()
+        try:
+            with reader, reader.makefile('rb') as file, self.assertRaises(TimeoutError):
+                file.readline()
+        finally:
+            stop.set()
+            sender.join()
+            theirs.close()
+        self.assertLess(time.monotonic() - started, 5)
+
+    def test_every_read_of_a_connection_is_limited(self):
+        self.assertTrue(issubclass(links.HurriedTLS, links.Hurried))
+        connection = links.PublicHTTPS('example.org', timeout=links.TIMEOUT)
+        with patch.object(socket, 'getaddrinfo', return_value=[PUBLIC]), patch.object(socket, 'socket'), patch.object(connection._context, 'wrap_socket'):
+            connection.connect()
+        self.assertIs(connection._context.sslsocket_class, links.HurriedTLS)
+        self.assertLessEqual(connection.sock.end - time.monotonic(), links.TIMEOUT)
 
 
 class PacingTests(OfflineCase):

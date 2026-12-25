@@ -25,6 +25,7 @@ from functools import cache
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 from reference_identity import REPOSITORY_LIST, canonical_key, fold_key, index_of
 
@@ -48,6 +49,17 @@ def _published(root):
         return _git(root, 'merge-base', 'HEAD', 'origin/main').decode().strip()
     except ValueError:
         return 'HEAD'
+
+
+def basis(root=ROOT):
+    """One Korean line that says which commit the list was counted from, and warns when origin/main looks old."""
+    commit = _published(root)
+    if commit == 'HEAD':
+        return '갱신 이력: origin/main을 찾지 못해 이 가지의 커밋을 하나씩 셌습니다. git fetch origin 뒤에 다시 만드십시오.'
+    # Only GitHub writes these messages, when a pull request is merged into main.
+    merged = _git(root, 'log', '-1', '--format=%h', '--grep=^Merge pull request #', '--grep=(#[0-9][0-9]*)$', 'origin/main..HEAD').decode().strip()
+    late = f' 이 가지에는 origin/main보다 새로운 main의 커밋 {merged}이 있습니다. git fetch origin 뒤에 다시 만드십시오.' if merged else ''
+    return f'갱신 이력을 main의 커밋 {commit[:7]}부터 셌습니다.{late}'
 
 
 def snapshots(root=ROOT):
@@ -116,5 +128,7 @@ def write(root=ROOT):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     written = write()
+    print(basis())
     print(f"{len(written)} rows, {written[0]['total']} cards in the newest")

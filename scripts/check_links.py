@@ -22,7 +22,8 @@ from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 from catalog_rules import validate_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-TIMEOUT = 8
+# Seconds for one whole exchange with a host, not for every read.
+TIMEOUT = 15
 RUN_BUDGET = 20 * 60
 HOSTS_AT_ONCE = 8
 PAUSE = 1
@@ -33,6 +34,8 @@ REFUSALS = 3
 GONE = (404, 410)
 STATUSES = ('ok', 'moved', 'redirected', 'missing', 'back', 'gone', 'unanswered', 'skipped')
 EXIT_CODES = {'ok': 0, 'attention': 3, 'incomplete': 4}
+# Looks public, but inside an Azure machine, where the runners of GitHub live, it is the platform itself.
+AZURE = ipaddress.ip_address('168.63.129.16')
 DOMAIN = re.compile(r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}')
 SECRET_NAME = re.compile(r'token|signature|secret|passw|credential|api-?key|access-?key|x-(?:amz|goog)-'
                          r'|(?:^|-)(?:key|sig|auth|expires|policy)(?:-|$)', re.I)
@@ -71,7 +74,7 @@ def public_endpoint(host):
         raise socket.gaierror()
     for family, _, _, _, address in records:
         ip = ipaddress.ip_address(address[0])
-        if (family not in (socket.AF_INET, socket.AF_INET6) or not ip.is_global
+        if (family not in (socket.AF_INET, socket.AF_INET6) or not ip.is_global or ip == AZURE
                 or ip.is_multicast or ip.is_reserved or ip.is_loopback or ip.is_link_local
                 or (ip.version == 6 and (ip.ipv4_mapped or ip.sixtofour or ip.teredo or ip.is_site_local))):
             raise UnsafeAddress()
@@ -79,13 +82,33 @@ def public_endpoint(host):
     return family, address
 
 
+class Hurried:
+    """All reads of a socket share the time up to `end`, so a server cannot hold us with one byte every few seconds."""
+
+    def recv_into(self, *args):
+        left = self.end - time.monotonic()
+        if left <= 0:
+            raise TimeoutError('the whole exchange took too long')
+        self.settimeout(left)
+        return super().recv_into(*args)
+
+
+class HurriedTLS(Hurried, ssl.SSLSocket):
+    pass
+
+
 class PublicHTTPS(http.client.HTTPSConnection):
+    """A connection to a public address only. `timeout` is for the whole exchange."""
+
     def connect(self):
+        end = time.monotonic() + self.timeout
         family, address = public_endpoint(self.host)
+        self._context.sslsocket_class = HurriedTLS
         with socket.socket(family, socket.SOCK_STREAM) as stream:
             stream.settimeout(self.timeout)
             stream.connect(address)
             self.sock = self._context.wrap_socket(stream, server_hostname=self.host)
+            self.sock.end = end
 
 
 def request(host, target, method):

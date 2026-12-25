@@ -7,7 +7,7 @@ one card per source, and quotations that stand in the cited document.
 import re
 
 from addresses import mentions, unregistered
-from catalog_rules import COMMIT
+from catalog_rules import COMMIT, EMPTY, shown
 from quotes import cut_inside, normalize, unmarked_cut
 from reference_identity import canonical_key, fold_key, index_of, name_key
 from spans import locate
@@ -21,54 +21,54 @@ SUMMARY, PURPOSE = range(15, 91), range(20, 181)
 
 def _sentence(text, where, sizes):
     if not text or not text.strip():
-        yield where, 'is empty'
+        yield where, EMPTY
         return
     if not KOREAN.search(text):
-        yield where, 'is not Korean'
+        yield where, f'한국어가 아닙니다: {shown(text)}'
     if len(text) not in sizes:
-        yield where, f'has {len(text)} characters, not {sizes[0]} to {sizes[-1]}'
+        yield where, f'{len(text)}자입니다. {sizes[0]}~{sizes[-1]}자로 적습니다: {shown(text)}'
     unclear = UNCLEAR.search(text)
     if unclear:
-        yield where, f'uses {unclear[0].strip()!r}'
+        yield where, f'쓰지 않는 말이나 기호가 있습니다: {shown(unclear[0].strip())}'
     if text != normalize(text):
-        yield where, 'has stray spaces'
+        yield where, f'빈칸이 남거나 겹칩니다: {shown(text)}'
 
 
 def _texts(source):
     yield from _sentence(source.get('summary'), 'summary', SUMMARY)
     if (source.get('summary') or '').endswith(('.', '다', '요')):
-        yield 'summary', 'is a sentence, not a phrase'
+        yield 'summary', f"문장이 아니라 명사로 끝나는 구로 적습니다: {shown(source['summary'])}"
     for use in source['uses']:
-        where = f"purpose of {use['plugin']}"
-        yield from _sentence(use.get('purpose'), where, PURPOSE)
+        where = f"uses[{use['plugin']}]"
+        yield from _sentence(use.get('purpose'), f'{where}.purpose', PURPOSE)
         for name in ('purpose', 'caution'):
             if use.get(name) and not use[name].endswith('니다.'):
-                yield where.replace('purpose', name), 'does not end in 니다.'
+                yield f'{where}.{name}', f'"니다."로 끝나야 합니다: {shown(use[name])}'
         if 'status' not in use:
-            yield where, 'has no status'
+            yield f'{where}.status', EMPTY
 
 
 def _facts(source):
     title, year, keys = source['title'], source.get('year'), source['keys']
     if title != normalize(title) or re.search(r'<[a-z/]|\\[a-z]+\{|\$[^$]+\$|\*\*|(?:…|\.\.\.)$', title):
-        yield 'title', 'holds markup or is cut off'
+        yield 'title', f'꾸밈 기호나 빈칸이 있거나 잘렸습니다: {shown(title)}'
     if (year is None) != ('yearBasis' not in source):
-        yield 'year', 'needs a yearBasis, and a yearBasis needs a year'
+        yield 'year', f"year와 yearBasis는 함께 적습니다: {shown(year)}, {shown(source.get('yearBasis'))}"
     first = re.match(r'arxiv:(\d\d)\d\d\.', source['id'])
     if first and year != 2000 + int(first[1]):
-        yield 'year', 'differs from the arXiv number, which counts from the first version'
+        yield 'year', f'arXiv 번호의 연도(첫 판)와 다릅니다: {shown(year)}'
     kinds = {'arxiv': {'paper'}, 'github': {'project', 'format'}}.get(source['id'].split(':')[0])
     if any(key.startswith('doi:10.17487/rfc') for key in keys):
         kinds = {'format'}
     if kinds and source['kind'] not in kinds:
-        yield 'kind', f"should be {' or '.join(sorted(kinds))}"
+        yield 'kind', f"{' 또는 '.join(sorted(kinds))}이어야 합니다: {shown(source['kind'])}"
     names = [name_key(name) for name in [title, *source['aliases']]]
     if len(names) != len(set(names)):
-        yield 'aliases', 'repeat the title or each other'
+        yield 'aliases', f"제목이나 다른 이름과 겹칩니다: {shown(source['aliases'])}"
     for name in source['aliases']:
         found = canonical_key(name)
         if found and not found['key'].startswith('name:'):
-            yield 'aliases', f"{name} is an address or a number, which belongs in keys as {found['key']}"
+            yield 'aliases', f"주소나 번호는 keys에 {found['key']}로 적습니다: {name}"
 
 
 def _identity(source, index):
@@ -77,13 +77,13 @@ def _identity(source, index):
     for text in filter(None, [source['id'], source.get('url')]):
         found = canonical_key(text)
         if found and not found['key'].startswith('name:') and fold_key(found['key']) not in keys:
-            yield 'keys', f"{found['key']} is missing"
+            yield 'keys', f"{found['key']}가 빠졌습니다"
     for key in source['keys']:
         found = canonical_key(key)
         if not key.startswith('name:') and (not found or found['key'] != key):
-            yield 'keys', f"{key} should be written {found and found['key']}"
+            yield 'keys', f"{found['key'] if found else '주소나 번호'}로 적습니다: {key}"
         elif not key.startswith('name:') and index.strong.get(fold_key(key)) is not source:
-            yield 'keys', f'{key} leads to another card'
+            yield 'keys', f'다른 카드로 이어지는 식별자입니다: {key}'
 
 
 def record_problems(registry):
@@ -95,19 +95,19 @@ def record_problems(registry):
         if source['kind'] != 'research-name':
             rules.append(_texts(source))
         found += [(source['id'], *problem) for rule in rules for problem in rule]
-        found += [(source['id'], 'related', f'{other} does not point back') for one, other in sorted(pairs) if one == source['id'] and (other, one) not in pairs]
+        found += [(source['id'], 'related', f'그 카드의 related에 이 카드가 없습니다: {other}') for one, other in sorted(pairs) if one == source['id'] and (other, one) not in pairs]
         for use in source['uses']:
             places = [row['url'] for row in use['evidence']]
             if len(places) != len(set(places)):
-                found.append((source['id'], f"evidence of {use['plugin']}", 'quotes one line twice'))
+                found.append((source['id'], f"uses[{use['plugin']}].evidence", '같은 줄을 두 번 인용했습니다'))
         for name in (source['title'], source.get('summary'), *source['aliases'], *(use.get('purpose') for use in source['uses'])):
             if name and PRIVATE.search(name):
-                found.append((source['id'], 'text', 'holds a local path or a mail address'))
+                found.append((source['id'], 'text', f'컴퓨터의 경로나 메일 주소가 들어 있습니다: {shown(name)}'))
         same = seen.setdefault(name_key(source['title']), source)
         if same is not source and not {same['id'], source['id']} <= {name for pair in pairs for name in pair}:
-            found.append((source['id'], 'title', f"is also the title of {same['id']}"))
+            found.append((source['id'], 'title', f"{same['id']}와 제목이 같습니다. 같은 자료이면 see에 그 id를 적고, 다른 자료이면 related로 서로 잇습니다: {source['title']}"))
     for row in registry.get('cited', []):
-        found += [(row['keys'][0], 'keys', f'{key} is not in its usual form') for key in row['keys'] if (canonical_key(key) or {}).get('key') != key]
+        found += [(row['keys'][0], 'keys', f'정해진 꼴이 아닙니다: {key}') for key in row['keys'] if (canonical_key(key) or {}).get('key') != key]
     return found
 
 
@@ -132,18 +132,18 @@ def document_problems(registry, documents, history=False):
                 lines, place = files.get(row['file'], []), f"{row['file']}:{row['line']}"
                 where = locate(lines, row['excerpt'], row['file'], near=row['line'])
                 if where != (row['line'], row.get('lineEnd', row['line'])):
-                    found.append((source['id'], place, f'the quotation stands at {where}' if where else 'the quotation is not in the document'))
+                    found.append((source['id'], place, f"인용문이 {'~'.join(map(str, dict.fromkeys(where)))}행에 있습니다" if where else '인용문이 문서에 없습니다'))
                 elif where[0] == where[1] and unmarked_cut(row['excerpt'], lines[where[0] - 1]):
-                    found.append((source['id'], place, 'the quotation is cut without …'))
+                    found.append((source['id'], place, '자른 자리에 …가 없습니다'))
                 elif cut_inside(row['excerpt'], ' '.join(lines[where[0] - 1:where[1]])):
-                    found.append((source['id'], place, 'the quotation is cut inside a link or a code span'))
+                    found.append((source['id'], place, '링크나 코드 가운데에서 잘렸습니다'))
     for entry in registry.get('cited', []):
         keys = [fold_key(key) for key in entry['keys']]
         for use in entry['uses']:
             for row in use['evidence']:
                 if not row.get('historical') and not any((row['file'], row['line']) in written[use['plugin']].get(key, ()) for key in keys):
-                    found.append((entry['keys'][0], f"{row['file']}:{row['line']}", 'the address is not on this line'))
+                    found.append((entry['keys'][0], f"{row['file']}:{row['line']}", '이 줄에 그 주소가 없습니다'))
     for plugin, files in pinned.items():
-        found += [(row['key'], f"{plugin} {row['file']}:{row['line']}", 'has no card, no cited row and no exclusion' if row['reason'] == 'unregistered' else 'has a card without a use by this repository')
+        found += [(row['key'], f"{plugin} {row['file']}:{row['line']}", '카드도, cited 행도, 뺀 까닭도 없습니다' if row['reason'] == 'unregistered' else '카드에 이 저장소의 쓰임이 없습니다')
                   for row in unregistered(registry, plugin, files)]
     return found
