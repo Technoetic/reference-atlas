@@ -15,6 +15,7 @@ const ENDINGS = new RegExp(`(?<=[a-z0-9)\\]>"'”’」』])${PARTICLES}(?![\\p{
 const URL_PARTS = /^(https?):\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#.*)?$/i;
 const AUTHORITY = /^[^\s:@[\]/\\]+(?::\d{1,5})?$/;
 const BARE_HOST = /^(?:[a-z0-9-]+\.)+[a-z]{2,24}(?::\d{1,5})?\/\S*$/i;
+const BARE_DOI = /^(?:doi[: ] ?)?10\.\d{4,9}(?:\/|%2f)/i;
 // Only the start of a run is tried, or a long run in the middle of a text would take a second.
 const TRAILING = /(?<![\s.,;:!?])[\s.,;:!?]+$/;
 const BRACKETS = [['(', ')'], ['[', ']'], ['{', '}'], ['<', '>']];
@@ -156,7 +157,8 @@ export function canonicalKey(input) {
   if (/^name:/i.test(text)) return named(text.slice(5));
   if (/^url:/i.test(text)) return /^https?:\/\//i.test(text.slice(4)) ? fromURL(text.slice(4)) : null;
   // Before addresses: math.GT/0309136 looks like one.
-  const found = text.includes('://') ? undefined : apply(RULES.texts, trimEnd(text.normalize('NFKC').replace(/\s+/g, ' ').trim()));
+  const plain = trimEnd(text.normalize('NFKC').replace(/\s+/g, ' ').trim());
+  const found = text.includes('://') ? undefined : apply(RULES.texts, BARE_DOI.test(plain) ? decode(plain) : plain);
   if (found) return fromKey(found);
   const url = found === null ? null : asURL(text);
   if (url) return fromURL(url);

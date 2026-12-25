@@ -3,7 +3,7 @@ export default {
     "One table, two readers: identity.mjs and scripts/reference_identity.py. Everything after 'export default' is strict JSON.",
     "Each rule is [pattern, result]. A pattern must match the whole text, ignoring case; the first match wins.",
     "{1} is a captured group, {1|lower} passes it through a named filter, and null means the address names no source.",
-    "links see 'host/path?query' without scheme, 'www.' or a final slash, percent-decoded. texts see plain input.",
+    "links see 'host/path?query' without scheme, 'www.' or a final slash, percent-decoded. texts see plain input, a DOI percent-decoded.",
     "keys rewrite one identifier into the one used for the same work. editions name the document behind its versions;",
     "for other addresses, drops take the language and the version out of the path. particles are Korean endings of a noun.",
     "ordinary words say nothing about which source is meant: 'A-MEM paper' asks about A-MEM."
@@ -103,7 +103,7 @@ export default {
     ["((?:astro-ph|cond-mat|gr-qc|hep-[a-z]+|math-ph|nucl-[a-z]+|quant-ph|physics|math|cs|q-bio|nlin|stat))(?:\\.[a-z]{2})?/(\\d{7})(?:v\\d+)?", "arxiv:{1|lower}/{2}"],
     ["(?:arxiv(?: preprint)?(?: arxiv)?[: ] ?)?\\d{4}\\.\\d{4,5}(?:v\\d+)?(?:\\.pdf)?", null],
     ["arxiv:.*", null],
-    ["(?:doi[: ] ?)?(10\\.\\d{4,9}/\\S+)", "doi:{1|doi}"],
+    ["(?:doi[: ] ?)?(10\\.\\d{4,9}/\\S+?)(?:/(?:full|fulltext|abstract|pdf|epdf|html))?", "doi:{1|doi}"],
     ["doi:.*", null],
     ["(?:ietf )?rfc[ :#-]{0,2}0*(\\d{1,5})", "doi:10.17487/rfc{1|pad4}"],
     ["(draft-[a-z0-9]+-[a-z0-9-]+?)(?:-\\d{2})?(?:\\.(?:txt|html|pdf|xml))?", "url:https://datatracker.ietf.org/doc/{1|lower}"],

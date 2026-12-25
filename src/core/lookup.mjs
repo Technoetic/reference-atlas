@@ -16,6 +16,8 @@ const MENTION = new RegExp([ADDRESS.source, /\b10\.\d{4,9}\/[^\s"'`]+/, /\bgithu
 const LABELLED = new RegExp(`(?:(?:url|link|doi|see|source|available|from|via|at|출처|링크|참고|주소|원문)[\\s:=]*){0,5}${ADDRESS.source}`, 'gi');
 const REPOSITORY = /(?<![\w./-])[\w.-]+\/[\w.-]+(?![\w/-])/g;
 const VULNERABILITY = /\bcve-\d{4}-\d{4,}|\bghsa(?:-[a-z0-9]{4}){3}/gi;
+// A name somebody made up, like A-MEM or AgentDojo. A repository called "position" has nothing to do with "Position: ...".
+const COINED = /^(?=[^\s:]{4,}:)[^\s:]*(?:[^A-Za-z\s:]|[a-z][A-Z])/;
 // The catalogue describes what these repositories cite, not the repositories themselves.
 const CITING = new Set(repositories.flatMap(({ slug, former }) => [slug, ...former.filter(name => !/[ &]/.test(name))])
   .map(name => `github:${OWNER}/${name}`.toLowerCase()));
@@ -55,6 +57,12 @@ function holding(wanted) {
 
 /** "A-MEM: Agentic Memory for LLM Agents" is called A-MEM. */
 const shortName = title => nameKey(title.split(/:|\s[-–—]\s/)[0]);
+
+/** Cards that bear the name of a repository nobody cited, usually the paper it belongs to. */
+function relatedPapers(index, folded) {
+  const repo = folded.match(/^github:[^/]+\/(.+)$/);
+  return repo ? (index.called.get(joinedName(nameKey(repo[1]))) ?? []).filter(source => COINED.test(source.title)) : [];
+}
 
 /** The identifiers a text mentions, each once, in order. */
 function mentionsIn(text) {
@@ -198,7 +206,9 @@ function lookUp(index, key, text) {
   const rows = index.nearRows.get(edition);
   if (rows) return answer('cited', key, 'version', [], rows);
   const about = subjects(folded).flatMap(id => index.nearRows.get(id) ?? []);
-  return about.length ? answer('cited', key, 'related', [], about) : null;
+  if (about.length) return answer('cited', key, 'related', [], about);
+  const papers = relatedPapers(index, folded);
+  return papers.length ? answer('possible', key, 'related', papers) : null;
 }
 
 /** status: known, possible, cited (named in a repository but has no card), not_found or invalid. */

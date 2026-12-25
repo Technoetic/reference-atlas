@@ -21,6 +21,15 @@
     "aliases": []
    },
    {
+    "id": "arxiv:2601.11111",
+    "title": "Position: Agents Should Say What They Read",
+    "url": "https://arxiv.org/abs/2601.11111",
+    "keys": [
+     "arxiv:2601.11111"
+    ],
+    "aliases": []
+   },
+   {
     "id": "github:pgvector/pgvector",
     "title": "pgvector/pgvector",
     "url": "https://github.com/pgvector/pgvector",
@@ -144,6 +153,13 @@
    "AMEM 논문 이미 참고했나?",
    "AMem: Agentic Memory for LLMAgents"
   ],
+  "possible related arxiv:2502.12110": [
+   "https://github.com/WujiangXu/A-mem",
+   "github:someone/a_mem"
+  ],
+  "possible related arxiv:2406.13352": [
+   "https://github.com/ethz-spylab/agentdojo/tree/main"
+  ],
   "possible name url:https://example.org/dm-bench": [
    "Data Matrix Benchmark",
    "Data Matrix benchmark 논문"
@@ -200,6 +216,8 @@
    "and/or",
    "read/write 저장소",
    "GitHub - nobody/nothing: a tool",
+   "https://github.com/nobody/position",
+   "https://github.com/nobody/a-mem-tools",
    "mirror.example.net/r/pgvector/pgvector/tags",
    "ISO 2024",
    "ISO 18004",

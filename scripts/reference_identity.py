@@ -60,6 +60,7 @@ TRACKING = _pattern('|'.join(_TABLE['tracking']))
 URL_PARTS = re.compile(r'(https?)://([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#.*)?', ANY_CASE | re.DOTALL)
 AUTHORITY = _pattern(r'[^\s:@\[\]/\\]+(?::\d{1,5})?')
 BARE_HOST = _pattern(r'(?:[a-z0-9-]+\.)+[a-z]{2,24}(?::\d{1,5})?/\S*')
+BARE_DOI = _pattern(r'(?:doi[: ] ?)?10\.\d{4,9}(?:/|%2f)')
 NIST_STATUS = re.compile(r'final|draft|archive|errata.*|(?:[0-9]|i|f|ir)?p(?:r)?d(?:-.*)?|upd[0-9]*|download')
 MARKDOWN = _pattern(r'!?\[[^\]]*\]\((https?://[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)(?:\s+"[^"]*")?\)')
 SSH = _pattern(r'(?:(?:git\+)?ssh://)?git@([\w.-]+)[:/](.+)')
@@ -237,7 +238,8 @@ def canonical_key(value):
     if re.match('url:', text, ANY_CASE):
         return _from_url(text[4:]) if re.match('https?://', text[4:], ANY_CASE) else None
     # Before addresses: math.GT/0309136 looks like one.
-    found = UNKNOWN if '://' in text else _apply(RULES['texts'], _trim_end(_trim(SPACES.sub(' ', unicodedata.normalize('NFKC', text)))))
+    plain = _trim_end(_trim(SPACES.sub(' ', unicodedata.normalize('NFKC', text))))
+    found = UNKNOWN if '://' in text else _apply(RULES['texts'], _decode(plain) if BARE_DOI.match(plain) else plain)
     if found is not UNKNOWN:
         return _from_key(found) if found else None
     url = _as_url(text)
@@ -287,6 +289,8 @@ LABELLED = _pattern(r'(?:(?:url|link|doi|see|source|available|from|via|at|출처
 REPOSITORY = re.compile(r'(?<![\w./-])[\w.-]+/[\w.-]+(?![\w/-])', re.ASCII)
 VULNERABILITY = _pattern(r'\bcve-\d{4}-\d{4,}|\bghsa(?:-[a-z0-9]{4}){3}')
 STANDARDS = _pattern(STANDARD)
+# A name somebody made up, like A-MEM or AgentDojo. A repository called "position" has nothing to do with "Position: ...".
+COINED = re.compile(f'(?=[^{SPACE}:]{{4,}}:)[^{SPACE}:]*(?:[^A-Za-z{SPACE}:]|[a-z][A-Z])')
 # The catalogue describes what these repositories cite, not the repositories themselves.
 CITING = {f'github:{OWNER}/{name}'.lower() for row in REPOSITORY_LIST for name in [row['slug'], *row['former']] if not re.search('[ &]', name)}
 MAX_MATCHES = 20
@@ -323,6 +327,12 @@ def _holds(wanted):
 def _short_name(title):
     """'A-MEM: Agentic Memory for LLM Agents' is called A-MEM."""
     return name_key(re.split(f':|[{SPACE}][-–—][{SPACE}]', title)[0])
+
+
+def _related_papers(index, folded):
+    """Cards that bear the name of a repository nobody cited, usually the paper it belongs to."""
+    repo = re.fullmatch('github:[^/]+/(.+)', folded)
+    return [source for source in index.called.get(_joined(name_key(repo[1])), ()) if COINED.match(source['title'])] if repo else []
 
 
 def _mentions(text):
@@ -541,7 +551,10 @@ def _look_up(index, key, text):
     if edition in index.near_rows:
         return _answer('cited', key, 'version', [], index.near_rows[edition])
     about = [row for found in _subjects(folded) for row in index.near_rows.get(found, [])]
-    return _answer('cited', key, 'related', [], about) if about else None
+    if about:
+        return _answer('cited', key, 'related', [], about)
+    papers = _related_papers(index, folded)
+    return _answer('possible', key, 'related', papers) if papers else None
 
 
 def find_matches(catalog, value):
