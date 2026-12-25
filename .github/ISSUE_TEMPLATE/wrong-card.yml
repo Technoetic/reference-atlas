@@ -1,0 +1,26 @@
+name: 틀린 내용 알리기 (Report a mistake)
+description: 제목, 연도, 설명, 쓰임, 링크, 그림이 틀렸을 때. A title, year, description, use, link or picture is wrong.
+title: '틀린 내용: '
+body:
+  - type: input
+    id: source
+    attributes:
+      label: 어느 자료인가요? (Which source?)
+      description: 자료의 식별자, 주소, 제목 가운데 하나. 앱에서 열면 미리 채워집니다. An identifier, address or title.
+      placeholder: arxiv:2502.12110
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 어디가 어떻게 틀렸나요? (What is wrong?)
+      description: 한국어와 영어 모두 됩니다. Korean or English.
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: 맞는 내용을 볼 수 있는 주소 (Where can we see the right version?)
+      description: 있으면 적어 주세요. Optional.
+    validations:
+      required: false

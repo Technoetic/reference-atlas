@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Once a day, after the maintenance run, to refresh status.json.
+    - cron: '23 22 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,8 +14,12 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('pages-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # The protection rule of main requires a check with this exact name.
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      build: ${{ steps.site.outputs.build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,25 +30,58 @@ jobs:
           node-version: '24'
       - name: Verify registry tools
         run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - name: Rebuild the audited catalog
+      - name: Compare every quotation with its document
+        # The daily run does the same for the published data, so a deployment does not wait for it.
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/registry.py check --quotations
+      - name: Make the public files again from the registry
         run: |
-          python3 scripts/build_catalog.py
-          python3 scripts/release_history.py
-          git diff --exit-code -- data/catalog.json data/catalog.csv src/core/release-index.mjs
+          python3 scripts/registry.py build
+          git diff --exit-code --stat -- data src docs
       - name: Verify app logic
         run: node --test
+      - name: Look up the latest plugin releases
+        # Only the note about newer versions depends on this, never the deployment.
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/release_status.py --out "$RUNNER_TEMP/status.json"
       - name: Build and retain one previous asset graph
+        id: site
         env:
           RETAIN_BASE_URL: https://technoetic.github.io/reference-atlas/
-        run: node scripts/build.mjs
+          STATUS_FILE: ${{ runner.temp }}/status.json
+        run: |
+          node scripts/build.mjs
+          echo "build=$(jq -r .buildId dist/version.json)" >> "$GITHUB_OUTPUT"
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      # What a reader on Korean Windows has: no UTF-8 mode, and output piped as cp949.
+      PYTHONUTF8: '0'
+      PYTHONIOENCODING: cp949
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Verify registry tools
+        run: python -m unittest discover -s tests -p 'test_*.py'
   promote:
     if: github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]' && startsWith(github.ref, 'refs/heads/atlas-refresh/')
-    needs: build
+    needs: [build, windows]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       actions: write
@@ -56,10 +96,10 @@ jobs:
           parent=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
           gh api "$repo/commits/$GITHUB_SHA" | jq -e --arg base "$parent" '
             .author.login == "github-actions[bot]" and [.parents[].sha] == [$base] and
-            (.files | length > 0 and length <= 5) and
+            (.files | length > 0 and length <= 4) and
             all(.files[]; .status == "modified" and (.filename | IN(
               "data/catalog.json", "data/catalog.csv", "data/registry.source.json",
-              "src/core/release-index.mjs", "docs/card-artwork-unique-prompts.json")))'
+              "src/core/release-index.mjs")))'
           gh api --method PATCH "$repo/git/refs/heads/main" -f sha="$GITHUB_SHA" -F force=false
           gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
           if [[ "$(gh api "$repo/git/ref/heads/$GITHUB_REF_NAME" --jq '.object.sha')" == "$GITHUB_SHA" ]]; then
@@ -67,8 +107,9 @@ jobs:
           fi
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, windows]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -78,3 +119,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  live:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the published site with the build
+        env:
+          BUILD: ${{ needs.build.outputs.build }}
+        run: python3 -B scripts/check_site.py --build "$BUILD"
