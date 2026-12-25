@@ -187,7 +187,7 @@ class SlowServerTests(unittest.TestCase):
         with patch.object(socket, 'getaddrinfo', return_value=[PUBLIC]), patch.object(socket, 'socket'), patch.object(connection._context, 'wrap_socket'):
             connection.connect()
         self.assertIs(connection._context.sslsocket_class, links.HurriedTLS)
-        self.assertLessEqual(connection.sock.end - time.monotonic(), links.TIMEOUT)
+        self.assertLessEqual(connection.sock.end, time.monotonic() + links.TIMEOUT)
 
 
 class PacingTests(OfflineCase):
