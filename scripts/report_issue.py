@@ -263,6 +263,7 @@ def create_issue(send, body):
     try:
         send('POST', '/labels', {'name': LABEL, 'color': 'c5f82a', 'description': '자동 점검이 찾은 것'})
     except HTTPError as error:
+        error.close()
         if error.code != 422:  # 422: the label exists
             raise
     return send('POST', '/issues', {'title': TITLE, 'body': body, 'labels': [LABEL]})['number']
@@ -330,7 +331,10 @@ def main(argv=None, connect=github):
             done = settle(connect(os.environ['GITHUB_REPOSITORY'], os.environ['GH_TOKEN']), name, section, blocks)
         except (HTTPError, URLError, TimeoutError, KeyError) as error:
             # Only the kind of trouble: the text could repeat the request.
-            detail = f'HTTP {error.code}' if isinstance(error, HTTPError) else type(error).__name__
+            detail = type(error).__name__
+            if isinstance(error, HTTPError):
+                error.close()
+                detail = f'HTTP {error.code}'
             print(f'이슈를 고치지 못했습니다 ({detail}).', file=sys.stderr)
             return 1
     print(f'{line} {done}\n\n{section}')

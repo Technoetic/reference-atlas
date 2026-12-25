@@ -11,7 +11,7 @@ import os
 import re
 import ssl
 import time
-from urllib.error import HTTPError, URLError
+from urllib.error import URLError
 from urllib.parse import quote, urljoin, urlsplit
 
 from check_links import GONE, REFUSALS, PublicHTTPS, destination, pause_of
@@ -43,11 +43,19 @@ def fetch(url, accept='*/*'):
                 if response.status == 200:
                     return response.read(LIMIT).decode('utf-8', 'replace')
                 if response.status not in (301, 302, 303, 307, 308) or not response.getheader('Location'):
-                    raise HTTPError(url, response.status, response.reason, response.headers, None)
+                    raise Refused(url, response.status)
                 url = urljoin(url, response.getheader('Location'))
         finally:
             connection.close()
     raise URLError(f'more than {REDIRECTS} redirects')
+
+
+class Refused(OSError):
+    """A page that answered with something else than its text."""
+
+    def __init__(self, url, code):
+        super().__init__(f'HTTP {code}: {url}')
+        self.code = code
 
 
 class Asker:

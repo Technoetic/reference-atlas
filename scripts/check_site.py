@@ -30,6 +30,7 @@ def fetch(path):
         with urlopen(request, timeout=30) as response:
             return response.status, response.read()
     except HTTPError as error:
+        error.close()
         return error.code, b''
     except OSError as error:
         return type(error).__name__, b''

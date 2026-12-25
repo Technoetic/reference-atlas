@@ -55,6 +55,8 @@ def download(attempts=2):
                 raw = response.read(CATALOG_LIMIT + 1)
             break
         except OSError as error:
+            if isinstance(error, HTTPError):
+                error.close()
             if not left or isinstance(error, HTTPError) and error.code < 500:
                 raise
             time.sleep(1)
