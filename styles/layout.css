@@ -1,0 +1,139 @@
+/* Frame shared by every screen: header, notice, loading and error states, footer. */
+.skip-link {
+  position: fixed;
+  top: -70px;
+  left: 20px;
+  z-index: 100;
+  padding: 14px 20px;
+  background: var(--lime);
+  color: var(--ink);
+}
+.skip-link:focus { top: 12px; }
+.noscript { padding: 40px var(--gutter); line-height: 1.8; }
+.noscript a { text-decoration: underline; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 94px;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.brand b { font-weight: 800; }
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.1em;
+}
+.brand-mark span { position: absolute; top: -1px; right: -5px; background: var(--ink); color: var(--lime); font-size: 14px; }
+
+.main-nav { display: flex; gap: 32px; color: var(--muted); font-size: 14px; }
+.main-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.main-nav a:hover, .main-nav [aria-current] { color: var(--paper); }
+.main-nav [aria-current]::after { content: ""; position: absolute; bottom: 3px; left: 0; width: 14px; height: 3px; background: var(--lime); }
+
+.version-notice {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 6px var(--gutter);
+  background: var(--violet);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.version-notice button { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.version-notice button:focus-visible { outline-color: var(--ink); }
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  min-height: 75vh;
+  color: var(--muted);
+  font-size: 14px;
+}
+.loading-orbit {
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--line);
+  border-top-color: var(--lime);
+  border-radius: 50%;
+  animation: orbit 1.5s linear infinite;
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+.load-error { max-width: 1000px; min-height: 65vh; padding: 85px var(--gutter); }
+.load-error .eyebrow { color: var(--muted); }
+.load-error h1 { margin-top: 25px; font-size: clamp(42px, 6vw, 75px); line-height: 1.2; letter-spacing: -.07em; }
+.load-error h1 span { color: var(--lime); }
+.load-error > p:not(.eyebrow) { margin-top: 25px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 25px; }
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  max-width: var(--max);
+  margin: auto;
+  padding: 54px var(--gutter) 40px;
+  border-top: 1px solid var(--line);
+}
+.footer-brand { font-size: clamp(28px, 3vw, 45px); font-weight: 800; line-height: 1.05; letter-spacing: -.055em; }
+.footer-brand span { color: var(--muted); }
+.footer-notes > p { font-size: 14px; line-height: 1.75; }
+.footer-notes > p + p { color: var(--muted); font-size: 13px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 13px; }
+.footer-notes > .footer-links { margin-top: 14px; }
+.footer-notes > .footer-links + .footer-links { margin-top: 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.footer-links a { display: inline-flex; align-items: center; gap: 5px; min-width: 44px; min-height: 44px; }
+.footer-links a:hover { color: var(--lime); }
+
+@media (max-width: 720px) {
+  .site-header { flex-wrap: wrap; gap: 0 8px; height: auto; min-height: 76px; }
+  .brand { gap: 7px; letter-spacing: .02em; }
+  .brand-mark { width: 31px; height: 31px; font-size: 25px; }
+  .main-nav { gap: 10px; font-size: 13px; }
+  .load-error { padding-block: 60px; }
+  .site-footer { grid-template-columns: 1fr; gap: 26px; padding-block: 38px 26px; }
+}
+@media (max-width: 350px) {
+  /* The menu has a line of its own here. */
+  .main-nav { gap: 20px; }
+}

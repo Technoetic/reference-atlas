@@ -1,33 +1,98 @@
-import { artworkCover } from './art.mjs';
 import { PLUGINS, canonicalPlugin } from '../core/plugins.mjs';
 
-export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-export const kindLabel = kind => ({ paper: 'PAPER', project: 'OPEN PROJECT', article: 'ARTICLE', format: 'OPEN FORMAT' }[kind] || 'SOURCE');
-export const kindKorean = kind => ({ paper: '논문', project: '프로젝트', article: '공식 문서·기사', format: '규격' }[kind] || '출처');
-export const pluginLabel = plugin => Object.hasOwn(PLUGINS, plugin) ? PLUGINS[plugin].label : String(plugin ?? '');
-export const pluginClass = plugin => Object.hasOwn(PLUGINS, plugin) ? PLUGINS[plugin].css : 'av';
-export const isShared = source => new Set((source.uses || []).map(use => use.plugin)).size > 1;
-export function safeURL(value) { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; } }
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ENTITIES[char]);
+// Repository names, paths and addresses hold no spaces. Where one does not fit, it breaks after a slash.
+export const breakable = value => escapeHTML(value).replace(/([^/])\/(?=[^/\s])/g, '$1/<wbr>');
+
+export function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+// Every filter is a query parameter; these are the values that mean "not set".
+export const STATE_DEFAULTS = Object.freeze({
+  view: 'atlas', q: '', plugin: 'all', compare: '', kind: 'all', status: 'all', tag: '',
+  release: '', sort: '', page: '1', layout: 'cards', source: null,
+});
+export const FILTERS_CLEARED = Object.freeze(
+  Object.fromEntries(Object.keys(STATE_DEFAULTS).filter(key => !['view', 'layout'].includes(key)).map(key => [key, null])),
+);
+
 export function routeURL(patch = {}, base = globalThis.location?.href || 'https://example.com/') {
   const url = new URL(base);
+  const params = url.searchParams;
   for (const [key, value] of Object.entries(patch)) {
-    if (value == null || value === '' || (value === 'all' && ['kind','plugin','tag','compare','release'].includes(key))) url.searchParams.delete(key);
-    else url.searchParams.set(key, String(value));
+    const unset = value == null || value === '' || (key !== 'q' && key !== 'view' && String(value) === STATE_DEFAULTS[key]);
+    if (unset) params.delete(key);
+    else params.set(key, String(value));
   }
-  if (url.searchParams.get('view') === 'check') url.searchParams.set('view', 'sources');
-  if (url.searchParams.get('kind') === 'research-name') url.searchParams.delete('kind');
+  // Only there to get past a cached page; see VersionService.leave.
+  params.delete('_build');
+  if (params.get('view') === 'check') params.set('view', 'sources');
+  if (params.get('kind') === 'research-name') params.delete('kind');
   for (const key of ['plugin', 'compare']) {
-    const value = url.searchParams.get(key);
-    const id = canonicalPlugin(value);
-    if (id !== value) url.searchParams.set(key, id);
+    const value = params.get(key);
+    if (value !== null && canonicalPlugin(value) !== value) params.set(key, canonicalPlugin(value));
   }
   return url;
 }
-export function uniqueUses(source) { return [...new Set((source.uses || []).map(use => use.plugin))]; }
-export function sourceBadges(source) { return uniqueUses(source).map(plugin => `<span class="plugin-badge ${pluginClass(plugin)}"><i aria-hidden="true"></i>${escapeHTML(pluginLabel(plugin))}</span>`).join(''); }
-export function catalogStats(catalog, plugin = 'all') { const sources = catalog.sources.filter(source => plugin === 'all' || (source.uses || []).some(use => use.plugin === plugin)); return { total: sources.length, papers: sources.filter(source => source.kind === 'paper').length, projects: sources.filter(source => ['project', 'format'].includes(source.kind)).length, articles: sources.filter(source => source.kind === 'article').length, shared: sources.filter(isShared).length }; }
-export function sourceHint(source) {
-  const label = /^arxiv:/i.test(source.title) && source.aliases?.find(alias => alias !== source.title);
-  return label ? `<span class="usage-hint">활용 주제 · ${escapeHTML(label)}</span>` : '';
+
+export function readState(url) {
+  const params = routeURL({}, url).searchParams;
+  return Object.fromEntries(Object.entries(STATE_DEFAULTS).map(([key, value]) => [key, params.get(key) || value]));
 }
-export function sourceCard(source, index = 0, { reveal = false, stagger = null } = {}) { const tags = (source.tags || []).slice(0, 2); const revealAttrs = reveal ? ` data-reveal${stagger != null && stagger > 0 ? ` data-reveal-stagger="${Math.min(5, stagger)}"` : ''}` : ''; return `<button type="button" class="source-card source-card--illustrated kind-${escapeHTML(source.kind)}" data-source="${escapeHTML(source.id)}"${revealAttrs}>${artworkCover(source)}<span class="card-body"><span class="card-top"><span class="card-number">${String(index + 1).padStart(2, '0')}</span><span class="kind-label">${kindLabel(source.kind)}</span><span class="card-year">${source.year || '—'}</span></span><span class="card-title">${escapeHTML(source.title)}${sourceHint(source)}</span><span class="card-tags">${tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join('')}</span><span class="card-bottom"><span class="plugin-badges">${sourceBadges(source)}${isShared(source) ? '<span class="shared-marker">공통 참조</span>' : ''}</span><span class="card-arrow" aria-hidden="true">↗</span></span></span></button>`; }
+
+// Addresses written into links stay relative, so a copied page works anywhere.
+export const link = params => `?${new URLSearchParams(params)}`;
+export const linkFrom = patch => routeURL({ page: null, source: null, ...patch }).search || '?';
+export const sourceHref = id => routeURL({ source: id }).search;
+
+export const pluginLabel = plugin => PLUGINS[plugin]?.label ?? String(plugin ?? '');
+// Colours are assigned by position, so a new repository gets one without new CSS.
+export const pluginTone = plugin => Math.max(0, Object.keys(PLUGINS).indexOf(plugin)) % 8 + 1;
+
+export const citationCount = use => use.count ?? use.evidence?.length ?? 0;
+
+// The data keeps the address of a quotation's first line; one that spans lines also names its last.
+// GitHub shows a Markdown file as a page and opens it at the top. ?plain=1 asks for the lines.
+export function citedPlace({ file, line, lineEnd, url }) {
+  const [label, last] = lineEnd ? [`${file}:${line}–${lineEnd}`, `-L${lineEnd}`] : [`${file}:${line}`, ''];
+  return { label, url: `${url.replace('#', '?plain=1#')}${last}` };
+}
+
+// "url:" tells the data what kind of key follows. A reader needs only the address.
+export const shownKey = key => key.replace(/^url:/, '');
+
+// Where the repository's own document gives the source a wrong title or number.
+export const cautionNote = ({ caution }) =>
+  (caution ? `<p class="caution"><b>확인할 점</b> ${escapeHTML(caution)}</p>` : '');
+
+export const isShared = source => new Set(source.uses.map(use => use.plugin)).size > 1;
+
+export function catalogStats(catalog, plugin = 'all') {
+  const sources = catalog.sources.filter(source => plugin === 'all' || source.uses.some(use => use.plugin === plugin));
+  const count = (...kinds) => sources.filter(source => kinds.includes(source.kind)).length;
+  return {
+    total: sources.length,
+    papers: count('paper'),
+    projects: count('project', 'format'),
+    articles: count('article'),
+    shared: sources.filter(isShared).length,
+  };
+}
+
+export const SITE = 'https://github.com/Technoetic/reference-atlas';
+// The form is .github/ISSUE_TEMPLATE/wrong-card.yml, and `source` is the id of its first field.
+export function reportURL(source) {
+  if (!source) return `${SITE}/issues/new/choose`;
+  const url = new URL(`${SITE}/issues/new`);
+  url.search = new URLSearchParams({ template: 'wrong-card.yml', title: `틀린 내용: ${source.title}`, source: source.id });
+  return url.href;
+}
+export const externalLink = (href, text, className = '') =>
+  `<a${className ? ` class="${className}"` : ''} href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${text} <span aria-hidden="true">↗</span><span class="sr-only">(새 탭)</span></a>`;

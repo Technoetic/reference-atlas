@@ -1,60 +1,86 @@
+import { canonicalTag, releaseId } from '../core/catalog.mjs';
+import { KINDS, STATUSES } from '../core/labels.mjs';
+import { PLUGINS, repositories } from '../core/plugins.mjs';
 import { releases } from '../core/release-index.mjs';
-import { releaseId } from '../core/catalog.mjs';
-import { PLUGINS } from '../core/plugins.mjs';
-import { escapeHTML as esc, pluginClass, pluginLabel, safeURL } from './util.mjs';
+import { dot } from './cards.mjs';
+import { FILTERS_CLEARED, escapeHTML as esc, externalLink, link, linkFrom, pluginLabel } from './util.mjs';
 
-const shortName = key => pluginLabel(key);
-export const filterDefaults = { q: '', kind: 'all', plugin: 'all', compare: '', tag: '', sort: null, release: '', source: null, page: null };
+const SORTS = {
+  relevance: '관련도', title: '이름순', recent: '등록 최신순', 'year-desc': '연도 최신순', 'year-asc': '연도 오래된순',
+  connections: '여러 저장소가 쓴 순', citations: '인용 많은 순',
+};
+
+export function filterFields(catalog) {
+  const options = rows => rows.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join('');
+  const field = (key, name, rows) =>
+    `<label><span>${name}</span><select id="${key}-filter" data-filter="${key}">${options(rows)}</select></label>`;
+  return [
+    field('plugin', '저장소', [['all', '전체 저장소'], ...repositories.map(({ id, label }) => [id, label]), ['shared', '두 곳 이상이 참고']]),
+    field('kind', '종류', [['all', '전체 종류'], ...Object.entries(KINDS).map(([id, { label }]) => [id, label])]),
+    field('status', '쓰임', [['all', '전체 쓰임'], ...Object.entries(STATUSES).map(([id, { label }]) => [id, label])]),
+    field('tag', '주제', [['', '전체 주제'], ...(catalog.topics ?? []).map(({ name }) => [name, name])]),
+    field('sort', '정렬', Object.entries(SORTS)),
+  ].join('');
+}
+
+// What the reader has narrowed the list by, in words, each removable on its own.
+export function activeFilters(catalog, state) {
+  const batch = releases.find(row => releaseId(row) === state.release);
+  const rows = [
+    ['compare', state.compare && `${pluginLabel(state.plugin)}와 ${pluginLabel(state.compare)} 공통`, { compare: null, plugin: 'shared' }],
+    ['plugin', !state.compare && state.plugin !== 'all' && (state.plugin === 'shared' ? '두 곳 이상이 참고' : pluginLabel(state.plugin)), { plugin: null }],
+    ['kind', state.kind !== 'all' && (KINDS[state.kind]?.label ?? state.kind), { kind: null }],
+    ['status', state.status !== 'all' && (STATUSES[state.status]?.label ?? state.status), { status: null }],
+    ['tag', state.tag && canonicalTag(catalog, state.tag), { tag: null }],
+    ['release', state.release && (state.release === 'recent' ? '최근 등록' : `${batch?.date ?? '알 수 없는 날'} 등록`), { release: null }],
+  ];
+  return rows.filter(([, label]) => label).map(([key, label, patch]) => ({ key, label, patch }));
+}
+
+export function filterChips(active, state) {
+  const chip = (patch, label, className = 'chip') => `<li><a class="${className}" href="${esc(linkFrom(patch))}" data-nav>${label}</a></li>`;
+  const chips = active.map(({ label, patch }) =>
+    chip(patch, `<span class="sr-only">거르기 빼기: </span>${esc(label)} <span aria-hidden="true">×</span>`));
+  if (active.length > 1) chips.push(chip({ ...FILTERS_CLEARED, q: state.q, sort: state.sort }, '모두 빼기', 'chip chip-clear'));
+  return chips.join('');
+}
 
 export function releaseHistory() {
   return releases.map(row => {
     const labels = Object.entries(row.versions).map(([key, [old, next]]) =>
-      `<span><i class="evidence-dot ${pluginClass(key)}"></i>${esc(shortName(key))} <b>${old ? esc(old)+' → ' : ''}${esc(next)}</b></span>`).join('');
-    return `<li><time>${esc(row.date)}</time><div>${labels || '대장 정리'}</div>
-      ${row.added.length ? `<button type="button" data-batch="${esc(releaseId(row))}">추가 ${row.added.length}건 ↗</button>` : '<span>추가 없음</span>'}
-      ${row.removed ? `<small>이전 식별자 ${row.removed}개 제외</small>` : ''}
-    </li>`;
+      `<span>${dot(key)}${esc(pluginLabel(key))} <b>${old ? `${esc(old)} → ` : ''}${esc(next)}</b></span>`).join('');
+    const added = row.added.length
+      ? `<a href="${esc(link({ view: 'sources', release: releaseId(row), sort: 'recent' }))}" data-nav>추가 ${row.added.length}건 보기</a>`
+      : '<span>추가 없음</span>';
+    return `<li><time>${esc(row.date)}</time><div>${labels || '목록 정리'}</div>${added}${row.removed ? `<small>합치거나 뺀 카드 ${row.removed}장</small>` : ''}</li>`;
   }).join('');
 }
 
 export function comparisonOptions(sources) {
   const keys = Object.keys(PLUGINS);
-  const pairs = keys.flatMap((a,i) => keys.slice(i+1).map(b => {
-    const count = sources.filter(s => s.uses.some(u => u.plugin === a) && s.uses.some(u => u.plugin === b)).length;
-    return `<button type="button" data-pair="${a},${b}" aria-pressed="false">
-      <span><i class="evidence-dot ${pluginClass(a)}"></i>${esc(shortName(a))}<br>
-      <i class="evidence-dot ${pluginClass(b)}"></i>${esc(shortName(b))}</span><strong>${count}</strong></button>`;
+  const uses = (source, plugin) => source.uses.some(use => use.plugin === plugin);
+  const pairs = keys.flatMap((a, i) => keys.slice(i + 1).map(b => {
+    const count = sources.filter(source => uses(source, a) && uses(source, b)).length;
+    return `<li><a href="${esc(linkFrom({ plugin: a, compare: b }))}" data-nav data-pair="${a},${b}">
+      <span>${dot(a)}${esc(pluginLabel(a))}<br>${dot(b)}${esc(pluginLabel(b))}</span><strong>${count}<span class="sr-only">건</span></strong></a></li>`;
   }));
-  return `<p>두 저장소에서 함께 참고한 출처입니다. 아래 숫자는 전체 대장 기준이며 카드를 열면 인용 문맥을 비교할 수 있습니다.</p>
-    <div class="pair-list">${pairs.join('')}</div>`;
+  return `<details class="comparison"><summary>두 저장소를 골라 함께 참고한 자료 보기</summary><ul class="pair-list">${pairs.join('')}</ul></details>`;
 }
 
 export function pagination(page, pages) {
   if (pages < 2) return '';
-  const first = Math.min(Math.max(1, page - 1), Math.max(1, pages - 2));
-  const button = (i, label, name) => `<button type="button" data-page="${i}" aria-label="${name}"${i === page && typeof label === 'number' ? ' aria-current="page"' : ''}${i < 1 || i > pages || i === page ? ' disabled' : ''}>${label}</button>`;
-  const nums = Array.from({length: Math.min(3,pages)}, (_,i) => first+i);
-  return button(1,'«','첫 페이지') + button(page-1,'‹','이전 페이지')
-    + nums.map(i => button(i,i,i+'페이지')).join('')
-    + button(page+1,'›','다음 페이지') + button(pages,'»','마지막 페이지');
+  const item = (number, label, name) => {
+    if (number === page) return typeof label === 'number' ? `<li><a href="${esc(linkFrom({ page: number }))}" data-nav aria-current="page" aria-label="${name}">${label}</a></li>` : '';
+    if (number < 1 || number > pages) return '';
+    return `<li><a href="${esc(linkFrom({ page: number }))}" data-nav aria-label="${name}">${label}</a></li>`;
+  };
+  const first = Math.max(1, Math.min(page - 2, pages - 4));
+  const numbers = Array.from({ length: Math.min(5, pages) }, (_, i) => first + i);
+  return `<ul>${item(1, '«', '첫 쪽')}${item(page - 1, '‹', '이전 쪽')}${numbers.map(number => item(number, number, `${number}쪽`)).join('')}${item(page + 1, '›', '다음 쪽')}${item(pages, '»', '마지막 쪽')}</ul>`;
 }
 
-export function evidenceGroups(source, state) {
-  const pair = state.compare ? [state.plugin, state.compare] : [];
-  const rank = u => pair.includes(u.plugin) ? pair.indexOf(u.plugin) : 2;
-  const item = evidence => {
-    const href = safeURL(evidence.url);
-    const label = esc(evidence.file) + ':' + Number(evidence.line);
-    return `<div class="evidence-item">${evidence.historical ? `<span class="archive-stamp">이전 버전 ${esc(evidence.version)}</span>` : ''}
-      ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : `<span>${label}</span>`}
-      <p>${esc(evidence.excerpt || '')}</p></div>`;
-  };
-  return [...source.uses].sort((a,b) => rank(a)-rank(b)).map(use => {
-    const rows = use.evidence || [];
-    const role = use.role === 'background' ? '배경 참고' : use.role === 'unresolved' ? '이름 기록 · 식별 미확정' : '참조 기록';
-    return `<section class="evidence-group"><h3><i class="evidence-dot ${pluginClass(use.plugin)}"></i>${esc(pluginLabel(use.plugin))} <span>${role} · ${rows.length}건</span></h3>
-      ${rows.slice(0,3).map(item).join('')}
-      ${rows.length > 3 ? `<details><summary>인용 ${rows.length - 3}건 더 보기</summary>${rows.slice(3).map(item).join('')}</details>` : ''}
-    </section>`;
-  }).join('');
+// Some repositories have a public page of their own worth pointing to.
+export function repositoryNote({ plugin, compare }) {
+  const row = repositories.find(({ id, link: page }) => page && (id === plugin || id === compare));
+  return row ? `${externalLink(row.link.url, esc(row.link.label))} <span>${esc(row.link.note)}</span>` : '';
 }

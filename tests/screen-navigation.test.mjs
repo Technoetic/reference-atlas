@@ -1,0 +1,174 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readState, routeURL } from '../src/screens/util.mjs';
+import { BASE, lightCatalog, openApp, sampleCatalog } from './fixtures/fake-browser.mjs';
+
+const param = (name, url = location) => url.searchParams.get(name);
+
+test('old addresses still open: the check view, old repository names, old kinds and build marks', () => {
+  const state = search => readState(new URL(search, BASE));
+  assert.equal(state('?view=check&q=memory').view, 'sources');
+  assert.equal(state('?view=sources&plugin=pg-traceability').plugin, 'epcis');
+  assert.equal(state('?view=sources&plugin=agentic-vault&compare=agentic-vault-prompt-router').compare, 'decision-router');
+  assert.equal(state('?view=sources&kind=research-name').kind, 'all');
+  assert.equal(routeURL({}, `${BASE}?view=sources&_build=abc#x`).href, `${BASE}?view=sources#x`);
+  assert.equal(state('?view=unknown').view, 'unknown');
+});
+
+test('setting a filter to its default removes it, but a search for the word "all" stays', () => {
+  const url = routeURL({ plugin: 'all', page: 1, layout: 'cards', q: 'all' }, `${BASE}?view=sources&plugin=bqa&page=3&layout=list`);
+  assert.equal(url.search, '?view=sources&q=all');
+});
+
+test('every change inside a screen is drawn at once, without asking the network', async t => {
+  const page = await openApp(t, { path: '?view=sources', catalog: sampleCatalog() });
+  page.app.version.check = () => assert.fail('a filter change must not check the version');
+  page.app.screen.change({ kind: 'format' });
+  assert.equal(page.inside('#result-count').textContent, '1');
+  page.follow('?view=sources&page=2');
+  assert.match(page.inside('.source-pages').innerHTML, /page=2[^>]*aria-current="page"/);
+});
+
+test('typing is gathered, replaces the address and never leaves the page for a new build', async t => {
+  const page = await openApp(t, { path: '?view=sources&page=3', catalog: sampleCatalog(), pending: 'B' });
+  for (const text of ['P', 'Pa', 'Paper 0']) page.type(text);
+  assert.equal(param('q'), null, 'nothing is drawn for each letter');
+  await new Promise(resolve => setTimeout(resolve, 160));
+  assert.equal(param('q'), 'Paper 0');
+  assert.equal(param('page'), null);
+  assert.equal(page.length(), 1);
+  assert.deepEqual(page.documents, []);
+});
+
+test('letters still waiting are kept when the reader clicks a card first', async t => {
+  const page = await openApp(t, { path: '?view=sources', catalog: sampleCatalog() });
+  page.type('Paper 07');
+  page.follow('?view=sources&source=arxiv:2601.10007');
+  assert.equal(param('q'), 'Paper 07');
+  assert.equal(param('source'), 'arxiv:2601.10007');
+  await page.back();
+  assert.equal(param('q'), 'Paper 07');
+});
+
+test('a move to another screen or a source opens the new build when one is known, and only then', async t => {
+  const page = await openApp(t, { path: '?view=sources', catalog: sampleCatalog() });
+  page.follow('?view=about');
+  assert.deepEqual(page.documents, []);
+  assert.equal(page.app.view, 'about');
+  page.app.version.pending = 'B';
+  page.follow('?view=sources');
+  assert.equal(page.documents.length, 1);
+  assert.equal(param('_build', page.documents[0].url), 'B');
+  assert.equal(page.app.view, 'about', 'the running page waits for the new document');
+  page.app.openSource('arxiv:2502.12110');
+  assert.equal(param('source', page.documents[1].url), 'arxiv:2502.12110');
+});
+
+test('Ctrl, Shift and middle clicks are left to the browser', async t => {
+  const page = await openApp(t, { path: '?view=atlas', catalog: sampleCatalog() });
+  for (const keys of [{ ctrlKey: true }, { shiftKey: true }, { metaKey: true }, { button: 1 }]) {
+    assert.equal(page.follow('?view=sources', keys).defaultPrevented, false);
+  }
+  assert.equal(page.app.view, 'atlas');
+});
+
+test('Back returns one screen at a time, to the same scroll position', async t => {
+  const page = await openApp(t, { path: '?view=atlas', catalog: sampleCatalog() });
+  page.follow('?view=sources');
+  page.window.scrollY = 1200;
+  page.follow('?view=sources&source=arxiv:2502.12110');
+  assert.ok(page.dialog.open);
+  assert.equal(page.window.scrollY, 1200, 'opening a source leaves the list where it was');
+  page.window.scrollY = 0;
+  await page.back();
+  assert.equal(page.dialog.open, false);
+  assert.equal(page.window.scrollY, 1200);
+  await page.back();
+  assert.equal(page.app.view, 'atlas');
+});
+
+test('Esc closes a source and returns to the card, however many sources were opened on the way', async t => {
+  const page = await openApp(t, { path: '?view=sources', catalog: sampleCatalog() });
+  page.follow('?view=sources&source=arxiv:2502.12110');
+  page.follow('?view=sources&source=github%3Awujiangxu%2Fa-mem');
+  assert.match(page.dialog.innerHTML, /A-mem code/);
+  const escape = new Event('cancel', { cancelable: true });
+  page.dialog.dispatchEvent(escape);
+  assert.ok(escape.defaultPrevented);
+  await page.settle();
+  assert.equal(page.dialog.open, false);
+  assert.equal(param('source'), null);
+  assert.equal(document.activeElement.dataset.source, 'github:wujiangxu/a-mem');
+  assert.equal(document.title, '출처 탐색 — Reference Atlas');
+});
+
+test('closing twice in a hurry goes back once', async t => {
+  const page = await openApp(t, { path: '?view=atlas', catalog: sampleCatalog() });
+  page.follow('?view=sources');
+  page.follow('?view=sources&source=arxiv:2502.12110');
+  page.dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+  page.dialog.dispatchEvent(new Event('cancel'));
+  page.dialog.dispatchEvent(new Event('close'));
+  await page.settle();
+  assert.equal(location.search, '?view=sources');
+  page.follow('?view=sources&source=arxiv:2502.12110');
+  page.dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+  await page.settle();
+  assert.equal(page.dialog.open, false);
+});
+
+test('a source opened by its address closes onto the list without leaving the site', async t => {
+  const page = await openApp(t, { path: '?view=sources&source=arxiv%3A2502.12110', catalog: sampleCatalog() });
+  assert.ok(page.dialog.open);
+  assert.equal(document.title, 'A-MEM — Reference Atlas');
+  page.app.closeDetail();
+  assert.equal(page.length(), 1);
+  assert.equal(param('source'), null);
+  assert.equal(page.dialog.open, false);
+});
+
+test('a topic chosen inside a source shows that list from the top', async t => {
+  const page = await openApp(t, { path: '?view=sources&page=2', catalog: sampleCatalog() });
+  page.window.scrollY = 900;
+  page.follow('?view=sources&page=2&source=arxiv:2502.12110');
+  page.follow('?view=sources&tag=SQL');
+  assert.equal(page.dialog.open, false);
+  assert.equal(page.window.scrollY, 0);
+  assert.equal(page.inside('#result-count').textContent, '62');
+});
+
+test('quotations arrive later: waiting, failure and retry are all said in words', async t => {
+  const full = sampleCatalog();
+  let fail = true;
+  const details = async () => { if (fail) throw new Error('offline'); return full; };
+  const page = await openApp(t, { path: '?view=sources', catalog: lightCatalog(full), services: { details } });
+  const place = { dataset: { evidence: 'agentic-vault' }, innerHTML: '' };
+  page.dialog.querySelectorAll = () => [place];
+  page.app.openSource('arxiv:2502.12110');
+  assert.match(place.innerHTML, /불러오는 중/);
+  await page.settle();
+  assert.match(place.innerHTML, /role="alert"[^]*data-retry-evidence/);
+  fail = false;
+  page.app.detail.requestEvidence();
+  await page.settle();
+  assert.match(place.innerHTML, /인용 1<\/blockquote>/);
+  assert.equal(page.app.catalog, full, 'the search now covers quotations too');
+});
+
+test('a failed catalog says so in Korean, is announced, and can be retried', async t => {
+  let attempts = 0;
+  const load = async () => { attempts += 1; if (attempts === 1) throw new Error('서버에 연결하지 못했습니다.'); return sampleCatalog(); };
+  const page = await openApp(t, { path: '?view=sources', catalog: null, services: { load } });
+  assert.match(page.app.main.innerHTML, /role="alert"[^]*서버에 연결하지 못했습니다\.[^]*다시 시도/);
+  page.inside('#retry-catalog').dispatchEvent(new Event('click'));
+  await page.settle();
+  assert.equal(page.app.view, 'sources');
+});
+
+test('unknown screens and unknown sources offer a way on', async t => {
+  const page = await openApp(t, { path: '?view=nowhere', catalog: sampleCatalog() });
+  assert.match(page.app.main.innerHTML, /요청한 화면을 찾을 수 없습니다[^]*view=sources/);
+  assert.match(document.title, /^없는 화면/);
+  page.follow('?view=sources&source=arxiv:9999.99999');
+  assert.match(page.dialog.innerHTML, /이 목록에 없는 자료입니다[^]*q=arxiv%3A9999\.99999/);
+});

@@ -1,0 +1,25 @@
+/* The colours for paper are in tokens.css. */
+@media print {
+  html { color-scheme: light; }
+  body * { color: #111 !important; }
+  .skip-link, .site-header, .version-notice, .site-footer, .scroll-cue, .hero-map, .hero-search, .sync-tools, .search-form,
+  .shelves, .filter-row, #filter-toggle, #comparison, .layout-toggle, .source-pages, .detail-close, .detail-actions,
+  .source-art, .detail-art { display: none !important; }
+  .hero { display: block; min-height: 0; }
+  .hero-stats { margin-top: 24px; }
+  .live-dot { box-shadow: none; }
+  .dot, .live-dot, #about-limits li::before { print-color-adjust: exact; }
+  .story-section, .featured-section { padding-block: 36px; }
+  .system-panel { border: 1px solid #bbb; background: none; }
+  h2, h3, h4, h5, dt, .section-heading { break-after: avoid; }
+  .system-panel, .source-card, .source-row, .quotes > li, .chip { break-inside: avoid; }
+  /* Nobody can unfold paper. */
+  .use details::details-content { content-visibility: visible; }
+
+  /* An open source is what the reader is printing, not the list behind it. */
+  body:has(.detail-dialog[open]) > main { display: none; }
+  .detail-dialog[open] { position: absolute; inset: 0; width: auto; height: auto; max-height: none; overflow: visible; border: 0; background: none; }
+  .detail-dialog::backdrop { display: none; }
+  .detail-body { display: block; padding: 0; }
+  .button-lime { background: none; }
+}

@@ -1,36 +1,66 @@
+const EVERY = 60_000;
+
+// Watches for a newer deployment in the background. Nothing on screen ever
+// waits for it: a move between screens only asks what is already known.
 export class VersionService {
-  constructor({ baseURL = document.baseURI, loadedBuild = document.querySelector('meta[name="build-id"]')?.content || '', hasDraft = () => false, onChange = () => {}, fetcher = fetch, navigate = (url, replace) => replace ? location.replace(url) : location.assign(url), clock = () => Date.now(), timeoutMs = 4500 } = {}) {
-    this.baseURL = baseURL; this.loadedBuild = loadedBuild; this.hasDraft = hasDraft; this.onChange = onChange; this.fetcher = fetcher.bind(globalThis); this.navigate = navigate; this.clock = clock; this.timeoutMs = timeoutMs; this.pending = null; this.inflight = null; this.error = null; this.listeners = null;
+  constructor({
+    baseURL = document.baseURI,
+    loadedBuild = document.querySelector('meta[name="build-id"]')?.content || '',
+    onChange = () => {}, fetcher = fetch, timeoutMs = 4500,
+    go = (url, replace) => (replace ? location.replace(url) : location.assign(url)),
+  } = {}) {
+    Object.assign(this, { baseURL, onChange, timeoutMs, go });
+    this.loadedBuild = loadedBuild === '__BUILD_ID__' ? '' : loadedBuild;
+    this.fetcher = fetcher.bind(globalThis);
+    // A cached page can come back old even after asking for the new build.
+    // Asking for the same one again would reload on every move.
+    this.requested = new URL(globalThis.location?.href ?? baseURL).searchParams.get('_build');
+    this.pending = null;
+    this.inflight = null;
+    this.listeners = new AbortController();
   }
-  async check() {
-    if (!this.loadedBuild || this.loadedBuild.includes('__BUILD_ID__') || this.loadedBuild === 'dev') return null;
-    if (this.inflight) return this.inflight;
-    this.inflight = (async () => {
-      const controller = new AbortController(); let timeout;
-      try {
-        const url = new URL('version.json', this.baseURL); url.searchParams.set('_at', String(this.clock()));
-        const request = (async () => { const response = await this.fetcher(url, { cache: 'no-store', signal: controller.signal }); if (!response.ok) throw new Error('version unavailable'); return response.json(); })();
-        const expired = new Promise((_, reject) => { timeout = setTimeout(() => { controller.abort(); reject(new Error('version timeout')); }, this.timeoutMs); });
-        const value = await Promise.race([request, expired]);
-        if (typeof value.buildId !== 'string' || !/^[a-zA-Z0-9._-]{1,120}$/.test(value.buildId)) throw new Error('invalid version');
-        this.pending = value.buildId !== this.loadedBuild ? value.buildId : null; this.error = null;
-      } catch { this.error = 'unavailable'; } finally { clearTimeout(timeout); }
-      this.onChange({ pending: this.pending, error: this.error, blocked: Boolean(this.pending && this.hasDraft()) });
-      return this.pending;
-    })().finally(() => { this.inflight = null; });
+
+  // Resolves to 'current', 'pending', 'unavailable' or, without a build, 'source'.
+  check() {
+    if (!this.loadedBuild) return Promise.resolve('source');
+    this.inflight ??= this.read().finally(() => { this.inflight = null; });
     return this.inflight;
   }
-  async transition(target, { replace = false, isCurrent = () => true } = {}) {
-    await this.check();
-    if (!isCurrent()) return { mode: 'stale' };
-    if (this.error || !this.pending) return { mode: 'internal' };
-    if (this.hasDraft()) { this.onChange({ pending: this.pending, error: this.error, blocked: true }); return { mode: 'blocked' }; }
-    const url = new URL(target, this.baseURL); url.searchParams.set('_build', this.pending);
-    // Recheck immediately before document navigation: input may have changed while awaiting I/O.
-    if (this.hasDraft()) return { mode: 'blocked' };
-    if (!isCurrent()) return { mode: 'stale' };
-    this.navigate(url.href, replace); return { mode: 'document', url: url.href };
+
+  async read() {
+    try {
+      const url = new URL('version.json', this.baseURL);
+      url.searchParams.set('_at', String(Date.now()));
+      const response = await this.fetcher(url, { cache: 'no-store', signal: AbortSignal.timeout(this.timeoutMs) });
+      const { buildId } = response.ok ? await response.json() : {};
+      if (typeof buildId !== 'string' || !/^[\w.-]{1,120}$/.test(buildId)) return 'unavailable';
+      this.pending = buildId === this.loadedBuild ? null : buildId;
+      this.onChange(this.pending);
+      return this.pending ? 'pending' : 'current';
+    } catch {
+      return 'unavailable';
+    }
   }
-  attach(win = window, doc = document) { this.listeners = new AbortController(); const options = { signal: this.listeners.signal }; win.addEventListener('focus', () => this.check(), options); win.addEventListener('pageshow', () => this.check(), options); doc.addEventListener('visibilitychange', () => { if (doc.visibilityState === 'visible') this.check(); }, options); }
-  destroy() { this.listeners?.abort(); }
+
+  // Opens the target as a new document if a newer build is already known.
+  // Returns false when the running page should draw it instead.
+  leave(target, { replace = false, force = false } = {}) {
+    if (!this.pending || (this.pending === this.requested && !force)) return false;
+    const url = new URL(target, this.baseURL);
+    url.searchParams.set('_build', this.pending);
+    this.go(url.href, replace);
+    return true;
+  }
+
+  attach(win = window, doc = document) {
+    const options = { signal: this.listeners.signal };
+    const check = () => { if (doc.visibilityState !== 'hidden') this.check(); };
+    for (const type of ['focus', 'pageshow']) win.addEventListener(type, check, options);
+    doc.addEventListener('visibilitychange', check, options);
+    const timer = setInterval(check, EVERY);
+    this.listeners.signal.addEventListener('abort', () => clearInterval(timer));
+    check();
+  }
+
+  destroy() { this.listeners.abort(); }
 }

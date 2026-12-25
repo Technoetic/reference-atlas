@@ -1,0 +1,100 @@
+import { KINDS, STATUSES } from '../core/labels.mjs';
+import { repositories, repositoryURL } from '../core/plugins.mjs';
+import { EXAMPLES, FORMS } from './answer.mjs';
+import { dot } from './cards.mjs';
+import { SITE, catalogStats, escapeHTML as esc, externalLink, link, reportURL } from './util.mjs';
+
+const terms = (rows, key) => `<dl class="terms">${rows.map(([value, label, text]) =>
+  `<div><dt><a href="${link({ view: 'sources', [key]: value })}" data-nav>${esc(label)}</a></dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`;
+
+const KIND_TEXT = {
+  paper: '학술지·학회 논문과 arXiv 같은 공개 원고입니다.',
+  project: '코드를 볼 수 있는 저장소입니다.',
+  article: '공식 설명서, 기술 블로그, 기사입니다.',
+  format: 'RFC, W3C, GS1, ISO, FIPS처럼 정해진 규격입니다.',
+};
+
+export function freshness(status, plugin) {
+  const row = status?.repositories?.[plugin];
+  if (!row) return '최신 판 확인 정보가 없습니다';
+  return row.behind ? `최신 판은 ${row.latest}이고 아직 반영하기 전입니다` : '최신 판과 같습니다';
+}
+
+function snapshotRows(catalog, status) {
+  return repositories.map(({ id, label }) => {
+    const pin = catalog.snapshots?.[id];
+    if (!pin) return '';
+    return `<tr><th scope="row">${dot(id)}${externalLink(repositoryURL(id), esc(label))}</th>
+      <td>${esc(pin.version)}</td><td>${externalLink(pin.url, `<code>${esc(pin.commit.slice(0, 7))}</code>`)}</td>
+      <td>${esc(freshness(status, id))}</td></tr>`;
+  }).join('');
+}
+
+export function aboutMarkup(catalog, status = null) {
+  const count = repositories.length;
+  const { total, papers, projects, articles } = catalogStats(catalog);
+  const example = EXAMPLES[1];
+  return `<article class="about-page"><p class="eyebrow">ABOUT THIS ATLAS / 안내</p><h1>READ THE <span>MAP.</span></h1>
+    <p class="lead">공개 저장소 ${count}곳이 문서에 적은 논문·오픈소스·표준·공식 문서 ${total.toLocaleString('ko-KR')}건을 모아, 어디에 어떻게 썼는지 보여 주는 지도입니다. 새 자료를 볼 때 이미 참고한 것인지 먼저 확인하는 데 씁니다.</p>
+    <nav class="about-index" aria-label="안내 차례"><ul>
+      <li><a href="#about-find">찾는 법</a></li><li><a href="#about-words">말의 뜻</a></li><li><a href="#about-limits">한계</a></li>
+      <li><a href="#about-pins">기준 판</a></li><li><a href="#about-terms">이용 조건</a></li><li><a href="#about-data">내려받기</a></li></ul></nav>
+
+    <section id="about-find"><h2>찾는 법</h2>
+      <p>${FORMS}를 찾기 칸에 넣으면 이미 참고한 자료인지 답합니다. 주소는 <code>https://</code>를 빼도 되고, 논문 사이트의 다른 주소로도 찾습니다.</p>
+      <ul class="examples">${EXAMPLES.map(text => `<li><a class="chip" href="${esc(link({ view: 'sources', q: text }))}" data-nav>${esc(text)}</a></li>`).join('')}</ul>
+      <p>그 밖의 말은 제목, 요약, 쓰임, 인용문에서 찾습니다.</p>
+      <h3>터미널에서 찾기</h3>
+      <p>저장소를 받은 뒤 Python 3.10 이상에서 같은 답을 얻을 수 있습니다.</p>
+      <pre><code>python -X utf8 scripts/check_references.py --published --url "${esc(example)}"</code></pre></section>
+
+    <section id="about-words"><h2>말의 뜻</h2>
+      <h3>종류</h3><p>논문 ${papers}건, 오픈소스·표준 ${projects}건, 문서·기사 ${articles}건이 있습니다.</p>
+      ${terms(Object.entries(KINDS).map(([id, { label }]) => [id, label, KIND_TEXT[id]]), 'kind')}
+      <h3>쓰임</h3><p>저장소 문서의 인용 줄을 읽고 나눈 것입니다. 상세 화면에서 그 줄을 바로 확인할 수 있습니다.</p>
+      ${terms(Object.entries(STATUSES).map(([id, { label, text }]) => [id, label, text]), 'status')}
+      <h3>카드 없이 문서에만 나온 주소</h3><p>취약점 번호, 실행 도구, 이제 열리지 않는 주소, 주소 없이 이름만 적힌 자료처럼 카드를 만들지 않은 것이 ${(catalog.cited ?? []).length}건 있습니다. 이런 것을 찾아도 어느 저장소 문서의 몇째 줄에 나오는지 답합니다.</p>
+      <h3>연도</h3><p>논문은 첫 공개판이 나온 해, 문서와 규격은 발행된 해, 오픈소스는 저장소를 만든 해입니다. 확인하지 못한 자료에는 연도를 적지 않습니다.</p></section>
+
+    <section id="about-limits"><h2>한계</h2><ul>
+      <li>저장소 ${count}곳의 문서에 적힌 것만 있습니다. 읽었지만 적지 않은 자료는 없습니다.</li>
+      <li>‘목록에 없다’는 답은 새로운 자료라는 증거가 아닙니다.</li>
+      <li>인용한 기록은 코드를 가져왔거나 결과를 재현했다는 증거가 아닙니다.</li>
+      <li>요약과 쓰임 설명은 이 지도를 만들며 쓴 글입니다. 틀릴 수 있으니 원문을 함께 확인하세요.</li>
+      <li>카드 그림은 이해를 돕기 위해 만든 그림입니다. 자료의 실제 모습이나 논문의 그림이 아닙니다.</li></ul></section>
+
+    <section id="about-pins"><h2>기준 판</h2>
+      <p>아래 판의 문서를 읽어 만들었습니다. 인용 링크는 그 판의 커밋을 가리키므로 저장소가 바뀌어도 같은 줄을 엽니다. 새 판의 문서에서 사라진 글에는 ‘이전 판’ 표시를 붙이고, 그 글이 있던 판으로 잇습니다.</p>
+      <table aria-label="저장소별 기준 판"><thead><tr><th scope="col">저장소</th><th scope="col">판</th><th scope="col">커밋</th><th scope="col">최신 판과의 차이</th></tr></thead>
+      <tbody id="snapshot-rows">${snapshotRows(catalog, status)}</tbody></table></section>
+
+    <section id="about-terms"><h2>이용 조건</h2>
+      <p>코드, 요약·쓰임 설명, 카드 그림은 <a href="${SITE}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 조건</a>으로 쓸 수 있습니다. 자료의 제목과 인용문은 각 원저작자의 것입니다.</p></section>
+
+    <section id="about-data"><h2>내려받기와 알리기</h2>
+      <p>모든 자료 목록은 JavaScript 없이도 열리고, 자료마다 주소가 따로 있습니다.</p>
+      <ul class="about-links">
+      <li><a class="text-link" href="./s/">모든 자료 목록</a></li>
+      <li><a class="text-link" href="./data/catalog.json" download>전체 목록 JSON</a></li>
+      <li><a class="text-link" href="./data/catalog.csv" download>전체 목록 CSV</a></li>
+      <li>${externalLink(SITE, '이 앱의 저장소', 'text-link')}</li>
+      <li>${externalLink(reportURL(), '틀린 내용 알리기', 'text-link')}</li></ul></section></article>`;
+}
+
+export class AboutScreen {
+  constructor({ element, catalog, loadStatus }) {
+    Object.assign(this, { element, catalog, loadStatus });
+  }
+
+  mount() {
+    this.element.innerHTML = aboutMarkup(this.catalog);
+    this.loadStatus().then(status => {
+      const rows = this.element.querySelector('#snapshot-rows');
+      if (status && rows) rows.innerHTML = snapshotRows(this.catalog, status);
+    });
+  }
+
+  update() {}
+  setCatalog(catalog) { this.catalog = catalog; }
+  destroy() {}
+}

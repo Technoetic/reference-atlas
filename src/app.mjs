@@ -1,68 +1,239 @@
+import { repositories, repositoryURL } from './core/plugins.mjs';
+import { AboutScreen } from './screens/about.mjs';
+import { AtlasScreen } from './screens/atlas.mjs';
+import { DetailDialog, findSource } from './screens/detail.mjs';
+import { SourcesScreen } from './screens/sources.mjs';
+import { escapeHTML, externalLink, link, readState, reportURL, routeURL, SITE } from './screens/util.mjs';
 import { CatalogService } from './services/catalog.mjs';
 import { VersionService } from './services/version.mjs';
-import { AtlasScreen } from './screens/atlas.mjs';
-import { SourcesScreen } from './screens/sources.mjs';
-import { escapeHTML, routeURL } from './screens/util.mjs';
+
+const NAME = 'Reference Atlas';
+const SCREENS = { atlas: AtlasScreen, sources: SourcesScreen, about: AboutScreen };
+const LOADING = '<div class="loading-screen" role="status"><span class="loading-orbit" aria-hidden="true"></span><p>연구의 연결망을 펼치는 중입니다.</p></div>';
+
+const problem = ({ eyebrow, title, text, action, alert = false }) =>
+  `<section class="load-error"${alert ? ' role="alert"' : ''}><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${text}</p><div class="actions">${action}</div></section>`;
 
 export class ReferenceAtlasApp {
-  constructor() { this.main = document.querySelector('#main'); this.catalog = null; this.screen = null; this.view = null; this.navigationSequence = 0; this.loadSequence = 0; this.atlasMetricsAnimated = false; this.intendedURL = null; this.renderedURL = location.href; this.catalogService = new CatalogService(); this.version = new VersionService({ onChange: status => this.showVersion(status) }); this.abort = new AbortController(); }
+  constructor() {
+    this.main = document.querySelector('#main');
+    this.catalog = null;
+    this.screen = null;
+    this.view = null;
+    this.metricsAnimated = false;
+    this.abort = new AbortController();
+    this.catalogService = new CatalogService();
+    this.version = new VersionService({ onChange: pending => this.showVersion(pending) });
+    this.detail = new DetailDialog(document.querySelector('#source-detail'), {
+      onClose: () => this.closeDetail(),
+      onNeedEvidence: () => this.loadDetails(),
+    });
+  }
+
   async start() {
     const options = { signal: this.abort.signal };
-    document.addEventListener('click', event => { const anchor = event.target.closest('a[data-nav]'); if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; const url = new URL(anchor.href); if (url.origin !== location.origin) return; event.preventDefault(); this.navigate(url); }, options);
-    window.addEventListener('popstate', () => this.navigate(new URL(location.href), { pop: true }), options);
+    history.scrollRestoration = 'manual';
+    document.addEventListener('click', event => this.followLink(event), options);
+    window.addEventListener('popstate', () => this.restore(), options);
     window.addEventListener('hashchange', () => this.screen?.syncMotion?.(), options);
-    this.version.attach(); await this.load(); this.version.check();
+    for (const type of ['scrollend', 'pagehide']) window.addEventListener(type, () => this.rememberScroll(), options);
+    document.querySelector('#version-notice').addEventListener('click', event => {
+      if (event.target.closest('button')) this.version.leave(location.href, { replace: true, force: true });
+    }, options);
+    this.renderFooter();
+    this.version.attach();
+    await this.load();
   }
+
   async load() {
-    const sequence = ++this.loadSequence;
-    this.screen?.destroy(); this.screen = null; this.view = null;
-    this.main.innerHTML = '<div class="loading-screen"><span class="loading-orbit" aria-hidden="true"></span><p>연구의 연결망을 펼치는 중입니다.</p></div>';
-    try { const next = await this.catalogService.load(); if (sequence !== this.loadSequence || this.abort.signal.aborted) return; this.catalog = next; this.screen = null; this.view = null; this.render({ initialHash: true }); this.renderSnapshot(); }
-    catch (error) { if (error.name === 'AbortError' || sequence !== this.loadSequence || this.abort.signal.aborted) return; this.main.innerHTML = `<section class="load-error"><p class="eyebrow">CATALOG UNAVAILABLE</p><h1>연결을 잠시<br><span>놓쳤습니다.</span></h1><p>${escapeHTML(error.message || '출처 목록을 불러오지 못했습니다.')}</p><button class="button button-lime" type="button" id="retry-catalog">다시 불러오기 ↻</button><a href="./data/catalog.json">출처 파일 직접 확인 ↗</a></section>`; this.main.querySelector('#retry-catalog').addEventListener('click', () => this.load(), { once: true }); }
+    this.main.innerHTML = LOADING;
+    try {
+      this.catalog = await this.catalogService.load();
+    } catch (error) {
+      if (this.abort.signal.aborted) return;
+      this.showLoadError(error);
+      return;
+    }
+    if (this.abort.signal.aborted) return;
+    this.render();
+    if (!this.scrollToHash()) this.scrollTo(history.state?.y ?? 0);
+    this.screen?.syncMotion?.({ immediate: true });
+    this.prefetchDetails();
   }
-  async refreshCatalog() {
-    const sequence = ++this.loadSequence;
-    try { const next = await this.catalogService.load(); if (sequence !== this.loadSequence || this.abort.signal.aborted) return false; this.catalog = next; this.screen?.destroy(); this.screen = null; this.view = null; this.render({ animateMetrics: false }); this.renderSnapshot(); document.querySelector('#refresh-catalog')?.focus({ preventScroll: true }); return true; }
-    catch { return false; }
+
+  showLoadError(error) {
+    document.title = `목록을 불러오지 못했습니다 — ${NAME}`;
+    this.main.innerHTML = problem({
+      eyebrow: 'CATALOG UNAVAILABLE', title: '연결을 잠시<br><span>놓쳤습니다.</span>', alert: true,
+      text: escapeHTML(error.message),
+      action: '<button class="button button-lime" type="button" id="retry-catalog">다시 시도 <span aria-hidden="true">↻</span></button><a class="text-link" href="./data/catalog.json">목록 파일 직접 보기</a>',
+    });
+    this.main.querySelector('#retry-catalog').addEventListener('click', () => this.load(), { once: true });
   }
-  state(url = new URL(location.href)) { url = routeURL({}, url); return { view: url.searchParams.get('view') || 'atlas', q: url.searchParams.get('q') || '', plugin: url.searchParams.get('plugin') || 'all', kind: url.searchParams.get('kind') || 'all', sort: url.searchParams.get('sort') || 'title', source: url.searchParams.get('source'), tag: url.searchParams.get('tag') || '',
-      compare: url.searchParams.get('compare') || '', release: url.searchParams.get('release') || '',
-      page: url.searchParams.get('page') || '1' }; }
-  async navigate(url, { replace = false, pop = false } = {}) {
-    const sequence = ++this.navigationSequence; const requested = new URL(url, document.baseURI), target = routeURL({}, requested), canonicalized = target.href !== requested.href; replace ||= canonicalized; this.intendedURL = target;
-    const outcome = await this.version.transition(target, { replace: replace || pop, isCurrent: () => sequence === this.navigationSequence });
-    if (sequence !== this.navigationSequence || outcome.mode === 'document' || outcome.mode === 'stale') return;
-    if (outcome.mode === 'blocked') { if (pop) history.replaceState({}, '', this.renderedURL); return; }
-    if (!pop || canonicalized) history[replace || pop ? 'replaceState' : 'pushState']({}, '', target); this.intendedURL = null;
-    const previous = this.view; this.render({ animateMetrics: !pop, initialHash: Boolean(target.hash) });
-    if (previous !== this.view && !(this.view === 'sources' && this.state().source) && !target.hash) { window.scrollTo({ top: 0, behavior: 'instant' }); this.main.focus({ preventScroll: true }); }
+
+  // Quotations are three quarters of the data, so they follow the first drawing.
+  prefetchDetails() {
+    if (navigator.connection?.saveData) return;
+    const load = () => this.loadDetails().catch(() => {});
+    if (globalThis.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
+    else setTimeout(load, 1500);
   }
-  setFilters(patch, { replace = false } = {}) { const target = routeURL(patch, this.intendedURL?.href || location.href); return this.navigate(target, { replace }); }
-  openSource(id) { const same = this.view === 'sources' && this.state().source === id; const target = routeURL({ view: 'sources', source: id }); this.navigate(target).then(() => { if (same && this.view === 'sources' && this.state().source === id) this.screen?.focusDetail?.(); }); }
-  scrollToHash(hash = location.hash) {
-    if (!hash || hash.length < 2) return false;
-    let id;
-    try { id = decodeURIComponent(hash.slice(1)); } catch { return false; }
-    const target = document.getElementById?.(id);
+
+  async loadDetails() {
+    const full = await this.catalogService.details();
+    if (this.abort.signal.aborted || full === this.catalog) return;
+    this.catalog = full;
+    this.screen?.setCatalog(full);
+    this.detail.fillEvidence(full);
+  }
+
+  followLink(event) {
+    const anchor = event.target.closest?.('a[data-nav]');
+    if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Text still waiting in the search box belongs to the address being left.
+    // The link was drawn before it, so only a link that keeps the search picks it up.
+    const target = new URL(anchor.href);
+    const before = readState(new URL(location.href)).q;
+    this.screen?.flush?.();
+    const after = readState(new URL(location.href)).q;
+    if (after !== before && target.searchParams.get('q') === (before || null)) target.searchParams.set('q', after);
+    this.navigate(target);
+  }
+
+  navigate(target, { replace = false } = {}) {
+    const url = routeURL({}, new URL(target, document.baseURI));
+    const from = readState(new URL(location.href)), to = readState(url);
+    const opensDetail = Boolean(to.source) && to.source !== from.source;
+    if ((to.view !== from.view || opensDetail) && this.version.leave(url, { replace })) return;
+    if (replace) history.replaceState(history.state, '', url);
+    else if (url.href !== location.href) {
+      this.rememberScroll();
+      // How many steps lead back from this detail to the screen behind it.
+      const steps = from.source ? history.state?.steps && history.state.steps + 1 : 1;
+      history.pushState({ steps: to.source ? steps : undefined }, '', url);
+    }
+    const changed = this.render();
+    const leftDetail = from.source && !to.source && !replace;
+    if ((changed || leftDetail) && !this.scrollToHash()) {
+      this.scrollTo(0);
+      if (!to.source) this.main.focus({ preventScroll: true });
+    }
+  }
+
+  restore() {
+    const url = routeURL();
+    if (readState(url).view !== this.view && this.catalog && this.version.leave(url, { replace: true })) return;
+    const changed = this.render({ pop: true });
+    if (history.state?.y != null) this.scrollTo(history.state.y);
+    else if (changed && !this.scrollToHash()) this.scrollTo(0);
+    if (changed) {
+      this.screen?.syncMotion?.({ immediate: true });
+      if (!this.detail.id && document.activeElement === document.body) this.main.focus({ preventScroll: true });
+    }
+  }
+
+  openSource(id) { this.navigate(routeURL({ source: id })); }
+
+  closeDetail() {
+    const steps = history.state?.steps;
+    if (steps) history.go(-steps);
+    else this.navigate(routeURL({ source: null }), { replace: true });
+  }
+
+  // Draws the screen the address asks for. Returns whether it is another screen.
+  render({ pop = false } = {}) {
+    if (!this.catalog) return false;
+    const url = routeURL();
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    const state = readState(url);
+    const changed = this.view !== state.view;
+    if (changed) this.mount(state, pop);
+    else this.screen?.update(state, { pop });
+    const closed = this.detail.update(this.catalog, state);
+    if (closed && document.activeElement === document.body) this.focusSource(closed);
+    this.renderTitle(state);
+    return changed;
+  }
+
+  mount(state, pop) {
+    this.screen?.destroy();
+    this.screen = null;
+    this.view = state.view;
+    for (const anchor of document.querySelectorAll('[data-view]')) {
+      if (anchor.dataset.view === state.view) anchor.setAttribute('aria-current', 'page');
+      else anchor.removeAttribute('aria-current');
+    }
+    const Screen = Object.hasOwn(SCREENS, state.view) ? SCREENS[state.view] : null;
+    if (!Screen) {
+      this.main.innerHTML = problem({
+        eyebrow: 'VIEW NOT FOUND', title: '지도를 벗어난<br><span>주소입니다.</span>', text: '요청한 화면을 찾을 수 없습니다.',
+        action: `<a class="button button-lime" href="${link({ view: 'atlas' })}" data-nav>연구 지도로 가기</a><a class="text-link" href="${link({ view: 'sources' })}" data-nav>출처 찾기</a>`,
+      });
+      return;
+    }
+    this.screen = new Screen({
+      element: this.main, catalog: this.catalog, state,
+      animateMetrics: !pop && !this.metricsAnimated,
+      onSource: id => this.openSource(id),
+      onSearch: q => this.navigate(link({ view: 'sources', ...(q && { q }) })),
+      onState: (patch, options) => this.navigate(routeURL(patch), options),
+      onCheck: () => this.version.check(),
+      loadStatus: () => this.catalogService.status(),
+    });
+    if (state.view === 'atlas') this.metricsAnimated = true;
+    this.screen.mount();
+  }
+
+  renderTitle({ view, q, source }) {
+    const names = { atlas: '연구 지도', sources: q ? `‘${q}’ 찾기` : '출처 탐색', about: '안내' };
+    const title = source ? findSource(this.catalog, source)?.title ?? '없는 자료' : names[view] ?? '없는 화면';
+    document.title = `${title} — ${NAME}`;
+  }
+
+  focusSource(id) {
+    const anchor = [...this.main.querySelectorAll('[data-source]')].find(node => node.dataset.source === id);
+    (anchor ?? this.main).focus({ preventScroll: Boolean(!anchor) });
+  }
+
+  scrollTo(top) { window.scrollTo({ top, behavior: 'instant' }); }
+
+  scrollToHash() {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* a broken hash names nothing */ }
     if (!target) return false;
-    target.scrollIntoView?.({ behavior: 'instant', block: 'start' });
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
     return true;
   }
-  render({ animateMetrics = true, initialHash = false } = {}) {
-    if (!this.catalog) return; const url = routeURL(); if (url.href !== location.href) history.replaceState({}, '', url); const state = this.state(url); this.renderedURL = url.href;
-    for (const anchor of document.querySelectorAll('[data-view]')) { const active = state.view === anchor.dataset.view; anchor.classList.toggle('active', active); if (active) anchor.setAttribute('aria-current', 'page'); else anchor.removeAttribute('aria-current'); }
-    if (this.view === state.view && this.screen) { this.screen.update(state); return; }
-    this.screen?.destroy(); this.view = state.view;
-    const common = { element: this.main, catalog: this.catalog, state, onSource: id => this.openSource(id) };
-    if (state.view === 'atlas') { const shouldAnimate = animateMetrics && !this.atlasMetricsAnimated; this.atlasMetricsAnimated = true; this.screen = new AtlasScreen({ ...common, animateMetrics: shouldAnimate }); }
-    else if (state.view === 'sources') this.screen = new SourcesScreen({ ...common, onState: (patch, options) => this.setFilters(patch, options), onRefresh: () => this.refreshCatalog() });
-    else { this.screen = null; this.main.innerHTML = '<section class="load-error"><p class="eyebrow">VIEW NOT FOUND</p><h1>지도를 벗어난<br><span>주소입니다.</span></h1><p>요청한 화면을 찾을 수 없습니다.</p><a class="button button-lime" href="?view=atlas" data-nav>연구 지도로 돌아가기 ↗</a></section>'; return; }
-    this.screen.mount();
-    if (initialHash && url.hash) { this.scrollToHash(url.hash); this.screen.syncMotion?.({ immediate: true }); }
+
+  // Kept per history entry, because a redrawn screen starts at the top.
+  rememberScroll() {
+    if (this.catalog) history.replaceState({ ...history.state, y: Math.round(window.scrollY) }, '');
   }
-  showVersion({ pending }) { const notice = document.querySelector('#version-notice'); notice.hidden = !pending; notice.textContent = pending ? '새 버전이 준비됐습니다. 다음 화면 이동에 자동 반영됩니다.' : ''; }
-  renderSnapshot() { const snapshots = this.catalog.snapshots || {}; const values = Array.isArray(snapshots) ? snapshots : Object.values(snapshots); const parts = values.map(value => [value.name || value.plugin || '', value.version || '', value.commit ? value.commit.slice(0, 7) : ''].filter(Boolean).join(' ')); document.querySelector('#snapshot-label').textContent = parts.length ? parts.join(' · ') : `공개 출처 스냅샷 · ${this.catalog.updatedAt?.slice(0, 10) || ''}`; }
-  destroy() { this.screen?.destroy(); this.catalogService.destroy(); this.version.destroy(); this.abort.abort(); }
+
+  showVersion(pending) {
+    const notice = document.querySelector('#version-notice');
+    const text = pending ? '<span>새 판이 나왔습니다. 다른 화면으로 갈 때 자동으로 바뀝니다.</span><button type="button">지금 바꾸기</button>' : '';
+    if (notice.hidden === Boolean(pending)) { notice.innerHTML = text; notice.hidden = !pending; }
+  }
+
+  renderFooter() {
+    document.querySelector('#footer-repositories').innerHTML = repositories
+      .map(({ id, label }) => `<li>${externalLink(repositoryURL(id), escapeHTML(label))}</li>`).join('');
+    document.querySelector('#footer-report').innerHTML = `${externalLink(SITE, '이 앱의 저장소')}${externalLink(reportURL(), '틀린 내용 알리기')}`;
+  }
+
+  destroy() {
+    this.screen?.destroy();
+    this.detail.destroy();
+    this.catalogService.destroy();
+    this.version.destroy();
+    this.abort.abort();
+  }
 }
 
-if (typeof document !== 'undefined') { const application = new ReferenceAtlasApp(); window.referenceAtlas = application; application.start(); }
+if (typeof document !== 'undefined') {
+  const application = new ReferenceAtlasApp();
+  window.referenceAtlas = application;
+  application.start();
+}

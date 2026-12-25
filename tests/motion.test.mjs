@@ -12,7 +12,7 @@ import {
   parseDurationToken,
 } from '../src/visuals/countup.mjs';
 import { ScrollReveal } from '../src/visuals/reveal.mjs';
-import { ReferenceAtlasApp } from '../src/app.mjs';
+import { openApp, sampleCatalog } from './fixtures/fake-browser.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 
@@ -340,32 +340,12 @@ test('ScrollReveal keeps visible/above-fold items visible, reveals below-fold on
   reveal3.destroy();
 });
 
-test('ReferenceAtlasApp refreshCatalog never recounts atlas KPIs from zero', async t => {
-  const prev = new Map(['location', 'history', 'document'].map(k => [k, Object.getOwnPropertyDescriptor(globalThis, k)]));
-  t.after(() => {
-    for (const [k, d] of prev) {
-      if (d) Object.defineProperty(globalThis, k, d);
-      else delete globalThis[k];
-    }
-  });
-  globalThis.location = new URL('https://technoetic.github.io/reference-atlas/?view=atlas');
-  globalThis.history = { replaceState() {} };
-  globalThis.document = { querySelector: () => null, querySelectorAll: () => [] };
-
-  const renderCalls = [];
-  const app = Object.assign(Object.create(ReferenceAtlasApp.prototype), {
-    loadSequence: 0,
-    abort: new AbortController(),
-    catalogService: { async load() { return { sources: [] }; } },
-    screen: { destroy() {} },
-    view: 'atlas',
-    render(opts) { renderCalls.push(opts); },
-    renderSnapshot() {},
-  });
-
-  const ok = await app.refreshCatalog();
-  assert.equal(ok, true);
-  assert.deepEqual(renderCalls, [{ animateMetrics: false }]);
+test('numbers count up on the first home screen only', async t => {
+  const page = await openApp(t, { path: '?view=atlas', catalog: sampleCatalog() });
+  assert.equal(page.app.screen.animateMetrics, true);
+  page.follow('?view=sources');
+  page.follow('?view=atlas');
+  assert.equal(page.app.screen.animateMetrics, false);
 });
 
 test('CSS tokens, motion.css, index.html, and screens uphold motion and CSP contracts', async () => {
@@ -390,7 +370,7 @@ test('CSS tokens, motion.css, index.html, and screens uphold motion and CSP cont
     assert.ok(tokens.includes(token), `tokens.css must define ${token}`);
   }
 
-  assert.match(mainCss.trim(), /@import\s+'\.\/motion\.css';\s*$/);
+  assert.match(mainCss.trim(), /motion\.css';\s*@import\s+'\.\/print\.css';$/, 'motion and print rules must have the last word');
   assert.match(motionCss, /\.scroll-progress\s*\{\s*display:\s*none;/);
   assert.match(motionCss, /@supports\s*\(animation-timeline:\s*scroll\(\)\)/);
   assert.match(motionCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);

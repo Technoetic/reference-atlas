@@ -1,115 +1,80 @@
-/* Keep the interactive surface clear of the hero headline and metric links. */
-@media (min-width: 721px) {
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    align-items: center;
-    align-content: center;
-    gap: 32px 2%;
-    padding-bottom: 88px;
-  }
-  .hero .hero-copy { width: 100%; }
-  .hero h1 { font-size: min(7.35vw, 133px); }
-  .hero .hero-stats { grid-column: 1 / -1; margin-top: 0; }
-}
-
-.hero .hero-map {
-  position: relative;
-  inset: auto;
-  height: auto;
-  margin: 0;
-  min-width: 0;
-  opacity: 1;
-  container-type: inline-size;
-}
-
+.hero-map { container-type: inline-size; min-width: 0; }
 .map-stage {
   position: relative;
   height: clamp(365px, 35vw, 555px);
   overflow: hidden;
+  border-radius: 18px;
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  border-radius: 18px;
 }
-.map-stage:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
-.map-stage[data-zoomed] { touch-action: pinch-zoom; cursor: grab; }
+.map-stage:focus-visible { outline-offset: -2px; }
+.map-stage[data-zoomed] { cursor: grab; touch-action: pinch-zoom; }
 .map-stage[data-dragging] { cursor: grabbing; }
 .map-stage[data-hit]:not([data-dragging]) { cursor: pointer; }
-.map-stage .map-hub {
-  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)));
+.map-stage canvas { width: 100%; height: 100%; }
+
+/* The hub's place comes from the script, so any number of repositories fits. */
+.map-hub {
+  position: absolute;
+  left: var(--hub-x);
+  top: var(--hub-y);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 108px;
   height: 108px;
+  color: var(--tone);
+  text-align: center;
+  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)));
+  pointer-events: none;
 }
-/* A hexagon leaves the centre free for sources shared by several hubs. */
-.map-stage .hub-av { left: 29%; top: 18%; }
-.map-stage .hub-sc { left: 71%; top: 18%; }
-.map-stage .hub-npd { left: 81%; top: 48%; }
-.map-stage .hub-avdr { left: 19%; top: 48%; }
-.map-stage .hub-pgt { left: 29%; top: 78%; }
-.map-stage .hub-bqa { left: 71%; top: 78%; }
-.map-stage .map-hub[data-muted] { opacity: .58; }
-.map-stage .map-hub[data-connected] b { text-decoration: underline; text-underline-offset: 3px; }
+.map-hub b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow: 0 2px 6px #080d0c;
+  text-transform: uppercase;
+}
+.map-hub.hub-bqa b { font-size: 14px; text-transform: none; }
+.map-hub.hub-sc b { font-size: 12px; }
+.map-hub[data-muted] { opacity: .75; }
+.map-hub[data-connected] b { text-decoration: underline; text-underline-offset: 3px; }
 
-.hero-map .map-stage canvas { opacity: 1; }
-.hero-map .map-hub b { text-shadow: 0 2px 6px #080d0c; }
-.hero-map .map-tooltip {
+.map-tooltip {
   position: absolute;
   left: var(--tip-x);
   top: var(--tip-y);
+  z-index: 4;
   width: max-content;
   max-width: min(76%, 254px);
   padding: 7px 11px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.45;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  transform: translate(-50%, -100%);
+  border-radius: 7px;
   background: var(--paper);
   color: var(--ink);
-  pointer-events: none;
-  z-index: 4;
-}
-.hero-map [hidden] { display: none; }
-.hero-map .map-legend {
-  position: static;
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  justify-content: center;
-  gap: 0 clamp(12px, 4cqi, 28px);
-  transform: none;
-  margin: 12px auto 16px;
-}
-.map-legend a {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
 }
-.map-legend a i { height: 7px; width: 7px; }
-.map-legend a:is(:hover, :focus-visible) { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
+
+.map-legend { display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; column-gap: clamp(12px, 4cqi, 28px); margin-top: 6px; color: var(--muted); font-size: 13px; }
+.map-legend a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.map-legend a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
+.map-note { color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
 .map-fallback { padding: 40px 16px; text-align: center; line-height: 1.7; }
+.map-fallback a { text-decoration: underline; }
 
 @container (max-width: 450px) {
-  .map-stage .map-hub { width: 88px; height: 88px; }
-  .map-stage .map-hub b { font-size: 11px; line-height: 1.25; }
-  .map-stage :is(.hub-sc, .hub-pgt) b { font-size: 10px; letter-spacing: -.02em; }
-  .hero-map .map-legend { grid-template-columns: repeat(2, max-content); column-gap: 7cqi; }
-  .map-legend a { min-height: 40px; }
-}
-@container (max-width: 310px) {
-  .map-stage .map-hub { width: 82px; height: 82px; }
-  .map-legend a { font-size: 11px; }
+  .map-hub { width: 92px; height: 92px; }
+  .map-hub b, .map-hub.hub-bqa b { font-size: 12px; letter-spacing: -.02em; line-height: 1.25; }
+  .map-hub.hub-sc b { letter-spacing: -.06em; }
+  .map-legend { grid-template-columns: repeat(2, max-content); }
 }
 @media (max-width: 720px) {
-  .hero .hero-map { margin: 22px auto 28px; }
-  .hero-map .map-stage { height: clamp(330px, 94vw, 462px); }
-}
-@media print {
-  .hero-map .map-tooltip { display: none; }
+  .hero-map { margin: 26px 0; }
+  .map-stage { height: clamp(330px, 94vw, 462px); }
 }

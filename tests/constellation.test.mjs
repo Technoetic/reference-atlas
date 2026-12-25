@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { AtlasScreen, mapMarkup } from '../src/screens/atlas.mjs';
-import { Constellation, orbitSlots } from '../src/visuals/constellation.mjs';
+import { Constellation, hubPosition, orbitSlots } from '../src/visuals/constellation.mjs';
 
 const plugins = ['agentic-vault', 'semantic-crosscheck', 'node-pg-defense', 'decision-router', 'epcis', 'bqa'];
 const sources = Array.from({ length: 420 }, (_, i) => ({
@@ -141,8 +141,9 @@ test('phone and desktop slots exclude hub labels, edges and nearby nodes', () =>
 
 test('shared topic URLs filter before sampling and history restores the unfiltered map', t => {
   const { graph, stage, labels, frame, opened } = setup(t);
+  const screen = Object.assign(new AtlasScreen({ catalog: { sources, tagAliases: { SQL_OLD: 'SQL' } } }), { graph });
   assert.equal(graph.visibleList.length, 300);
-  AtlasScreen.prototype.update.call({ graph }, { tag: 'A & B' });
+  screen.update({ tag: 'A & B' });
   assert.deepEqual(graph.visibleList.map(source => source.id), ['id419']);
   stage.send('keydown', { key: 'ArrowRight' });
   frame();
@@ -151,7 +152,9 @@ test('shared topic URLs filter before sampling and history restores the unfilter
   assert.deepEqual(labels.map(label => Boolean(label['data-connected'])), [true, true, false, false, false, false]);
   stage.send('keydown', { key: 'Enter' });
   assert.deepEqual(opened, ['id419']);
-  AtlasScreen.prototype.update.call({ graph }, { tag: '' });
+  screen.update({ tag: 'SQL_OLD' });
+  assert.equal(graph.topic, 'SQL', 'an old topic name still works');
+  screen.update({ tag: '' });
   assert.equal(graph.selected, -1);
   assert.equal(graph.visibleList.length, 300);
   graph.setTopic('retired');
@@ -203,28 +206,68 @@ test('keyboard zoom, shift-pan and drag move the viewport without opening a sour
   assert.deepEqual(graph.points, before);
 });
 
-for (const pointerType of ['mouse', 'touch']) {
-  test(pointerType + ' opens the hit source once on release without a second control', t => {
-    const { graph, stage, opened, frame } = setup(t);
-    frame();
-    const { x, y } = graph.points[2];
-    const pointer = { pointerId: 11, pointerType, clientX: x + 20, clientY: y + 10, button: 0 };
-    if (pointerType === 'mouse') {
-      stage.send('pointermove', pointer);
-      assert.equal(graph.hovered, 2);
-      assert.equal(graph.selected, -1);
-      stage.send('pointerleave');
-      assert.equal(graph.hovered, -1);
-    }
+const pointerAt = ({ x, y }, pointerType) => ({ pointerId: 11, pointerType, clientX: x + 20, clientY: y + 10, button: 0 });
+
+test('a mouse previews on hover and opens the source once on release', t => {
+  const { graph, stage, opened, frame } = setup(t);
+  frame();
+  const pointer = pointerAt(graph.points[2], 'mouse');
+  stage.send('pointermove', pointer);
+  assert.equal(graph.hovered, 2);
+  assert.equal(graph.selected, -1);
+  stage.send('pointerleave');
+  assert.equal(graph.hovered, -1);
+  stage.send('pointerdown', pointer);
+  assert.deepEqual(opened, []);
+  stage.send('pointerup', pointer);
+  stage.send('pointerleave');
+  stage.send('click', pointer);
+  assert.deepEqual(opened, [graph.visibleList[2].id]);
+});
+
+test('a first touch names the source, a second touch on it opens it', t => {
+  const { graph, stage, opened, frame, fields } = setup(t);
+  frame();
+  const tap = index => {
+    const pointer = pointerAt(graph.points[index], 'touch');
     stage.send('pointerdown', pointer);
-    assert.deepEqual(opened, []);
     stage.send('pointerup', pointer);
-    assert.deepEqual(opened, [graph.visibleList[2].id]);
-    stage.send('pointerleave');
-    stage.send('click', pointer);
-    assert.equal(opened.length, 1);
-  });
-}
+  };
+  tap(2);
+  assert.deepEqual(opened, []);
+  assert.equal(graph.selected, 2);
+  assert.equal(fields['.map-tooltip'].hidden, false);
+  assert.ok(fields['.map-tooltip'].textContent.startsWith(graph.visibleList[2].title));
+  tap(40);
+  assert.equal(graph.selected, 40);
+  assert.deepEqual(opened, []);
+  tap(40);
+  assert.deepEqual(opened, [graph.visibleList[40].id]);
+});
+
+test('the map says how much of the catalog it shows', t => {
+  const { graph, fields } = setup(t);
+  assert.equal(fields['.map-note'].textContent, '자료 420건 가운데 300건을 그렸습니다.');
+  graph.setTopic('A & B');
+  assert.equal(fields['.map-note'].textContent, '‘A & B’ 자료 1건을 모두 그렸습니다.');
+});
+
+test('a sampled map keeps a source from every repository', () => {
+  const common = Array.from({ length: 301 }, (_, i) => ({ id: `shared-${i}`, uses: [{ plugin: 'semantic-crosscheck' }, { plugin: 'agentic-vault' }] }));
+  const rare = plugins.slice(2).map(plugin => ({ id: plugin, uses: [{ plugin }] }));
+  const selected = Constellation.prototype.selectSources([...common, ...rare]);
+  assert.equal(selected.length, 300);
+  for (const source of rare) assert.ok(selected.includes(source));
+});
+
+test('hubs never overlap, whatever the number of repositories', () => {
+  for (let count = 1; count <= 9; count++) {
+    const spots = Array.from({ length: count }, (_, i) => hubPosition(i, count)).map(([x, y]) => [x * 7.2, y * 4.8]);
+    for (const [i, a] of spots.entries()) {
+      for (const b of spots.slice(0, i)) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) > 92, `${count} hubs`);
+    }
+  }
+});
 
 test('visible animation changes canvas drawing over time with just one scheduled frame', t => {
   const { frame, pending } = setup(t);

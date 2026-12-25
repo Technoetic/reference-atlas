@@ -32,16 +32,6 @@
 .countup-value {
   display: inline-block;
   font-variant-numeric: tabular-nums;
-  text-align: end;
-}
-
-.hero-stats strong .countup-value,
-.system-bottom b .countup-value {
-  font-size: inherit;
-  line-height: inherit;
-  color: inherit;
-  margin: 0;
-  vertical-align: baseline;
 }
 
 .cu-d1 { min-width: 1ch; }
@@ -99,25 +89,5 @@
     transition: none !important;
     animation: none !important;
     will-change: auto;
-  }
-
-  .countup-value {
-    display: none !important;
-  }
-
-  .countup-sr {
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    clip: auto !important;
-    white-space: inherit !important;
-    font-size: inherit !important;
-    line-height: inherit !important;
-    color: inherit !important;
-    margin-inline: 0 !important;
-    vertical-align: baseline !important;
   }
 }
