@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -346,6 +347,45 @@ class Existing(Case):
         self.pages = {}
         said = self.run_tool('check', '--facts')[1]
         self.assertIn(f'다른 것 0장(대장 → 발행처), 확인하지 못함 1장\n  {OLD}\n', said)
+
+    def commit(self):
+        for words in (['init', '-q'], ['add', 'data'], ['-c', 'user.name=t', '-c', 'user.email=t@example.org', 'commit', '-qm', 'before', '--no-gpg-sign']):
+            subprocess.run(['git', '-C', str(self.root), *words], check=True, capture_output=True)
+
+    def test_only_cards_that_changed_since_a_revision_are_asked_about(self):
+        data = registry()
+        old, = data['sources']
+        data['sources'] = [{**old, 'id': f'arxiv:2601.0{at:04}', 'keys': [f'arxiv:2601.0{at:04}'], 'url': f'https://arxiv.org/abs/2601.0{at:04}', 'title': f'Study {at}', 'aliases': []} for at in range(100, 170)]
+        self.write('data/registry.source.json', data)
+        self.commit()
+        same, summary, year, basis, author, count, keys, title, *_ = data['sources']
+        summary['summary'] = SUMMARY
+        year['year'], basis['yearBasis'], author['firstAuthor'], count['authorCount'], title['title'] = 2025, 'published', 'Ada Lovelace', 3, 'Another study'
+        keys['keys'].append('doi:10.1145/1')
+        data['sources'].append({**old, 'aliases': []})
+        self.write('data/registry.source.json', data)
+        said = self.run_tool('check', '--facts', '--since', 'HEAD')[1]
+        wanted = [source['url'] for source in (year, basis, author, count, keys, title, old)]
+        self.assertEqual([url for url in dict.fromkeys(self.asked) if url.startswith('https://arxiv.org/')], wanted)
+        self.assertIn('발행처에 물은 카드 7장', said)
+        self.assertNotIn('나머지', said)
+        self.assertIn('발행처에 물은 카드 0장', self.run_tool('check', '--facts', same['id'], '--since', 'HEAD')[1])
+        for source in data['sources']:
+            source['year'] = 2024
+        self.write('data/registry.source.json', data)
+        said = self.run_tool('check', '--facts', '--since', 'HEAD')[1]
+        self.assertIn('나머지 11장은 묻지 않았습니다', said)
+        self.assertIn('발행처에 물은 카드 60장', said)
+
+    def test_a_revision_that_cannot_be_read_is_named(self):
+        self.commit()
+        for ref in ('no-such-branch', '--output=lost'):
+            with self.subTest(ref):
+                code, said = self.run_tool('check', '--facts', f'--since={ref}')
+                self.assertEqual((code, self.asked), (2, []))
+                self.assertIn(f'이 판의 대장을 읽지 못했습니다: {ref}', said)
+        with self.assertRaises(SystemExit):
+            self.run_tool('check', '--since', 'HEAD')
 
     def test_an_unknown_name(self):
         code, said = self.run_tool('open', 'arxiv:2603.00001')

@@ -1,16 +1,17 @@
-"""The rules of the maintenance workflow that would fail silently. Read as text: no YAML package is needed."""
+"""The rules of the workflows that would fail silently. Read as text: no YAML package is needed."""
 from pathlib import Path
 import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = (ROOT / '.github/workflows/maintenance.yml').read_text(encoding='utf-8')
+PAGES = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
 DATA = {'data/registry.source.json', 'data/catalog.json', 'data/catalog.csv', 'src/core/release-index.mjs'}
 
 
-def jobs():
+def jobs(workflow=WORKFLOW):
     """{name: (text before the steps, [step, …])}"""
-    parts = re.split(r'^ {2}(?=[a-z]+:\n)', WORKFLOW.split('\njobs:\n')[1], flags=re.M)[1:]
+    parts = re.split(r'^ {2}(?=[a-z]+:\n)', workflow.split('\njobs:\n')[1], flags=re.M)[1:]
     found = {}
     for part in parts:
         head, steps = part.split('    steps:\n')
@@ -69,8 +70,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("'atlas-refresh/*'", step)
         self.assertLess(looked, self.step('releases', 'git push')[0])
         self.assertIn('--stranded "$RUNNER_TEMP/stranded.txt"', self.step('releases', 'report_issue.py')[1])
-        build = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
-        self.assertIn('gh api --method DELETE "$repo/git/refs/heads/$GITHUB_REF_NAME"', build)
+        self.assertIn('gh api --method DELETE "$repo/git/refs/heads/$GITHUB_REF_NAME"', PAGES)
 
     def test_a_failed_deployment_is_looked_up_every_day(self):
         looked, step = self.step('releases', 'gh run list')
@@ -101,8 +101,7 @@ class WorkflowTests(unittest.TestCase):
                  'git ls-files --others --exclude-standard', ' commit -m', 'branch="atlas-refresh/', 'git push', 'gh workflow run pages.yml --ref "$branch"']
         places = [step.index(text) for text in order]
         self.assertEqual(places, sorted(places))
-        allowed = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
-        self.assertTrue(DATA <= set(re.findall(r'"([\w./-]+)"', allowed)))
+        self.assertTrue(DATA <= set(re.findall(r'"([\w./-]+)"', PAGES)))
 
     def test_only_a_scheduled_or_requested_sync_writes(self):
         _, step = self.step('releases', 'sync_releases.py')
@@ -116,6 +115,22 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'uses: \S+ # v\d+\.\d+\.\d+\n', WORKFLOW)), 4)
         for action in actions:
             self.assertRegex(action, r'^actions/[\w-]+@[0-9a-f]{40}$')
+
+
+class FactsJobTests(unittest.TestCase):
+    def test_the_publishers_are_asked_on_pull_requests_and_never_stop_one(self):
+        head, steps = jobs(PAGES)['facts']
+        for line in ("if: github.event_name == 'pull_request'", 'continue-on-error: true', 'timeout-minutes: 10', 'permissions:\n      contents: read\n'):
+            self.assertIn(f'\n    {line}', head)
+        self.assertNotIn(': write', head)
+        checkout, ask = steps
+        self.assertIn('fetch-depth: 0', checkout)
+        self.assertIn('BASE: origin/${{ github.base_ref }}', ask)
+        script = ask.split('run: |\n')[1]
+        self.assertNotIn('${{', script)
+        self.assertIn('registry.py check --facts --since "$BASE" 2>&1 || true', script)
+        self.assertIn('tee -a "$GITHUB_STEP_SUMMARY"', script)
+        self.assertNotRegex(PAGES, r'needs:.*\bfacts\b')
 
 
 if __name__ == '__main__':

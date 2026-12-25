@@ -18,6 +18,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 import build_catalog
@@ -39,6 +40,7 @@ OPTIONAL = {'yearBasis', 'firstAuthor', 'authorCount', 'related'}
 FACTS = ('title', 'url', 'year', 'firstAuthor', 'authorCount', 'kind', 'keys')
 KIND = {'arxiv': 'paper', 'doi': 'paper', 'github': 'project', 'iso': 'format'}
 QUOTATIONS = 3
+ASKED, MOST_ASKED = ('title', 'url', 'year', 'yearBasis', 'firstAuthor', 'authorCount', 'keys'), 60
 
 
 def find(registry, text):
@@ -259,6 +261,26 @@ def _step(old, new):
     return ' → '.join('(없음)' if value in (None, []) else ', '.join(value) if isinstance(value, list) else str(value) for value in (old, new))
 
 
+def changed_since(root, ref, cards):
+    """The cards that are new or say other facts than the registry at this revision of git."""
+    done = subprocess.run(['git', '-C', str(root), 'show', '--end-of-options', f'{ref}:{REGISTRY}'], capture_output=True)
+    if done.returncode:
+        raise CatalogError(f"git에서 이 판의 대장을 읽지 못했습니다: {ref} ({done.stderr.decode('utf-8', 'replace').strip()})")
+    before = {source['id']: source for source in json.loads(done.stdout)['sources']}
+    return [card for card in cards if any(card.get(name) != before.get(card['id'], {}).get(name) for name in ASKED)]
+
+
+def _facts_of(registry, args, root):
+    """The cards that `check --facts` asks about."""
+    cards = [find(registry, text) for text in args.facts] or [source for source in registry['sources'] if source['kind'] != 'research-name']
+    if not args.since:
+        return cards
+    cards = changed_since(root, args.since, cards)
+    if len(cards) > MOST_ASKED:
+        print(f'{args.since} 뒤에 바뀐 카드 {len(cards)}장 가운데 {MOST_ASKED}장만 묻습니다. 나머지 {len(cards) - MOST_ASKED}장은 묻지 않았습니다.')
+    return cards[:MOST_ASKED]
+
+
 def _print_facts(cards, get):
     """Ask the publishers again and print where a card differs from them."""
     different, silent = 0, []
@@ -310,12 +332,16 @@ def parse(argv):
     check.add_argument('--quotations', action='store_true', help='인용문을 저장소 문서와도 대조합니다')
     check.add_argument('--history', action='store_true', help='지난 판의 인용문까지 대조합니다')
     check.add_argument('--facts', nargs='*', metavar='ID', help='제목·연도·저자·번호를 발행처에 다시 물어 다른 것만 보여 줍니다(ID가 없으면 모든 카드). 다른 것이 있어도 실패로 끝나지 않습니다')
+    check.add_argument('--since', metavar='판', help=f'--facts로 묻는 카드를 이 git 판(예: origin/main) 뒤에 새로 넣거나 사실을 고친 것으로 줄입니다(많아도 {MOST_ASKED}장)')
     commands.add_parser('build', help='대장에서 공개 파일을 다시 만듭니다')
     gone = commands.add_parser('gone', help='원본 주소가 없어진 카드를 내립니다')
     gone.add_argument('id', metavar='ID')
     gone.add_argument('code', type=int, choices=(404, 410), help='원본 주소가 돌려준 답')
     commands.add_parser('back', help='내렸던 카드를 되돌립니다').add_argument('id', metavar='ID')
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.command == 'check' and args.since and args.facts is None:
+        check.error('--since는 --facts와 함께 씁니다')
+    return args
 
 
 def run(args, root, get):
@@ -347,7 +373,7 @@ def run(args, root, get):
         rows = problems_of(registry, Documents(args.checkouts) if reads else None, args.history)
         _print_problems(rows)
         if args.facts is not None:
-            _print_facts([find(registry, text) for text in args.facts] or [source for source in registry['sources'] if source['kind'] != 'research-name'], get)
+            _print_facts(_facts_of(registry, args, root), get)
         return 1 if rows else 0
     elif args.command == 'build':
         _print_built(root)

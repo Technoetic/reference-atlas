@@ -82,6 +82,31 @@ jobs:
           python-version: '3.10'
       - name: Verify registry tools
         run: python -m unittest discover -s tests -p 'test_*.py'
+  facts:
+    # Only information for the reviewer. No other job waits for it, and publishers that do not answer fail nothing.
+    if: github.event_name == 'pull_request'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Ask the publishers about new and changed cards
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          {
+            echo '```text'
+            python3 -B scripts/registry.py check --facts --since "$BASE" 2>&1 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
   promote:
     if: github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]' && startsWith(github.ref, 'refs/heads/atlas-refresh/')
     needs: [build, windows]
