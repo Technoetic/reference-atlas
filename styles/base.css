@@ -64,7 +64,6 @@ code { font-family: var(--mono); overflow-wrap: anywhere; }
   background: var(--tone);
   vertical-align: .08em;
 }
-.dot-shared { background: var(--paper); }
 
 .eyebrow {
   font: 700 12px/1.6 var(--mono);
@@ -106,32 +105,6 @@ code { font-family: var(--mono); overflow-wrap: anywhere; }
 }
 .chip:hover { border-color: var(--lime); color: var(--lime); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
-/* The label wraps the field, or the field sits between an icon and a button. */
-.search-field {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 16px;
-  border: 1px solid #5d6656;
-  border-radius: 12px;
-  background: var(--ink-card);
-}
-.search-field:focus-within { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
-.search-icon { color: var(--lime); font-size: 28px; line-height: 1; }
-.search-field input {
-  flex: 1;
-  width: 100%;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  color: var(--paper);
-  font-size: 16px;
-}
-.search-field input::placeholder { color: var(--muted); opacity: 1; }
-.search-field input::-webkit-search-cancel-button { filter: grayscale(1) invert(.7); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -3,8 +3,7 @@ import { repositories } from '../core/plugins.mjs';
 import { Constellation } from '../visuals/constellation.mjs';
 import { CountUp, countUpMarkup } from '../visuals/countup.mjs';
 import { ScrollReveal } from '../visuals/reveal.mjs';
-import { FORMS } from './answer.mjs';
-import { dot, sourceCard } from './cards.mjs';
+import { sourceCard } from './cards.mjs';
 import { catalogStats, escapeHTML as esc, link, pluginTone } from './util.mjs';
 
 const FEATURED = [
@@ -26,7 +25,6 @@ function systemPanel({ id, css, label, heading: name, eyebrow, lines }, index, c
 }
 
 export function mapMarkup() {
-  const legend = (plugin, mark, label) => `<a href="?view=sources&plugin=${plugin}" data-nav>${mark}${esc(label)}</a>`;
   return `<section class="hero-map" aria-label="연구 출처 연결 지도">
     <p class="sr-only" id="map-help">방향키로 출처를 고르고 Enter로 엽니다. +와 −로 확대하거나 축소하고, Shift와 방향키로 이동하고, 0으로 초기화합니다.</p>
     <div class="map-stage" tabindex="0" role="slider" aria-label="지도 출처 선택" aria-describedby="map-help"
@@ -36,17 +34,7 @@ export function mapMarkup() {
       <span class="map-tooltip" aria-hidden="true" hidden></span>
     </div>
     <p class="map-fallback" hidden><a href="?view=sources" data-nav>출처 목록 열기 ↗</a></p>
-    <div class="map-legend">${repositories.map(({ id, label }) => legend(id, dot(id), label)).join('')}${legend('shared', '<i class="dot dot-shared" aria-hidden="true"></i>', '두 곳 이상이 참고')}</div>
-    <p class="map-note"></p>
   </section>`;
-}
-
-export function searchMarkup() {
-  return `<form class="hero-search" role="search"><label for="home-search">이 자료, 이미 참고했을까?</label>
-    <div class="search-field"><span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="home-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-describedby="home-search-help">
-      <button type="submit" class="button-lime">찾기</button></div>
-    <p id="home-search-help">${FORMS}</p></form>`;
 }
 
 function featuredSources({ sources }) {
@@ -57,9 +45,8 @@ function featuredSources({ sources }) {
 }
 
 export class AtlasScreen {
-  constructor({ element, catalog, state = {}, onSource, onSearch, animateMetrics = true }) {
-    Object.assign(this, { element, catalog, state, onSource, onSearch, animateMetrics });
-    this.abort = new AbortController();
+  constructor({ element, catalog, state = {}, onSource, animateMetrics = true }) {
+    Object.assign(this, { element, catalog, state, onSource, animateMetrics });
   }
 
   mount() {
@@ -70,7 +57,7 @@ export class AtlasScreen {
         <h1><span class="sr-only">연구 지도</span> <span lang="en">BUILT<br>ON<br><span>RESEARCH<span class="hero-period">.</span></span></span></h1>
         <p class="hero-korean">읽은 연구가,<br><strong>다음 코드가 된다.</strong></p>
         <p class="hero-description">코딩 에이전트용 플러그인 저장소 ${COUNT_KOREAN}이 참고한 논문과 오픈소스, 공식 문서.<br>어디에 어떻게 썼는지 찾아보세요.</p>
-        ${searchMarkup()}<a class="text-link" href="?view=sources" data-nav>전체 자료 둘러보기 <span aria-hidden="true">↗</span></a></div>
+      </div>
       ${mapMarkup()}
       <div class="hero-stats">${stat(stats.papers, '논문')}${stat(stats.projects, '오픈소스·표준')}${stat(stats.articles, '문서·기사')}${stat(stats.shared, '두 곳 이상이 참고')}</div>
       <a href="#systems" class="scroll-cue"><span class="sr-only">저장소별 소개로 내려가기</span><span aria-hidden="true">SCROLL TO CONNECT ↓</span></a></section>
@@ -86,10 +73,6 @@ export class AtlasScreen {
       source => this.onSource(source.id), { topic: this.topic(this.state) });
     this.countUp = new CountUp(this.element, { animate: this.animateMetrics });
     this.reveal = new ScrollReveal(this.element);
-    this.element.querySelector('.hero-search').addEventListener('submit', event => {
-      event.preventDefault();
-      this.onSearch(this.element.querySelector('#home-search').value.trim());
-    }, { signal: this.abort.signal });
   }
 
   topic({ tag }) { return tag ? canonicalTag(this.catalog, tag) : ''; }
@@ -108,7 +91,6 @@ export class AtlasScreen {
   setCatalog(catalog) { this.catalog = catalog; }
 
   destroy() {
-    this.abort.abort();
     this.countUp?.destroy();
     this.reveal?.destroy();
     this.graph?.destroy();

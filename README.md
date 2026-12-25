@@ -19,7 +19,7 @@ The app and its descriptions are in Korean. Titles and quoted lines stay in thei
 
 ## Look something up
 
-Put a web address, an arXiv number, a DOI, a GitHub address, an RFC, ISO or CVE number, or a title into the search box. The arXiv, DOI, conference and PubMed addresses of a paper lead to one entry when they are known to be the same paper; if an address finds nothing, try the title. The name of one of the six repositories, such as `EPCIS`, lists what it cites. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
+Browse the [library](https://technoetic.github.io/reference-atlas/?view=sources) by repository, kind or topic. A [lookup link](https://technoetic.github.io/reference-atlas/?view=sources&q=arXiv+2502.12110) can carry a title, web address, arXiv number, DOI, GitHub address or RFC, ISO or CVE number in its `q` parameter. The arXiv, DOI, conference and PubMed addresses of a paper lead to one entry when they are known to be the same paper. The name of one of the six repositories, such as `EPCIS`, lists what it cites. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
 
 From a terminal you need Git and Python 3.10 or later, and nothing else. If `python` is not found, type `python3`. This downloads the scripts without the pictures:
 

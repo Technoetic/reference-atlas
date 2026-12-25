@@ -101,7 +101,6 @@ export async function openApp(t, { path = '', catalog, pending = null, services 
     },
     choose(filter, value) { inside('#filters').dispatchEvent(sentFrom({ dataset: { filter }, value }, 'change')); },
     async back() { history.go(-1); await settle(); },
-    type(text) { inside('#source-search').value = text; inside('#source-search').dispatchEvent(new Event('input')); },
   };
 }
 

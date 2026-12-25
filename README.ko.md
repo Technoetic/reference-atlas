@@ -19,7 +19,7 @@
 
 ## 자료 찾기
 
-웹 주소, arXiv 번호, DOI, GitHub 주소, RFC·ISO·CVE 번호, 제목을 찾기 칸에 넣습니다. 한 논문의 arXiv·DOI·학회·PubMed 주소는 같은 논문으로 확인된 것이면 한 카드로 이어집니다. 주소로 찾지 못하면 제목으로 다시 찾아보세요. `EPCIS`처럼 저장소 이름을 넣으면 그 저장소가 참고한 자료가 나옵니다. 그 밖의 말은 제목, 설명, 인용문에서 찾고, 한국어와 영어를 모두 알아봅니다.
+[출처 탐색](https://technoetic.github.io/reference-atlas/?view=sources)에서 저장소, 종류, 주제별로 자료를 좁힐 수 있습니다. [논문 예시](https://technoetic.github.io/reference-atlas/?view=sources&q=arXiv+2502.12110)처럼 주소의 `q` 값으로 제목, 웹 주소, arXiv 번호, DOI, GitHub 주소, RFC·ISO·CVE 번호를 공유할 수도 있습니다. 한 논문의 arXiv·DOI·학회·PubMed 주소는 같은 논문으로 확인된 것이면 한 카드로 이어집니다. `EPCIS`처럼 저장소 이름을 지정하면 그 저장소가 참고한 자료가 나옵니다. 그 밖의 말은 제목, 설명, 인용문에서 찾고, 한국어와 영어를 모두 알아봅니다.
 
 터미널에서는 Git과 Python 3.10 이상만 있으면 됩니다. `python`을 찾지 못하면 `python3`로 적습니다. 아래 명령은 그림을 빼고 스크립트만 받습니다.
 

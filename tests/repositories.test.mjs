@@ -35,7 +35,7 @@ test('no name and no style belongs to two repositories', () => {
   assert.equal(new Set(repositories.map(row => row.css)).size, repositories.length);
 });
 
-test('the map has a hub and a legend link for each repository, in a colour of its own', async () => {
+test('the map has a labelled hub for each repository, in a colour of its own', async () => {
   const map = mapMarkup();
   const [tokens, base, styles] = await Promise.all(['tokens', 'base', 'constellation'].map(name => read(`styles/${name}.css`)));
   const token = name => {
@@ -45,10 +45,8 @@ test('the map has a hub and a legend link for each repository, in a colour of it
   const hubs = [...map.matchAll(/<div class="map-hub hub-([\w-]+)" data-plugin="([^"]+)" data-tone="(\d)"[^>]*><b>(.*?)<\/b>/g)];
   assert.deepEqual(hubs.map(([, css, id, tone, name]) => [css, id, Number(tone), name.replaceAll('<br>', ' ')]),
     repositories.map(({ id, css, heading }) => [css, id, pluginTone(id), escapeHTML(heading.join(' '))]));
-  for (const { id, label } of repositories) {
+  for (const { id } of repositories) {
     const tone = pluginTone(id);
-    const link = map.match(new RegExp(`<a href="\\?view=sources&plugin=${id}"[^>]*>(.*?)</a>`))?.[1] ?? '';
-    assert.ok(link.includes(`data-tone="${tone}"`) && link.endsWith(escapeHTML(label)), `legend of ${id}: ${link}`);
     assert.equal(TONES[id], token(`--tone-${tone}`), `${id} on the canvas and in the styles`);
     assert.ok(base.includes(`[data-tone="${tone}"] { --tone: var(--tone-${tone}); }`), id);
   }

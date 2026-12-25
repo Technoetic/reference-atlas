@@ -57,21 +57,22 @@ test('choosing one repository ends the comparison of two', async t => {
   assert.equal(location.search, '?view=sources&plugin=agentic-vault');
 });
 
-test('typing is gathered, replaces the address and never leaves the page for a new build', async t => {
+test('following a saved query and returning to all sources stays within the current build', async t => {
   const page = await openApp(t, { path: '?view=sources&page=3', catalog: sampleCatalog(), pending: 'B' });
-  for (const text of ['P', 'Pa', 'Paper 0']) page.type(text);
-  assert.equal(param('q'), null, 'nothing is drawn for each letter');
-  await new Promise(resolve => setTimeout(resolve, 160));
-  assert.equal(param('q'), 'Paper 0');
+  page.follow('?view=sources&q=Paper+07');
+  assert.equal(param('q'), 'Paper 07');
   assert.equal(param('page'), null);
-  assert.equal(page.length(), 1);
+  assert.equal(page.inside('#result-count').textContent, '1');
+  page.follow('?view=sources');
+  assert.equal(param('q'), null);
+  assert.equal(page.inside('#result-count').textContent, '63');
   assert.deepEqual(page.documents, []);
 });
 
-test('letters still waiting are kept when the reader clicks a card first', async t => {
-  const page = await openApp(t, { path: '?view=sources', catalog: sampleCatalog() });
-  page.type('Paper 07');
-  page.follow('?view=sources&source=arxiv:2601.10007');
+test('opening a card from a saved query and going back keep its query', async t => {
+  const page = await openApp(t, { path: '?view=sources&q=Paper+07', catalog: sampleCatalog() });
+  const href = page.inside('#source-results').innerHTML.match(/href="([^"]+)"[^>]*data-source=/)[1];
+  page.follow(href.replaceAll('&amp;', '&'));
   assert.equal(param('q'), 'Paper 07');
   assert.equal(param('source'), 'arxiv:2601.10007');
   await page.back();
@@ -257,8 +258,8 @@ test('quotations that could not be read are missed in one line, and the next sea
   assert.ok(screenText(page).context.endsWith(line), 'what was found stands');
   assert.equal(screenText(page).count, '1');
   fail = false;
-  // Enter on the same words tries again too.
-  page.inside('.search-form').dispatchEvent(new Event('submit', { cancelable: true }));
+  // Changing the filter retries the outstanding quotation request.
+  page.choose('kind', 'paper');
   await page.settle();
   now = screenText(page);
   assert.equal(asked, 3);
