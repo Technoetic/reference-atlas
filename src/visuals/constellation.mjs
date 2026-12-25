@@ -6,6 +6,15 @@ const TAU = 2 * Math.PI;
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 const pluginsFor = source => [...new Set((source.uses || []).map(use => use.plugin))];
 
+// Six hubs form a hexagon that leaves the centre free for shared sources.
+// Any other number is spread around an ellipse. Values are percentages.
+const HEXAGON = [[29, 18], [71, 18], [81, 48], [19, 48], [29, 78], [71, 78]];
+export function hubPosition(index, count) {
+  if (count === HEXAGON.length) return HEXAGON[index];
+  const angle = TAU * (index / count - .25);
+  return [50 + 33 * Math.cos(angle), 48 + 31 * Math.sin(angle)];
+}
+
 // Sample along concentric orbits, keeping hit targets away from labels and one another.
 export function orbitSlots(width, height, hubs) {
   const cx = width / 2, cy = height / 2, slots = [];
@@ -63,6 +72,12 @@ export class Constellation {
       this.schedule();
     }, options);
     this.labels = [...element.querySelectorAll('.map-hub')];
+    this.labels.forEach((label, i) => {
+      const [x, y] = hubPosition(i, this.labels.length);
+      label.style.setProperty('--hub-x', `${x}%`);
+      label.style.setProperty('--hub-y', `${y}%`);
+    });
+    this.note = find('.map-note');
     this.stage.addEventListener('keydown', event => this.keydown(event), options);
     this.listenPointer(options);
     this.setTopic(topic);
@@ -157,10 +172,17 @@ export class Constellation {
     })), slots, this.hubs);
     this.selected = this.visibleList.indexOf(previous);
     this.stage.setAttribute('aria-valuemax', this.visibleList.length);
+    this.note.textContent = this.describe();
     this.move(this.dx, this.dy);
     // Resizing clears the canvas. Paint in this layout pass even when the
     // browser throttles the next frame (for example in a background window).
     if (width && height && this.visible && !document.hidden) this.paint();
+  }
+
+  describe() {
+    const total = this.matches.length, drawn = this.visibleList.length;
+    const topic = this.topic ? `‘${this.topic}’ 자료 ` : '자료 ';
+    return total === drawn ? `${topic}${total}건을 모두 그렸습니다.` : `${topic}${total}건 가운데 ${drawn}건을 그렸습니다.`;
   }
 
   project(point) {
@@ -311,10 +333,12 @@ export class Constellation {
       const clicked = event.type === 'pointerup' && !drag.moved;
       drag = null;
       this.stage.toggleAttribute('data-dragging', false);
-      if (clicked) {
-        this.choose(this.hit(event));
-        this.open();
-      }
+      if (!clicked) return;
+      const index = this.hit(event);
+      // A finger cannot hover, so its first tap only shows the name.
+      const named = event.pointerType !== 'touch' || index === this.selected;
+      this.choose(index);
+      if (named) this.open();
     };
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) this.stage.addEventListener(type, release, options);
     this.stage.addEventListener('pointerleave', () => this.preview(-1), options);

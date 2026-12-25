@@ -1,0 +1,25 @@
+name: 빠진 자료 알리기 (Report a missing source)
+description: 저장소 여섯 곳의 문서에 있는데 여기서 찾을 수 없을 때. One of the six repositories cites it, but the atlas does not have it.
+title: '빠진 자료: '
+body:
+  - type: input
+    id: source
+    attributes:
+      label: 자료의 주소나 번호 (Address or number of the source)
+      placeholder: https://arxiv.org/abs/2502.12110
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: 인용한 문서의 주소 (Where is it cited?)
+      description: 저장소 문서의 GitHub 주소. 줄 번호까지 있으면 더 좋습니다. A GitHub address, with the line if you have it.
+      placeholder: https://github.com/Technoetic/agentic-vault/blob/main/docs/…#L10
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 더 알려 줄 것 (Anything else?)
+    validations:
+      required: false

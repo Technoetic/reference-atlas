@@ -1,12 +1,9 @@
+import { PLUGINS } from '../core/plugins.mjs';
+
 // Deterministic source positions keep pointer and keyboard targets fixed as light travels.
-export const TONES = {
-  'agentic-vault': '#d3fc70',
-  'semantic-crosscheck': '#c3b0f6',
-  'node-pg-defense': '#ffbf83',
-  'decision-router': '#79d8e5',
-  'epcis': '#ff9eb2',
-  'bqa': '#f5df93',
-};
+// The canvas needs plain hex values; styles/tokens.css lists the same eight as --tone-1 to --tone-8.
+const PALETTE = ['#d3fc70', '#c3b0f6', '#ffbf83', '#79d8e5', '#ff9eb2', '#f5df93', '#9fe3b4', '#a9c1ff'];
+export const TONES = Object.fromEntries(Object.keys(PLUGINS).map((id, i) => [id, PALETTE[i % PALETTE.length]]));
 const WHITE = '#f5f8ee';
 const TAU = Math.PI * 2;
 

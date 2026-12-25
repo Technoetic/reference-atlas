@@ -1,30 +1,59 @@
-# Reference Atlas card artwork
+# Card pictures
 
-Each public source has one full-size WebP assigned to its canonical ID. The catalog, image manifest and JavaScript index share that ID. An alias link resolves to the canonical record. Entries with `archivedAliasOf` retain their historical artwork for audit. Only the canonical record appears in the catalog. A new, unassigned ID gets a text cover until it has its own illustration.
+Every public card has its own picture, called a cover. It illustrates the subject of the source. It is not a figure from the source, and positions, counts and heights in it mean nothing.
 
-## Studio editions
+## What a cover is
 
-The [artwork manifest](card-artwork-unique-prompts.json) identifies the studio editions with `generationMode` set to `procedural 3D`. Each has its own geometry in [cover_scenes.py](../scripts/cover_scenes.py). Its `EDITIONS` entry gives the source ID, short caption, visual concept, camera orientation and background pigment. The scenes illustrate the cited subjects. Positions, sample counts and heights are illustrative and have no quantitative interpretation.
+One row in [artwork.json](artwork.json) and one file in `media/cards/`.
 
-[art_studio.py](../scripts/art_studio.py) builds the surfaces, renders depth and normals, shades the materials and applies bloom and fine grain. The renderer uses no external textures, meshes or web services. Each master is 1440 × 960 pixels. The manifest records the SHA-256 of the RGB bytes in row-major order and a separate SHA-256 of the delivered 960 × 640 WebP. The `prompt` field for a studio edition is its art direction. Historical image commissions retain their own prompts and provenance.
+| Field | Meaning |
+|---|---|
+| `number` | the cover's own number, never used again for something else |
+| `source` | the id of a record in `data/registry.source.json` |
+| `caption` | the short name on the card |
+| `file`, `sha256` | the picture, a lossy WebP of 960 x 640, and its hash |
+| `made` | `procedural`: drawn by code in this repository. `image-model`: made once by an image generator, only the file exists |
+| `idea` | one sentence about what the picture shows |
+| `prompt` | what the image generator was asked, only for `image-model` |
 
-## Rebuild or extend
+`src/screens/artwork-index.mjs` tells the app which picture belongs to which public card. It is written from `artwork.json`, never by hand. A record without a public card (only a name is known, or its address is gone) keeps its row and file, but the picture is not published.
 
-The site build and tests use the checked-in files. For optional rendering, the environment used here was Python 3.12.10, NumPy 2.5.2, SciPy 1.18.1, Numba 0.68.1 and Pillow 12.3.0. Numeric libraries and WebP encoders can affect byte-level reproducibility on other machines.
+## Add or redraw a cover
 
-1. For a new edition, choose an unused index and add the source ID, caption and concept in `EDITIONS`. Create an independent composition for the subject in `sculpture()`. Keep previous indices stable.
-2. Render one or more previews in the ignored `.private-artwork/` folder. Omit the indices to render the complete studio series.
+Drawing needs Pillow, NumPy, SciPy and Numba. Nothing is downloaded: [art_studio.py](../scripts/art_studio.py) builds the shapes and the light, and each scene is a small function.
+
+1. Write a scene in `scripts/covers/cards_<first>_<last>.py`. `@edition` takes the number, the source id, the caption, the idea, the camera and the light. To redraw a cover, change its scene. A scene here also wins over an older one with the same number in `cover_scenes.py` and over an `image-model` picture.
+2. Draw it into the ignored folder `.private-artwork/` and look at it, at full size and as small as on a card.
 
    ```sh
-   python scripts/render_cards.py 414 441
+   python scripts/render_cards.py preview 821 822
    ```
 
-3. Review the WebPs at full size and at card size. Check the subject against its public evidence and compare nearby cards for accidental visual repetition.
-4. Apply only the reviewed editions and verify the assignments.
+3. Put it into the app. This writes the file, the row and the index. If the caption changed, the old file goes. If a rule below would break, nothing is written and the reason is printed.
 
    ```sh
-   python scripts/render_cards.py --apply 414 441
-   node --test tests/artwork-uniqueness.test.mjs
+   python scripts/render_cards.py add 821 822
    ```
 
-The apply step checks preview identity, concept and file hash before writing the assigned WebPs and updating the manifest and JavaScript index. A citation-only refresh keeps the original `generationEvidenceUrls` and follows the new snapshot in `currentEvidenceUrls` and `evidenceUrls`. No rerender is needed for an evidence refresh.
+`add` uses an existing preview only while its scene is unchanged, so it is safe, and quick, to name covers that need no change. On another machine the same scene can give slightly different bytes. That is fine: the row records the file that was made.
+
+## Without drawing
+
+These two need only Python:
+
+```sh
+python scripts/render_cards.py index
+python scripts/render_cards.py check
+```
+
+Run `index` after the set of public cards changed. If a record got another id, change it in the scene and run `add`; for an `image-model` cover change `source` in `artwork.json` and run `index`. To drop a cover, delete its row and its file and run `index`.
+
+`check` prints one line per problem and exits with 1 when there is any:
+
+- a public card without a cover, or a cover for a record that does not exist
+- two covers with the same source, file, picture, caption or idea
+- a file in `media/cards/` that no row names, or a row whose file is missing or was changed
+- a picture that is not a whole 960 x 640 lossy WebP, or is 2 MiB or larger
+- an index that differs from what `index` would write
+
+The tests in `tests/test_artwork.py` run the same check. It cannot see that two pictures merely look alike, so compare a new cover with its neighbours yourself.

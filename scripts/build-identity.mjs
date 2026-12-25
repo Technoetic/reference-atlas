@@ -1,6 +1,18 @@
-import {createHash} from 'node:crypto';
-export function calculateBuildIdentity(html,entries){
-  const normalize=value=>value.replace(/\r\n?/g,'\n');
-  const sorted=entries.map(([name,text])=>[name.replaceAll('\\','/'),normalize(text)]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
-  return createHash('sha256').update(normalize(html)+sorted.map(([name,text])=>name+'\n'+text).join('\n')).digest('hex').slice(0,16);
+import { createHash } from 'node:crypto';
+
+export const sha256 = data => createHash('sha256').update(data).digest('hex');
+
+// Long enough that two of a few thousand files never share a name by accident.
+export const contentHash = data => sha256(data).slice(0, 12);
+
+export const unixText = text => text.replace(/\r\n?/g, '\n');
+
+export const hashedName = (file, hash) => file.replace(/\.([a-z0-9]+)$/i, `.${hash}.$1`);
+
+// One value for a set of named contents, the same on Windows and Linux.
+export function calculateBuildIdentity(html, entries) {
+  const files = entries
+    .map(([name, text]) => [name.replaceAll('\\', '/'), unixText(text)])
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
+  return sha256(JSON.stringify([unixText(html), files])).slice(0, 16);
 }

@@ -1,1 +1,57 @@
-:root{--ink:#10130f;--ink-soft:#171c16;--ink-card:#1a2018;--paper:#f4f5ed;--muted:#9bA294;--line:rgba(225,234,214,.16);--lime:#d3fc70;--violet:#c3b0f6;--orange:#ffbf83;--aqua:#79d8e5;--rose:#ff9eb2;--gold:#f5df93;--radius:18px;--gutter:clamp(20px,4.1vw,76px);--font:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;--mono:"Courier New",monospace;--max:1500px;--motion-countup-duration:1400ms;--motion-reveal-duration:520ms;--motion-reveal-stagger:65ms;--motion-reveal-distance:18px;--motion-ease-out:cubic-bezier(.22,1,.36,1)}
+:root {
+  --ink: #10130f;
+  --ink-soft: #171c16;
+  --ink-card: #1a2018;
+  --paper: #f4f5ed;
+  --muted: #a7ae9f;
+  --line: rgba(225, 234, 214, .16);
+  --lime: #d3fc70;
+  --violet: #c3b0f6;
+  --orange: #ffbf83;
+  --aqua: #79d8e5;
+  --rose: #ff9eb2;
+  --gold: #f5df93;
+
+  /* One per citing repository, in the order of src/core/repositories.mjs.
+     src/visuals/orbits.mjs draws the map with the same eight. */
+  --tone-1: var(--lime);
+  --tone-2: var(--violet);
+  --tone-3: var(--orange);
+  --tone-4: var(--aqua);
+  --tone-5: var(--rose);
+  --tone-6: var(--gold);
+  --tone-7: #9fe3b4;
+  --tone-8: #a9c1ff;
+
+  --radius: 18px;
+  --gutter: clamp(20px, 4.1vw, 76px);
+  --max: 1500px;
+  --font: Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --mono: "Courier New", monospace;
+
+  --motion-countup-duration: 1400ms;
+  --motion-reveal-duration: 520ms;
+  --motion-reveal-stagger: 65ms;
+  --motion-reveal-distance: 18px;
+  --motion-ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Ink on paper: browsers drop dark backgrounds, so the text must turn dark. */
+@media print {
+  :root {
+    --ink: #fff;
+    --ink-soft: #fff;
+    --ink-card: #fff;
+    --paper: #111;
+    --muted: #444;
+    --line: #bbb;
+    --lime: #2f5200;
+    --violet: #47318f;
+    --orange: #7a3d00;
+    --aqua: #0b5964;
+    --rose: #8a1f3f;
+    --gold: #6b5200;
+    --tone-7: #1f5f38;
+    --tone-8: #2b3f8f;
+  }
+}

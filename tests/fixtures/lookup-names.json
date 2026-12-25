@@ -1,0 +1,250 @@
+{
+ "about": "Names with ordinary words around them or written without their spaces, 'owner/repository' inside a text, and standards whose number stands in the title of a card, on a catalogue of their own.",
+ "catalog": {
+  "sources": [
+   {
+    "id": "arxiv:2502.12110",
+    "title": "A-MEM: Agentic Memory for LLM Agents",
+    "url": "https://arxiv.org/abs/2502.12110",
+    "keys": [
+     "arxiv:2502.12110"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "arxiv:2406.13352",
+    "title": "AgentDojo: A Dynamic Environment for Agents",
+    "url": "https://arxiv.org/abs/2406.13352",
+    "keys": [
+     "arxiv:2406.13352"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "arxiv:2601.11111",
+    "title": "Position: Agents Should Say What They Read",
+    "url": "https://arxiv.org/abs/2601.11111",
+    "keys": [
+     "arxiv:2601.11111"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "github:pgvector/pgvector",
+    "title": "pgvector/pgvector",
+    "url": "https://github.com/pgvector/pgvector",
+    "keys": [
+     "github:pgvector/pgvector"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/dm-bench",
+    "title": "Data Matrix Benchmark",
+    "url": "https://example.org/url:https://example.org/dm-bench",
+    "keys": [
+     "url:https://example.org/dm-bench"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/docs",
+    "title": "Acme Docs",
+    "url": "https://example.org/url:https://example.org/docs",
+    "keys": [
+     "url:https://example.org/docs"
+    ],
+    "aliases": [
+     "x1.10"
+    ]
+   },
+   {
+    "id": "iso:15415",
+    "title": "ISO/IEC 15415:2024 Bar code symbol print quality",
+    "url": "https://www.iso.org/standard/76584.html",
+    "keys": [
+     "iso:15415"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "iso:15426-1",
+    "title": "ISO/IEC 15426-1:2023 Bar code verifier conformance",
+    "url": "https://www.iso.org/standard/83389.html",
+    "keys": [
+     "iso:15426-1"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/guide",
+    "title": "Verification Guide (ISO/IEC 15415 / ISO/IEC 15416)",
+    "url": "https://example.org/url:https://example.org/guide",
+    "keys": [
+     "url:https://example.org/guide"
+    ],
+    "aliases": []
+   },
+   {
+    "id": "url:https://example.org/module",
+    "title": "Acme Crypto Module 3.5: FIPS 140-3 validated, post-quantum included",
+    "url": "https://example.org/module",
+    "keys": [
+     "url:https://example.org/module"
+    ],
+    "aliases": []
+   }
+  ],
+  "cited": [
+   {
+    "keys": [
+     "name:memgpt"
+    ],
+    "title": "MemGPT"
+   },
+   {
+    "keys": [
+     "iso:9001"
+    ],
+    "title": "ISO 9001"
+   },
+   {
+    "keys": [
+     "name:iso 13485 fda 21 cfr part 11"
+    ],
+    "title": "ISO 13485 & FDA 21 CFR Part 11"
+   },
+   {
+    "keys": [
+     "github:acme/only-named"
+    ],
+    "title": "acme/only-named"
+   },
+   {
+    "keys": [
+     "doi:10.6028/nist.fips.140-3"
+    ],
+    "title": "FIPS 140-3: Security Requirements for Cryptographic Modules"
+   }
+  ]
+ },
+ "answers": {
+  "possible name arxiv:2406.13352": [
+   "AgentDojo",
+   "AgentDojo paper",
+   "the official AgentDojo code repository",
+   "AgentDojo 논문",
+   "AgentDojo 저장소",
+   "AgentDojo 이미 참고했나?",
+   "AgentDojo를 이미 인용했나요?",
+   "AgentDojo 봤나요",
+   "AgentDojo 있나요",
+   "AgentDojo 참고했어?",
+   "AgentDojo 썼나",
+   "have we cited AgentDojo",
+   "Do we already use AgentDojo?",
+   "「AgentDojo」은 이미 참고한 자료인가?"
+  ],
+  "possible name arxiv:2502.12110": [
+   "A-MEM paper",
+   "A-MEM 저장소",
+   "have we cited the A-MEM paper before?",
+   "AMEM",
+   "AMEM 논문 이미 참고했나?",
+   "AMem: Agentic Memory for LLMAgents"
+  ],
+  "possible related arxiv:2502.12110": [
+   "https://github.com/WujiangXu/A-mem",
+   "github:someone/a_mem"
+  ],
+  "possible related arxiv:2406.13352": [
+   "https://github.com/ethz-spylab/agentdojo/tree/main"
+  ],
+  "possible name url:https://example.org/dm-bench": [
+   "Data Matrix Benchmark",
+   "Data Matrix benchmark 논문"
+  ],
+  "possible name url:https://example.org/docs": [
+   "Acme Docs",
+   "official Acme docs",
+   "x1.10",
+   "X 1.10"
+  ],
+  "possible mentioned github:pgvector/pgvector": [
+   "GitHub - pgvector/pgvector: Open-source vector similarity search for Postgres",
+   "pgvector/pgvector 저장소",
+   "uses: pgvector/pgvector@v0.8"
+  ],
+  "cited mentioned github:acme/only-named": [
+   "GitHub - acme/only-named: a tool"
+  ],
+  "known identifier iso:15415": [
+   "ISO/IEC 15415:2011",
+   "ISO 15415",
+   "iso:15415"
+  ],
+  "known identifier iso:15426-1": [
+   "ISO/IEC 15426-1"
+  ],
+  "possible related iso:15426-1": [
+   "ISO/IEC 15426-2:2023",
+   "ISO/IEC 15426"
+  ],
+  "possible mentioned iso:15415": [
+   "ISO 15415 grade B",
+   "KS X ISO/IEC 15415 개정판을 봤나요"
+  ],
+  "possible related url:https://example.org/guide": [
+   "ISO/IEC 15416:2025"
+  ],
+  "cited identifier iso:9001": [
+   "ISO 9001",
+   "ISO 9001:2015"
+  ],
+  "cited mentioned iso:9001": [
+   "ISO 9001 certified"
+  ],
+  "cited related name:iso 13485 fda 21 cfr part 11": [
+   "ISO 13485:2016"
+  ],
+  "not_found - -": [
+   "Nobody paper",
+   "Nobody 논문을 이미 참고했나요?",
+   "Data Matrix paper",
+   "source code",
+   "논문",
+   "and/or",
+   "read/write 저장소",
+   "GitHub - nobody/nothing: a tool",
+   "https://github.com/nobody/position",
+   "https://github.com/nobody/a-mem-tools",
+   "mirror.example.net/r/pgvector/pgvector/tags",
+   "ISO 2024",
+   "ISO 18004",
+   "ISO 90011 certified",
+   "x11.0",
+   "We compare multiagentdojo, a dynamic environment for agentsmith, with five other tools."
+  ],
+  "cited name name:memgpt": [
+   "MemGPT 논문",
+   "Mem GPT",
+   "Mem-GPT paper"
+  ],
+  "possible name url:https://example.org/module": [
+   "Acme Crypto Module 3.5: FIPS 140-3 valiadted, post-quantum included",
+   "'Acme Crypto Module 3.5: FIPS 140-3 validated, post-quantum included' 논문을 이미 참고했나요?",
+   "Acme Crypto Module 3.5: FIPS 140-3 validated, postquantum included",
+   "Smith et al. (2025). Acme Crypto Module 3.5: FIPS 140-3 validated, post-quantum included. ACM.",
+   "[3] J. Smith and A. Doe. Acme Crypto Mod- ule 3.5: FIPS 140-3 validated, post-quantum included. In Proc. ACM, 2025.",
+   "[3] J. Smith and A. Doe. Acme Crypto Module 3.5: FIPS 140-3 vali-\ndated, post-quantum included. In Proc. ACM, 2025.",
+   "Smith et al. (2025). Acme Crypto Module 3.5: FIPS 140-3 validated, postquantum included. ACM."
+  ],
+  "cited identifier doi:10.6028/nist.fips.140-3": [
+   "FIPS 140-3"
+  ],
+  "cited mentioned doi:10.6028/nist.fips.140-3": [
+   "FIPS 140-3 인증이 필요한가?",
+   "the FIPS 140-3 standard for cryptographic modules"
+  ]
+ }
+}

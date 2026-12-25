@@ -1,0 +1,380 @@
+[
+  {
+    "about": "arXiv papers as browsers, lists and citations write them",
+    "known": {
+      "arxiv:2502.12110": [
+        "https://arxiv.org/abs/2502.12110",
+        "http://arxiv.org/abs/2502.12110v11",
+        "https://arxiv.org/pdf/2502.12110v1#page=3",
+        "https://arxiv.org/abs/2502.12110?context=cs.CL",
+        "https://www.alphaxiv.org/ko/overview/2502.12110",
+        "https://huggingface.co/papers/2502.12110",
+        "https://www.semanticscholar.org/reader/arXiv:2502.12110",
+        "https://doi.org/10.48550/arXiv.2502.12110",
+        "arXiv:2502.12110 [cs.CL]",
+        "ArXiv: 2502.12110",
+        "arXiv preprint arXiv:2502.12110"
+      ],
+      "doi:10.1103/physrevlett.93.211301": ["https://arxiv.org/abs/astro-ph/0405033", "arXiv:astro-ph/0405033v3", "astro-ph/0405033"],
+      "doi:10.1145/1989284.1989302": ["https://arxiv.org/abs/1101.1110"]
+    },
+    "found": {
+      "arxiv:2502.12110": [
+        "[2502.12110] A-MEM: Agentic Memory for LLM Agents",
+        "arXiv preprint arXiv:2502.12110 (2025)",
+        "Xu, W., Liang, Z., Mei, K., Gao, H., Tan, J., & Zhang, Y. (2025). A-MEM: Agentic memory for LLM agents. arXiv preprint arXiv:2502.12110.",
+        "@article{xu2025mem, title={A-mem: Agentic memory for llm agents}, author={Xu, Wujiang and Liang, Zujie}, journal={arXiv preprint arXiv:2502.12110}, year={2025}}"
+      ]
+    }
+  },
+  {
+    "about": "papers with a DOI on the pages of their publishers",
+    "known": {
+      "doi:10.1145/3654991": [
+        "https://dl.acm.org/doi/10.1145/3654991",
+        "https://dl.acm.org/doi/fullHtml/10.1145/3654991",
+        "https://dl.acm.org/doi/pdf/10.1145/3654991?download=true",
+        "DOI 10.1145/3654991",
+        "DOI:10.1145/3654991."
+      ],
+      "doi:10.1002/stvr.1486": ["https://onlinelibrary.wiley.com/doi/epdf/10.1002/stvr.1486"],
+      "doi:10.1002/(sici)1097-0258(19981130)17:22<2635::aid-sim954>3.0.co;2-c": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-0258(19981130)17:22%3C2635::AID-SIM954%3E3.0.CO;2-C",
+        "10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C"
+      ],
+      "doi:10.1007/s10601-015-9183-0": ["https://link.springer.com/content/pdf/10.1007/s10601-015-9183-0.pdf"],
+      "doi:10.1126/science.adi6000": ["https://www.science.org/doi/full/10.1126/science.adi6000"],
+      "doi:10.18653/v1/d19-1131": ["https://aclanthology.org/D19-1131.pdf", "https://www.aclweb.org/anthology/D19-1131"],
+      "doi:10.1214/20-aos1991": [
+        "https://projecteuclid.org/journals/annals-of-statistics/volume-49/issue-2/Time-uniform-nonparametric-nonasymptotic-confidence-sequences/10.1214/20-AOS1991.full"
+      ],
+      "doi:10.2307/4615733": ["https://www.jstor.org/stable/4615733"],
+      "doi:10.21105/joss.01891": ["https://joss.theoj.org/papers/10.21105/joss.01891"],
+      "doi:10.5281/zenodo.21910571": ["https://zenodo.org/record/21910571/files/data.zip?download=1"],
+      "doi:10.4230/lipics.time.2018.2": ["https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2018.2"]
+    },
+    "found": {
+      "doi:10.3390/app12052291": ["https://www.mdpi.com/2076-3417/12/5/2291"]
+    }
+  },
+  {
+    "about": "GitHub repositories, renamed and moved ones included",
+    "known": {
+      "github:wujiangxu/a-mem-sys": [
+        "https://github.com/WujiangXu/A-mem-sys.git",
+        "git@github.com:WujiangXu/A-mem-sys.git",
+        "https://raw.githubusercontent.com/WujiangXu/A-mem-sys/main/README.md",
+        "https://github.com/WujiangXu/A-mem-sys?tab=readme-ov-file",
+        "WujiangXu/A-mem-sys"
+      ],
+      "github:pgvector/pgvector": ["https://github.com/pgvector/pgvector/releases/tag/v0.8.2", "https://github.com/pgvector/pgvector/issues/821#issuecomment-1", "pgvector/pgvector"],
+      "github:technoetic/harness107": ["https://github.com/Technoetic/harness107", "https://github.com/Technoetic/harness14"],
+      "github:gastownhall/beads": ["https://github.com/steveyegge/beads"],
+      "github:affaan-m/ecc": ["https://github.com/affaan-m/everything-claude-code", "affaan-m/everything-claude-code"],
+      "github:treeverse/dvc": ["https://github.com/iterative/dvc"],
+      "github:pqca/cbomkit": ["https://github.com/cbomkit/cbomkit"],
+      "github:cyclonedx/cdxgen": ["https://github.com/CycloneDX/cdxgen/blob/master/docs/ADVANCED.md"]
+    }
+  },
+  {
+    "about": "packages and project pages of a repository",
+    "known": {
+      "url:https://www.npmjs.com/package/pg": ["https://www.npmjs.com/package/pg", "npm:pg"]
+    },
+    "found": {
+      "github:rdflib/pyshacl": ["https://pypi.org/project/pyshacl/"],
+      "github:vitaly-t/pg-promise": ["https://www.npmjs.com/package/pg-promise"],
+      "github:timescale/pgspot": ["https://pypi.org/project/pgspot/0.8.1/"],
+      "github:oxigraph/oxigraph": ["https://pypi.org/project/pyoxigraph/"],
+      "github:paulmillr/noble-post-quantum": ["@noble/post-quantum", "npm install @noble/post-quantum"],
+      "github:w3c/data-shapes": ["https://w3c.github.io/data-shapes/shacl/"]
+    }
+  },
+  {
+    "about": "RFCs and Internet-Drafts",
+    "known": {
+      "doi:10.17487/rfc8446": [
+        "https://datatracker.ietf.org/doc/html/rfc8446",
+        "https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.8",
+        "https://www.rfc-editor.org/errata/rfc8446",
+        "https://tools.ietf.org/html/rfc8446#section-4.2",
+        "https://doi.org/10.17487/RFC8446",
+        "RFC 8446",
+        "RFC8446",
+        "[RFC8446]",
+        "RFC 8446."
+      ],
+      "url:https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem": [
+        "https://www.ietf.org/archive/id/draft-ietf-tls-mlkem-05.html",
+        "https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/05/",
+        "draft-ietf-tls-mlkem-05"
+      ],
+      "url:https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem": [
+        "https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/",
+        "https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11",
+        "draft-connolly-cfrg-xwing-kem-10"
+      ]
+    },
+    "found": {
+      "doi:10.17487/rfc8446": ["RFC 8446 section 4.2", "RFC 8446에 따르면", "TLS 1.3 (RFC 8446)"]
+    }
+  },
+  {
+    "about": "publications of NIST, IACR, W3C and ISO",
+    "known": {
+      "doi:10.6028/nist.fips.203": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf",
+        "https://doi.org/10.6028/NIST.FIPS.203",
+        "FIPS PUB 203",
+        "FIPS203"
+      ],
+      "doi:10.6028/nist.sp.800-227": ["https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf", "NIST Special Publication 800-227"],
+      "url:https://csrc.nist.gov/pubs/sp/800/38/d/final": ["https://csrc.nist.gov/publications/detail/sp/800-38d/final", "NIST SP 800-38D"],
+      "doi:10.6028/nist.ir.8547": ["https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf"],
+      "doi:10.6028/nist.cswp.39": ["https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-crypto-agility/2pd", "NIST CSWP 39"],
+      "doi:10.6028/nist.sp.800-63b-4": ["https://pages.nist.gov/800-63-4/sp800-63b/authenticators/", "NIST SP 800-63B-4"],
+      "url:https://eprint.iacr.org/2020/1525": ["https://eprint.iacr.org/2020/1525.pdf", "https://ia.cr/2020/1525", "Cryptology ePrint Archive, Paper 2020/1525", "IACR ePrint 2020/1525"],
+      "url:https://eprint.iacr.org/2024/039": ["https://eprint.iacr.org/2024/39"],
+      "url:https://www.w3.org/TR/shacl": ["https://www.w3.org/TR/shacl/#validation-report", "https://www.w3.org/TR/2017/REC-shacl-20170720/", "http://www.w3.org/TR/shacl"],
+      "url:https://www.w3.org/TR/prov-dm": ["https://www.w3.org/TR/2013/REC-prov-dm-20130430/"],
+      "url:https://www.iso.org/standard/78819.html": ["https://www.iso.org/standard/78819.html", "https://www.iso.org/ko/standard/78819.html"]
+    },
+    "found": {
+      "doi:10.6028/nist.fips.203": ["FIPS 203 (ML-KEM)", "ML-KEM"],
+      "doi:10.6028/nist.sp.800-63b-4": ["https://pages.nist.gov/800-63-3/sp800-63b.html", "NIST SP 800-63B", "SP 800-63B Revision 4"],
+      "url:https://www.w3.org/TR/shacl": ["W3C SHACL"],
+      "url:https://www.iso.org/standard/78819.html": ["ISO/IEC 24458:2022"]
+    }
+  },
+  {
+    "about": "vulnerabilities on the pages of other databases",
+    "known": {
+      "cve:CVE-2025-32711": [
+        "https://nvd.nist.gov/vuln/detail/cve-2025-32711",
+        "https://www.cve.org/CVERecord?id=CVE-2025-32711",
+        "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-32711",
+        "CVE-2025-32711"
+      ],
+      "cve:CVE-2025-1094": ["https://www.postgresql.org/support/security/CVE-2025-1094/", "https://ubuntu.com/security/CVE-2025-1094", "https://osv.dev/vulnerability/CVE-2025-1094"]
+    },
+    "found": {
+      "cve:CVE-2025-32711": ["CVE-2025-32711 (EchoLeak)", "CVE-2025-32711 취약점", "EchoLeak (CVE-2025-32711)"],
+      "cve:CVE-2025-1094": [
+        "https://www.tenable.com/cve/CVE-2025-1094",
+        "https://www.rapid7.com/blog/post/2025/02/13/cve-2025-1094-postgresql-psql-sql-injection-fixed/",
+        "https://nvd.nist.gov/vuln/search/results?query=CVE-2025-1094"
+      ]
+    }
+  },
+  {
+    "about": "videos, proceedings, data sets and documentation",
+    "known": {
+      "url:https://www.youtube.com/watch?v=iysCcCRKZA4": ["https://youtu.be/iysCcCRKZA4?si=abcdef", "https://m.youtube.com/watch?v=iysCcCRKZA4&t=30s"],
+      "url:https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai": ["https://www.usenix.org/conference/osdi14/presentation/pillai"],
+      "url:https://papers.neurips.cc/paper_files/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html": [
+        "https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf"
+      ],
+      "url:https://proceedings.mlr.press/v267/patil25a.html": ["https://proceedings.mlr.press/v267/patil25a/patil25a.pdf"],
+      "url:https://huggingface.co/datasets/princeton-nlp/SWE-bench": ["https://huggingface.co/datasets/princeton-nlp/SWE-bench/viewer/default/test"],
+      "url:https://www.sqlite.org/wal.html": ["https://sqlite.org/wal.html"],
+      "url:https://diataxis.fr/": ["diataxis.fr", "https://diataxis.fr"]
+    },
+    "found": {
+      "url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html": ["https://www.postgresql.org/docs/current/ddl-rowsecurity.html", "https://www.postgresql.org/docs/16/ddl-rowsecurity.html"],
+      "url:https://docs.python.org/3/library/re.html": ["https://docs.python.org/ko/3.12/library/re.html"],
+      "url:https://nodejs.org/api/crypto.html": ["https://nodejs.org/docs/latest-v24.x/api/crypto.html"],
+      "url:https://code.claude.com/docs/en/hooks": ["https://code.claude.com/docs/en/hooks.md"],
+      "url:https://nodejs.org/en/blog/release/v24.7.0": ["https://nodejs.org/ko/blog/release/v24.7.0"],
+      "url:https://peps.python.org/pep-0578": ["PEP 578"],
+      "url:https://www.unicode.org/reports/tr15/tr15-58.html": ["https://www.unicode.org/reports/tr15/"]
+    }
+  },
+  {
+    "about": "titles as people type them",
+    "found": {
+      "arxiv:2502.12110": [
+        "A-MEM",
+        "a-mem agentic memory for llm agents",
+        "“A-MEM: Agentic Memory for LLM Agents,”",
+        "Agentic Memory for LLM Agents",
+        "A-MEM: Agentic Memory for LLM Agents를",
+        "A-MEM 논문",
+        "[1] W. Xu, Z. Liang, K. Mei, \"A-MEM: Agentic Memory for LLM Agents,\" in Proc. NeurIPS, 2025."
+      ],
+      "arxiv:2501.13956": ["Zep"],
+      "arxiv:2404.06654": ["RULER: What's the Real Context Size of Your Long-Context Language Models?", "RULER: What’s the Real Context Size of Your Long-Context Language Models?"],
+      "arxiv:2610.14224": ["Harness²: Recursive Agent Harnessing for an Open World", "Harness2: Recursive Agent Harnessing for an Open World"],
+      "doi:10.1002/stvr.1486": [
+        "Arcuri, A., & Briand, L. (2014). A Hitchhiker's guide to statistical tests for assessing randomized algorithms in software engineering. Software Testing, Verification and Reliability, 24(3), 219-250."
+      ],
+      "doi:10.2307/4615733": ["Holm-Bonferroni", "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65-70."],
+      "doi:10.1145/1571941.1572114": ["RRF", "Reciprocal rank fusion"],
+      "doi:10.1145/1559845.1559901": ["Why not?"],
+      "url:https://diataxis.fr/": ["Diátaxis", "Diataxis"],
+      "url:https://www.w3.org/TR/shacl": ["Shapes Constraint Language"],
+      "url:https://www.kpqc.or.kr/": ["양자내성암호연구단"],
+      "doi:10.23287/kjdh.2024.1.1.6": ["Kiwi: 통계적 언어 모델과 Skip-Bigram을 이용한 한국어 형태소 분석기 구현"],
+      "github:z3prover/z3": ["Z3"],
+      "github:astral-sh/ty": ["ty"]
+    }
+  },
+  {
+    "about": "titles with a letter wrong or a part missing",
+    "found": {
+      "arxiv:2502.12110": ["A-MEM: Agentic Memmory for LLM Agents"],
+      "doi:10.1145/3654991": ["Keep It Simple: Testing Databases via Diferential Query Plans", "Testing Databases via Differential Query Plans"],
+      "arxiv:2503.18813": ["Defeating prompt injection by design"],
+      "arxiv:2210.11934": ["An Analysis of Fusion Functions for Hybrid Retreival", "An Analysis of Fusion Functions"],
+      "arxiv:2005.04118": ["Beyond accuracy: behavioural testing of NLP models with CheckList"]
+    }
+  },
+  {
+    "about": "works that a repository names without a card",
+    "cited": {
+      "MemGPT": ["MemGPT", "memgpt"],
+      "ISA-95 / IEC 62264": ["ISA-95", "IEC 62264"],
+      "EU Battery Regulation (EU) 2023/1542": ["EU Battery Regulation"],
+      "Semantic Versioning 2.0.0": ["Semantic Versioning", "https://semver.org/spec/v2.0.0.html"],
+      "Keep a Changelog 1.1.0": ["Keep a Changelog", "https://keepachangelog.com/en/1.1.0/"],
+      "GitHub CLI": ["GitHub CLI", "cli/cli", "https://github.com/cli/cli/releases/tag/v2.62.0"],
+      "CC BY 4.0": ["https://creativecommons.org/licenses/by/4.0/"],
+      "XML Schema namespace": ["http://www.w3.org/2001/XMLSchema#"],
+      "CVE-2025-2291": ["CVE-2025-2291", "https://nvd.nist.gov/vuln/detail/CVE-2025-2291", "CVE-2025-2291 취약점"]
+    }
+  },
+  {
+    "about": "addresses of the citing repositories, former names included",
+    "citing": [
+      "https://github.com/Technoetic/semantic-crosscheck",
+      "https://github.com/Technoetic/semantic-crosscheck/blob/main/README.md",
+      "https://github.com/Technoetic/node-pg-defense",
+      "https://github.com/Technoetic/decision-router/releases",
+      "https://github.com/Technoetic/agentic-vault-decision-router",
+      "https://github.com/Technoetic/epcis-cbv",
+      "https://github.com/Technoetic/pg-traceability",
+      "https://github.com/Technoetic/bqa",
+      "https://github.com/Technoetic/mes-barcode-bqa"
+    ]
+  },
+  {
+    "about": "a citing repository written as owner/name",
+    "citing": ["Technoetic/semantic-crosscheck", "Technoetic/pg-traceability"]
+  },
+  {
+    "about": "a NIST publication without the letters SP",
+    "found": {
+      "doi:10.6028/nist.sp.800-227": ["NIST 800-227"],
+      "doi:10.6028/nist.sp.800-38d": ["NIST 800-38D"],
+      "doi:10.6028/nist.sp.800-63b-4": ["NIST 800-63B"]
+    }
+  },
+  {
+    "about": "an address with words before or after it",
+    "found": {
+      "arxiv:2502.12110": [
+        "See https://arxiv.org/abs/2502.12110",
+        "URL: https://arxiv.org/abs/2502.12110",
+        "- https://arxiv.org/abs/2502.12110",
+        "A-MEM https://arxiv.org/abs/2502.12110",
+        "https://arxiv.org/abs/2502.12110 (accessed 2026-12-01)",
+        "Xu et al. A-MEM: Agentic Memory for LLM Agents. https://arxiv.org/abs/2502.12110"
+      ],
+      "doi:10.1145/3654991": [
+        "DOI: https://doi.org/10.1145/3654991",
+        "Ba, J., & Rigger, M. (2024). Keep It Simple: Testing Databases via Differential Query Plans. Proc. ACM Manag. Data 2, 3. https://doi.org/10.1145/3654991"
+      ],
+      "doi:10.17487/rfc8446": [
+        "Rescorla, E., \"The Transport Layer Security (TLS) Protocol Version 1.3\", RFC 8446, DOI 10.17487/RFC8446, August 2018, <https://www.rfc-editor.org/info/rfc8446>."
+      ],
+      "github:wujiangxu/a-mem-sys": ["git clone https://github.com/WujiangXu/A-mem-sys.git"]
+    }
+  },
+  {
+    "about": "an arXiv number or a DOI with words after it",
+    "found": {
+      "arxiv:2502.12110": [
+        "arXiv:2502.12110v11 [cs.CL] 8 Oct 2025",
+        "arXiv:2502.12110 (2025)",
+        "arXiv:2502.12110, 2025",
+        "arXiv:2502.12110 A-MEM: Agentic Memory for LLM Agents",
+        "arXiv:2502.12110 논문"
+      ],
+      "doi:10.1145/3654991": ["doi:10.1145/3654991 (2024)", "doi:10.1145/3654991, 2024"]
+    }
+  },
+  {
+    "about": "a Korean particle after an address, a number or a name",
+    "found": {
+      "arxiv:2502.12110": ["https://arxiv.org/abs/2502.12110에서", "https://arxiv.org/abs/2502.12110를", "arXiv:2502.12110을", "2502.12110이", "A-MEM을"],
+      "doi:10.1145/3654991": ["https://doi.org/10.1145/3654991을", "10.1145/3654991을 참고"],
+      "doi:10.17487/rfc8446": ["RFC 8446을"],
+      "github:wujiangxu/a-mem-sys": ["https://github.com/WujiangXu/A-mem-sys를"],
+      "url:https://www.w3.org/TR/shacl": ["https://www.w3.org/TR/shacl/의"]
+    }
+  },
+  {
+    "about": "another version or language of a page that has a card",
+    "found": {
+      "url:https://ref.gs1.org/standards/epcis/2.0.1": ["https://ref.gs1.org/standards/epcis/", "https://ref.gs1.org/standards/epcis/2.0.0/"],
+      "url:https://ref.gs1.org/standards/tds/2.3.0": ["https://ref.gs1.org/standards/tds/"],
+      "url:https://code.claude.com/docs/en/hooks": ["https://code.claude.com/docs/ko/hooks"],
+      "url:https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2": [
+        "https://platform.claude.com/docs/ko/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"
+      ],
+      "url:https://nodejs.org/api/crypto.html": [
+        "https://nodejs.org/dist/latest-v22.x/docs/api/crypto.html",
+        "https://nodejs.org/download/release/v24.7.0/docs/api/crypto.html"
+      ],
+      "url:https://www.postgresql.org/docs/17/ddl-rowsecurity.html": ["https://www.postgresql.org/docs/9.6/static/ddl-rowsecurity.html"],
+      "url:https://scikit-learn.org/1.8/modules/calibration.html": ["https://scikit-learn.org/stable/modules/calibration.html"],
+      "url:https://patroni.readthedocs.io/": ["https://patroni.readthedocs.io/en/latest/"],
+      "url:https://pip.pypa.io/en/stable/topics/secure-installs": ["https://pip.pypa.io/en/latest/topics/secure-installs/"],
+      "url:https://docs.npmjs.com/cli/v11/commands/npm-sbom": ["https://docs.npmjs.com/cli/v10/commands/npm-sbom"],
+      "url:https://modelcontextprotocol.io/specification/2025-11-25": ["https://modelcontextprotocol.io/specification/2026-07-28", "https://modelcontextprotocol.io/specification/latest"],
+      "url:https://spec.commonmark.org/0.31.2": ["https://spec.commonmark.org/0.30/"],
+      "url:https://www.unicode.org/reports/tr15/tr15-58.html": ["https://unicode.org/reports/tr15/tr15-57.html"],
+      "url:https://www.unicode.org/reports/tr39": ["https://www.unicode.org/reports/tr39/tr39-30.html"]
+    }
+  },
+  {
+    "about": "the former address of a page that has moved",
+    "found": {
+      "url:https://peps.python.org/pep-0578": ["https://www.python.org/dev/peps/pep-0578/"],
+      "url:https://code.claude.com/docs/en/hooks": ["https://docs.claude.com/en/docs/claude-code/hooks", "https://docs.anthropic.com/en/docs/claude-code/hooks"],
+      "url:https://docs.openssl.org/3.0/man1/openssl-ciphers": ["https://www.openssl.org/docs/man3.0/man1/openssl-ciphers.html"]
+    }
+  },
+  {
+    "about": "publisher addresses that hold the number of the paper but not its DOI",
+    "found": {
+      "doi:10.1109/32.988498": ["https://ieeexplore.ieee.org/document/988498"],
+      "doi:10.1109/oncon68412.2025.11384492": ["https://ieeexplore.ieee.org/document/11384492"],
+      "doi:10.1109/rfid64926.2025.11015538": ["https://ieeexplore.ieee.org/abstract/document/11015538"],
+      "doi:10.21203/rs.3.rs-7398424/v1": ["https://www.researchsquare.com/article/rs-7398424/v1"],
+      "doi:10.1609/aaai.v39i11.33217": ["https://ojs.aaai.org/index.php/AAAI/article/view/33217"],
+      "url:https://www.usenix.org/conference/usenixsecurity23/presentation/boucher": ["https://www.usenix.org/system/files/usenixsecurity23-boucher.pdf"],
+      "url:https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai": ["https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-pillai.pdf"],
+      "github:paulmillr/noble-post-quantum": ["https://www.npmjs.com/package/@noble/post-quantum"]
+    }
+  },
+  {
+    "about": "works without a card, written in another way",
+    "cited": {
+      "MemGPT": ["MemGPT: Towards LLMs as Operating Systems"],
+      "CVE-2025-2291": ["https://www.tenable.com/cve/CVE-2025-2291"],
+      "Keep a Changelog 1.1.0": ["https://keepachangelog.com/ko/1.1.0/"],
+      "CC BY 4.0": ["https://creativecommons.org/licenses/by/4.0/deed.ko"]
+    }
+  },
+  {
+    "about": "a citation whose title holds the name of another card",
+    "found": {
+      "arxiv:2505.06416": ["Lumer et al. (2025). \"ScaleMCP: Dynamic and Auto-Synchronizing Model Context Protocol Tools for LLM Agents\""],
+      "arxiv:2611.02017": ["Chang et al. (2026). \"Switch-SWE: Do Coding Agents Hold Focus When Switching Between Unfinished Tasks?\""],
+      "url:https://eprint.iacr.org/2025/904": ["Kosuge et al. (2025). \"The Security of ML-DSA against Fault-Injection Attacks\""],
+      "url:https://eprint.iacr.org/2026/070": ["Guo et al. (2026). \"Unlocking the True Potential of Decryption Failure Oracles: A Hybrid Adaptive-LDPC Attack on ML-KEM Using Imperfect Oracles\""],
+      "doi:10.24963/kr.2026/19": ["Bogaerts et al. (2026). \"Why(-Not)-Provenance for Datalog with Negation\""]
+    }
+  }
+]

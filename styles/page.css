@@ -1,0 +1,384 @@
+/* Pages that work without JavaScript: s/<slug>/, s/ and 404.html. */
+@import './tokens.css';
+
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+a {
+  color: var(--lime);
+  text-underline-offset: 4px;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 1;
+  padding: 12px 20px;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 10px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-header nav {
+  display: flex;
+  gap: 20px;
+}
+
+.page-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.page-header nav a {
+  justify-content: center;
+  min-width: 44px;
+}
+
+.page-header a:hover {
+  color: var(--lime);
+}
+
+.page-header .page-brand {
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px var(--gutter) 64px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+h1 {
+  margin: 28px 0 12px;
+  font-size: clamp(26px, 5vw, 42px);
+  letter-spacing: -.03em;
+}
+
+h2 {
+  margin: 48px 0 16px;
+  font-size: 22px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.summary {
+  margin: 0;
+  font-size: 18px;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--ink-card);
+}
+
+figcaption,
+.note,
+.kind,
+.version,
+.older,
+main > footer {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+figcaption {
+  margin-top: 8px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 24px 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid var(--lime);
+  border-radius: 99px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--lime);
+}
+
+main ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.use {
+  margin-bottom: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-soft);
+}
+
+.version {
+  display: inline-block;
+  min-width: 44px;
+  margin-block: -13px;
+  padding-block: 13px;
+  font-weight: 400;
+}
+
+.purpose {
+  margin: 0;
+}
+
+.caution {
+  margin: 12px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--orange);
+  font-size: 15px;
+}
+
+.caution b {
+  margin-right: 4px;
+  color: var(--orange);
+}
+
+.status {
+  margin-right: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--lime);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.quotes li {
+  margin-top: 18px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+}
+
+blockquote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.place {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+/* Targets of 44 pixels. The negative margin keeps the lines as close as they were. */
+.place a,
+.index a,
+.plain a,
+main > footer p:first-child a {
+  display: inline-block;
+  min-width: 44px;
+  padding-block: 10px;
+}
+
+.place a,
+.index a {
+  margin-block: -6px;
+}
+
+summary {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 0;
+  color: var(--lime);
+  cursor: pointer;
+}
+
+.meanings {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.meanings b {
+  color: var(--paper);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.chips a:hover {
+  border-color: var(--lime);
+}
+
+.summary + .chips {
+  margin-top: 24px;
+}
+
+.index li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 15px;
+}
+
+main > footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: .14em;
+}
+
+.not-found {
+  padding: 8vh 0;
+}
+
+.not-found h1 {
+  margin-top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .skip-link,
+  .page-header,
+  .actions {
+    display: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .quotes li,
+  .index li,
+  .chips a {
+    break-inside: avoid;
+  }
+
+  /* Nobody can unfold paper. */
+  details::details-content {
+    content-visibility: visible;
+  }
+}

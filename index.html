@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="build-id" content="__BUILD_ID__">
-  <meta name="description" content="Agentic Vault, Semantic Crosscheck, Node PG Defense, Decision Router, EPCIS &amp; CBV, BarcodeQA가 참고한 논문·오픈소스·표준·공식 문서와 각 저장소의 인용 근거를 탐색하세요.">
+  <meta name="data-id" content="__DATA_ID__">
+  <meta name="description" content="공개 저장소들이 참고한 논문·오픈소스·표준·공식 문서를 모으고, 어디에 어떻게 썼는지 인용한 줄과 함께 보여 주는 지도입니다. 제목이나 주소를 넣어 이미 참고한 자료인지 찾아보세요.">
   <meta name="theme-color" content="#10130f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Reference Atlas">
   <meta property="og:url" content="https://technoetic.github.io/reference-atlas/">
-  <meta property="og:title" content="REFERENCE ATLAS — Built on research.">
-  <meta property="og:description" content="Agentic Vault, Semantic Crosscheck, Node PG Defense, Decision Router, EPCIS &amp; CBV, BarcodeQA가 참고한 논문·오픈소스·표준·공식 문서와 해당 커밋의 인용문을 찾아보는 공개 연구 지도.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="REFERENCE ATLAS — Built on research.">
-  <meta name="twitter:description" content="Agentic Vault, Semantic Crosscheck, Node PG Defense, Decision Router, EPCIS &amp; CBV, BarcodeQA의 공개 연구 출처 및 커밋 고정 참조 근거 지도.">
+  <meta property="og:title" content="Reference Atlas — 이 자료, 이미 참고했을까?">
+  <meta property="og:description" content="공개 저장소들이 참고한 논문·오픈소스·표준·공식 문서와 인용한 줄을 찾아보는 연구 지도입니다.">
+  <meta property="og:image" content="https://technoetic.github.io/reference-atlas/media/cards/card-003.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://technoetic.github.io/reference-atlas/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310130f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d3fc70' stroke-width='3'/%3E%3Ctext x='20' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' fill='%23f4f5ed'%3Er%3C/text%3E%3Ctext x='36' y='26' font-family='Arial,sans-serif' font-size='18' font-weight='800' fill='%23d3fc70'%3E%E2%86%97%3C/text%3E%3C/svg%3E">
-  <title>REFERENCE ATLAS — Built on research.</title>
+  <title>연구 지도 — Reference Atlas</title>
   <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
@@ -25,12 +26,22 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="?view=atlas" data-nav aria-label="Reference Atlas 홈"><span class="brand-mark" aria-hidden="true">r<span>↗</span></span><span>REFERENCE<br><b>ATLAS</b></span></a>
-    <nav class="main-nav" aria-label="주요 메뉴"><a href="?view=atlas" data-nav data-view="atlas">연구 지도</a><a href="?view=sources" data-nav data-view="sources">출처 탐색</a></nav>
+    <nav class="main-nav" aria-label="주요 메뉴"><a href="?view=atlas" data-nav data-view="atlas">연구 지도</a><a href="?view=sources" data-nav data-view="sources">출처 탐색</a><a href="?view=about" data-nav data-view="about">안내</a></nav>
   </header>
-  <div id="version-notice" class="version-notice" hidden role="status"></div>
-  <main id="main" tabindex="-1"><div class="loading-screen"><span class="loading-orbit" aria-hidden="true"></span><p>연구의 연결망을 펼치는 중입니다.</p></div></main>
-  <footer class="site-footer"><div class="footer-brand">GOOD IDEAS.<br><span>TRACEABLE ROOTS.</span></div><div class="footer-notes"><p>참조의 흔적을 따라,<br>아이디어의 출발점으로.</p><p>공개 저장소의 인용을 정리한 스냅샷입니다.<br>참조는 코드 도입이나 벤치마크 재현을 뜻하지 않습니다.</p><div class="footer-links"><a href="https://github.com/Technoetic/agentic-vault" target="_blank" rel="noopener noreferrer">Agentic Vault ↗</a><a href="https://github.com/Technoetic/semantic-crosscheck" target="_blank" rel="noopener noreferrer">Semantic Crosscheck ↗</a><a href="https://github.com/Technoetic/node-pg-defense" target="_blank" rel="noopener noreferrer">Node PG Defense ↗</a><a href="https://github.com/Technoetic/decision-router" target="_blank" rel="noopener noreferrer">Decision Router ↗</a><a href="https://github.com/Technoetic/epcis-cbv" target="_blank" rel="noopener noreferrer">EPCIS &amp; CBV ↗</a><a href="https://github.com/Technoetic/bqa" target="_blank" rel="noopener noreferrer">BarcodeQA ↗</a><a href="./data/catalog.json" download>JSON ↓</a><a href="./data/catalog.csv" download>CSV ↓</a></div><p class="snapshot-label" id="snapshot-label">공개 출처 · 연구 연결망 · GitHub Pages</p></div></footer>
-  <noscript><p class="noscript">출처 탐색 기능에는 JavaScript가 필요합니다. <a href="./data/catalog.json">공개 출처 JSON</a>을 직접 확인할 수 있습니다.</p></noscript>
+  <div id="version-notice" class="version-notice" role="status" hidden></div>
+  <main id="main" tabindex="-1">
+    <noscript><p class="noscript">지도와 찾기는 JavaScript가 있어야 움직입니다. JavaScript 없이도 <a href="./s/">모든 자료 목록</a>에서 자료마다 요약과 인용한 줄을 읽을 수 있습니다. 목록 파일은 <a href="./data/catalog.json">JSON</a>이나 <a href="./data/catalog.csv">CSV</a>로 받을 수 있습니다.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-brand" lang="en">GOOD IDEAS.<br><span>TRACEABLE ROOTS.</span></p>
+    <div class="footer-notes">
+      <p>참조의 흔적을 따라, 아이디어의 출발점으로.</p>
+      <p>인용한 기록은 코드 도입이나 결과 재현을 뜻하지 않습니다.</p>
+      <ul class="footer-links" id="footer-repositories" aria-label="참고 기록을 모은 저장소"></ul>
+      <div class="footer-links"><a href="?view=about" data-nav>안내</a><a href="?view=about#about-terms" data-nav>이용 조건</a><a href="./s/">모든 자료 목록</a><a href="./data/catalog.json" download>JSON <span aria-hidden="true">↓</span></a><a href="./data/catalog.csv" download>CSV <span aria-hidden="true">↓</span></a><span class="footer-links" id="footer-report"></span></div>
+    </div>
+  </footer>
+  <dialog id="source-detail" class="detail-dialog" aria-labelledby="detail-title"></dialog>
   <script type="module" src="./src/app.mjs"></script>
 </body>
 </html>

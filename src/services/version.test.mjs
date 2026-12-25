@@ -2,71 +2,94 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { VersionService } from './version.mjs';
 
-const response = buildId => ({ ok: true, json: async () => ({ buildId }) });
-const baseURL = 'https://technoetic.github.io/reference-atlas/?view=atlas';
+const baseURL = 'https://example.org/atlas/?view=atlas';
+const reply = buildId => ({ ok: true, json: async () => ({ buildId }) });
 
-test('loaded identity stays A until a clean target navigation receives B', async () => {
-  const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', fetcher: async () => response('B'), navigate: url => navigations.push(url), clock: () => 42 });
-  await service.check();
-  assert.equal(service.loadedBuild, 'A'); assert.equal(service.pending, 'B'); assert.deepEqual(navigations, []);
-  const result = await service.transition('https://technoetic.github.io/reference-atlas/?view=sources&q=memory');
-  assert.equal(result.mode, 'document'); assert.equal(navigations.length, 1);
-  const target = new URL(navigations[0]); assert.equal(target.searchParams.get('view'), 'sources'); assert.equal(target.searchParams.get('q'), 'memory'); assert.equal(target.searchParams.get('_build'), 'B');
+function service(replies, options = {}) {
+  const opened = [], changes = [], calls = [];
+  const sut = new VersionService({
+    baseURL, loadedBuild: 'A',
+    fetcher(url, init) {
+      assert.equal(this, globalThis);
+      calls.push({ url: new URL(url), init });
+      const next = replies[Math.min(calls.length, replies.length) - 1];
+      return next instanceof Error ? Promise.reject(next) : Promise.resolve(next);
+    },
+    go: (url, replace) => opened.push({ url: new URL(url), replace }),
+    onChange: pending => changes.push(pending), ...options,
+  });
+  return { sut, opened, changes, calls };
+}
+
+test('a check reports what it found and never moves the page by itself', async () => {
+  const { sut, opened, changes, calls } = service([reply('A'), reply('B'), new Error('offline')]);
+  assert.equal(await sut.check(), 'current');
+  assert.equal(await sut.check(), 'pending');
+  assert.equal(await sut.check(), 'unavailable');
+  assert.equal(sut.pending, 'B', 'a failed check does not forget a build already seen');
+  assert.deepEqual(changes, [null, 'B']);
+  assert.deepEqual(opened, []);
+  assert.equal(calls[0].init.cache, 'no-store');
+  assert.equal(calls[0].url.pathname, '/atlas/version.json');
 });
 
-test('rollback is a changed identity and not a chronological comparison', async () => {
-  let destination;
-  const service = new VersionService({ baseURL, loadedBuild: 'B', fetcher: async () => response('A'), navigate: url => { destination = url; } });
-  assert.equal((await service.transition('?view=atlas')).mode, 'document'); assert.equal(new URL(destination).searchParams.get('_build'), 'A');
+test('leaving is decided at once from what is already known', async () => {
+  const { sut, opened, calls } = service([reply('B')]);
+  assert.equal(sut.leave('?view=sources'), false);
+  assert.equal(calls.length, 0);
+  await sut.check();
+  assert.equal(sut.leave('?view=sources&q=memory', { replace: true }), true);
+  assert.equal(opened[0].url.search, '?view=sources&q=memory&_build=B');
+  assert.equal(opened[0].replace, true);
 });
 
-test('pending update protects a draft until explicitly cleared', async () => {
-  let dirty = true; const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', hasDraft: () => dirty, fetcher: async () => response('B'), navigate: url => navigations.push(url) });
-  assert.equal((await service.transition('?view=sources')).mode, 'blocked'); assert.deepEqual(navigations, []);
-  dirty = false; assert.equal((await service.transition('?view=sources')).mode, 'document'); assert.equal(navigations.length, 1);
+test('a rollback is a different build too, and returning to the running one clears the notice', async () => {
+  const { sut } = service([reply('B'), reply('A')]);
+  await sut.check();
+  await sut.check();
+  assert.equal(sut.pending, null);
+  assert.equal(sut.leave('?view=sources'), false);
 });
 
-test('input begun while a version request is in flight prevents navigation', async () => {
-  let resolveResponse, dirty = false; const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', hasDraft: () => dirty, fetcher: () => new Promise(resolve => { resolveResponse = resolve; }), navigate: url => navigations.push(url) });
-  const pending = service.transition('?view=sources'); dirty = true; resolveResponse(response('B'));
-  assert.equal((await pending).mode, 'blocked'); assert.deepEqual(navigations, []);
+test('a stale copy that came back for the new address does not reload on every move', async () => {
+  const { sut, opened } = service([reply('B')], { baseURL: 'https://example.org/atlas/?_build=B' });
+  await sut.check();
+  assert.equal(sut.leave('?view=sources'), false);
+  assert.equal(sut.leave('?view=sources', { force: true }), true);
+  assert.equal(opened.length, 1);
 });
 
-test('a failed fresh version check keeps the current application usable', async () => {
-  let fail = false; const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', fetcher: async () => { if (fail) throw new Error('offline'); return response('B'); }, navigate: url => navigations.push(url) });
-  await service.check(); fail = true;
-  assert.equal((await service.transition('?view=sources')).mode, 'internal'); assert.deepEqual(navigations, []);
-});
-
-test('a superseded target cannot trigger a full-document transition', async () => {
-  let resolveResponse, current = true; const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', fetcher: () => new Promise(resolve => { resolveResponse = resolve; }), navigate: url => navigations.push(url) });
-  const pending = service.transition('?view=sources', { isCurrent: () => current }); current = false; resolveResponse(response('B'));
-  assert.equal((await pending).mode, 'stale'); assert.deepEqual(navigations, []);
-});
-
-test('an unchanged identity performs internal navigation without a reload', async () => {
-  const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', fetcher: async () => response('A'), navigate: url => navigations.push(url) });
-  assert.equal((await service.transition('?view=atlas')).mode, 'internal'); assert.deepEqual(navigations, []);
-});
-
-test('a hanging version request is bounded and does not trap navigation', async () => {
-  const navigations = [];
-  const service = new VersionService({ baseURL, loadedBuild: 'A', timeoutMs: 5, fetcher: () => new Promise(() => {}), navigate: url => navigations.push(url) });
-  assert.equal((await service.transition('?view=sources')).mode, 'internal'); assert.equal(service.error, 'unavailable'); assert.deepEqual(navigations, []);
-});
-
-test('version fetch uses the global receiver required by browser-native fetch', async () => {
-  function receiverSensitiveFetch() {
-    if (this !== globalThis) throw new TypeError('Failed to execute fetch on Window: Illegal invocation');
-    return Promise.resolve(response('B'));
+test('odd answers are ignored and checks do not pile up', async () => {
+  for (const odd of ['', 7, '<script>', 'x'.repeat(200)]) {
+    const { sut } = service([reply(odd)]);
+    assert.equal(await sut.check(), 'unavailable');
+    assert.equal(sut.pending, null);
   }
-  const service = new VersionService({ baseURL, loadedBuild: 'A', fetcher: receiverSensitiveFetch });
-  assert.equal(await service.check(), 'B');
-  assert.equal(service.error, null);
+  const { sut, calls } = service([reply('A')]);
+  await Promise.all([sut.check(), sut.check()]);
+  assert.equal(calls.length, 1);
+  assert.equal(await service([reply('B')], { loadedBuild: '__BUILD_ID__' }).sut.check(), 'source');
+});
+
+test('checks run on return to the page, not while it is hidden, and stop when destroyed', t => {
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const { sut } = service([reply('A')]);
+  let count = 0;
+  sut.check = () => { count += 1; };
+  const win = new EventTarget(), doc = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+  sut.attach(win, doc);
+  win.dispatchEvent(new Event('focus'));
+  win.dispatchEvent(new Event('pageshow'));
+  doc.dispatchEvent(new Event('visibilitychange'));
+  t.mock.timers.tick(60_000);
+  assert.equal(count, 5);
+  doc.visibilityState = 'hidden';
+  doc.dispatchEvent(new Event('visibilitychange'));
+  t.mock.timers.tick(60_000);
+  assert.equal(count, 5);
+  doc.visibilityState = 'visible';
+  sut.destroy();
+  win.dispatchEvent(new Event('focus'));
+  t.mock.timers.tick(60_000);
+  assert.equal(count, 5);
 });

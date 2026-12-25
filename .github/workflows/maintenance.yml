@@ -12,6 +12,7 @@ on:
         default: verify
 permissions:
   contents: read
+# One run at a time, so two runs never edit the issue at once.
 concurrency:
   group: atlas-maintenance
   cancel-in-progress: false
@@ -19,64 +20,109 @@ jobs:
   releases:
     if: inputs.task == 'verify' || (github.ref == 'refs/heads/main' && github.event.schedule != '43 20 * * 6' && inputs.task != 'links')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: write
+      issues: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the four release pins and every quoted line
+      - name: Follow the newest releases and check every quotation
+        timeout-minutes: 12
         env:
           GH_TOKEN: ${{ github.token }}
-          SYNC: ${{ github.event_name == 'schedule' || inputs.task == 'sync' }}
-        shell: bash
+          APPLY: ${{ github.event_name == 'schedule' || inputs.task == 'sync' }}
         run: |
-          set -euo pipefail
-          mode=--check
-          if [[ "$SYNC" == "true" ]]; then mode=--apply; fi
-          python3 -B scripts/sync_releases.py "$mode" --report "$RUNNER_TEMP/atlas-report.json"
-      - name: Record the result even when curation is needed
-        if: always()
-        run: |
-          jq -r '"### Release audit · " + .status, "Verified evidence rows: " + ((.verifiedCitations // 0)|tostring), "Review items: " + ((.review // [])|length|tostring)' "$RUNNER_TEMP/atlas-report.json" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: release-review
-          path: ${{ runner.temp }}/atlas-report.json
-          retention-days: 30
-          if-no-files-found: error
-      - name: Submit a data-only update to the required build
+          options=(--report "$RUNNER_TEMP/releases.json")
+          if [[ "$APPLY" == true ]]; then options+=(--apply); fi
+          code=0
+          python3 -B scripts/sync_releases.py "${options[@]}" || code=$?
+          # 3 means that a person has something to decide. The issue says what.
+          [[ $code == 0 || $code == 3 ]]
+      - name: Look for an earlier update that never reached main
+        run: git ls-remote --heads origin 'atlas-refresh/*' | sed 's|.*refs/heads/||' > "$RUNNER_TEMP/stranded.txt"
+      - name: Hand a data-only update to the required build
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.task == 'sync')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! jq -e '.applied == true and .status == "update" and (.review|length == 0)' "$RUNNER_TEMP/atlas-report.json"; then exit 0; fi
+          if [[ "$(jq .changed "$RUNNER_TEMP/releases.json")" != true ]]; then exit 0; fi
           python3 -B scripts/release_history.py
-          git add -- data/registry.source.json data/catalog.json data/catalog.csv src/core/release-index.mjs docs/card-artwork-unique-prompts.json
+          git add -- data/registry.source.json data/catalog.json data/catalog.csv src/core/release-index.mjs
           git diff --cached --check
+          # Everything the tools changed must be in the four files above.
+          git diff --exit-code --stat
+          test -z "$(git ls-files --others --exclude-standard)"
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'build: refresh verified public citation pins'
           branch="atlas-refresh/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           gh workflow run pages.yml --ref "$branch"
+      - name: Look at the last deployments of main
+        # Nobody else reads them: pages.yml has no way to write to the issue.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow pages.yml --branch main --limit 5 --json conclusion,status,url,createdAt,event > "$RUNNER_TEMP/list.json"
+          mv "$RUNNER_TEMP/list.json" "$RUNNER_TEMP/deployments.json"
+      - name: Tell a person through the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UNFINISHED: ${{ job.status != 'success' }}
+          ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          set -euo pipefail
+          options=(--releases "$RUNNER_TEMP/releases.json" --run-url "$RUN_URL")
+          if [[ -f "$RUNNER_TEMP/stranded.txt" ]]; then options+=(--stranded "$RUNNER_TEMP/stranded.txt"); fi
+          if [[ -f "$RUNNER_TEMP/deployments.json" ]]; then options+=(--deployments "$RUNNER_TEMP/deployments.json"); fi
+          if [[ "$UNFINISHED" == true ]]; then options+=(--unfinished); fi
+          if [[ "$ON_MAIN" != true ]]; then options+=(--dry-run); fi
+          python3 -B scripts/report_issue.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: release-review
+          path: ${{ runner.temp }}/releases.json
+          retention-days: 30
+          if-no-files-found: error
   links:
     if: github.ref == 'refs/heads/main' && (github.event.schedule == '43 20 * * 6' || inputs.task == 'links')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      issues: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check registered public links without changing the catalog
+      - name: Ask every address of the catalogue
+        timeout-minutes: 28
         run: |
-          python3 -B scripts/check_links.py --report "$RUNNER_TEMP/links.json"
-          jq -r '.counts | to_entries[] | .key + " " + (.value|tostring)' "$RUNNER_TEMP/links.json" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+          code=0
+          python3 -B scripts/check_links.py --report "$RUNNER_TEMP/links.json" || code=$?
+          # 3: a link is missing or back. 4: not everything was asked. The issue says which.
+          [[ $code == 0 || $code == 3 || $code == 4 ]]
+      - name: Tell a person through the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UNFINISHED: ${{ job.status != 'success' }}
+        run: |
+          set -euo pipefail
+          options=(--links "$RUNNER_TEMP/links.json" --run-url "$RUN_URL")
+          if [[ "$UNFINISHED" == true ]]; then options+=(--unfinished); fi
+          python3 -B scripts/report_issue.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: link-health
           path: ${{ runner.temp }}/links.json
