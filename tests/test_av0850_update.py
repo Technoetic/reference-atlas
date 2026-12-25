@@ -110,9 +110,21 @@ class AgenticVaultV0850Tests(unittest.TestCase):
                             'https://github.com/Technoetic/EPCIS-CBV/blob/'
                             '6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/references.md#L182',
                         )
+                        # Semantic axis repinned to v0.65.0 after the card was
+                        # commissioned; generation URLs stay immutable.
                         self.assertEqual(
-                            card['currentEvidenceUrls'][1:],
-                            card['generationEvidenceUrls'][1:],
+                            card['currentEvidenceUrls'][1],
+                            'https://github.com/Technoetic/semantic-crosscheck/blob/'
+                            'dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/references.md#L273',
+                        )
+                        self.assertEqual(
+                            card['generationEvidenceUrls'][1],
+                            'https://github.com/Technoetic/semantic-crosscheck/blob/'
+                            '55428a394d7f9777524bbf9f6b9dc6609045aef9/docs/references.md#L266',
+                        )
+                        self.assertEqual(
+                            card['currentEvidenceUrls'][2:],
+                            card['generationEvidenceUrls'][2:],
                         )
                     else:
                         self.assertEqual(card['generationEvidenceUrls'], card['currentEvidenceUrls'])
