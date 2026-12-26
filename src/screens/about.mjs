@@ -66,9 +66,9 @@ export function aboutMarkup(catalog, status = null) {
       <li><a href="#about-pins">기준 판</a></li><li><a href="#about-terms">이용 조건</a></li><li><a href="#about-data">내려받기</a></li></ul></nav>
 
     <section id="about-find"><h2>찾는 법</h2>
-      <p>${FORMS}를 찾기 칸에 넣으면 이미 참고한 자료인지 답합니다. 주소는 <code>https://</code>를 빼도 되고, 논문 사이트의 다른 주소로도 찾습니다.</p>
+      <p><a href="?view=sources" data-nav>출처 탐색</a>에서 저장소, 종류, 주제별로 자료를 좁힐 수 있습니다. 아래는 ${FORMS}로 연결한 예시입니다.</p>
       <ul class="examples">${EXAMPLES.map(text => `<li><a class="chip" href="${esc(link({ view: 'sources', q: text }))}" data-nav>${esc(text)}</a></li>`).join('')}</ul>
-      <p>그 밖의 말은 제목, 요약, 쓰임, 인용문에서 찾습니다.</p>
+      <p>자료 링크의 <code>q</code> 값이 일반 낱말이면 제목, 요약, 쓰임, 인용문에서 찾습니다.</p>
       <h3>터미널에서 찾기</h3>
       <p>저장소를 받은 뒤 Python 3.10 이상에서 같은 답을 얻을 수 있습니다.</p>
       <pre><code>python -X utf8 scripts/check_references.py --published --url "${esc(example)}"</code></pre></section>

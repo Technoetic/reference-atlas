@@ -76,7 +76,7 @@ function setup(t, { canvas = true, reduced = false } = {}) {
   }));
   const element = {
     querySelector(name) {
-      if (/map-(toolbar|summary|reader|zoom|topic|count|list|title|connections)|data-map/.test(name)) return null;
+      if (/map-(toolbar|summary|reader|zoom|topic|count|list|title|connections|legend|note)|data-map/.test(name)) return null;
       return fields[name] ||= control();
     },
     querySelectorAll(name) { return name === '.map-hub' ? labels : []; },
@@ -115,7 +115,7 @@ test('the map has six labeled hubs, keyboard guidance and a library fallback wit
   assert.doesNotMatch(markup, /\bmap-(toolbar|summary|reader|topic|zoom)\b|\bdata-map\b|<select\b/);
   assert.doesNotMatch(markup, /<button\b|\brole=["']button["']|\borbit-motion\b/i);
   assert.match(markup, /<canvas\b/);
-  assert.match(markup, /class="map-legend"/);
+  assert.doesNotMatch(markup, /\bmap-(legend|note)\b/);
   assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 6);
   for (const plugin of plugins) assert.ok(markup.includes(`data-plugin="${plugin}"`));
   const stage = markup.match(/<[^>]*class="map-stage"[^>]*>/)?.[0] ?? '';
@@ -245,11 +245,13 @@ test('a first touch names the source, a second touch on it opens it', t => {
   assert.deepEqual(opened, [graph.visibleList[40].id]);
 });
 
-test('the map says how much of the catalog it shows', t => {
-  const { graph, fields } = setup(t);
-  assert.equal(fields['.map-note'].textContent, '자료 420건 가운데 300건을 그렸습니다.');
+test('the slider range follows the visible points when the topic changes', t => {
+  const { graph, stage } = setup(t);
+  assert.equal(stage['aria-valuemax'], '300');
   graph.setTopic('A & B');
-  assert.equal(fields['.map-note'].textContent, '‘A & B’ 자료 1건을 모두 그렸습니다.');
+  assert.equal(stage['aria-valuemax'], '1');
+  graph.setTopic('retired');
+  assert.equal(stage['aria-valuemax'], '0');
 });
 
 test('a sampled map keeps a source from every repository', () => {

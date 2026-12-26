@@ -44,7 +44,6 @@ ${[...metas.map(meta), ...head.map(line => `  ${line}`)].join('\n')}
     <nav aria-label="주요 메뉴">
       <a href="${home}?view=atlas">연구 지도</a>
       <a href="${home}?view=sources">출처 탐색</a>
-      <a href="${home}?view=about">안내</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">

@@ -1,10 +1,9 @@
 import { LIST_SIZE, PAGE_SIZE, canonicalTag, citedMatches, explainMatch, filterSources, isIdentifier, sourcePage } from '../core/catalog.mjs';
-import { EXAMPLES, FORMS, answerFor, citedRow } from './answer.mjs';
+import { answerFor, citedRow } from './answer.mjs';
 import { sourceCard, sourceRow } from './cards.mjs';
 import { activeFilters, comparisonOptions, filterChips, filterFields, isPastRelease, pagination, releaseHistory, repositoryNote } from './library.mjs';
 import { FILTERS_CLEARED, escapeHTML as esc, link, linkFrom } from './util.mjs';
 
-const TYPING_MS = 120;
 const ANNOUNCE_MS = 700;
 const REFRESHED = {
   current: '지금 보는 목록이 최신 판입니다.',
@@ -34,11 +33,6 @@ export class SourcesScreen {
           <button type="button" id="check-version">새 판 확인 <span aria-hidden="true">↻</span></button>
           <span id="check-result" role="status"></span></div>
       </div>
-      <form class="search-form" role="search">
-        <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">출처 찾기</span>
-          <input id="source-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="예: ${EXAMPLES[1]}" aria-describedby="search-help"></label>
-        <p id="search-help">${FORMS}를 넣으면 이미 참고한 자료인지 알려 줍니다.</p>
-      </form>
       <nav class="shelves" aria-label="목록 고르기">
         <a href="${link({ view: 'sources' })}" data-nav data-shelf="all">전체</a>
         <a href="${RECENT}" data-nav data-shelf="recent">최근 등록</a>
@@ -70,16 +64,6 @@ export class SourcesScreen {
 
   listen() {
     const options = { signal: this.abort.signal };
-    const search = this.$('#source-search');
-    search.addEventListener('input', () => {
-      clearTimeout(this.typing);
-      this.typing = setTimeout(() => this.flush(), TYPING_MS);
-    }, options);
-    this.$('.search-form').addEventListener('submit', event => {
-      event.preventDefault();
-      this.flush();
-      if (this.quotations === 'failed') { this.readQuotations(); this.drawResults(); }
-    }, options);
     this.$('#filters').addEventListener('change', ({ target }) => {
       const patch = { [target.dataset.filter]: target.value };
       if (target.dataset.filter === 'plugin') patch.compare = null;
@@ -105,15 +89,7 @@ export class SourcesScreen {
     }, options);
   }
 
-  // Typing is gathered briefly; whoever moves on first must not lose the rest.
-  flush() {
-    clearTimeout(this.typing);
-    const q = this.$('#source-search').value;
-    if (q !== this.state.q) this.onState({ q, page: null }, { replace: true });
-  }
-
   change(patch) {
-    this.flush();
     this.onState({ page: null, ...patch });
   }
 
@@ -141,8 +117,6 @@ export class SourcesScreen {
     this.state = state;
     if (key === this.drawn) return;
     this.drawn = key;
-    const search = this.$('#source-search');
-    if (search.value !== state.q) search.value = state.q;
     this.drawControls();
     this.said = null;
     this.readQuotations();
@@ -259,7 +233,7 @@ export class SourcesScreen {
       return `<div class="empty-state"><h3>${title}</h3><p>${advice}</p><div>${actions}</div></div>`;
     }
     const title = answer?.status === 'cited' ? '카드로 만든 자료는 없습니다.' : '조건에 맞는 자료가 없습니다.';
-    const advice = answer ? '' : '<p>제목의 일부나 다른 말로 찾아보세요.<br>여기에 없다는 것이 새로운 자료라는 뜻은 아닙니다.</p>';
+    const advice = answer ? '' : '<p>필터를 바꾸거나 전체 목록을 확인하세요.<br>여기에 없다는 것이 새로운 자료라는 뜻은 아닙니다.</p>';
     return `<div class="empty-state"><h3>${title}</h3>${advice}<div>${actions}</div></div>`;
   }
 
@@ -269,7 +243,6 @@ export class SourcesScreen {
   }
 
   destroy() {
-    clearTimeout(this.typing);
     clearTimeout(this.announcing);
     this.abort.abort();
   }

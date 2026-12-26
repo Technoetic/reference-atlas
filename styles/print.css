@@ -2,7 +2,7 @@
 @media print {
   html { color-scheme: light; }
   body * { color: #111 !important; }
-  .skip-link, .site-header, .version-notice, .site-footer, .scroll-cue, .hero-map, .hero-search, .sync-tools, .search-form,
+  .skip-link, .site-header, .version-notice, .site-footer, .scroll-cue, .hero-map, .sync-tools,
   .shelves, .filter-row, #filter-toggle, #comparison, .layout-toggle, .source-pages, .detail-close, .detail-open, .detail-actions,
   .source-art, .detail-art { display: none !important; }
   .hero { display: block; min-height: 0; }

@@ -6,7 +6,6 @@ import { repositories } from '../src/core/plugins.mjs';
 import { filterSources } from '../src/core/catalog.mjs';
 import { WITHOUT_CARD, aboutMarkup } from '../src/screens/about.mjs';
 import { answerFor } from '../src/screens/answer.mjs';
-import { AtlasScreen } from '../src/screens/atlas.mjs';
 import { sourceCard, sourceRow } from '../src/screens/cards.mjs';
 import { detailMarkup, evidenceMarkup, findSource, useGroups } from '../src/screens/detail.mjs';
 import { activeFilters, filterChips, filterFields, pagination } from '../src/screens/library.mjs';
@@ -248,14 +247,22 @@ test('each narrowing is named and can be removed alone; removing all keeps the s
   ]);
 });
 
-test('the home screen asks first, then draws every repository from the definitions', async t => {
+test('the home screen pairs the introduction with the map and links each repository from its card', async t => {
   const page = await openApp(t, { path: '', catalog });
   const html = page.app.main.innerHTML;
-  inOrder(html, 'RESEARCH', '이 자료, 이미 참고했을까?', 'hero-map', 'hero-stats', 'system-grid', 'featured-grid');
+  inOrder(html, 'RESEARCH', 'hero-description', 'hero-map', 'hero-stats', 'system-grid', 'featured-grid');
+  assert.doesNotMatch(html, /<form\b|home-search|hero-search|전체 자료 둘러보기/);
   for (const { id } of repositories) assert.ok(html.includes(`href="?view=sources&plugin=${id}"`), id);
   assert.equal(html.match(/class="system-panel /g).length, repositories.length);
-  page.inside('#home-search').value = ' arXiv 2502.12110 ';
-  page.inside('.hero-search').dispatchEvent(new Event('submit', { cancelable: true }));
+  assert.match(html, /href="\?view=sources" data-nav>전체 자료 보기/);
+});
+
+test('the library opens without a search form and saved lookup links still work', async t => {
+  const page = await openApp(t, { path: '', catalog });
+  page.follow('?view=sources');
+  assert.doesNotMatch(page.app.main.innerHTML, /<form\b|source-search|search-form|search-help/);
+  assert.match(page.app.main.innerHTML, /id="filters"/);
+  page.follow('?view=sources&q=arXiv+2502.12110');
   assert.equal(location.search, '?view=sources&q=arXiv+2502.12110');
   assert.match(page.inside('#answer').innerHTML, /이미 참고한 자료입니다/);
 });
@@ -329,6 +336,13 @@ test('the citing repositories are called one thing, and a filter is called a fil
     page.follow(path);
     assert.doesNotMatch(page.app.main.markup(), /프로젝트|거르기|걸[림린]|공통 참조/, path);
   }
+});
+
+test('the main navigation links to the map and library, with help still available at the foot', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const nav = html.match(/<nav class="main-nav"[^]*?<\/nav>/)[0];
+  assert.deepEqual(links(nav).map(a => a.match(/href="([^"]+)"/)[1]), ['?view=atlas', '?view=sources']);
+  assert.match(html.match(/<footer[^]*?<\/footer>/)[0], /href="\?view=about" data-nav>안내/);
 });
 
 test('the plain list of everything is one link away: without scripts, on the about page and at the foot', async () => {

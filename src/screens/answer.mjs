@@ -51,9 +51,9 @@ function words(catalog, query, found, note) {
     case 'known': return ['이미 참고한 자료입니다', cards];
     case 'possible': return [POSSIBLE[basis] ?? '비슷한 자료가 있습니다 — 같은 것인지 확인하세요', cards];
     case 'cited': return [CITED[basis] ?? '카드는 없지만 저장소에 나온 자료입니다', `<ul class="cited-list">${cited.map(row => citedRow(catalog, row)).join('')}</ul>`];
-    case 'invalid': return ['알아볼 수 없는 주소입니다', `<p>이런 꼴로 넣어 주세요: ${EXAMPLES.map(text =>
+    case 'invalid': return ['알아볼 수 없는 주소입니다', `<p>예시 링크로 확인해 보세요. ${EXAMPLES.map(text =>
       `<a href="${esc(link({ view: 'sources', q: text }))}" data-nav>${esc(text)}</a>`).join(' · ')}</p>`];
-    default: return ['이 목록에는 없습니다', '<p>새로운 자료라는 증거는 아닙니다. 제목의 일부로도 찾아보세요.</p>'];
+    default: return ['이 목록에는 없습니다', '<p>목록에 없다는 것이 새로운 자료라는 증거는 아닙니다.</p>'];
   }
 }
 

@@ -132,9 +132,15 @@ test('the 404 page works at any depth and shares the page style', async t => {
 test('the menu says the same as in the app', async t => {
   const site = await Site.create(t);
   await site.build();
-  const menu = html => [...html.matchAll(/<a href="[^"]*\?view=(\w+)"[^>]*>([^<]+)<\/a>/g)].map(match => match.slice(1, 3)).slice(0, 3);
+  const menu = html => {
+    const nav = html.match(/<nav\b[^]*?<\/nav>/)[0];
+    return [...nav.matchAll(/<a href="[^"]*\?view=(\w+)"[^>]*>([^<]+)<\/a>/g)].map(match => match.slice(1, 3));
+  };
   const app = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual(menu(await site.published('404.html', 'utf8')), menu(app.slice(app.indexOf('<nav'))));
+  assert.deepEqual(menu(app), [['atlas', '연구 지도'], ['sources', '출처 탐색']]);
+  for (const path of ['404.html', 's/index.html', pageOf(AMEM)]) {
+    assert.deepEqual(menu(await site.published(path, 'utf8')), menu(app), path);
+  }
 });
 
 test('a dead link in any generated page is reported', () => {

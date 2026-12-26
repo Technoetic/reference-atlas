@@ -61,10 +61,6 @@
   pointer-events: none;
 }
 
-.map-legend { display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; column-gap: clamp(12px, 4cqi, 28px); margin-top: 6px; color: var(--muted); font-size: 13px; }
-.map-legend a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
-.map-legend a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
-.map-note { color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
 .map-fallback { padding: 40px 16px; text-align: center; line-height: 1.7; }
 .map-fallback a { text-decoration: underline; }
 
@@ -72,7 +68,6 @@
   .map-hub { width: 92px; height: 92px; }
   .map-hub b, .map-hub.hub-bqa b { font-size: 12px; letter-spacing: -.02em; line-height: 1.25; }
   .map-hub.hub-sc b { letter-spacing: -.06em; }
-  .map-legend { grid-template-columns: repeat(2, max-content); }
 }
 @media (max-width: 720px) {
   .hero-map { margin: 26px 0; }

@@ -62,7 +62,7 @@ export class Constellation {
     const options = { signal: this.abort.signal };
     try { this.context = this.canvas?.getContext('2d'); } catch { this.context = null; }
     if (!this.context) {
-      this.stage.hidden = find('.map-legend').hidden = true;
+      this.stage.hidden = true;
       find('.map-fallback').hidden = false;
       return;
     }
@@ -77,7 +77,6 @@ export class Constellation {
       label.style.setProperty('--hub-x', `${x}%`);
       label.style.setProperty('--hub-y', `${y}%`);
     });
-    this.note = find('.map-note');
     this.stage.addEventListener('keydown', event => this.keydown(event), options);
     this.listenPointer(options);
     this.setTopic(topic);
@@ -172,17 +171,10 @@ export class Constellation {
     })), slots, this.hubs);
     this.selected = this.visibleList.indexOf(previous);
     this.stage.setAttribute('aria-valuemax', this.visibleList.length);
-    this.note.textContent = this.describe();
     this.move(this.dx, this.dy);
     // Resizing clears the canvas. Paint in this layout pass even when the
     // browser throttles the next frame (for example in a background window).
     if (width && height && this.visible && !document.hidden) this.paint();
-  }
-
-  describe() {
-    const total = this.matches.length, drawn = this.visibleList.length;
-    const topic = this.topic ? `‘${this.topic}’ 자료 ` : '자료 ';
-    return total === drawn ? `${topic}${total}건을 모두 그렸습니다.` : `${topic}${total}건 가운데 ${drawn}건을 그렸습니다.`;
   }
 
   project(point) {

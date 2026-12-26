@@ -91,14 +91,7 @@ export class ReferenceAtlasApp {
     const anchor = event.target.closest?.('a[data-nav]');
     if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    // Text still waiting in the search box belongs to the address being left.
-    // The link was drawn before it, so only a link that keeps the search picks it up.
-    const target = new URL(anchor.href);
-    const before = readState(new URL(location.href)).q;
-    this.screen?.flush?.();
-    const after = readState(new URL(location.href)).q;
-    if (after !== before && target.searchParams.get('q') === (before || null)) target.searchParams.set('q', after);
-    this.navigate(target);
+    this.navigate(anchor.href);
   }
 
   navigate(target, { replace = false } = {}) {
@@ -176,7 +169,6 @@ export class ReferenceAtlasApp {
       element: this.main, catalog: this.catalog, state,
       animateMetrics: !pop && !this.metricsAnimated,
       onSource: id => this.openSource(id),
-      onSearch: q => this.navigate(link({ view: 'sources', ...(q && { q }) })),
       onState: (patch, options) => this.navigate(routeURL(patch), options),
       onCheck: () => this.version.check(),
       loadStatus: () => this.catalogService.status(),
