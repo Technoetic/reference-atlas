@@ -3,7 +3,6 @@
   position: relative;
   height: clamp(365px, 35vw, 555px);
   overflow: hidden;
-  border-radius: 18px;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
@@ -11,7 +10,18 @@
 .map-stage[data-zoomed] { cursor: grab; touch-action: pinch-zoom; }
 .map-stage[data-dragging] { cursor: grabbing; }
 .map-stage[data-hit]:not([data-dragging]) { cursor: pointer; }
-.map-stage canvas { width: 100%; height: 100%; }
+.map-stage canvas {
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+  mask-composite: intersect;
+}
 
 /* The hub's place comes from the script, so any number of repositories fits. */
 .map-hub {

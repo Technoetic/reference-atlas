@@ -10,7 +10,7 @@ import { KINDS } from '../src/core/labels.mjs';
 import { releases } from '../src/core/release-index.mjs';
 import { searchSources } from '../src/core/search.mjs';
 import groups from '../src/core/search-words.mjs';
-import { catalogStats } from '../src/screens/util.mjs';
+import { catalogKindCounts, catalogStats } from '../src/screens/util.mjs';
 
 const catalog = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
 
@@ -347,6 +347,8 @@ test('the numbers on the home page count each card once', () => {
   const sources = [...MIXED, card('Release notes', { kind: 'article' }), card('Raft logs', { uses: [use('bqa'), use('bqa')] })];
   assert.deepEqual(catalogStats({ sources }), { total: 6, papers: 3, projects: 2, articles: 1, shared: 3 });
   assert.deepEqual(catalogStats({ sources }, 'epcis'), { total: 2, papers: 0, projects: 2, articles: 0, shared: 2 });
+  assert.deepEqual(catalogKindCounts({ sources }), { papers: 3, openSource: 1, formats: 1, articles: 1 });
+  assert.deepEqual(catalogKindCounts({ sources }, 'epcis'), { papers: 0, openSource: 1, formats: 1, articles: 0 });
 });
 
 test('the names a topic and a repository had before still select the same cards', () => {
@@ -514,8 +516,12 @@ test('the numbers on the home page are those that the filters of the list give',
   for (const plugin of ['all', ...Object.keys(catalog.snapshots)]) {
     const listed = kind => filterSources(catalog, { plugin, kind }).length;
     const { total, papers, projects, articles } = catalogStats(catalog, plugin);
+    const split = catalogKindCounts(catalog, plugin);
     assert.deepEqual([papers, projects, articles], [listed('paper'), listed('project') + listed('format'), listed('article')], plugin);
     assert.deepEqual([papers + projects + articles, listed('all')], [total, total], plugin);
+    assert.deepEqual(split, { papers: listed('paper'), openSource: listed('project'), formats: listed('format'), articles: listed('article') }, plugin);
+    assert.equal(split.openSource + split.formats, projects, plugin);
+    assert.equal(split.papers + split.openSource + split.formats + split.articles, total, plugin);
   }
   assert.equal(catalogStats(catalog).shared, filterSources(catalog, { plugin: 'shared' }).length);
 });

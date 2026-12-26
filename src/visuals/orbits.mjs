@@ -54,14 +54,20 @@ function disc(ctx, x, y, radius, color, alpha) {
   ctx.fill();
 }
 
-function halo(ctx, x, y, radius, color, alpha) {
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+function halo(ctx, x, y, radius, color, alpha, width = Infinity, height = Infinity) {
+  let r = radius;
+  if (Number.isFinite(width) && Number.isFinite(height)) {
+    const edge = Math.min(x, y, width - x, height - y);
+    r = Math.min(r, Math.max(0, edge - 2));
+  }
+  if (!(r > 1) || alpha <= 0) return;
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, r);
   gradient.addColorStop(0, color);
   gradient.addColorStop(.36, color + '55');
   gradient.addColorStop(1, color + '00');
   ctx.globalAlpha = alpha;
   ctx.fillStyle = gradient;
-  ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+  ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
 }
 
 function arc(ctx, x, y, radius, color, width, alpha, start = 0, length = TAU) {
@@ -75,11 +81,18 @@ function arc(ctx, x, y, radius, color, width, alpha, start = 0, length = TAU) {
 
 // A bent light path per real (reference, plugin) pair. Its head and fading
 // tail use the same coefficients as the underlying quadratic Bézier.
-function link(point, hub, seed, index) {
+// Clamping the control point inside the stage bounds (when endpoints are inside)
+// guarantees by the Bézier convex-hull property that curves never clip at edges.
+function link(point, hub, seed, index, width, height) {
   const dx = hub.x - point.x, dy = hub.y - point.y;
   const bend = (.42 + .32 * seed) * Math.min(1, 187 / Math.hypot(dx, dy));
-  const cx = point.x + dx * .32 - dy * bend;
-  const cy = point.y + dy * .32 + dx * bend;
+  const rawCx = point.x + dx * .32 - dy * bend;
+  const rawCy = point.y + dy * .32 + dx * bend;
+  const pad = 14;
+  const minX = Math.min(pad, point.x, hub.x), maxX = Math.max(width - pad, point.x, hub.x);
+  const minY = Math.min(pad, point.y, hub.y), maxY = Math.max(height - pad, point.y, hub.y);
+  const cx = Math.max(minX, Math.min(maxX, rawCx));
+  const cy = Math.max(minY, Math.min(maxY, rawCy));
   const bx = 2 * (cx - point.x), by = 2 * (cy - point.y);
   // Most lights form a rotating wave. Outliers travel independently so
   // the four arms never move in mechanical lockstep.
@@ -104,7 +117,7 @@ function trace(ctx, edge, width, alpha) {
   ctx.stroke();
 }
 
-function comet(ctx, edge, time, focused) {
+function comet(ctx, edge, time, focused, width, height) {
   const phase = focused ? time / 1.85 % 1 : (time / edge.period + edge.offset) % 1 * 4.8;
   if (phase > 1) return;
   const { point, hub, ax, ay, bx, by, end } = edge;
@@ -123,16 +136,16 @@ function comet(ctx, edge, time, focused) {
     ctx.globalAlpha = intensity * .38 * (1 - k / 8);
     ctx.stroke();
   }
-  halo(ctx, x, y, focused ? 23 : 14, hub.color, .73 * intensity);
+  halo(ctx, x, y, focused ? 23 : 14, hub.color, .73 * intensity, width, height);
   disc(ctx, x, y, focused ? 3.1 : 1.65, WHITE, intensity);
 }
 
-function nucleus(ctx, hub, time, connected, index) {
+function nucleus(ctx, hub, time, connected, index, width, height) {
   const { x, y, radius: r, color } = hub;
   const phase = time * .63 + index * 2.4;
   const pulse = .5 + .5 * Math.sin(phase * 2);
   const track = r + 7;
-  halo(ctx, x, y, r * 1.85, color, connected ? .7 : .23 + pulse * .07);
+  halo(ctx, x, y, r * 1.85, color, connected ? .7 : .23 + pulse * .07, width, height);
   disc(ctx, x, y, r, '#0d120f', 1);
   const lens = ctx.createRadialGradient(x, y, r * .36, x, y, r);
   lens.addColorStop(0, color + '04');
@@ -147,19 +160,20 @@ function nucleus(ctx, hub, time, connected, index) {
     arc(ctx, x, y, track, color, 1.8 - i * .17, 1 - i * .12, phase - (i + 1) * .16, .165);
   }
   const sx = x + Math.cos(phase) * track, sy = y + Math.sin(phase) * track;
-  halo(ctx, sx, sy, 16, color, .9);
+  halo(ctx, sx, sy, 16, color, .9, width, height);
   disc(ctx, sx, sy, 2.6, WHITE, 1);
 }
 
 export class OrbitScene {
-  constructor(nodes, points, hubs, width, height) {
+  constructor(nodes, points, hubs, width, height, clampHalos = true) {
     this.width = width;
     this.height = height;
+    this.clampHalos = clampHalos;
     this.hubs = hubs.map((hub, i) => ({ ...hub, phase: i * .235 }));
     this.edges = [];
     this.stars = nodes.map(({ plugins, seed }, i) => {
       const owners = this.hubs.filter(hub => plugins.includes(hub.plugin));
-      for (const hub of owners) this.edges.push(link(points[i], hub, seed, i));
+      for (const hub of owners) this.edges.push(link(points[i], hub, seed, i, width, height));
       const shared = plugins.length > 1;
       return {
         ...points[i], color: shared ? WHITE : owners[0]?.color || WHITE,
@@ -171,13 +185,19 @@ export class OrbitScene {
 
   // Cache the light field and the hundreds of citation curves once per layout.
   backdrop(ctx) {
-    for (const hub of this.hubs) halo(ctx, hub.x, hub.y, hub.radius * 3.5, hub.color, .16);
+    const bw = this.clampHalos ? this.width : Infinity;
+    const bh = this.clampHalos ? this.height : Infinity;
+    // Keep all six ambient hub halos uniform when clamped on the unzoomed stage.
+    const uniformAura = this.clampHalos && this.hubs.length
+      ? Math.max(0, Math.min(...this.hubs.map(hub => Math.min(hub.x, hub.y, this.width - hub.x, this.height - hub.y))) - 2)
+      : Infinity;
+    for (const hub of this.hubs) halo(ctx, hub.x, hub.y, Math.min(hub.radius * 3.5, uniformAura), hub.color, .16, bw, bh);
     ctx.globalCompositeOperation = 'lighter';
     for (const edge of this.edges) {
       trace(ctx, edge, 2.8, .024);
       trace(ctx, edge, .75, .25);
     }
-    for (const star of this.stars) halo(ctx, star.x, star.y, star.radius * 4.5, star.color, .26);
+    for (const star of this.stars) halo(ctx, star.x, star.y, star.radius * 4.5, star.color, .26, bw, bh);
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
   }
@@ -200,19 +220,21 @@ export class OrbitScene {
 
   draw(ctx, time, active) {
     const { width: w, height: h } = this;
+    const bw = this.clampHalos ? w : Infinity;
+    const bh = this.clampHalos ? h : Infinity;
     ctx.clearRect(0, 0, w, h);
     this.background(ctx, active);
     ctx.globalCompositeOperation = 'lighter';
     for (const edge of this.edges) {
       if (active >= 0 && active !== edge.index) continue;
       if (active >= 0) trace(ctx, edge, 1.8, .94);
-      comet(ctx, edge, time, active >= 0);
+      comet(ctx, edge, time, active >= 0, bw, bh);
     }
     for (let i = 0; i < this.stars.length; i++) {
       const { x, y, radius, color, speed, phase } = this.stars[i];
       const pulse = .5 + .5 * Math.sin(phase + time * speed);
       if (i === active) {
-        halo(ctx, x, y, 21, color, .82);
+        halo(ctx, x, y, 21, color, .82, bw, bh);
         disc(ctx, x, y, 5, WHITE, 1);
         arc(ctx, x, y, 10 + pulse * 2, WHITE, 1.4, 1);
       } else {
@@ -225,7 +247,7 @@ export class OrbitScene {
       if (hub.x < -2 * hub.radius || hub.y < -2 * hub.radius ||
           hub.x > w + 2 * hub.radius || hub.y > h + 2 * hub.radius) return;
       const connected = active >= 0 && this.edges.some(e => e.index === active && e.hub === hub);
-      nucleus(ctx, hub, time, connected, i);
+      nucleus(ctx, hub, time, connected, i, bw, bh);
     });
     ctx.globalAlpha = 1;
   }
