@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T13:24:47+00:00",
+  "updatedAt": "2026-12-26T01:01:21+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -39,9 +39,9 @@
     },
     "bqa": {
       "name": "BarcodeQA",
-      "version": "v0.5.0",
-      "commit": "7f12dde00c026e77cc7e1d7da6bd5fad741eea8a",
-      "url": "https://github.com/Technoetic/bqa/tree/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a"
+      "version": "v0.6.0",
+      "commit": "738e8ee3cb59394c1ff8ac99d25183180df3a407",
+      "url": "https://github.com/Technoetic/bqa/tree/738e8ee3cb59394c1ff8ac99d25183180df3a407"
     }
   },
   "historicalSnapshots": {
@@ -224,13 +224,13 @@
     "provenance": "데이터 계보·출처"
   },
   "counts": {
-    "paper": 358,
-    "project": 268,
+    "paper": 372,
+    "project": 270,
     "article": 271,
     "format": 115,
-    "total": 1012,
+    "total": 1028,
     "shared": 95,
-    "citations": 1907
+    "citations": 1947
   },
   "countsByPlugin": {
     "agentic-vault": {
@@ -279,13 +279,13 @@
       "citations": 127
     },
     "bqa": {
-      "paper": 26,
-      "project": 20,
+      "paper": 40,
+      "project": 22,
       "article": 28,
       "format": 17,
-      "total": 91,
+      "total": 107,
       "shared": 18,
-      "citations": 110
+      "citations": 150
     }
   },
   "cited": [
@@ -2132,6 +2132,16 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/verification/v0.71.0.md#L8"
             }
           ]
+        },
+        {
+          "plugin": "bqa",
+          "evidence": [
+            {
+              "file": "lib/core/diagnostics.mjs",
+              "line": 808,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/lib/core/diagnostics.mjs#L808"
+            }
+          ]
         }
       ]
     },
@@ -2179,17 +2189,17 @@
             {
               "file": "docs/verification.md",
               "line": 94,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L94"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L94"
             },
             {
               "file": "benchmarks/cases/standard_13axis_stress.json",
               "line": 4,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/benchmarks/cases/standard_13axis_stress.json#L4"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/benchmarks/cases/standard_13axis_stress.json#L4"
             },
             {
               "file": "lib/core/diagnose.mjs",
               "line": 242,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/diagnose.mjs#L242"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/lib/core/diagnose.mjs#L242"
             }
           ]
         }
@@ -2709,7 +2719,7 @@
             {
               "file": "docs/references.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L16"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L16"
             }
           ]
         }
@@ -4064,7 +4074,7 @@
             {
               "file": "lib/core/approve.mjs",
               "line": 38,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/approve.mjs#L38"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/lib/core/approve.mjs#L38"
             }
           ]
         }
@@ -4084,8 +4094,7 @@
             {
               "file": "lib/core/png1bit.mjs",
               "line": 7,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/png1bit.mjs#L7",
-              "lineEnd": 8
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/lib/core/png1bit.mjs#L7"
             }
           ]
         }
@@ -4105,7 +4114,7 @@
             {
               "file": "lib/core/symbologies.mjs",
               "line": 111,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/lib/core/symbologies.mjs#L111"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/lib/core/symbologies.mjs#L111"
             }
           ]
         }
@@ -4125,7 +4134,7 @@
             {
               "file": "scripts/check-doc-parity.mjs",
               "line": 253,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/scripts/check-doc-parity.mjs#L253"
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/scripts/check-doc-parity.mjs#L253"
             }
           ]
         }
@@ -4417,7 +4426,7 @@
             {
               "file": "docs/references.md",
               "line": 48,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L48",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L48",
               "excerpt": "39. **ARM64 NEON 4-bit Split-Table GF(2^8) Benchmark** — https://gist.github.com/coad1024-cmd/d2c65b043dac6692ce2935d1d2d9b191"
             }
           ]
@@ -4747,7 +4756,7 @@
             {
               "file": "docs/references.md",
               "line": 95,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L95",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L95",
               "excerpt": "72. **BioQ & AstroQ Public API Design Patterns** (https://bioq.bio/docs, https://astroq.ai3discovery.com/docs) — Architectural design reference only (offline, no network calls or credentials): non-failing multi-axis overlay with >=2-axis convergence leads and separate score spaces, statistical/print …"
             }
           ]
@@ -4855,7 +4864,7 @@
             {
               "file": "docs/references.md",
               "line": 70,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L70",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L70",
               "excerpt": "55. **Axicon 15000 v8.0–v9.2 release notes** — https://axicon.com/release-notes-2d — ISO/IEC 15415:2024 / 15416:2025 / 29158:2025 parameter and composite linkage-flag concepts."
             }
           ]
@@ -5120,7 +5129,7 @@
             {
               "file": "docs/references.md",
               "line": 95,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L95",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L95",
               "excerpt": "72. **BioQ & AstroQ Public API Design Patterns** (https://bioq.bio/docs, https://astroq.ai3discovery.com/docs) — Architectural design reference only (offline, no network calls or credentials): non-failing multi-axis overlay with >=2-axis convergence leads and separate score spaces, statistical/print …"
             }
           ]
@@ -5294,7 +5303,7 @@
             {
               "file": "docs/references.md",
               "line": 61,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L61",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L61",
               "excerpt": "50. **BoofCV** (Apache-2.0) — https://boofcv.org/index.php?title=Performance:QrCode"
             }
           ]
@@ -5883,7 +5892,7 @@
             {
               "file": "docs/references.md",
               "line": 21,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L21",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L21",
               "excerpt": "14. **Cognex Documentation**, *ISO/IEC 15416 & ISO/IEC 15415 Verifier Grading Parameters* — https://docs.cognex.com/is_651/web/EN/ise/Content/Reference/iso-iec-15416.htm"
             }
           ]
@@ -5915,7 +5924,7 @@
             {
               "file": "docs/references.md",
               "line": 91,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L91",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L91",
               "excerpt": "… (PG), Axial/Grid Nonuniformity (ANU/GNU), Combined Modulation/Reflectance Margin (MOD-RM), and Unused Error Correction (UEC)* — https://www.cognex.com/resources/interactive-tools/free-barcode-generator and ISO/IEC 15415:2024 — Opt-in pre-print ISO 2024 heuristic metrics and exact GF(256) RS …"
             }
           ]
@@ -5949,7 +5958,7 @@
             {
               "file": "docs/references.md",
               "line": 20,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L20",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L20",
               "excerpt": "13. **Cognex**, *PowerGrid Whitepaper & Modular Vision Tunnels* — https://www.cognex.com/en/tools-and-resources/whitepapers/powergrid-white-paper"
             }
           ]
@@ -9366,7 +9375,7 @@
             {
               "file": "docs/references.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L10",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L10",
               "excerpt": "5. **GS1 1D Barcode Verification Guideline** — https://ref.gs1.org/guidelines/barcode-verification/1D/"
             }
           ]
@@ -9397,7 +9406,7 @@
             {
               "file": "docs/references.md",
               "line": 11,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L11",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L11",
               "excerpt": "6. **GS1 2D Barcode Verification Guideline** — https://ref.gs1.org/guidelines/barcode-verification/2D/"
             }
           ]
@@ -9466,7 +9475,7 @@
             {
               "file": "docs/references.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L13",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L13",
               "excerpt": "8. **GS1 Korea**, *Application Identifier (AI) Guide* — https://www.gs1kr.org/front/service/File/%EC%9D%91%EC%9A%A9%EC%8B%9D%EB%B3%84%EC%9E%90(AI)%20%ED%99%9C%EC%9A%A9%20%EA%B0%80%EC%9D%B4%EB%93%9C.pdf"
             }
           ]
@@ -9500,8 +9509,8 @@
           "evidence": [
             {
               "file": "docs/verification.md",
-              "line": 117,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L117",
+              "line": 124,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L124",
               "excerpt": "- [GS1 syntax dictionary](https://github.com/gs1/gs1-syntax-dictionary) and [GS1 DataMatrix FNC1 guidance](https://support.gs1.org/support/solutions/articles/43000734429-does-datamatrix-require-the-use-of-the-function-1-character-) inform supported AI and separator handling."
             }
           ]
@@ -9535,14 +9544,14 @@
           "evidence": [
             {
               "file": "README.md",
-              "line": 127,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/README.md#L127",
+              "line": 135,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L135",
               "excerpt": "프린터의 헤드·리본·용지, 스캐너 설정, 초점과 조명은 현장에서 확인해야 합니다. 실물 등급은 [GS1 인쇄 품질 안내](https://support.gs1.org/support/solutions/articles/43000734152-how-can-i-measure-the-quality-of-my-printed-barcodes-)에 따라 해당 형식의 교정된 검증기로 측정합니다."
             },
             {
               "file": "docs/verification.md",
-              "line": 113,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L113",
+              "line": 120,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L120",
               "excerpt": "… Use [GS1's print-quality guidance](https://support.gs1.org/support/solutions/articles/43000734152-how-can-i-measure-the-quality-of-my-printed-barcodes-). Record actual geometry, lighting, calibration and the instrument's grade. An absent field remains unknown. An instrument name supplied in JSON cannot independently establish calibration."
             }
           ]
@@ -9608,7 +9617,7 @@
             {
               "file": "docs/references.md",
               "line": 25,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L25",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L25",
               "excerpt": "18. **MVTec Software (2024)**, *HALCON Solution Guide II-C: 2D Data Codes* — https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/products/halcon/documentation/solution_guide/solution_guide_ii_c_2d_data_codes.pdf"
             }
           ]
@@ -9639,7 +9648,7 @@
             {
               "file": "docs/references.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L24",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L24",
               "excerpt": "17. **Honeywell Automation**, *SwiftDecoder Datasheet* — https://automation.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/campaigns/swiftdecoder/documents/sps-ast-swiftdecoder-datasheet.pdf"
             }
           ]
@@ -9840,7 +9849,7 @@
             {
               "file": "docs/references.md",
               "line": 22,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L22",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L22",
               "excerpt": "15. **Keyence Korea (2025)**, *AI Code Reader SR-X Series* — https://www.keyence.co.kr/products/barcode/barcode-readers/sr-x/"
             }
           ]
@@ -9874,7 +9883,7 @@
             {
               "file": "docs/references.md",
               "line": 17,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L17",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L17",
               "excerpt": "10. **Keyence (2025)**, *1D Barcode Verification: ISO/IEC 15416 Grading Guide* — https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp"
             }
           ]
@@ -9908,7 +9917,7 @@
             {
               "file": "docs/references.md",
               "line": 18,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L18",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L18",
               "excerpt": "11. **Keyence (2025)**, *2D Code & DPM Verification: ISO/IEC 15415 / 29158 Guide* — https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418002.jsp"
             }
           ]
@@ -10195,7 +10204,7 @@
             {
               "file": "docs/references.md",
               "line": 28,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L28",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L28",
               "excerpt": "21. **Technical Disclosure Commons (2026-12)**, *Learned Exposure and Per-Emitter Illumination Control for Image-Based Barcode Readers* — https://www.tdcommons.org/cgi/viewcontent.cgi?article=15401&context=dpubs_series"
             }
           ]
@@ -14808,7 +14817,7 @@
             {
               "file": "docs/references.md",
               "line": 26,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L26",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L26",
               "excerpt": "19. **Dynamsoft (2026-11)**, *Python Barcode Library Benchmark (ZXing-C++ vs PyZBar vs Dynamsoft)* — https://www.dynamsoft.com/codepool/python-zxing-zbar-barcode.html"
             }
           ]
@@ -14915,7 +14924,7 @@
             {
               "file": "docs/references.md",
               "line": 46,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L46",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L46",
               "excerpt": "37. **comcomponent.com**, *QR Code Error Correction and Validating the Value (ISO/IEC 18004 Reserve Codewords p)* — https://comcomponent.com/en/blog/qr-decoded-value-validation/"
             }
           ]
@@ -14989,7 +14998,7 @@
             {
               "file": "docs/references.md",
               "line": 19,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L19",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L19",
               "excerpt": "12. **REA JET (2025)**, *ISO/IEC 15415 & 15416: Updates for Greater Precision & Stability* — https://www.rea-jet.co.uk/iso-iec-15415-15416-updates-for-greater-precision-and-stability/"
             }
           ]
@@ -15020,7 +15029,7 @@
             {
               "file": "docs/references.md",
               "line": 37,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L37",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L37",
               "excerpt": "28. **limousyf (2025–2026)**, *Reconstructing Blurred Barcodes with Generative Models (14 Architectures & Blur Gate)* — https://medium.com/@limousyf/reconstructing-blurred-barcodes-with-generative-models-what-14-architectures-and-a-pile-of-07caa72734fb"
             }
           ]
@@ -15223,7 +15232,7 @@
             {
               "file": "docs/references.md",
               "line": 27,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L27",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L27",
               "excerpt": "20. **Scandit**, *SparkScan & Linux SDK Developer Documentation* — https://www.scandit.com/products/sparkscan/"
             }
           ]
@@ -15571,13 +15580,13 @@
             {
               "file": "docs/references.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L16",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L16",
               "excerpt": "9. **Toshiba Tec**, *B-FV4 Series Specifications & External Equipment Interface Specification* (8 / 11.8 dpmm, 108 / 105.7 mm, TPCL) — https://www.toshibatec.com/products_overseas/bar_code/b-fv4/"
             },
             {
               "file": "docs/verification.md",
-              "line": 118,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L118",
+              "line": 125,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L125",
               "excerpt": "- The Toshiba B-FV series [barcode format command](https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_Spec_2nd.pdf#page=76) and [graphic data command](https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_Spec_2nd.pdf#page=174) describe the native and SG paths. [Zebra's ^GF reference](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-gf.html) describes the ZPL graphic field. Tests unpack the graphic payloads and compare every pixel. Physical print jobs remain a separate acceptance step."
             }
           ]
@@ -15744,7 +15753,7 @@
             {
               "file": "docs/references.md",
               "line": 93,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L93",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L93",
               "excerpt": "… *Thermal Transfer Printhead Orientation & Barcode Verification (Picket-Fence vs Ladder)* — https://www.videojet.com/us/homepage/resources/white-papers.html — Orientation-specific dead-dot thermal failure physics (`degDeadDotOrientation`, `assessThermalOrientationRisk`, `lib/core/degradations.mjs`)."
             }
           ]
@@ -15774,8 +15783,8 @@
           "evidence": [
             {
               "file": "docs/verification.md",
-              "line": 118,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L118",
+              "line": 125,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L125",
               "excerpt": "- The Toshiba B-FV series [barcode format command](https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_Spec_2nd.pdf#page=76) and [graphic data command](https://business.toshiba.com/downloads/KB/f1Ulds/12666/B-FV4_IF_Spec_2nd.pdf#page=174) describe the native and SG paths. [Zebra's ^GF reference](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-gf.html) describes the ZPL graphic field. Tests unpack the graphic payloads and compare every pixel. Physical print jobs remain a separate acceptance step."
             }
           ]
@@ -15809,7 +15818,7 @@
             {
               "file": "docs/references.md",
               "line": 23,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L23",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L23",
               "excerpt": "16. **Zebra Technologies**, *PRZM Intelligent Imaging Platform & SE4850* — https://www.zebra.com/ap/en/software/scanner-software/przm-intelligent-imaging-platform.html"
             }
           ]
@@ -16929,7 +16938,7 @@
             {
               "file": "docs/references.md",
               "line": 90,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L90",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L90",
               "excerpt": "… 2.0.0 & Tag Data Standard (TDS 2.3)** (with `openepcis/openepcis-epc-digitallink-translator` concept reference) — https://ref.gs1.org/standards/epcis/ and https://ref.gs1.org/standards/tds/ — Offline SGTIN/LGTIN/SSCC/SGLN EPC URN ↔ Digital Link translation and EPCIS 2.0.1 JSON-LD `ObjectEvent` …"
             }
           ]
@@ -17004,7 +17013,7 @@
             {
               "file": "docs/references.md",
               "line": 90,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L90",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L90",
               "excerpt": "… 2.0.1 / CBV 2.0.0 & Tag Data Standard (TDS 2.3)** (with `openepcis/openepcis-epc-digitallink-translator` concept reference) — https://ref.gs1.org/standards/epcis/ and https://ref.gs1.org/standards/tds/ — Offline SGTIN/LGTIN/SSCC/SGLN EPC URN ↔ Digital Link translation and EPCIS 2.0.1 JSON-LD …"
             }
           ]
@@ -17092,13 +17101,13 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L16",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L16",
               "excerpt": "| **GS1 General Specs** | **Release 26.0 (2026-01)** | Supported subset of Table 7-6 predefined-length AIs, `0x1D` variable-length AI separation, Mod-10 GTIN/SSCC/GLN, YYMMDD date checks, SST 1/2/4/5 constraints. |"
             },
             {
               "file": "docs/references.md",
               "line": 9,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L9",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L9",
               "excerpt": "4. **GS1 General Specifications Release 26.0** (2026-01; §§1.4.2, 2, 3, 5.12.3 SST, 7.8 Table 7-6) — https://ref.gs1.org/standards/genspecs/"
             }
           ]
@@ -17129,7 +17138,7 @@
             {
               "file": "docs/references.md",
               "line": 12,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L12",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L12",
               "excerpt": "7. **GS1 GSCN-23-112** (*Magnification Factors / X-Dimension & Printer Dot Tables*) — https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf"
             }
           ]
@@ -17196,19 +17205,19 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L10",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L10",
               "excerpt": "| **ISO/IEC 15415** | **2024 (3rd ed.)** | Continuous 0.1 grading (41 bands), PGH/PGV & CU metadata storage in `verify-results`. |"
             },
             {
               "file": "README.md",
-              "line": 72,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/README.md#L72",
+              "line": 80,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L80",
               "excerpt": "- **순수 JS GF(256) Reed-Solomon 소거 복호화 + ISO/IEC 15415 UEC & 2024 정밀 지표 + 열전사 방향 물리**(`lib/core/rs-erasure.mjs`, `lib/core/artwork.mjs`, `lib/core/degradations.mjs`): QR(`0x11d/fcr=0`)과 Data Matrix(`0x12d/fcr=1`) 모두에서 `2e + s <= ecCount`(소거 시 최대 2배 복원) + UEC 등급을 계산하며, …"
             },
             {
               "file": "docs/references.md",
               "line": 91,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L91",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L91",
               "excerpt": "… Nonuniformity (ANU/GNU), Combined Modulation/Reflectance Margin (MOD-RM), and Unused Error Correction (UEC)* — https://www.cognex.com/resources/interactive-tools/free-barcode-generator and ISO/IEC 15415:2024 — Opt-in pre-print ISO 2024 heuristic metrics and exact GF(256) RS error-and-erasure UEC …"
             }
           ]
@@ -17241,13 +17250,13 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 9,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L9",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L9",
               "excerpt": "| **ISO/IEC 15416** | **2025 (3rd ed.)** | Continuous 0.1 grading (0.0–4.0) logged via `validateIsoVerifierRecord()`; synthetic decode explicitly refused as ISO grade. |"
             },
             {
               "file": "docs/controls.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L10",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/controls.md#L10",
               "excerpt": "| **B04** | **P0** | Print & Geometry | Unsafe 1px Default BWR on 203 dpi / Thin Modules | Subtracting 1 full pixel on 203 dpi 2-dot (`0.25 mm`) reduces bars by −50%, failing ISO/IEC 15416. Tune printer darkness/speed first; allow software BWR only when `bwrDots / moduleDots <= 0.20`. |"
             }
           ]
@@ -17281,13 +17290,13 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 12,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L12",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L12",
               "excerpt": "| **ISO/IEC 15417** | **2007 + Amd 1:2026** | DP-optimal Code 128 Set A/B/C encoder, `11n + 35` body + 20X QZ, Mod-103, T-distance decoder (`5,6,4,2,2` Stop). |"
             },
             {
               "file": "docs/controls.md",
               "line": 7,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L7",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/controls.md#L7",
               "excerpt": "| **B01** | **P0** | Print & Geometry | Zero/Insufficient Quiet Zone in Barcode Rendering | ISO/IEC 15417 requires ≥ 10X Quiet Zone left and right (`JsBarcode(..., { margin: 0 })` causes immediate no-reads). Replace with `renderApprovedSvg()`. |"
             }
           ]
@@ -17320,13 +17329,13 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 15,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L15",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L15",
               "excerpt": "| **ISO/IEC 16022** | **2024 (3rd ed.)** | Data Matrix ECC200 & GS1 DataMatrix (`10×10`–`44×44` single & `2×2` multi-region) encoder (GF(256) `0x12D` RS + Utah placement + FNC1) + independent RS syndrome verifier with 1X quiet zone. |"
             },
             {
               "file": "docs/controls.md",
               "line": 23,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L23",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/controls.md#L23",
               "excerpt": "| **B17** | **P1** | Print & Geometry | Non-Standard / Placeholder Hash-Grid 2D Barcode Matrix | Fake decorative hash grids are unscannable and mask missing barcode specs. Replace with real ISO 18004 QR (`encodeQrCode`) or ISO 16022 Data Matrix ECC200 (`encodeDataMatrix`). |"
             }
           ]
@@ -17359,7 +17368,7 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L13",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L13",
               "excerpt": "| **ISO/IEC 16388** | **2023** | Code 39 encoder with optional Mod-43 check character and integer wide-to-narrow dot enforcement. |"
             }
           ]
@@ -17392,13 +17401,13 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 14,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L14",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L14",
               "excerpt": "| **ISO/IEC 18004** | **2024** | QR Code v1–v10 (L/M/Q/H) encoder (GF(256) `0x11D` RS + 8-mask ISO penalty + BCH format/version) + independent RS syndrome & finder/format/version bitmap verifier with 4X quiet zone. |"
             },
             {
               "file": "docs/controls.md",
               "line": 23,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/controls.md#L23",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/controls.md#L23",
               "excerpt": "| **B17** | **P1** | Print & Geometry | Non-Standard / Placeholder Hash-Grid 2D Barcode Matrix | Fake decorative hash grids are unscannable and mask missing barcode specs. Replace with real ISO 18004 QR (`encodeQrCode`) or ISO 16022 Data Matrix ECC200 (`encodeDataMatrix`). |"
             }
           ]
@@ -17433,7 +17442,7 @@
             {
               "file": "docs/references.md",
               "line": 7,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L7",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L7",
               "excerpt": "2. **ISO/IEC 24458:2022** (*Bar code printer and bar code reader performance testing specifications*) — https://www.iso.org/standard/78819.html"
             }
           ]
@@ -17469,13 +17478,13 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 11,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L11",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L11",
               "excerpt": "| **ISO/IEC 29158** | **2025 (2nd ed.)** | DPM continuous grading with mandatory **always-round-down** (`Math.floor(g * 10) / 10`). |"
             },
             {
               "file": "docs/references.md",
               "line": 8,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L8",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L8",
               "excerpt": "3. **ISO/IEC 29158:2025 Public Sample** (2nd ed., 2025-03) — https://cdn.standards.iteh.ai/samples/87123/95e7f4c6516b436685501fe759e0b8be/ISO-IEC-29158-2025.pdf"
             }
           ]
@@ -17506,7 +17515,7 @@
             {
               "file": "docs/references.md",
               "line": 6,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L6",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L6",
               "excerpt": "1. **ISO/IEC JTC 1/SC 31 Catalogue** (ISO/IEC 15416:2025, 15415:2024, 15426-1:2006, 15426-2:2023, 15417:2007/Amd 1:2026, 16388:2023, 18004:2024, 16022:2024, 15438:2015, 29158:2025) — https://www.iso.org/committee/45332/x/catalogue/"
             }
           ]
@@ -18095,7 +18104,7 @@
             {
               "file": "docs/references.md",
               "line": 89,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L89",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L89",
               "excerpt": "66. **Reproducible Builds Project**, *`SOURCE_DATE_EPOCH` Specification* — https://reproducible-builds.org/specs/source-date-epoch/ — Deterministic build and audit timestamp resolution (`resolveDeterministicNow`, `buildProvenanceEnvelope`, `lib/core/diagnostics.mjs`)."
             }
           ]
@@ -18548,19 +18557,19 @@
             {
               "file": "docs/reference/error-codes.md",
               "line": 5,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/reference/error-codes.md#L5",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/reference/error-codes.md#L5",
               "excerpt": "Every structured error or finding across the BarcodeQA CLI, loopback REST service, and isomorphic core maps to a stable canonical code of the form `area.problem`, paired with a legacy uppercase `error` string, an RFC 6901 JSON Pointer (`where`), and an actionable `hint`."
             },
             {
               "file": "docs/standards-and-math.md",
               "line": 82,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L82",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L82",
               "excerpt": "- **Strict RFC 8259 duplicate-key rejection** (`parseStrictJson`): unlike standard `JSON.parse` (which silently keeps the last key), object members with repeated names fail closed with `json.duplicate_key` and the exact RFC 6901 JSON Pointer (`where`) up to nesting depth 64 (`json.depth_exceeded`)."
             },
             {
               "file": "docs/standards-and-math.md",
               "line": 83,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L83",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L83",
               "excerpt": "- **Atomic RFC 6902 JSON Patch** (`applyAtomicJsonPatch`): applies `add`/`remove`/`replace`/`move`/`copy`/`test` operations on a deep clone with RFC 6901 unescaping (`~0`/`~1`), refuses prototype-pollution keys (`__proto__`, `constructor`, `prototype`), validates the post-patch state before …"
             }
           ]
@@ -18593,26 +18602,26 @@
           "evidence": [
             {
               "file": "README.md",
-              "line": 83,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/README.md#L83",
+              "line": 91,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L91",
               "excerpt": "- **에이전트·운영자용 CLI 3종 및 `llms.txt`**: `explain`(` [written]`/`[default]` 출처 표기), `schema`(Draft 2020-12 JSON Schema, `x-status: experimental` 구분), 원자적 RFC 6902 `patch`(프로토타입 오염 차단 및 검증 실패 시 무수정 롤백)와 [LLM/운영자 안내서](llms.txt)를 추가했습니다."
             },
             {
               "file": "docs/reference/error-codes.md",
-              "line": 89,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/reference/error-codes.md#L89",
+              "line": 96,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/reference/error-codes.md#L96",
               "excerpt": "## RFC 6902 patch (`patch`)"
             },
             {
               "file": "docs/reference/error-codes.md",
-              "line": 93,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/reference/error-codes.md#L93",
+              "line": 100,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/reference/error-codes.md#L100",
               "excerpt": "| `patch.operation_failed` | error | cli, patch | `PATCH_OPERATION_FAILED`, `PATCH_INVALID_SPEC` | An atomic RFC 6902 JSON Patch operation failed or its patched result failed validation. |"
             },
             {
               "file": "docs/standards-and-math.md",
               "line": 83,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L83",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L83",
               "excerpt": "- **Atomic RFC 6902 JSON Patch** (`applyAtomicJsonPatch`): applies `add`/`remove`/`replace`/`move`/`copy`/`test` operations on a deep clone with RFC 6901 unescaping (`~0`/`~1`), refuses prototype-pollution keys (`__proto__`, `constructor`, `prototype`), validates the post-patch state before …"
             }
           ]
@@ -18828,7 +18837,7 @@
             {
               "file": "docs/standards-and-math.md",
               "line": 82,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/standards-and-math.md#L82",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L82",
               "excerpt": "- **Strict RFC 8259 duplicate-key rejection** (`parseStrictJson`): unlike standard `JSON.parse` (which silently keeps the last key), object members with repeated names fail closed with `json.duplicate_key` and the exact RFC 6901 JSON Pointer (`where`) up to nesting depth 64 (`json.depth_exceeded`)."
             }
           ]
@@ -20893,7 +20902,7 @@
             {
               "file": "docs/references.md",
               "line": 39,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L39",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L39",
               "excerpt": "30. **Tekin & Coughlan (PMC2859730, 2009)**, *A Bayesian Algorithm for Reading 1D Barcodes* — https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730/"
             }
           ]
@@ -21004,7 +21013,7 @@
             {
               "file": "docs/references.md",
               "line": 38,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L38",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L38",
               "excerpt": "29. **ResearchSquare Preprint (2025)**, *A distorted QR code correction method based on heatmap regression and TPS* — https://assets-eu.researchsquare.com/files/rs-7398424/v1_covered_62691f16-fb05-48cc-b2f8-408893e032e0.pdf"
             }
           ]
@@ -21062,6 +21071,55 @@
       ]
     },
     {
+      "id": "arxiv:2608.20436",
+      "kind": "paper",
+      "title": "A Multi-instrument Generalized Lomb-Scargle Periodogram Implementation",
+      "url": "https://arxiv.org/abs/2608.20436",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Giulia Martos",
+      "authorCount": 3,
+      "summary": "여러 관측 장비의 기준선 차이를 동시에 제거하는 다중 장비 일반화 롬-스카글 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "arxiv:2608.20436",
+        "doi:10.3847/2515-5172/ae9a9b"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "여러 프린터와 스캐너가 섞인 로그에서 장비별 기준선 오프셋을 동시에 투영 제거하는 Multi-Instrument GLS 주기 결함 탐지(detectPeriodicDefect)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 102,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L102",
+              "excerpt": "… (2026, arXiv:2608.20436)**, *A Multi-instrument Generalized Lomb-Scargle Periodogram Implementation* — https://arxiv.org/abs/2608.20436 — Closed-form multi-instrument (multi-printer/scanner) baseline-offset projection in GLS (`detectPeriodicDefect`, `lib/core/telemetry.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L71",
+              "excerpt": "… 플래튼 롤러 편마모·리본 떨림 같은 주기 결함을 탐지하는 부동평균 GLS 및 다중 장비 기준선 오프셋 동시 제거 Multi-Instrument GLS(`detectPeriodicDefect`, `arXiv:0901.2573`·`arXiv:1703.09824`·`arXiv:2608.20436`), 샘플링 주기 앨리어싱 경고(`windowPower`·`aliasingWarning`), 희귀 불량용 보수적 해석 Poisson 선형 FAP 상한(`arXiv:2611.05510`), 그리고 최대 20만 건을 선형 시간 O(N)으로 분할하는 …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L96",
+              "excerpt": "… the floating-mean Generalized Lomb–Scargle periodogram (`arXiv:0901.2573`, `arXiv:1703.09824`) and closed-form Multi-Instrument GLS (`arXiv:2608.20436`) via weighted per-instrument Frisch–Waugh–Lovell offset projection (`y_i = a cos(ωt_i) + b sin(ωt_i) + c_{g(i)}`) in O(N) per frequency without …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:1309.7129",
       "kind": "paper",
       "title": "A new approach to the assessment of stochastic errors of radio source position catalogues",
@@ -21095,6 +21153,54 @@
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/disagreement-triage.md#L9",
               "excerpt": "… The arithmetic follows the three-cornered-hat method used in astronomy to calibrate instruments against each other when no instrument is the reference (Survey of Surveys, arXiv [2110.09316](https://arxiv.org/abs/2110.09316); the same idea underlies arXiv [1309.7129](https://arxiv.org/abs/1309.7129)).",
               "lineEnd": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2012.05480",
+      "kind": "paper",
+      "title": "A Novel Hybrid Algorithm for Lucky Imaging",
+      "url": "https://arxiv.org/abs/2012.05480",
+      "year": 2020,
+      "yearBasis": "first-version",
+      "firstAuthor": "Jinliang Wang",
+      "authorCount": 3,
+      "summary": "선명한 프레임 선별과 이동 합성을 결합한 하이브리드 럭키 이미징(Lucky Imaging) 논문",
+      "tags": [
+        "바코드 품질·판독",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:2012.05480",
+        "doi:10.1088/1674-4527/21/5/118"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "카메라 연사 중 선명한 프레임을 골라 정합한 뒤 중앙값으로 합성해 손떨림·순간 반사광·잡음을 줄이는 멀티프레임 스태킹(luckyStackFrames)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 109,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L109",
+              "excerpt": "… (2020, arXiv:2012.05480)**, *A Novel Hybrid Algorithm for Lucky Imaging* — https://arxiv.org/abs/2012.05480 — Hybrid sharpness ranking + shift-and-add pixel-wise median stacking suppressing motion blur, transient glare, and sensor read noise (`luckyStackFrames`, `lib/core/vision.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… X/Y 투영 서브픽셀 정합(`estimateShift1DProjection`, `arXiv:1304.2405`·`arXiv:1804.00174`)과 선명도 선별·중앙값 합성 기반 멀티프레임 스태킹(`luckyStackFrames`, `arXiv:2012.05480`), 모션/초점 블러 1D 스캔라인 복원용 정규화 Richardson–Lucy 디컨볼루션(`deconvolve1DScanline`, `arXiv:1905.07096`·`arXiv:2411.00991`, `runVisionCascade` opt-in …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L99",
+              "excerpt": "… sub-pixel NCC refinement (`arXiv:1304.2405`, `arXiv:1804.00174`), ranks up to 64 burst frames by glare-penalized Laplacian sharpness (`arXiv:2012.05480`), aligns top frames bilinearly, and combines pixels via median (default), trimmed mean, or mean (`claimType: \"multi_frame_stacked_bytes\"`)."
             }
           ]
         }
@@ -21363,8 +21469,56 @@
             {
               "file": "docs/references.md",
               "line": 87,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L87",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L87",
               "excerpt": "… Journal of Statistics, 1979)**, *A Simple Sequentially Rejective Multiple Test Procedure* — https://www.jstor.org/stable/4615733 — Step-down FWER multiple-testing adjustment for multi-stratum read-rate disagreement (`holmBonferroniAdjust`, `detectLayerDisagreement`, `lib/core/contracts.mjs`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:1804.00174",
+      "kind": "paper",
+      "title": "A Subpixel Registration Algorithm for Low PSNR Images",
+      "url": "https://arxiv.org/abs/1804.00174",
+      "year": 2018,
+      "yearBasis": "first-version",
+      "firstAuthor": "Song Feng",
+      "authorCount": 6,
+      "summary": "저신호대잡음비(저PSNR) 영상에서 서브픽셀 위치 정합 정밀도를 높이는 알고리즘 논문",
+      "tags": [
+        "바코드 품질·판독",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1804.00174",
+        "doi:10.1109/icaci.2012.6463241"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "잡음이 많은 현장 카메라 바코드 연사 프레임에서 서브픽셀 피크 보간 정합(estimateShift1DProjection) 정밀도를 높이는 데 참고해 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 108,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L108",
+              "excerpt": "81. **Feng, S., Deng, L., Shu, G., Wang, F., Deng, H. et al. (2018, arXiv:1804.00174)**, *A Subpixel Registration Algorithm for Low PSNR Images* — https://arxiv.org/abs/1804.00174 — Low-PSNR sub-pixel peak refinement for camera burst alignment (`estimateShift1DProjection`, `lib/core/vision.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… RCR 반사율 · Modified Radon 각도 추정**(`lib/core/vision.mjs`, `lib/core/artwork.mjs`): DONUTS 1D X/Y 투영 서브픽셀 정합(`estimateShift1DProjection`, `arXiv:1304.2405`·`arXiv:1804.00174`)과 선명도 선별·중앙값 합성 기반 멀티프레임 스태킹(`luckyStackFrames`, `arXiv:2012.05480`), 모션/초점 블러 1D 스캔라인 복원용 정규화 Richardson–Lucy …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L99",
+              "excerpt": "… `lib/core/vision.mjs`)**: collapses 2D grayscale ROIs to zero-mean X/Y 1D projections with parabolic sub-pixel NCC refinement (`arXiv:1304.2405`, `arXiv:1804.00174`), ranks up to 64 burst frames by glare-penalized Laplacian sharpness (`arXiv:2012.05480`), aligns top frames bilinearly, and combines …"
             }
           ]
         }
@@ -21540,7 +21694,7 @@
             {
               "file": "docs/references.md",
               "line": 40,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L40",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L40",
               "excerpt": "31. **Simsekli & Birdal (ICASSP, 2015)**, *A Unified Probabilistic Framework for Robust Decoding of Linear Barcodes (H-HMM)* — https://www.di.ens.fr/umut.simsekli/resources/icassp2015_simsekli_birdal.pdf"
             }
           ]
@@ -22929,7 +23083,7 @@
             {
               "file": "docs/references.md",
               "line": 34,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L34",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L34",
               "excerpt": "25. **ACM (2024)**, *BARGAIN: A Super-Resolution Technique to Gain High-Resolution Images for Barcodes* — https://dl.acm.org/doi/10.1145/3632410.3632461"
             }
           ]
@@ -23605,7 +23759,7 @@
             {
               "file": "docs/references.md",
               "line": 71,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L71",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L71",
               "excerpt": "56. **Paes, A. (Zenodo, 2026-11-16)**, *Cascading Edge-to-Cloud Resolution and Deterministic Offline-First Parsing for GS1 Digital Link 2D Barcodes* — https://doi.org/10.5281/zenodo.24270285 — offline-first deterministic Digital Link parsing principles."
             }
           ]
@@ -23836,7 +23990,7 @@
             {
               "file": "docs/references.md",
               "line": 72,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L72",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L72",
               "excerpt": "57. **Sadat Hosseini & Aghili (Research Square preprint, v1)**, *Closed-Set DataMatrix Recognition on Patterned Industrial Surfaces via Hierarchical Rule Matching and Multi-Stage Adaptive Thresholding* — https://doi.org/10.21203/rs.3.rs-9784665/v1 — closed-set gate and four-stage adaptive …"
             }
           ]
@@ -24827,7 +24981,7 @@
             {
               "file": "docs/references.md",
               "line": 42,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L42",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L42",
               "excerpt": "33. **Applied Sciences (MDPI, 2022, 12(5):2291)**, *Data Extraction Method for Industrial Data Matrix Codes Based on Relative Polarity CNN* — https://www.mdpi.com/2076-3417/12/5/2291"
             }
           ]
@@ -24964,7 +25118,7 @@
             {
               "file": "docs/references.md",
               "line": 43,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L43",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L43",
               "excerpt": "34. **Svarnovics (Univ. of Twente, 2021)**, *DataMatrix Barcode Read Rate Improvement Using Image Restoration* — https://essay.utwente.nl/fileshare/file/88947/Svarnovics_MA_EEMCS.pdf"
             }
           ]
@@ -24999,7 +25153,7 @@
             {
               "file": "docs/references.md",
               "line": 73,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L73",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L73",
               "excerpt": "58. **Hu, Zhong, Chen, Chen (MDPI Electronics, 2025, 14(12):2395)**, *DataMatrix Code Recognition Method Based on Coarse Positioning of Images* — https://www.mdpi.com/2079-9292/14/12/2395 — projection waveform / EWMA grid correction concept (experimental roadmap)."
             }
           ]
@@ -25035,7 +25189,7 @@
             {
               "file": "docs/references.md",
               "line": 33,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L33",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L33",
               "excerpt": "24. **Zeng et al. (arXiv:2610.34788v2, 2026)**, *Decoding Motion-Blurred QR Codes: Motion-Parameter Error Tolerance and Model-Based Recovery* — https://arxiv.org/html/2610.34788v2"
             }
           ]
@@ -25153,7 +25307,7 @@
             {
               "file": "docs/references.md",
               "line": 88,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L88",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L88",
               "excerpt": "… (Microsoft Research, arXiv:2403.14720, 2024)**, *Defending Against Indirect Prompt Injection Attacks With Spotlighting* — https://arxiv.org/abs/2403.14720 — Data-vs-instruction spotlighting envelope for untrusted scanned/encoded barcode strings (`spotlightUntrustedData`, `lib/core/diagnose.mjs`)."
             }
           ]
@@ -25685,6 +25839,54 @@
       ]
     },
     {
+      "id": "arxiv:1304.2405",
+      "kind": "paper",
+      "title": "DONUTS: A science frame autoguiding algorithm with sub-pixel precision, capable of guiding on defocused stars",
+      "url": "https://arxiv.org/abs/1304.2405",
+      "year": 2013,
+      "yearBasis": "first-version",
+      "firstAuthor": "J. McCormac",
+      "authorCount": 6,
+      "summary": "초점이 흐린 영상에서도 1D X·Y 투영으로 서브픽셀 이동량을 추정하는 DONUTS 논문",
+      "tags": [
+        "바코드 품질·판독",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1304.2405",
+        "doi:10.1086/670940"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "초점이 맞지 않거나 흔들린 바코드 연사 프레임의 이동량을 O(W+H) 1D 투영 상관으로 맞추는 정합 함수(estimateShift1DProjection)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 107,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L107",
+              "excerpt": "80. **McCormac, J., Pollacco, D., Skillen, I., Faedi, F., Todd, I. et al. (PASP 2013, arXiv:1304.2405)**, *DONUTS: A science frame autoguiding algorithm with sub-pixel precision, capable of guiding on defocused stars* — https://arxiv.org/abs/1304.2405 — O(W+H) 1D collapsed X/Y projection …"
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… RCR 반사율 · Modified Radon 각도 추정**(`lib/core/vision.mjs`, `lib/core/artwork.mjs`): DONUTS 1D X/Y 투영 서브픽셀 정합(`estimateShift1DProjection`, `arXiv:1304.2405`·`arXiv:1804.00174`)과 선명도 선별·중앙값 합성 기반 멀티프레임 스태킹(`luckyStackFrames`, `arXiv:2012.05480`), 모션/초점 블러 1D 스캔라인 복원용 정규화 Richardson–Lucy …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L99",
+              "excerpt": "… `lib/core/vision.mjs`)**: collapses 2D grayscale ROIs to zero-mean X/Y 1D projections with parabolic sub-pixel NCC refinement (`arXiv:1304.2405`, `arXiv:1804.00174`), ranks up to 64 burst frames by glare-penalized Laplacian sharpness (`arXiv:2012.05480`), aligns top frames bilinearly, …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2105.01714",
       "kind": "paper",
       "title": "Drifting Features: Detection and evaluation in the context of automatic RRLs identification in VVV",
@@ -25772,7 +25974,7 @@
             {
               "file": "docs/references.md",
               "line": 85,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L85",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L85",
               "excerpt": "62. **Shin, Ramdas, Rinaldo (arXiv:2203.03532, 2022)**, *E-detectors: A Nonparametric Framework for Sequential Change Detection* — https://arxiv.org/abs/2203.03532 — Shiryaev–Roberts e-detector for downward FPRR regime shift monitoring (`runEDetectorShift`, `lib/core/telemetry.mjs`)."
             }
           ]
@@ -26387,6 +26589,54 @@
       ]
     },
     {
+      "id": "arxiv:2611.05510",
+      "kind": "paper",
+      "title": "Fast and accurate false-alarm probabilities for linear detection statistics in Poisson noise",
+      "url": "https://arxiv.org/abs/2611.05510",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Maayane T. Soumagnac",
+      "authorCount": 4,
+      "summary": "포아송 잡음 환경의 선형 탐지 통계량에 대한 빠르고 정확한 오경보 확률 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "arxiv:2611.05510"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "불량 건수가 적은 바코드 로그에서 정규 근사가 과신하지 않도록 보수적 포아송 선형 탐지 오경보 확률 상한(detectPeriodicDefect)을 계산하는 데 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 103,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L103",
+              "excerpt": "76. **Soumagnac, M. T., Ofek, E. O., Israeli, S., Glukhov, D. (2026, arXiv:2611.05510)**, *Fast and accurate false-alarm probabilities for linear detection statistics in Poisson noise* — https://arxiv.org/abs/2611.05510 — Conservative analytical rare-event Poisson linear-detection FAP bound …"
+            },
+            {
+              "file": "README.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L71",
+              "excerpt": "… GLS(`detectPeriodicDefect`, `arXiv:0901.2573`·`arXiv:1703.09824`·`arXiv:2608.20436`), 샘플링 주기 앨리어싱 경고(`windowPower`·`aliasingWarning`), 희귀 불량용 보수적 해석 Poisson 선형 FAP 상한(`arXiv:2611.05510`), 그리고 최대 20만 건을 선형 시간 O(N)으로 분할하는 PDRS 방식 버스트 탐지(`detectBurstSegmentsLinear`, `arXiv:2605.02843`)를 추가했습니다."
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L96",
+              "excerpt": "… power `W(ω*)` to flag cadence aliasing (`aliasingWarning`), computes analytical Baluev/Sidak FAP upper bounds, and in rare binary/count failure regimes (`arXiv:2611.05510`) adds an analytical Chernoff–Poisson linear-detection FAP bound, taking the conservative maximum of Gaussian and Poisson bounds."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://www.researchgate.net/publication/224257638_Fast_Chase_Decoding_Algorithms_and_Architectures_for_Reed-Solomon_Codes",
       "kind": "paper",
       "title": "Fast Chase Decoding Algorithms and Architectures for Reed–Solomon Codes",
@@ -26414,7 +26664,7 @@
             {
               "file": "docs/references.md",
               "line": 47,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L47",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L47",
               "excerpt": "38. **Wu (IEEE Trans. Comm., 2012)**, *Fast Chase Decoding Algorithms and Architectures for Reed-Solomon Codes* — https://www.researchgate.net/publication/224257638_Fast_Chase_Decoding_Algorithms_and_Architectures_for_Reed-Solomon_Codes"
             }
           ]
@@ -27042,7 +27292,7 @@
             {
               "file": "docs/references.md",
               "line": 84,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L84",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L84",
               "excerpt": "… Grünwald, Vovk, Shafer (Statistical Science, 2023)**, *Game-Theoretic Statistics and Safe Anytime-Valid Inference (SAVi)* — https://doi.org/10.1214/23-STS894 — Beta-Binomial mixture martingale e-process and anytime-valid lower confidence sequence (`anytimeValidLowerBound`, `lib/core/telemetry.mjs`)."
             }
           ]
@@ -27811,7 +28061,7 @@
             {
               "file": "docs/references.md",
               "line": 94,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L94",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L94",
               "excerpt": "… Hatfield-Dodds & Contributors (JOSS, 2019) & Chen et al. (ACM CSUR, 2018)**, *Hypothesis Property-Based Testing* (https://doi.org/10.21105/joss.01891) & *Metamorphic Testing: A Review of Challenges and Opportunities* (https://doi.org/10.1145/3143561) — Seeded property-based shrinking and …"
             }
           ]
@@ -27946,6 +28196,53 @@
       ]
     },
     {
+      "id": "arxiv:2602.17816",
+      "kind": "paper",
+      "title": "Improved Identification of Satellite Trails in ACS/WFC Imaging Using a Modified Radon Transform",
+      "url": "https://arxiv.org/abs/2602.17816",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "David V. Stark",
+      "authorCount": 4,
+      "summary": "밝은 오염원 하에서도 선형 구조 각도를 찾아내는 변형 라돈 변환(Modified Radon) 논문",
+      "tags": [
+        "바코드 품질·판독",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:2602.17816"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "강한 반사광이나 급경사 기울기에서도 바코드 스캔 각도를 서브도 단위로 추정하는 변형 라돈 함수(estimateOrientationRadon)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 113,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L113",
+              "excerpt": "… (2026, arXiv:2602.17816)**, *Improved Identification of Satellite Trails in ACS/WFC Imaging Using a Modified Radon Transform* — https://arxiv.org/abs/2602.17816 — Glare-resistant Modified Radon orientation estimation (`estimateOrientationRadon`, `lib/core/vision.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… `robustReflectanceBounds`, `artwork --robust-reflectance`, `arXiv:2301.07838`), 그리고 강한 반사광 하에서도 ±14° 범위를 넘는 급경사 각도를 서브도(sub-degree)로 복원하는 Modified Radon 각도 추정(`estimateOrientationRadon`, `arXiv:2602.17816`, `runVisionCascade` opt-in `radonOrientation: true`)을 추가했습니다."
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 101,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L101",
+              "excerpt": "… dust outliers in opt-in `analyzeArtwork({ robustReflectance: true })` without altering strict ISO percentile defaults; Modified Radon Transform (`arXiv:2602.17816`) combining local high-pass subtraction, RCR amplitude winsorization, and length-normalized projection gradient energy for sub-degree …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf",
       "kind": "paper",
       "title": "Improving Data Matrix mobile recognition via fast Hough transform and adaptive grid extractors",
@@ -27975,7 +28272,7 @@
             {
               "file": "docs/references.md",
               "line": 41,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L41",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L41",
               "excerpt": "32. **Computer Optics (2025, Vol. 49(6))**, *Improving Data Matrix mobile recognition via fast Hough transform and cascaded grid extractors* — https://computeroptics.ru/KO/PDF/KO49-6/490635.pdf"
             }
           ]
@@ -29385,6 +29682,41 @@
       ]
     },
     {
+      "id": "doi:10.1016/0197-2456(86)90046-2",
+      "kind": "paper",
+      "title": "Meta-analysis in clinical trials",
+      "url": "https://doi.org/10.1016/0197-2456(86)90046-2",
+      "year": 1986,
+      "yearBasis": "published",
+      "firstAuthor": "Rebecca DerSimonian",
+      "authorCount": 2,
+      "summary": "임상시험 이질성을 검정하고 랜덤효과 모형으로 통합하는 DerSimonian-Laird 메타분석 논문",
+      "tags": [
+        "통계·실험 설계",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "doi:10.1016/0197-2456(86)90046-2"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "프린터·스캐너·라인 간 바코드 불량률 이질성(Q, τ², I²)을 검정하고 역분산 랜덤효과로 요약하는 플리트 메타분석(assessFleetHeterogeneity)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 106,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L106",
+              "excerpt": "… & Laird, N. (Controlled Clinical Trials, 1986, 7(3):177–188)**, *Meta-analysis in clinical trials* — https://doi.org/10.1016/0197-2456(86)90046-2 — Inverse-variance fixed/random-effects pooling, Cochran's Q, tau^2, and Higgins–Thompson I^2 fleet heterogeneity (`assessFleetHeterogeneity`, …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2407.10834",
       "kind": "paper",
       "title": "MetaLLM: A High-performant and Cost-efficient Dynamic Framework for Wrapping LLMs",
@@ -29473,7 +29805,7 @@
             {
               "file": "docs/references.md",
               "line": 94,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L94",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L94",
               "excerpt": "… Property-Based Testing* (https://doi.org/10.21105/joss.01891) & *Metamorphic Testing: A Review of Challenges and Opportunities* (https://doi.org/10.1145/3143561) — Seeded property-based shrinking and scale/permutation metamorphic invariants (`test/v050-epc-rest-and-property-metamorphic.test.mjs`)."
             }
           ]
@@ -29706,6 +30038,45 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/docs/tower-reliability.md#L152",
               "excerpt": "출처: [MUSCLE](https://arxiv.org/abs/2407.09435) §3.1의 음의 뒤집힘(NF)과 NFR 정의(분모는 전체 항목 수), [SWE-bench 데이터셋 카드](https://huggingface.co/datasets/princeton-nlp/SWE-bench)의 FAIL_TO_PASS·PASS_TO_PASS 정의, [SWE-bench](https://github.com/SWE-bench/SWE-bench) 채점 코드 `swebench/harness/grading.py`의 `get_resolution_status`(FULL·PARTIAL·NO 규칙)를 참고했다. 지표 정의와 필드 의미만 빌렸고 코드·데이터·문장은 가져오지 않았다.",
               "lineEnd": 156
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2409.08090",
+      "kind": "paper",
+      "title": "nifty-ls: Fast and Accurate Lomb-Scargle Periodograms Using a Non-Uniform FFT",
+      "url": "https://arxiv.org/abs/2409.08090",
+      "year": 2024,
+      "yearBasis": "first-version",
+      "firstAuthor": "Lehman H. Garrison",
+      "authorCount": 4,
+      "summary": "비균일 푸리에 변환(NUFFT)으로 롬-스카글 주기표를 고속 계산하는 nifty-ls 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:2409.08090",
+        "doi:10.3847/2515-5172/ad82cd"
+      ],
+      "aliases": [],
+      "related": [
+        "github:flatironinstitute/nifty-ls"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "background",
+          "purpose": "롬-스카글 주기표의 정확도 검증 기준과 주파수 격자 연산 예산 설계의 개념 참고 자료로 인용했으며 원본 코드는 복사하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 104,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L104",
+              "excerpt": "77. **Garrison, L. H., Foreman-Mackey, D., Shih, Y., Barnett, A. (2024, arXiv:2409.08090) & `flatironinstitute/nifty-ls` (Apache-2.0)**, *nifty-ls: Fast and Accurate Lomb-Scargle Periodograms Using a Non-Uniform FFT* — https://arxiv.org/abs/2409.08090 and …"
             }
           ]
         }
@@ -30342,7 +30713,7 @@
             {
               "file": "docs/references.md",
               "line": 44,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L44",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L44",
               "excerpt": "35. **Clinical Chemistry (2009)**, *Patient Misidentifications Caused by Errors in Standard Bar Code Technology* — https://www.researchgate.net/publication/45629690_Patient_Misidentifications_Caused_by_Errors_in_Standard_Bar_Code_Technology"
             }
           ]
@@ -30398,6 +30769,54 @@
       ]
     },
     {
+      "id": "arxiv:2605.02843",
+      "kind": "paper",
+      "title": "PDRS : A Linear O(N) Algorithm for Segmentation of High-Activity Regions in Irregularly Sampled Time Series",
+      "url": "https://arxiv.org/abs/2605.02843",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Atal Agrawal",
+      "authorCount": 1,
+      "summary": "불규칙 시계열의 고활성 버스트 구간을 선형 시간 O(N)으로 분할하는 PDRS 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "arxiv:2605.02843"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "대규모 불규칙 스캔 로그에서 일시적 불량 급증 구간을 O(N) 선형 시간으로 찾아내는 버스트 분할 함수(detectBurstSegmentsLinear) 설계에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 105,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L105",
+              "excerpt": "78. **Agrawal, A. (2026, arXiv:2605.02843)**, *PDRS : A Linear O(N) Algorithm for Segmentation of High-Activity Regions in Irregularly Sampled Time Series* — https://arxiv.org/abs/2605.02843 — Linear O(N) irregular-timestamp transient burst segmentation complementing O(N^2) Bayesian Blocks …"
+            },
+            {
+              "file": "README.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L71",
+              "excerpt": "… GLS(`detectPeriodicDefect`, `arXiv:0901.2573`·`arXiv:1703.09824`·`arXiv:2608.20436`), 샘플링 주기 앨리어싱 경고(`windowPower`·`aliasingWarning`), 희귀 불량용 보수적 해석 Poisson 선형 FAP 상한(`arXiv:2611.05510`), 그리고 최대 20만 건을 선형 시간 O(N)으로 분할하는 PDRS 방식 버스트 탐지(`detectBurstSegmentsLinear`, `arXiv:2605.02843`)를 추가했습니다."
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 97,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L97",
+              "excerpt": "… `lib/core/telemetry.mjs`)**: two-pointer sliding time-window rate-excess scan with hysteresis region growth, linear merge, and Bonferroni-adjusted exact one-sided binomial tail pruning (`arXiv:2605.02843`), scaling linearly up to 200,000 events alongside O(N^2) Bayesian Blocks."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://www.mdpi.com/1424-8220/22/19/7230",
       "kind": "paper",
       "title": "Performance of QR Code Detectors near Nyquist Limits",
@@ -30428,7 +30847,7 @@
             {
               "file": "docs/references.md",
               "line": 31,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L31",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L31",
               "excerpt": "22. **MDPI Sensors (2022, 22(19):7230)**, *Performance of QR Code Detectors near Nyquist Limits* — https://www.mdpi.com/1424-8220/22/19/7230"
             }
           ]
@@ -31730,6 +32149,53 @@
       ]
     },
     {
+      "id": "arxiv:2411.00991",
+      "kind": "paper",
+      "title": "Re-thinking Richardson-Lucy without Iteration Cutoffs: Physically Motivated Bayesian Deconvolution",
+      "url": "https://arxiv.org/abs/2411.00991",
+      "year": 2024,
+      "yearBasis": "first-version",
+      "firstAuthor": "Zachary H. Hendrix",
+      "authorCount": 6,
+      "summary": "임의 반복 중단 없이 물리적 베이지안 정규화로 리처드슨-루시 발산을 막는 논문",
+      "tags": [
+        "바코드 품질·판독",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:2411.00991"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "1D 리처드슨-루시 복원 시 링잉과 잡음 증폭을 막기 위한 정규화 감쇠 및 조기 수렴 정지 조건(deconvolve1DScanline) 설계에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 111,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L111",
+              "excerpt": "… et al. (2024, arXiv:2411.00991)**, *Re-thinking Richardson-Lucy without Iteration Cutoffs: Physically Motivated Bayesian Deconvolution* — https://arxiv.org/abs/2411.00991 — Regularized Bayesian damping preventing RL ringing/noise divergence (`deconvolve1DScanline`, `lib/core/vision.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… 선명도 선별·중앙값 합성 기반 멀티프레임 스태킹(`luckyStackFrames`, `arXiv:2012.05480`), 모션/초점 블러 1D 스캔라인 복원용 정규화 Richardson–Lucy 디컨볼루션(`deconvolve1DScanline`, `arXiv:1905.07096`·`arXiv:2411.00991`, `runVisionCascade` opt-in `deconvolve1D: true` — Blur Gate 및 다중 행 합의 적용), 정반사·먼지 이상치를 제거하는 반복 Robust …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 100,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L100",
+              "excerpt": "… 1D Richardson–Lucy Scanline Deconvolution (`deconvolve1DScanline`, `lib/core/vision.mjs`)**: pure-JS multiplicative Bayesian-regularized 1D RL deconvolution (`arXiv:1905.07096`, `arXiv:2411.00991`) supporting `gaussian` (defocus) and `box` (linear motion blur) PSFs with TV-like damping and early …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "doi:10.5281/zenodo.23927631",
       "kind": "paper",
       "title": "Read-Only Protection in MCP Database Servers: Classifier Blind Spots and Defense-in-Depth",
@@ -31886,7 +32352,7 @@
             {
               "file": "docs/references.md",
               "line": 36,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L36",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L36",
               "excerpt": "27. **PMC12192636 (2025)**, *Reconstructing unreadable QR codes: a deep learning based super-resolution approach* — https://pmc.ncbi.nlm.nih.gov/articles/PMC12192636/"
             }
           ]
@@ -31995,7 +32461,7 @@
             {
               "file": "docs/references.md",
               "line": 45,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L45",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L45",
               "excerpt": "36. **Fales (JBMS, Vol. 6(3))**, *Reed-Solomon Based Bar Code Character Substitution Rates* — https://pubs.sciepub.com/jbms/6/3/1/index.html"
             }
           ]
@@ -32242,6 +32708,57 @@
       ]
     },
     {
+      "id": "arxiv:2301.07838",
+      "kind": "paper",
+      "title": "Robust Chauvenet Rejection: Powerful, but Easy to Use Outlier Detection for Heavily Contaminated Data Sets",
+      "url": "https://arxiv.org/abs/2301.07838",
+      "year": 2023,
+      "yearBasis": "first-version",
+      "firstAuthor": "Nicholas Konz",
+      "authorCount": 2,
+      "summary": "오염이 심한 자료에서 중앙값·MAD 기반으로 이상치를 걸러내는 강건 쇼브네 기각(RCR) 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "arxiv:2301.07838"
+      ],
+      "aliases": [],
+      "related": [
+        "github:nickk124/robust-outlier-rejection"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "정반사광과 먼지 이상치를 분리해 강건한 흑백 반사율 범위를 추정하는 RCR 필터(robustChauvenetFilter, robustReflectanceBounds)를 직접 작성해 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L99",
+              "excerpt": "… (Apache-2.0) is referenced conceptually for Lomb–Scargle validation/scaling only; `nickk124/robust-outlier-rejection` is **UNC Non-Commercial** (companion reference to `arXiv:2301.07838` — concept reference only, zero source code read or copied; implemented clean-room directly from the published …"
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… Gate 및 다중 행 합의 적용), 정반사·먼지 이상치를 제거하는 반복 Robust Chauvenet Rejection(`robustChauvenetFilter`, `robustReflectanceBounds`, `artwork --robust-reflectance`, `arXiv:2301.07838`), 그리고 강한 반사광 하에서도 ±14° 범위를 넘는 급경사 각도를 서브도(sub-degree)로 복원하는 Modified Radon 각도 추정(`estimateOrientationRadon`, `arXiv:2602.17816`, …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 101,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L101",
+              "excerpt": "… Modified Radon Orientation (`robustChauvenetFilter`, `robustReflectanceBounds`, `estimateOrientationRadon`)**: clean-room iterative median/MAD/IQR Chauvenet rejection (`arXiv:2301.07838`, `erfc` Abramowitz–Stegun 7.1.26) separating specular glare and dust outliers in opt-in …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "doi:10.1109/oncon68412.2025.11384492",
       "kind": "paper",
       "title": "Robust Industrial Localization of Dot-Pattern Data Matrix Codes on Metallic Surfaces",
@@ -32268,7 +32785,7 @@
             {
               "file": "docs/references.md",
               "line": 74,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L74",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L74",
               "excerpt": "59. **Han, Liu, Yu (IEEE ONCON 2025)**, *Robust Industrial Localization of Dot-Pattern Data Matrix Codes on Metallic Surfaces* — https://doi.org/10.1109/oncon68412.2025.11384492 — dot-pattern metallic DPM localization roadmap (deep learning / RANSAC homography excluded)."
             }
           ]
@@ -33453,7 +33970,7 @@
             {
               "file": "docs/references.md",
               "line": 32,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L32",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L32",
               "excerpt": "23. **Vezzali et al. (EAAI, 2025)**, *BarBeR: State-of-the-art review and benchmarking of barcode localization* — https://iris.unimore.it/retrieve/handle/11380/1372451/747770/1-s2.0-S0952197625002593-main.pdf"
             }
           ]
@@ -33622,7 +34139,7 @@
             {
               "file": "docs/references.md",
               "line": 86,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L86",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L86",
               "excerpt": "… **Scargle, Norris, Jackson, Chiang (ApJ 2013, arXiv:1207.5578)**, *Studies in Astronomical Time Series Analysis. VI. Bayesian Block Representations* — https://arxiv.org/abs/1207.5578 — Exact Bernoulli dynamic-programming change-point segmentation (`detectBayesianBlocks`, `lib/core/telemetry.mjs`)."
             }
           ]
@@ -34193,6 +34710,55 @@
       ]
     },
     {
+      "id": "arxiv:0901.2573",
+      "kind": "paper",
+      "title": "The generalised Lomb-Scargle periodogram. A new formalism for the floating-mean and Keplerian periodograms",
+      "url": "https://arxiv.org/abs/0901.2573",
+      "year": 2009,
+      "yearBasis": "first-version",
+      "firstAuthor": "M. Zechmeister",
+      "authorCount": 2,
+      "summary": "불규칙 시계열에서 부동평균과 가중치를 반영한 일반화 롬-스카글(GLS) 주기표 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "arxiv:0901.2573",
+        "doi:10.1051/0004-6361:200811296"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "불규칙 타임스탬프 바코드 스캔 로그에서 플래튼 롤러 편마모 같은 주기적 하드웨어 결함을 탐지하는 부동평균 GLS 계산식(detectPeriodicDefect)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 100,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L100",
+              "excerpt": "73. **Zechmeister, M. & Kürster, M. (A&A 2009, arXiv:0901.2573)**, *The generalised Lomb-Scargle periodogram. A new formalism for the floating-mean and Keplerian periodograms* — https://arxiv.org/abs/0901.2573 — Floating-mean weighted GLS formalism (`detectPeriodicDefect`, `lib/core/telemetry.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L71",
+              "excerpt": "… 플래튼 롤러 편마모·리본 떨림 같은 주기 결함을 탐지하는 부동평균 GLS 및 다중 장비 기준선 오프셋 동시 제거 Multi-Instrument GLS(`detectPeriodicDefect`, `arXiv:0901.2573`·`arXiv:1703.09824`·`arXiv:2608.20436`), 샘플링 주기 앨리어싱 경고(`windowPower`·`aliasingWarning`), 희귀 불량용 보수적 해석 Poisson 선형 FAP 상한(`arXiv:2611.05510`), 그리고 최대 20만 건을 선형 시간 O(N)으로 분할하는 …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L96",
+              "excerpt": "… Rare-Event Poisson FAP (`detectPeriodicDefect`, `lib/core/telemetry.mjs`)**: solves the floating-mean Generalized Lomb–Scargle periodogram (`arXiv:0901.2573`, `arXiv:1703.09824`) and closed-form Multi-Instrument GLS (`arXiv:2608.20436`) via weighted per-instrument Frisch–Waugh–Lovell offset …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:1409.6543",
       "kind": "paper",
       "title": "The Good, the Bad and the Ugly: Statistical quality assessment of SZ detections",
@@ -34277,6 +34843,54 @@
               "line": 50,
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/docs/releases/v0.31.0.md#L50",
               "excerpt": "- [Fagerland, Lydersen & Laake (2013), \"The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional\"](https://doi.org/10.1186/1471-2288-13-91)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:1905.07096",
+      "kind": "paper",
+      "title": "The Richardson-Lucy Deconvolution method to Extract LAMOST 1D Spectra",
+      "url": "https://arxiv.org/abs/1905.07096",
+      "year": 2019,
+      "yearBasis": "first-version",
+      "firstAuthor": "Min Li",
+      "authorCount": 6,
+      "summary": "리처드슨-루시(Richardson-Lucy) 반복 디컨볼루션으로 1D 스펙트럼을 복원하는 논문",
+      "tags": [
+        "바코드 품질·판독",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:1905.07096",
+        "doi:10.1088/1674-4527/19/10/145"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "모션 블러나 초점 흐림으로 뭉개진 1D 바코드 스캔라인을 반복 복원하는 순수 JS 디컨볼루션 함수(deconvolve1DScanline)에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 110,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L110",
+              "excerpt": "… et al. (2019, arXiv:1905.07096)**, *The Richardson-Lucy Deconvolution method to Extract LAMOST 1D Spectra* — https://arxiv.org/abs/1905.07096 — 1D iterative Richardson–Lucy scanline restoration for blurred linear barcodes (`deconvolve1DScanline`, `lib/core/vision.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L73",
+              "excerpt": "… 선명도 선별·중앙값 합성 기반 멀티프레임 스태킹(`luckyStackFrames`, `arXiv:2012.05480`), 모션/초점 블러 1D 스캔라인 복원용 정규화 Richardson–Lucy 디컨볼루션(`deconvolve1DScanline`, `arXiv:1905.07096`·`arXiv:2411.00991`, `runVisionCascade` opt-in `deconvolve1D: true` — Blur Gate 및 다중 행 합의 적용), 정반사·먼지 이상치를 제거하는 반복 Robust …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 100,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L100",
+              "excerpt": "… **Regularized 1D Richardson–Lucy Scanline Deconvolution (`deconvolve1DScanline`, `lib/core/vision.mjs`)**: pure-JS multiplicative Bayesian-regularized 1D RL deconvolution (`arXiv:1905.07096`, `arXiv:2411.00991`) supporting `gaussian` (defocus) and `box` (linear motion blur) PSFs with TV-like damping …"
             }
           ]
         }
@@ -34942,6 +35556,55 @@
       ]
     },
     {
+      "id": "arxiv:1703.09824",
+      "kind": "paper",
+      "title": "Understanding the Lomb-Scargle Periodogram",
+      "url": "https://arxiv.org/abs/1703.09824",
+      "year": 2017,
+      "yearBasis": "first-version",
+      "firstAuthor": "Jacob T. VanderPlas",
+      "authorCount": 1,
+      "summary": "롬-스카글 주기표의 샘플링 창 앨리어싱과 오경보 확률(FAP) 해석을 정리한 지침 논문",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터",
+        "바코드 품질·판독"
+      ],
+      "keys": [
+        "arxiv:1703.09824",
+        "doi:10.3847/1538-4365/aab766"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "주기 결함 탐지 시 샘플링 주기로 인한 가짜 피크를 걸러내는 창 함수 앨리어싱 경고(windowPower)와 보수적 Baluev·Sidak 오경보 확률 상한 계산에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 101,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L101",
+              "excerpt": "74. **VanderPlas, J. T. (ApJS 2018, arXiv:1703.09824)**, *Understanding the Lomb-Scargle Periodogram* — https://arxiv.org/abs/1703.09824 — Window-function spectral aliasing checks and analytical Baluev/Sidak FAP upper bounds (`detectPeriodicDefect`, `lib/core/telemetry.mjs`)."
+            },
+            {
+              "file": "README.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/README.md#L71",
+              "excerpt": "… 플래튼 롤러 편마모·리본 떨림 같은 주기 결함을 탐지하는 부동평균 GLS 및 다중 장비 기준선 오프셋 동시 제거 Multi-Instrument GLS(`detectPeriodicDefect`, `arXiv:0901.2573`·`arXiv:1703.09824`·`arXiv:2608.20436`), 샘플링 주기 앨리어싱 경고(`windowPower`·`aliasingWarning`), 희귀 불량용 보수적 해석 Poisson 선형 FAP 상한(`arXiv:2611.05510`), 그리고 최대 20만 건을 선형 시간 O(N)으로 분할하는 …"
+            },
+            {
+              "file": "docs/standards-and-math.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/standards-and-math.md#L96",
+              "excerpt": "… Poisson FAP (`detectPeriodicDefect`, `lib/core/telemetry.mjs`)**: solves the floating-mean Generalized Lomb–Scargle periodogram (`arXiv:0901.2573`, `arXiv:1703.09824`) and closed-form Multi-Instrument GLS (`arXiv:2608.20436`) via weighted per-instrument Frisch–Waugh–Lovell offset projection …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2109.11216",
       "kind": "paper",
       "title": "Union and Intersection of all Justifications",
@@ -35092,7 +35755,7 @@
             {
               "file": "docs/references.md",
               "line": 35,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L35",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L35",
               "excerpt": "26. **ETRI Journal (2025)**, *UP-Net: A multi-head architecture for reading and efficiently segmenting distorted QR codes* — https://onlinelibrary.wiley.com/doi/full/10.4218/etrij.2023-0540"
             }
           ]
@@ -37328,7 +37991,7 @@
             {
               "file": "docs/references.md",
               "line": 68,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L68",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L68",
               "excerpt": "53. **arisk/aidc** (MIT) — https://github.com/arisk/aidc — GS1 Digital Link URI (path/compressed) and AIM symbology identifier behavior reference; recorded offline vectors only (`test/fixtures/gs1-digital-link/cases.json`)."
             }
           ]
@@ -37715,7 +38378,7 @@
             {
               "file": "docs/references.md",
               "line": 69,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L69",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L69",
               "excerpt": "54. **bashrc2/datamatrix** (GPL-3.0) — https://github.com/bashrc2/datamatrix — DPM/GS1 verifier report JSON field composition concept only; no code included."
             }
           ]
@@ -38023,7 +38686,7 @@
             {
               "file": "docs/references.md",
               "line": 79,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L79",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L79",
               "excerpt": "60. **bsafdi/axionMultiPhysics** (BSD-3-Clause) — https://github.com/bsafdi/axionMultiPhysics — G0 compatibility gate, single-source error catalogue, strict JSON duplicate-key rejection, cascade attempt trace & non-refusal findings, prescribed benchmark harness, `explain`/`schema`/`patch` CLI …"
             }
           ]
@@ -38057,7 +38720,7 @@
             {
               "file": "docs/references.md",
               "line": 53,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L53",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L53",
               "excerpt": "42. **BWIPP** (MIT / X-Consortium) — https://github.com/bwipp/postscriptbarcode"
             }
           ]
@@ -39049,7 +39712,7 @@
             {
               "file": "docs/references.md",
               "line": 59,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L59",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L59",
               "excerpt": "48. **libdmtx** (Simplified BSD) — https://github.com/dmtx/libdmtx"
             }
           ]
@@ -39368,7 +40031,7 @@
             {
               "file": "docs/references.md",
               "line": 92,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L92",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L92",
               "excerpt": "69. **EvotecIT/CodeGlyphX** (Apache-2.0) — https://github.com/EvotecIT/CodeGlyphX — Concept reference for 3-stage multi-scale export self-qualification (original, 50% downscale, 3×3 blur; `qualifyExportedArtwork`, `lib/core/artwork.mjs`); no upstream code copied."
             }
           ]
@@ -39439,6 +40102,42 @@
               "line": 72,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/98c6eba4e489f05029ac850aacf2878b0ffdf755/docs/references.md#L72",
               "excerpt": "| 40 · 오픈소스 PQC 벤치마크 | [fakiolinho/pq-doctor](https://github.com/fakiolinho/pq-doctor) · [porsager/postgres](https://github.com/porsager/postgres) | pq-doctor의 라이브 `postgres://`·Node `X25519MLKEM768` 프로브를 오프라인 계약과 대조하는 외부 벤치마크로만 등재(런타임 호출 없음). Postgres.js의 `channel_binding=require`·`require_auth=scram-sha-256` 조합은 40번 점검 문구에 포함 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:flatironinstitute/nifty-ls",
+      "kind": "project",
+      "title": "flatironinstitute/nifty-ls",
+      "url": "https://github.com/flatironinstitute/nifty-ls",
+      "year": 2024,
+      "yearBasis": "created",
+      "summary": "비균일 FFT 기반 고속 롬-스카글 주기표 계산 오픈소스 프로젝트(Apache-2.0)",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터"
+      ],
+      "keys": [
+        "github:flatironinstitute/nifty-ls"
+      ],
+      "aliases": [],
+      "related": [
+        "arxiv:2409.08090"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "background",
+          "purpose": "롬-스카글 주기표의 수치 검증과 연산 한도 설계 개념 참고 대상으로 인용했으며 코드나 패키지는 포함하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 104,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L104",
+              "excerpt": "… (Apache-2.0)**, *nifty-ls: Fast and Accurate Lomb-Scargle Periodograms Using a Non-Uniform FFT* — https://arxiv.org/abs/2409.08090 and https://github.com/flatironinstitute/nifty-ls — Conceptual validation and compute-budget reference for Lomb–Scargle periodograms (clean-room JS; no upstream code …"
             }
           ]
         }
@@ -40262,26 +40961,26 @@
             {
               "file": "docs/mes-integration.md",
               "line": 53,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/mes-integration.md#L53",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/mes-integration.md#L53",
               "excerpt": "… Parentheses belong in human-readable text. The encoder supplies initial FNC1. The scanner's AIM prefix belongs to received frames. The parser covers a subset of the [GS1 Syntax Dictionary](https://github.com/gs1/gs1-syntax-dictionary). Ambiguous variable-length input needs a business schema."
             },
             {
               "file": "docs/verification.md",
               "line": 46,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L46",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L46",
               "excerpt": "The [regression fixture](../test/fixtures/gs1-oracle/cases.json) compares BQA's element-string parser with the official [GS1 Barcode Syntax Engine](https://github.com/gs1/gs1-syntax-engine) and [Syntax Dictionary](https://github.com/gs1/gs1-syntax-dictionary), referenced by the EPCIS axis in [Reference Atlas](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis). Normal tests replay the recorded reference results without a compiler, network, or production data. …"
             },
             {
               "file": "docs/verification.md",
               "line": 64,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L64",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L64",
               "excerpt": "… git -C ../gs1-syntax-engine checkout --detach b8c559a796b82f95343aa1769c383ac3debccab4 git clone https://github.com/gs1/gs1-syntax-dictionary.git ../gs1-syntax-dictionary git -C ../gs1-syntax-dictionary checkout --detach d8d212a56f1c11d50fdd1a43ed6bb5176f64554e node scripts/check-gs1-oracle.mjs …",
               "lineEnd": 67
             },
             {
               "file": "docs/verification.md",
-              "line": 117,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L117",
+              "line": 124,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L124",
               "excerpt": "- [GS1 syntax dictionary](https://github.com/gs1/gs1-syntax-dictionary) and [GS1 DataMatrix FNC1 guidance](https://support.gs1.org/support/solutions/articles/43000734429-does-datamatrix-require-the-use-of-the-function-1-character-) inform supported AI and separator handling."
             }
           ]
@@ -40331,13 +41030,13 @@
             {
               "file": "docs/verification.md",
               "line": 46,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L46",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L46",
               "excerpt": "The [regression fixture](../test/fixtures/gs1-oracle/cases.json) compares BQA's element-string parser with the official [GS1 Barcode Syntax Engine](https://github.com/gs1/gs1-syntax-engine) and [Syntax Dictionary](https://github.com/gs1/gs1-syntax-dictionary), referenced by the EPCIS axis in [Reference Atlas](https://technoetic.github.io/reference-atlas/?view=sources&plugin=epcis). Normal tests replay the recorded reference results without a compiler, network, or production data. …"
             },
             {
               "file": "docs/verification.md",
               "line": 63,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/verification.md#L63",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/verification.md#L63",
               "excerpt": "git clone https://github.com/gs1/gs1-syntax-engine.git ../gs1-syntax-engine git -C ../gs1-syntax-engine checkout --detach b8c559a796b82f95343aa1769c383ac3debccab4 git clone https://github.com/gs1/gs1-syntax-dictionary.git ../gs1-syntax-dictionary git -C ../gs1-syntax-dictionary checkout --detach …",
               "lineEnd": 66
             }
@@ -41109,7 +41808,7 @@
             {
               "file": "docs/references.md",
               "line": 67,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L67",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L67",
               "excerpt": "52. **libscanner/datamatrix-benchmark** (MIT-0) — https://github.com/libscanner/datamatrix-benchmark — 1,368-image Data Matrix benchmark and 90% read-rate breakdown-threshold concept reference (`lib/core/breakdown.mjs`)."
             }
           ]
@@ -41213,7 +41912,7 @@
             {
               "file": "docs/references.md",
               "line": 55,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L55",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L55",
               "excerpt": "44. **JsBarcode** (MIT) — https://github.com/lindell/JsBarcode"
             }
           ]
@@ -41731,7 +42430,7 @@
             {
               "file": "docs/references.md",
               "line": 58,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L58",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L58",
               "excerpt": "47. **ZBar** (LGPL-2.1+) — https://github.com/mchehab/zbar"
             }
           ]
@@ -41876,7 +42575,7 @@
             {
               "file": "docs/references.md",
               "line": 52,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L52",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L52",
               "excerpt": "41. **bwip-js** (MIT) — https://github.com/metafloor/bwip-js"
             }
           ]
@@ -42310,6 +43009,42 @@
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/dc6b5005416f5fe7d8ee0c6e2fd63bf82fc65d17/examples/expect-boundaries/fixture-spec.md#L66",
               "excerpt": "Boundary ideas were inspired by SLayer's comparison corpus: a parent with no facts, facts removed by a filter, and one dimension label in two regions. The reviewed source is [MotleyAI/slayer examples/comparisons at 4c3330aa1a507f5a4b2cc836048ca42a785b0141](https://github.com/MotleyAI/slayer/tree/4c3330aa1a507f5a4b2cc836048ca42a785b0141/examples/comparisons).",
               "lineEnd": 69
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:nickk124/robust-outlier-rejection",
+      "kind": "project",
+      "title": "nickk124/robust-outlier-rejection",
+      "url": "https://github.com/nickk124/robust-outlier-rejection",
+      "year": 2020,
+      "yearBasis": "created",
+      "summary": "강건 쇼브네 기각(RCR) 논문의 비영리(UNC Non-Commercial) 동반 구현 저장소",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터"
+      ],
+      "keys": [
+        "github:nickk124/robust-outlier-rejection"
+      ],
+      "aliases": [],
+      "related": [
+        "arxiv:2301.07838"
+      ],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "background",
+          "purpose": "강건 쇼브네 기각(arXiv:2301.07838)의 동반 구현으로 개념 경계만 참고했으며 비영리 라이선스를 존중해 소스코드를 읽거나 복사하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 112,
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L112",
+              "excerpt": "… but Easy to Use Outlier Detection for Heavily Contaminated Data Sets* — https://arxiv.org/abs/2301.07838 and https://github.com/nickk124/robust-outlier-rejection — Clean-room iterative median/MAD/IQR Chauvenet rejection for specular glare and dust outlier filtering (`robustChauvenetFilter`, …"
             }
           ]
         }
@@ -43065,7 +43800,7 @@
             {
               "file": "docs/references.md",
               "line": 60,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L60",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L60",
               "excerpt": "49. **OpenCV & WeChatQRCode** (Apache-2.0) — https://github.com/opencv/opencv"
             }
           ]
@@ -43149,7 +43884,7 @@
             {
               "file": "docs/references.md",
               "line": 90,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L90",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L90",
               "excerpt": "67. **GS1 EPCIS 2.0.1 / CBV 2.0.0 & Tag Data Standard (TDS 2.3)** (with `openepcis/openepcis-epc-digitallink-translator` concept reference) — https://ref.gs1.org/standards/epcis/ and https://ref.gs1.org/standards/tds/ — Offline SGTIN/LGTIN/SSCC/SGLN EPC URN ↔ Digital Link translation and EPCIS 2.0.1 …"
             }
           ]
@@ -45654,7 +46389,7 @@
             {
               "file": "docs/references.md",
               "line": 56,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L56",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L56",
               "excerpt": "45. **ZXing-C++** ([Apache-2.0](https://github.com/zxing-cpp/zxing-cpp/tree/16f1d281f280700abb73ea14b16f6af197a98a09)) and **zxing-wasm** ([MIT](https://github.com/Sec-ant/zxing-wasm/tree/2c002980a06a7159f30965837ad8fe91ce060101))"
             }
           ]
@@ -45838,7 +46573,7 @@
             {
               "file": "docs/references.md",
               "line": 49,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L49",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L49",
               "excerpt": "40. **Shiny Controls (v2)**, *Long-Range Barcode Scanning Pipeline (Structure Tensor, 15-Line Fan, AutoZoom)* — https://github.com/shinyorg/controls/blob/v2/docs/controls/long-range-barcode.md"
             }
           ]
@@ -46930,7 +47665,7 @@
             {
               "file": "docs/references.md",
               "line": 66,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L66",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L66",
               "excerpt": "51. **trulyfinal/barcode-grader** (MIT) — https://github.com/trulyfinal/barcode-grader — 660 nm contrast / bar height / quiet zone / predicted ISO grade and multi-phase sampling concept reference (`lib/core/artwork.mjs`)."
             }
           ]
@@ -47902,7 +48637,7 @@
             {
               "file": "docs/references.md",
               "line": 54,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L54",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L54",
               "excerpt": "43. **Zint** (BSD-3-Clause core / GPL-3.0+ CLI) — https://github.com/zint/zint"
             }
           ]
@@ -47992,7 +48727,7 @@
             {
               "file": "docs/references.md",
               "line": 56,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L56",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L56",
               "excerpt": "45. **ZXing-C++** ([Apache-2.0](https://github.com/zxing-cpp/zxing-cpp/tree/16f1d281f280700abb73ea14b16f6af197a98a09)) and **zxing-wasm** ([MIT](https://github.com/Sec-ant/zxing-wasm/tree/2c002980a06a7159f30965837ad8fe91ce060101))"
             }
           ]
@@ -48026,7 +48761,7 @@
             {
               "file": "docs/references.md",
               "line": 57,
-              "url": "https://github.com/Technoetic/bqa/blob/7f12dde00c026e77cc7e1d7da6bd5fad741eea8a/docs/references.md#L57",
+              "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L57",
               "excerpt": "46. **ZXing (Java, Maintenance Mode)** (Apache-2.0) — https://github.com/zxing/zxing"
             }
           ]
