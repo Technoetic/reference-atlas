@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { AtlasScreen, mapMarkup } from '../src/screens/atlas.mjs';
 import { Constellation, hubPosition, orbitSlots } from '../src/visuals/constellation.mjs';
 
@@ -10,10 +11,10 @@ const sources = Array.from({ length: 420 }, (_, i) => ({
 }));
 
 function hubs(width, height) {
-  const positions = [[.29,.18], [.71,.18], [.81,.48], [.19,.48], [.29,.78], [.71,.78]];
-  return plugins.map((plugin, i) => ({
-    plugin, x: width * positions[i][0], y: height * positions[i][1], radius: width > 450 ? 54 : 44,
-  }));
+  return plugins.map((plugin, i) => {
+    const [x, y] = hubPosition(i, plugins.length);
+    return { plugin, x: width * x / 100, y: height * y / 100, radius: width > 450 ? 54 : 44 };
+  });
 }
 
 function control() {
@@ -326,4 +327,49 @@ test('missing canvas hides the interactive stage and exposes the fallback withou
   assert.equal(stage.hidden, true);
   assert.equal(fields['.map-fallback'].hidden, false);
   assert.equal(pending.size, 0);
+});
+
+test('borderless stage keeps unzoomed glows/curves inside canvas, preserves zoomed hub glows, and feathers edges in CSS', async t => {
+  const { graph, stage, frame } = setup(t);
+  const ops = frame();
+  const { width, height, edges } = graph.scene;
+  assert.ok(edges.length > 0);
+  for (const edge of edges) {
+    assert.ok(edge.cx >= 14 && edge.cx <= width - 14, `curve control x out of bounds: ${edge.cx}`);
+    assert.ok(edge.cy >= 14 && edge.cy <= height - 14, `curve control y out of bounds: ${edge.cy}`);
+  }
+  const fills = ops.filter(([op]) => op === 'fillRect');
+  assert.ok(fills.length > 0);
+  for (const [, x, y, w, h] of fills) {
+    assert.ok(x >= 0 && y >= 0 && x + w <= width + 1e-6 && y + h <= height + 1e-6,
+      `unzoomed halo fillRect clipped at canvas edge: [${x}, ${y}, ${w}, ${h}] vs ${width}x${height}`);
+  }
+
+  // Zoomed views disable hard canvas-edge halo clamping so hub glows stay visible past their 54px discs
+  // while the CSS 4-edge feather mask dissolves the stage perimeter smoothly.
+  stage.send('keydown', { key: '+' });
+  assert.equal(graph.zoom, 1.5);
+  assert.equal(graph.scene.clampHalos, false);
+  const zoomedOps = frame();
+  const zoomedHubHalos = zoomedOps.filter(([op, , , w, h]) => op === 'fillRect' && w > 180 && h > 180);
+  assert.ok(zoomedHubHalos.length >= 6, `expected >= 6 unoccluded zoomed hub halos (>180px), got ${zoomedHubHalos.length}`);
+
+  const css = await readFile(new URL('../styles/constellation.css', import.meta.url), 'utf8');
+  const stageBlock = css.match(/\.map-stage\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(stageBlock.length > 0, '.map-stage rule must exist');
+  assert.doesNotMatch(stageBlock, /border-radius\s*:/, '.map-stage must not clip into a rounded box');
+  const canvasBlock = css.match(/\.map-stage canvas\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(canvasBlock.length > 0, '.map-stage canvas rule must exist');
+  assert.match(canvasBlock, /linear-gradient\(to right,/, 'canvas mask must feather horizontally');
+  assert.match(canvasBlock, /linear-gradient\(to bottom,/, 'canvas mask must feather vertically');
+  assert.match(canvasBlock, /-webkit-mask-composite:\s*source-in\s*;/, 'prefixed fallback mask-composite required');
+  assert.match(canvasBlock, /(?:^|[\s;])mask-composite:\s*intersect\s*;/, 'standard mask-composite: intersect required');
+  assert.ok(
+    canvasBlock.indexOf('-webkit-mask-composite') < canvasBlock.search(/(?:^|[\s;])mask-composite:/),
+    'prefixed -webkit-mask-composite must precede standard mask-composite',
+  );
+  assert.ok(
+    canvasBlock.indexOf('-webkit-mask-image') < canvasBlock.search(/(?:^|[\s;])mask-image:/),
+    'prefixed -webkit-mask-image must precede standard mask-image',
+  );
 });

@@ -9,7 +9,7 @@ import { answerFor } from '../src/screens/answer.mjs';
 import { sourceCard, sourceRow } from '../src/screens/cards.mjs';
 import { detailMarkup, evidenceMarkup, findSource, useGroups } from '../src/screens/detail.mjs';
 import { activeFilters, filterChips, filterFields, pagination } from '../src/screens/library.mjs';
-import { AI_NOTE, breakable, readState } from '../src/screens/util.mjs';
+import { AI_NOTE, breakable, catalogKindCounts, readState } from '../src/screens/util.mjs';
 import { BASE, lightCatalog, openApp, sampleCatalog } from './fixtures/fake-browser.mjs';
 
 const catalog = sampleCatalog();
@@ -254,6 +254,19 @@ test('the home screen pairs the introduction with the map and links each reposit
   assert.doesNotMatch(html, /<form\b|home-search|hero-search|전체 자료 둘러보기/);
   for (const { id } of repositories) assert.ok(html.includes(`href="?view=sources&plugin=${id}"`), id);
   assert.equal(html.match(/class="system-panel /g).length, repositories.length);
+  const panels = [...html.matchAll(/<a class="system-panel [^"]*"[^>]*href="\?view=sources&(?:amp;)?plugin=([^"&]+)"[\s\S]*?<div class="system-bottom">([\s\S]*?)<\/div>/g)];
+  assert.equal(panels.length, repositories.length);
+  for (const [, id, bottom] of panels) {
+    const items = [...bottom.matchAll(/<span><b>[\s\S]*?data-countup-target="(\d+)"[\s\S]*?<\/b>\s*([^<]+)<\/span>/g)]
+      .map(([, value, label]) => [Number(value), label.trim()]);
+    const expected = catalogKindCounts(catalog, id);
+    assert.deepEqual(items, [
+      [expected.papers, '논문'],
+      [expected.openSource, '코드'],
+      [expected.formats, '표준'],
+      [expected.articles, '문서'],
+    ], id);
+  }
   assert.match(html, /href="\?view=sources" data-nav>전체 자료 보기/);
 });
 

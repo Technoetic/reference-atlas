@@ -6,19 +6,22 @@ const TAU = 2 * Math.PI;
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 const pluginsFor = source => [...new Set((source.uses || []).map(use => use.plugin))];
 
-// Six hubs form a hexagon that leaves the centre free for shared sources.
+// Six hubs form a hexagon that leaves the centre free for shared sources
+// and keeps outer orbital rings well clear of the stage edges.
 // Any other number is spread around an ellipse. Values are percentages.
-const HEXAGON = [[29, 18], [71, 18], [81, 48], [19, 48], [29, 78], [71, 78]];
+const HEXAGON = [[29, 21], [71, 21], [80, 50], [20, 50], [29, 79], [71, 79]];
 export function hubPosition(index, count) {
   if (count === HEXAGON.length) return HEXAGON[index];
   const angle = TAU * (index / count - .25);
-  return [50 + 33 * Math.cos(angle), 48 + 31 * Math.sin(angle)];
+  return [50 + 33 * Math.cos(angle), 50 + 30 * Math.sin(angle)];
 }
 
-// Sample along concentric orbits, keeping hit targets away from labels and one another.
+// Sample along concentric orbits, keeping hit targets away from labels,
+// stage edges (so star halos never clip) and one another.
 export function orbitSlots(width, height, hubs) {
   const cx = width / 2, cy = height / 2, slots = [];
-  for (let inset = 14; inset < Math.min(cx, cy) * .78; inset += 14) {
+  const startInset = Math.min(20, Math.max(14, Math.floor(Math.min(width, height) * .045)));
+  for (let inset = startInset; inset < Math.min(cx, cy) * .78; inset += 14) {
     const rx = cx - inset, ry = cy - inset;
     const count = Math.floor(TAU * Math.min(rx, ry) / 13);
     for (let i = 0; i < count; ++i) {
@@ -207,7 +210,7 @@ export class Constellation {
       hub.label.style.setProperty('--dy', `${point.y - hub.y}px`);
       return { ...hub, ...point };
     });
-    this.scene = new OrbitScene(this.nodes, this.points, hubs, this.width, this.height);
+    this.scene = new OrbitScene(this.nodes, this.points, hubs, this.width, this.height, this.zoom <= 1);
     this.updateFocus();
     this.schedule();
   }

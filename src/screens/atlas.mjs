@@ -4,7 +4,7 @@ import { Constellation } from '../visuals/constellation.mjs';
 import { CountUp, countUpMarkup } from '../visuals/countup.mjs';
 import { ScrollReveal } from '../visuals/reveal.mjs';
 import { sourceCard } from './cards.mjs';
-import { catalogStats, escapeHTML as esc, link, pluginTone } from './util.mjs';
+import { catalogKindCounts, catalogStats, escapeHTML as esc, link, pluginTone } from './util.mjs';
 
 const FEATURED = [
   'arxiv:2502.12110', 'github:sqlancer/sqlancer', 'doi:10.1145/1111037.1111070',
@@ -15,12 +15,12 @@ const [COUNT, COUNT_KOREAN] = COUNTS[repositories.length] ?? [repositories.lengt
 const heading = lines => lines.map(esc).join('<br>');
 
 function systemPanel({ id, css, label, heading: name, eyebrow, lines }, index, catalog) {
-  const { papers, projects, articles } = catalogStats(catalog, id);
+  const { papers, openSource, formats, articles } = catalogKindCounts(catalog, id);
   const count = (value, text) => `<span><b>${countUpMarkup(value)}</b> ${text}</span>`;
   return `<a class="system-panel system-${css}" data-tone="${pluginTone(id)}" href="${link({ view: 'sources', plugin: id })}" data-nav data-reveal data-reveal-stagger="${index}">
     <span class="system-icon" aria-hidden="true">${String(index + 1).padStart(2, '0')}<span>↗</span></span>
     <p class="eyebrow" lang="en">${esc(eyebrow)}</p><h3 aria-label="${esc(label)}">${heading(name)}</h3><p>${esc(lines.join(' '))}</p>
-    <div class="system-bottom">${count(papers, '논문')}${count(projects, '오픈소스·표준')}${count(articles, '문서')}</div>
+    <div class="system-bottom">${count(papers, '논문')}${count(openSource, '코드')}${count(formats, '표준')}${count(articles, '문서')}</div>
   </a>`;
 }
 

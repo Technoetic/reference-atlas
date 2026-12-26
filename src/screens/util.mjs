@@ -92,6 +92,17 @@ export function catalogStats(catalog, plugin = 'all') {
   };
 }
 
+export function catalogKindCounts(catalog, plugin = 'all') {
+  const sources = catalog.sources.filter(source => plugin === 'all' || source.uses.some(use => use.plugin === plugin));
+  const count = kind => sources.filter(source => source.kind === kind).length;
+  return {
+    papers: count('paper'),
+    openSource: count('project'),
+    formats: count('format'),
+    articles: count('article'),
+  };
+}
+
 export const SITE = 'https://github.com/Technoetic/reference-atlas';
 // The form is .github/ISSUE_TEMPLATE/wrong-card.yml, and `source` is the id of its first field.
 export function reportURL(source) {
