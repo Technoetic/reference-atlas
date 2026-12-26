@@ -9573,6 +9573,150 @@
       "sha256": "ac2d7de1b75204d456b46a403f63feec10ba449d43f70537071884d5da3291b4",
       "made": "procedural",
       "idea": "The front of a pond is cut away, and below three ducks that glide along calmly every stroke of their orange feet is in view: a new window on the requests that share one connection."
+    },
+    {
+      "number": 1025,
+      "source": "arxiv:0901.2573",
+      "caption": "FLOATING MEAN PENDULUM",
+      "file": "media/cards/card-1025-floating-mean-pendulum.webp",
+      "sha256": "d8918347aa3aed7e1b794dbb9cb4bbe2b3b96ac76589ec5c36483a0d338f6eb2",
+      "made": "procedural",
+      "idea": "Unevenly spaced brass pins support a waving ribbon whose floating crossbar rises cleanly to match the true vertical offset."
+    },
+    {
+      "number": 1026,
+      "source": "arxiv:1703.09824",
+      "caption": "GHOST ECHO PICKET",
+      "file": "media/cards/card-1026-ghost-echo-picket.webp",
+      "sha256": "d8e23c0299b0bc0a3b4f7615e779fa88c6333c4ccbd545b7a357024a27cba806",
+      "made": "procedural",
+      "idea": "A row of evenly spaced blue sampling pickets casts pale alias echoes beside one true golden tuning fork vibrating on center."
+    },
+    {
+      "number": 1027,
+      "source": "arxiv:2608.20436",
+      "caption": "THREE SHELVES ONE WAVE",
+      "file": "media/cards/card-1027-three-shelves-one-wave.webp",
+      "sha256": "2ebe265778c465aeeb359a2a0a467caf0a7bbbfb4e5fc668f1dcef5aa494d044",
+      "made": "procedural",
+      "idea": "Three instruments stand on steps of different heights while one shared golden sine ribbon links their staggered pins."
+    },
+    {
+      "number": 1028,
+      "source": "arxiv:2611.05510",
+      "caption": "RARE DROPS ON A RING",
+      "file": "media/cards/card-1028-rare-drops-on-a-ring.webp",
+      "sha256": "bf16289e7aae63eeaf4d37b11cd3e64f0913c1910e56bfd65115de9a34745f27",
+      "made": "procedural",
+      "idea": "A dark phase dial holds only a few bright coral droplets clustered in one narrow arc beside a tall brass false-alarm gate."
+    },
+    {
+      "number": 1029,
+      "source": "arxiv:2605.02843",
+      "caption": "TWO GATES IN ONE SWEEP",
+      "file": "media/cards/card-1029-two-gates-in-one-sweep.webp",
+      "sha256": "2efb6edc95a3fbf0b149f40d41f4f0fcd6b92762f6472e2e295bedd12faa08f6",
+      "made": "procedural",
+      "idea": "Twin brass caliper jaws glide forward along one silver rail to bracket two compact ember-red clusters in a single pass."
+    },
+    {
+      "number": 1030,
+      "source": "arxiv:1304.2405",
+      "caption": "TWO SHADOWS LOCKED",
+      "file": "media/cards/card-1030-two-shadows-locked.webp",
+      "sha256": "e1a3770cba41bdf43f272ba715f8fa9047c563012e6dcc584f07f3de10b2aaad",
+      "made": "procedural",
+      "idea": "A frosted lens floats above two perpendicular walls where collapsed X and Y shadow ridges snap into sub-pixel alignment."
+    },
+    {
+      "number": 1031,
+      "source": "arxiv:1804.00174",
+      "caption": "PEAK ABOVE THE GRAVEL",
+      "file": "media/cards/card-1031-peak-above-the-gravel.webp",
+      "sha256": "e330b5edf37fc686b15170413e91c821c3c204ab3e069a91ad932b9fff061240",
+      "made": "procedural",
+      "idea": "A smooth violet parabolic arch rises over rough scattered slate gravel to set a gleaming gold needle between two coarse ticks."
+    },
+    {
+      "number": 1032,
+      "source": "arxiv:2012.05480",
+      "caption": "SHARP CARDS STACKED",
+      "file": "media/cards/card-1032-sharp-cards-stacked.webp",
+      "sha256": "f9225b45cd07f21ab21ac6c09d4e8311b35a71795fe93884e9c157e05ffac13e",
+      "made": "procedural",
+      "idea": "Three blurred tilted plates sit discarded behind a neat aligned stack of five mint frames topped by one crisp bar relief."
+    },
+    {
+      "number": 1033,
+      "source": "arxiv:1905.07096",
+      "caption": "UNSMEARED COMB TEETH",
+      "file": "media/cards/card-1033-unsmeared-comb-teeth.webp",
+      "sha256": "38eca3a9a3754affa681a203f7850d23f460443a863d2a65f21e66193c5f5a3d",
+      "made": "procedural",
+      "idea": "A blurred clay ridge passes through brass rings and sharpens step by step into distinct golden comb teeth."
+    },
+    {
+      "number": 1034,
+      "source": "arxiv:2411.00991",
+      "caption": "DAMPED SPRING RINGING",
+      "file": "media/cards/card-1034-damped-spring-ringing.webp",
+      "sha256": "fca3a693fcd53bff2a2f596de0d621b71d38d3f59dd4b861895cde02b0ad4306",
+      "made": "procedural",
+      "idea": "An olive damper sleeve stills ringing oscillations along the edges while holding a crisp central brass spire steady."
+    },
+    {
+      "number": 1035,
+      "source": "arxiv:2301.07838",
+      "caption": "SIEVE FOR BRIGHT SPIKES",
+      "file": "media/cards/card-1035-sieve-for-bright-spikes.webp",
+      "sha256": "017e259a4c41383d058c63e90094890b58252dd0556c797a127efe9377bba392",
+      "made": "procedural",
+      "idea": "A brass sieve ring encircles a calm bowl of cream beads while rejecting tall red glare spikes outside the rim."
+    },
+    {
+      "number": 1036,
+      "source": "arxiv:2602.17816",
+      "caption": "TURNED COMPASS PAST GLARE",
+      "file": "media/cards/card-1036-turned-compass-past-glare.webp",
+      "sha256": "48a5f0d20ea7d96eabd9aa48f687843cfec45535068b646ac85d1a838c3fe4b1",
+      "made": "procedural",
+      "idea": "A brass protractor compass locks cleanly onto tilted parallel silver bars despite a bright glare dome sitting on the corner."
+    },
+    {
+      "number": 1037,
+      "source": "arxiv:2409.08090",
+      "caption": "UNEQUAL SPOKES FAST WHEEL",
+      "file": "media/cards/card-1037-unequal-spokes-fast-wheel.webp",
+      "sha256": "64411bae26fbdf99d27fb1a8969a7b17fe684fea1dccdb742a21d13fba0a59c9",
+      "made": "procedural",
+      "idea": "An irregularly spoked bronze wheel meshes into an evenly toothed silver gear ring to turn uneven samples into fast frequencies."
+    },
+    {
+      "number": 1038,
+      "source": "github:flatironinstitute/nifty-ls",
+      "caption": "GEARBOX FOR UNEVEN TICKS",
+      "file": "media/cards/card-1038-gearbox-for-uneven-ticks.webp",
+      "sha256": "bbc6a6222c1cd61357c8592b7afb3f1160a3a89f6dd01be68679d334d1465a21",
+      "made": "procedural",
+      "idea": "An open silver calibration housing holds stacked frequency drums beside a brass speed gauge on a workbench."
+    },
+    {
+      "number": 1039,
+      "source": "doi:10.1016/0197-2456(86)90046-2",
+      "caption": "UNEVEN SCALES ONE BEAM",
+      "file": "media/cards/card-1039-uneven-scales-one-beam.webp",
+      "sha256": "bb3f824b956ef919c7953198f4b404b5d8a1f06500073d6b2a20828a8e6a1076",
+      "made": "procedural",
+      "idea": "Five weighing pans of different sizes hang along one rose-brass balance beam whose widened fulcrum marks fleet spread."
+    },
+    {
+      "number": 1040,
+      "source": "github:nickk124/robust-outlier-rejection",
+      "caption": "GLASS CASE ROUND THE SIEVE",
+      "file": "media/cards/card-1040-glass-case-round-the-sieve.webp",
+      "sha256": "187db26c1074cdd4252aaccb2094abe7a051bab9a9645155a29c579493b7304c",
+      "made": "procedural",
+      "idea": "A sealed pale-bone vitrine frames an untouched brass outlier-sieve model to mark a clean-room concept-only boundary."
     }
   ]
 }
