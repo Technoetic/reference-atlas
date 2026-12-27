@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T05:53:28+00:00",
+  "updatedAt": "2026-12-27T09:02:00+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -45,9 +45,9 @@
     },
     "agent-cli-kit": {
       "name": "Agent CLI Kit",
-      "version": "v0.3.0",
-      "commit": "982cb0f92a288f03c8cfac861de9692ceefac4ea",
-      "url": "https://github.com/Technoetic/agent-cli-kit/tree/982cb0f92a288f03c8cfac861de9692ceefac4ea"
+      "version": "v0.6.0",
+      "commit": "349d69276e39c45bb88c904913455a939cfb0ab8",
+      "url": "https://github.com/Technoetic/agent-cli-kit/tree/349d69276e39c45bb88c904913455a939cfb0ab8"
     }
   },
   "historicalSnapshots": {
@@ -2845,6 +2845,16 @@
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/releases/v0.23.0.md#L25"
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "CHANGELOG.md",
+              "line": 29,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L29"
+            }
+          ]
         }
       ]
     },
@@ -4256,12 +4266,12 @@
             {
               "file": "docs/references.md",
               "line": 44,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L44"
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L44"
             },
             {
               "file": "docs/controls.md",
               "line": 20,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L20"
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L20"
             }
           ]
         }
@@ -4281,17 +4291,17 @@
             {
               "file": "docs/references.md",
               "line": 64,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L64"
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L64"
             },
             {
               "file": "CHANGELOG.md",
-              "line": 11,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L11"
+              "line": 43,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L43"
             },
             {
               "file": "docs/controls.md",
               "line": 70,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L70"
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L70"
             }
           ]
         }
@@ -4310,9 +4320,8 @@
           "evidence": [
             {
               "file": "docs/exit-codes.md",
-              "line": 21,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/exit-codes.md#L21",
-              "lineEnd": 27
+              "line": 23,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/exit-codes.md#L23"
             }
           ]
         }
@@ -4332,7 +4341,7 @@
             {
               "file": "docs/references.md",
               "line": 45,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L45"
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L45"
             }
           ]
         }
@@ -4352,7 +4361,78 @@
             {
               "file": "docs/references.md",
               "line": 64,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L64"
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-100402",
+        "url:https://feedly.com/cve/CVE-2026-100402"
+      ],
+      "title": "CVE-2026-100402 — aiven_extras SECURITY DEFINER missing pg_temp",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 77,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L77"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 29,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L29"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://www.tenable.com/cve/CVE-2026-136498"
+      ],
+      "title": "CVE-2026-136498 — postgresql_anonymizer pg_temp type shadowing (Tenable)",
+      "reason": "part",
+      "see": "url:https://gitlab.com/dalibo/postgresql_anonymizer",
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 78,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L78"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption"
+      ],
+      "title": "API4:2023 Unrestricted Resource Consumption - OWASP API Security Top 10",
+      "reason": "part",
+      "see": "url:https://owasp.org/API-Security",
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 107,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L107"
             }
           ]
         }
@@ -4487,7 +4567,8 @@
         "url:https://astroq.ai3discovery.com/docs",
         "url:https://astroq.us/docs",
         "url:https://astroq.us/api/v1/freshness",
-        "url:https://astroq.us/openapi.json"
+        "url:https://astroq.us/openapi.json",
+        "url:https://astroq.ai3discovery.com/openapi.json"
       ],
       "aliases": [
         "AstroQ",
@@ -4720,6 +4801,20 @@
               "line": 95,
               "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L95",
               "excerpt": "72. **BioQ & AstroQ Public API Design Patterns** (https://bioq.bio/docs, https://astroq.ai3discovery.com/docs) — Architectural design reference only (offline, no network calls or credentials): non-failing multi-axis overlay with >=2-axis convergence leads and separate score spaces, statistical/print …"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "신선도·상태 게이트와 부분 결과 표시 형식을 오프라인 계약 시험에 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 101,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L101",
+              "excerpt": "- AstroQ Engine API v1.25.1 OpenAPI: https://astroq.ai3discovery.com/openapi.json — `/freshness`, `/health` gate states, `partial` `/known`, `503 unavailable` + `searched[]`, `Provenance`, `X-Astroq-*` headers."
             }
           ]
         }
@@ -5099,6 +5194,20 @@
               "line": 95,
               "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L95",
               "excerpt": "72. **BioQ & AstroQ Public API Design Patterns** (https://bioq.bio/docs, https://astroq.ai3discovery.com/docs) — Architectural design reference only (offline, no network calls or credentials): non-failing multi-axis overlay with >=2-axis convergence leads and separate score spaces, statistical/print …"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "상태 응답·쿼터 헤더·할당량 초과 본문 형식을 오프라인 계약 시험에 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 100,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L100",
+              "excerpt": "- BioQ API v1.0.0 OpenAPI: https://bioq.bio/static/openapi.json — `/status` (`checked_at`, `layers`), quota headers (`X-RateLimit-*`), `quota_exceeded` body."
             }
           ]
         }
@@ -11290,7 +11399,7 @@
             {
               "file": "docs/references.md",
               "line": 22,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L22",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L22",
               "excerpt": "15. **OWASP Secrets Management Cheat Sheet**: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
             }
           ]
@@ -11422,7 +11531,7 @@
             {
               "file": "docs/references.md",
               "line": 20,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L20",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L20",
               "excerpt": "13. **OWASP Top 10 for Agentic Applications 2026** (`ASI01`–`ASI03`): https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
             }
           ]
@@ -12549,7 +12658,7 @@
             {
               "file": "docs/references.md",
               "line": 30,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L30",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L30",
               "excerpt": "- https://www.postgresql.org/docs/17/ddl-rowsecurity.html"
             }
           ]
@@ -13451,7 +13560,7 @@
             {
               "file": "docs/references.md",
               "line": 31,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L31",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L31",
               "excerpt": "- https://www.postgresql.org/docs/17/sql-createview.html"
             }
           ]
@@ -16997,7 +17106,7 @@
             {
               "file": "docs/references.md",
               "line": 25,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L25",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L25",
               "excerpt": "18. **Model Context Protocol (MCP) Specification (`2026-07-28` / `2025-11-25`)**: https://modelcontextprotocol.io/specification/"
             }
           ]
@@ -17334,19 +17443,19 @@
             {
               "file": "docs/references.md",
               "line": 19,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L19",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L19",
               "excerpt": "12. **NIST SP 800-63B-4 (Final, 2025-07-31)** — *Digital Identity Guidelines: Authentication and Authenticator Management*: https://pages.nist.gov/800-63-4/sp800-63b.html"
             },
             {
               "file": "README.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L24",
               "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
             },
             {
               "file": "docs/controls.md",
               "line": 18,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L18",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L18",
               "excerpt": "| `C05` | `critical` | Never store plaintext API keys or unpeppered/weak digests (`MD5`, `SHA-1`, raw `SHA-256`); use peppered `HMAC-SHA256` | NIST SP 800-63B-4, OWASP Secrets |"
             }
           ]
@@ -18588,6 +18697,20 @@
               "line": 27,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/references.md#L27",
               "excerpt": "- **RFC 9562** — Universally Unique IDentifiers (UUIDv7 bit layout): <https://www.rfc-editor.org/rfc/rfc9562>"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "Idempotency-Key 값으로 권장되는 UUID 형식의 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 76,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L76",
+              "excerpt": "- RFC 9562 (2024-05) — *Universally Unique Identifiers (UUID)*: https://www.rfc-editor.org/rfc/rfc9562 — recommended `Idempotency-Key` values."
             }
           ]
         }
@@ -21079,7 +21202,7 @@
             {
               "file": "docs/references.md",
               "line": 50,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L50",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L50",
               "excerpt": "- Debenedetti et al., *AgentDojo* (NeurIPS 2024): https://arxiv.org/abs/2406.13352 and https://github.com/ethz-spylab/agentdojo — positive and negative policy controls; no external-model benchmark run."
             }
           ]
@@ -24344,7 +24467,7 @@
             {
               "file": "docs/references.md",
               "line": 49,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L49",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L49",
               "excerpt": "- Debenedetti et al., *Defeating Prompt Injections by Design (CaMeL)* (2025): https://arxiv.org/abs/2503.18813 — separate data from execution authority; no claim that the toolkit implements the whole CaMeL system."
             }
           ]
@@ -24438,19 +24561,19 @@
             {
               "file": "docs/references.md",
               "line": 40,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L40",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L40",
               "excerpt": "24. **Hines et al. (Microsoft, `arXiv:2403.14720`)** — *Defending Against Indirect Prompt Injection Attacks With Spotlighting*: https://arxiv.org/abs/2403.14720"
             },
             {
               "file": "README.md",
               "line": 38,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L38",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L38",
               "excerpt": "| `lib/scrubber.mjs` · `scrub` | Strips invisible Unicode Tags (`U+E0000`–`U+E007F`), BiDi/Format (`\\p{Cf}`), and control chars; applies Spotlighting framing (`delimit` / `datamark`) and secret redaction | OWASP `ASI01`, Hines et al. (`arXiv:2403.14720`) |"
             },
             {
               "file": "docs/controls.md",
               "line": 57,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L57",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L57",
               "excerpt": "| `C24` | `medium` | Exclude untrusted free-text note/remark columns by default, or scrub invisible Unicode/BiDi chars and apply Spotlighting framing | OWASP Agentic `ASI01`, Hines et al. (`arXiv:2403.14720`) |"
             }
           ]
@@ -27102,7 +27225,7 @@
             {
               "file": "docs/references.md",
               "line": 56,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L56",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L56",
               "excerpt": "- Torres-Arias et al., *in-toto: Providing farm-to-table guarantees for bits and bytes* (USENIX Security 2019): https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias — exact build provenance evidence. GitHub signed attestation is separate from operational security guarantees."
             }
           ]
@@ -38080,7 +38203,7 @@
             {
               "file": "docs/references.md",
               "line": 50,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L50",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L50",
               "excerpt": "- Debenedetti et al., *AgentDojo* (NeurIPS 2024): https://arxiv.org/abs/2406.13352 and https://github.com/ethz-spylab/agentdojo — positive and negative policy controls; no external-model benchmark run."
             }
           ]
@@ -42979,7 +43102,7 @@
             {
               "file": "docs/references.md",
               "line": 51,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L51",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L51",
               "excerpt": "- Pickle Credential Enclave: https://github.com/pickle-com/credential-enclave — separation of credentials from execution; no enclave dependency."
             }
           ]
@@ -44543,7 +44666,7 @@
             {
               "file": "docs/references.md",
               "line": 55,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L55",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L55",
               "excerpt": "- Semgrep rules: https://github.com/semgrep/semgrep-rules ; Schemathesis: https://github.com/schemathesis/schemathesis — scoped findings and contract counterexamples; no external analyzer execution."
             }
           ]
@@ -45468,7 +45591,7 @@
             {
               "file": "docs/references.md",
               "line": 52,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L52",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L52",
               "excerpt": "- pgTAP: https://github.com/theory/pgtap — independent PostgreSQL privilege tests; toolkit uses psql fixture rather than importing pgTAP."
             }
           ]
@@ -47421,7 +47544,7 @@
             {
               "file": "docs/references.md",
               "line": 12,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L12",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L12",
               "excerpt": "7. **RFC 8785 (2020-06)** — *JSON Canonicalization Scheme (JCS)*: https://www.rfc-editor.org/rfc/rfc8785"
             }
           ]
@@ -50336,19 +50459,19 @@
             {
               "file": "docs/references.md",
               "line": 6,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L6",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L6",
               "excerpt": "1. **RFC 10095 (BCP 249, 2026-12)** — *Protecting Credentials with HTTP APIs*: https://www.rfc-editor.org/rfc/rfc10095"
             },
             {
               "file": "CHANGELOG.md",
-              "line": 35,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L35",
+              "line": 67,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L67",
               "excerpt": "- `lib/transport.mjs`: RFC 10095 (BCP 249) / RFC 9700 (BCP 240) URL, header, redirect (`redirect: 'error'`), CLI flag (`--api-key`/`--token` forbidden), and identifier safety validators."
             },
             {
               "file": "README.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L24",
               "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
             }
           ]
@@ -50381,19 +50504,19 @@
             {
               "file": "docs/references.md",
               "line": 7,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L7",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L7",
               "excerpt": "2. **RFC 9700 (BCP 240, 2025-01)** — *Best Current Practice for OAuth 2.0 Security*: https://www.rfc-editor.org/rfc/rfc9700"
             },
             {
               "file": "CHANGELOG.md",
-              "line": 35,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L35",
+              "line": 67,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L67",
               "excerpt": "- `lib/transport.mjs`: RFC 10095 (BCP 249) / RFC 9700 (BCP 240) URL, header, redirect (`redirect: 'error'`), CLI flag (`--api-key`/`--token` forbidden), and identifier safety validators."
             },
             {
               "file": "README.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L24",
               "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
             }
           ]
@@ -50426,19 +50549,19 @@
             {
               "file": "docs/references.md",
               "line": 8,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L8",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L8",
               "excerpt": "3. **RFC 9457 (2023-07)** — *Problem Details for HTTP APIs*: https://www.rfc-editor.org/rfc/rfc9457"
             },
             {
               "file": "CHANGELOG.md",
-              "line": 29,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L29",
+              "line": 61,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L61",
               "excerpt": "- `lib/errors.mjs`: `sysexits`-based 8-code CLI exit contract (`0, 64, 65, 69, 75, 77, 78, 1`) and RFC 9457 `application/problem+json` builder."
             },
             {
               "file": "README.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L24",
               "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
             }
           ]
@@ -50470,19 +50593,19 @@
             {
               "file": "docs/references.md",
               "line": 13,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L13",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L13",
               "excerpt": "8. **RFC 9110 (2022-06)** — *HTTP Semantics* (`405 Allow`, `429 Retry-After`, `Cache-Control: no-store`): https://www.rfc-editor.org/rfc/rfc9110"
             },
             {
               "file": "CHANGELOG.md",
-              "line": 33,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L33",
+              "line": 65,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L65",
               "excerpt": "- `lib/ratelimit.mjs`: IETF `draft-ietf-httpapi-ratelimit-headers-12` (`RateLimit-Policy`, `RateLimit` `a`/`w`/`c`, `RateLimit-Partition`) formatter/parser paired with RFC 9110 `Retry-After`."
             },
             {
               "file": "README.md",
               "line": 39,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L39",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L39",
               "excerpt": "| `lib/ratelimit.mjs` · `ratelimit build` | Formats/parses IETF `draft-ietf-httpapi-ratelimit-headers-12` (`a`/`w`/`c`/`RateLimit-Partition`) paired with RFC 9110 `Retry-After` | Interoperable `429` pacing + flags stale `r`/`t` draft headers |"
             }
           ]
@@ -50514,7 +50637,7 @@
             {
               "file": "docs/controls.md",
               "line": 22,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L22",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L22",
               "excerpt": "| `C09` | `medium` | Emit `Cache-Control: no-store` on key issuance and rotation responses | RFC 9110, RFC 6749 |"
             }
           ]
@@ -50546,7 +50669,7 @@
             {
               "file": "docs/references.md",
               "line": 9,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L9",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L9",
               "excerpt": "4. **RFC 9449 (2023-09)** — *OAuth 2.0 Demonstrating Proof of Possession (DPoP)*: https://www.rfc-editor.org/rfc/rfc9449"
             }
           ]
@@ -50578,7 +50701,7 @@
             {
               "file": "docs/references.md",
               "line": 10,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L10",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L10",
               "excerpt": "5. **RFC 8693 (2020-01)** — *OAuth 2.0 Token Exchange*: https://www.rfc-editor.org/rfc/rfc8693"
             }
           ]
@@ -50610,7 +50733,7 @@
             {
               "file": "docs/references.md",
               "line": 11,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L11",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L11",
               "excerpt": "6. **RFC 8705 (2020-02)** — *OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens*: https://www.rfc-editor.org/rfc/rfc8705"
             }
           ]
@@ -50642,7 +50765,7 @@
             {
               "file": "docs/references.md",
               "line": 14,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L14",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L14",
               "excerpt": "9. **RFC 9651 (2024-09)** — *Structured Field Values for HTTP*: https://www.rfc-editor.org/rfc/rfc9651"
             }
           ]
@@ -50674,7 +50797,7 @@
             {
               "file": "docs/references.md",
               "line": 15,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L15",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L15",
               "excerpt": "10. **RFC 6750 (2012-10)** — *The OAuth 2.0 Authorization Framework: Bearer Token Usage*: https://www.rfc-editor.org/rfc/rfc6750"
             }
           ]
@@ -50707,7 +50830,7 @@
             {
               "file": "docs/references.md",
               "line": 16,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L16",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L16",
               "excerpt": "11. **IETF `draft-ietf-httpapi-ratelimit-headers-12` (2026-11-20, Internet-Draft)** — *RateLimit header fields for HTTP* (`a`/`w`/`c`/`RateLimit-Partition`): https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-12"
             }
           ]
@@ -50738,7 +50861,7 @@
             {
               "file": "docs/references.md",
               "line": 21,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L21",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L21",
               "excerpt": "14. **OWASP LLM Prompt Injection Prevention Cheat Sheet**: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
             }
           ]
@@ -50770,7 +50893,7 @@
             {
               "file": "docs/references.md",
               "line": 23,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L23",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L23",
               "excerpt": "16. **OWASP API Security Top 10 (2023)**: https://owasp.org/API-Security/"
             }
           ]
@@ -50803,7 +50926,7 @@
             {
               "file": "docs/references.md",
               "line": 24,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L24",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L24",
               "excerpt": "17. **OpenAPI Specification 3.2.0 (2025-09-19)**: https://spec.openapis.org/oas/v3.2.0.html"
             }
           ]
@@ -50834,7 +50957,7 @@
             {
               "file": "docs/references.md",
               "line": 26,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L26",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L26",
               "excerpt": "19. **Command Line Interface Guidelines (`clig.dev`)**: https://clig.dev/"
             }
           ]
@@ -50865,7 +50988,7 @@
             {
               "file": "docs/references.md",
               "line": 32,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L32",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L32",
               "excerpt": "- https://www.postgresql.org/docs/17/sql-notify.html"
             }
           ]
@@ -50897,7 +51020,7 @@
             {
               "file": "docs/references.md",
               "line": 33,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L33",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L33",
               "excerpt": "- https://www.postgresql.org/docs/17/sql-set-transaction.html"
             }
           ]
@@ -50928,7 +51051,7 @@
             {
               "file": "docs/references.md",
               "line": 34,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L34",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L34",
               "excerpt": "21. **node-postgres (`pg`) Queries & Type Parsing**: https://node-postgres.com/features/queries"
             }
           ]
@@ -50960,7 +51083,7 @@
             {
               "file": "docs/references.md",
               "line": 35,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L35",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L35",
               "excerpt": "22. **GitHub Engineering — Behind GitHub's New Authentication Token Formats**: https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/"
             }
           ]
@@ -50991,7 +51114,7 @@
             {
               "file": "docs/references.md",
               "line": 37,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L37",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L37",
               "excerpt": "- https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html"
             }
           ]
@@ -51022,7 +51145,7 @@
             {
               "file": "docs/references.md",
               "line": 38,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L38",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L38",
               "excerpt": "- https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html"
             }
           ]
@@ -51053,7 +51176,7 @@
             {
               "file": "docs/references.md",
               "line": 39,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L39",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L39",
               "excerpt": "- https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html"
             }
           ]
@@ -51086,7 +51209,7 @@
             {
               "file": "docs/references.md",
               "line": 41,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L41",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L41",
               "excerpt": "25. **Malik et al. (`arXiv:2610.30157`)** — *MCP vs CLI for AI Agents*: https://arxiv.org/abs/2610.30157"
             }
           ]
@@ -51118,7 +51241,7 @@
             {
               "file": "docs/references.md",
               "line": 42,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L42",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L42",
               "excerpt": "26. **Simon Willison (2025-06-16)** — *The Lethal Trifecta for AI Agents*: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
             }
           ]
@@ -51150,7 +51273,7 @@
             {
               "file": "docs/references.md",
               "line": 43,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L43",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L43",
               "excerpt": "27. **Zylos Research (2026-12-17)** — *Credential-Injecting Egress Proxies for Sandboxed AI Agents*: https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents/"
             }
           ]
@@ -51181,7 +51304,7 @@
             {
               "file": "docs/references.md",
               "line": 53,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L53",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L53",
               "excerpt": "- GitHub CLI output formats: https://cli.github.com/manual/gh_help_formatting ; Stripe CLI command generation: https://github.com/stripe/stripe-cli/blob/master/ARCHITECTURE.md — structured machine-readable output and bounded pages."
             }
           ]
@@ -51212,7 +51335,7 @@
             {
               "file": "docs/references.md",
               "line": 53,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L53",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L53",
               "excerpt": "- GitHub CLI output formats: https://cli.github.com/manual/gh_help_formatting ; Stripe CLI command generation: https://github.com/stripe/stripe-cli/blob/master/ARCHITECTURE.md — structured machine-readable output and bounded pages."
             }
           ]
@@ -51243,7 +51366,7 @@
             {
               "file": "docs/references.md",
               "line": 54,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L54",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L54",
               "excerpt": "- fast-check: https://github.com/dubzzz/fast-check — property-based edge-case testing methodology; no runtime dependency."
             }
           ]
@@ -51274,7 +51397,7 @@
             {
               "file": "docs/references.md",
               "line": 55,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L55",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L55",
               "excerpt": "- Semgrep rules: https://github.com/semgrep/semgrep-rules ; Schemathesis: https://github.com/schemathesis/schemathesis — scoped findings and contract counterexamples; no external analyzer execution."
             }
           ]
@@ -51306,7 +51429,7 @@
             {
               "file": "docs/references.md",
               "line": 61,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L61",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L61",
               "excerpt": "- Agent Plugins Specification 1.0.0: https://agent-plugins.org/ — portable `plugin.json` + `mcp.json` + `skills/` packaging; spec text CC BY 4.0, schemas Apache-2.0. Claude Code legacy manifest dual-emitted because it does not read the portable root manifest yet."
             }
           ]
@@ -51337,7 +51460,7 @@
             {
               "file": "docs/references.md",
               "line": 62,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L62",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L62",
               "excerpt": "- Agent Skills specification: https://agentskills.io/specification — `SKILL.md` frontmatter constraints (name ≤64 matching directory, description ≤1024, body ≤500 lines recommended)."
             }
           ]
@@ -51370,7 +51493,7 @@
             {
               "file": "docs/references.md",
               "line": 63,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L63",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L63",
               "excerpt": "- SARIF 2.1.0 (OASIS): https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf — static-analysis result interchange; GitHub code scanning baseline/suppression semantics."
             }
           ]
@@ -51402,7 +51525,7 @@
             {
               "file": "docs/references.md",
               "line": 65,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L65",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L65",
               "excerpt": "- PgBouncer transaction pooling session-state behavior: https://www.pgbouncer.org/features.html — session `SET` leaks across tenants; `SET LOCAL` is transaction-scoped."
             }
           ]
@@ -51434,8 +51557,1410 @@
             {
               "file": "docs/references.md",
               "line": 66,
-              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L66",
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L66",
               "excerpt": "- Pgpool-II query classification: https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html — `SELECT ... FOR UPDATE` and CTE-embedded DML are write-class."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9728",
+      "kind": "format",
+      "title": "RFC 9728: OAuth 2.0 Protected Resource Metadata",
+      "url": "https://www.rfc-editor.org/info/rfc9728",
+      "year": 2025,
+      "yearBasis": "published",
+      "firstAuthor": "M.B. Jones",
+      "authorCount": 3,
+      "summary": "OAuth 2.0으로 보호된 자원의 메타데이터를 찾는 WWW-Authenticate 안내 형식을 정한 규격",
+      "tags": [
+        "에이전트 보안",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9728"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "WWW-Authenticate의 resource_metadata 안내 구문만 해석하고 메타데이터 자동 조회는 하지 않습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 73,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L73",
+              "excerpt": "- RFC 9728 (2025-01) — *OAuth 2.0 Protected Resource Metadata*: https://www.rfc-editor.org/rfc/rfc9728 — `WWW-Authenticate: Bearer resource_metadata=\"...\"` parsing only (HTTPS + host allowlist; no automatic metadata fetch)."
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L31",
+              "excerpt": "- **Transport:** `classifyBlockedIp`/`isPrivateOrReservedIp`/`guardHostResolution`, RFC 9728 `parseWwwAuthenticate` (HTTPS + allowlist), RFC 8707 `buildResourceIndicator`."
+            },
+            {
+              "file": "docs/exit-codes.md",
+              "line": 44,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/exit-codes.md#L44",
+              "excerpt": "| `unauthorized` / `forbidden` | `401` / `403` | `77` | `auth.scheme`, `auth.resource_metadata` (RFC 9728, HTTPS + host allowlist) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9421",
+      "kind": "format",
+      "title": "RFC 9421: HTTP Message Signatures",
+      "url": "https://www.rfc-editor.org/info/rfc9421",
+      "year": 2024,
+      "yearBasis": "published",
+      "firstAuthor": "A. Backman",
+      "authorCount": 3,
+      "summary": "HTTP 요청과 응답에 전자 서명을 붙이는 HTTP 메시지 서명 규격",
+      "tags": [
+        "암호·통신 규약",
+        "에이전트 보안"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9421"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "선택형 Ed25519 요청 서명과 유한한 재전송 방지 캐시를 구현하는 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 71,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L71",
+              "excerpt": "- RFC 9421 (2024-02) — *HTTP Message Signatures*: https://www.rfc-editor.org/rfc/rfc9421 — opt-in Ed25519 request signing in `lib/http-message-signature.mjs`."
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L33",
+              "excerpt": "… `signToolSnapshot`, `verifyToolSnapshot`, `classifyToolCapabilities`; CLI `mcp-pin sign|verify|capabilities`), `lib/plugin-manifest.mjs` manifest digest pin helpers, `lib/http-message-signature.mjs` (RFC 9421 Ed25519 + RFC 9530 `Content-Digest` + bounded replay cache), `lib/idempotency.mjs` …"
+            },
+            {
+              "file": "README.md",
+              "line": 46,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L46",
+              "excerpt": "… Opt-in RFC 9421 Ed25519 request signing + RFC 9530 `Content-Digest` with bounded replay cache; `Idempotency-Key` grammar/fingerprint/400-422-409 … Library helpers only; default Bearer path and read-only `GET`/`HEAD` surface unchanged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9530",
+      "kind": "format",
+      "title": "RFC 9530: Digest Fields",
+      "url": "https://www.rfc-editor.org/info/rfc9530",
+      "year": 2024,
+      "yearBasis": "published",
+      "firstAuthor": "R. Polli",
+      "authorCount": 2,
+      "summary": "HTTP 본문의 해시를 Content-Digest 헤더로 적는 방법을 정한 규격",
+      "tags": [
+        "암호·통신 규약",
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9530"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "메시지 서명과 짝지어 본문 변조를 확인하는 Content-Digest 계산에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 72,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L72",
+              "excerpt": "- RFC 9530 (2024-02) — *Digest Fields* (`Content-Digest: sha-256=:...:`): https://www.rfc-editor.org/rfc/rfc9530 — paired with RFC 9421 signing and body-tamper checks."
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L33",
+              "excerpt": "… CLI `mcp-pin sign|verify|capabilities`), `lib/plugin-manifest.mjs` manifest digest pin helpers, `lib/http-message-signature.mjs` (RFC 9421 Ed25519 + RFC 9530 `Content-Digest` + bounded replay cache), `lib/idempotency.mjs` (Idempotency-Key grammar/fingerprint/400-422-409 problems only; write methods …"
+            },
+            {
+              "file": "README.md",
+              "line": 46,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L46",
+              "excerpt": "… Opt-in RFC 9421 Ed25519 request signing + RFC 9530 `Content-Digest` with bounded replay cache; `Idempotency-Key` grammar/fingerprint/400-422-409 … Library helpers only; default Bearer path and read-only `GET`/`HEAD` surface unchanged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc8707",
+      "kind": "format",
+      "title": "RFC 8707: Resource Indicators for OAuth 2.0",
+      "url": "https://www.rfc-editor.org/info/rfc8707",
+      "year": 2020,
+      "yearBasis": "published",
+      "firstAuthor": "B. Campbell",
+      "authorCount": 3,
+      "summary": "OAuth 요청이 어느 자원 서버를 위한 것인지 절대 HTTPS 주소로 밝히는 지표 규격",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc8707"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "쿼리나 조각이 없는 절대 HTTPS 주소로 자원 지표를 만드는 함수에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 74,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L74",
+              "excerpt": "- RFC 8707 (2022-06) — *Resource Indicators for OAuth 2.0*: https://www.rfc-editor.org/rfc/rfc8707 — `buildResourceIndicator()` absolute HTTPS URI without query/fragment."
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/CHANGELOG.md#L31",
+              "excerpt": "- **Transport:** `classifyBlockedIp`/`isPrivateOrReservedIp`/`guardHostResolution`, RFC 9728 `parseWwwAuthenticate` (HTTPS + allowlist), RFC 8707 `buildResourceIndicator`."
+            },
+            {
+              "file": "docs/releases/v0.4.0.md",
+              "line": 39,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/releases/v0.4.0.md#L39",
+              "excerpt": "- **Transport (`lib/transport.mjs`):** `classifyBlockedIp`, `isPrivateOrReservedIp`, `guardHostResolution`, RFC 9728 `parseWwwAuthenticate` (HTTPS + host allowlist), RFC 8707 `buildResourceIndicator`.",
+              "lineEnd": 42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9111",
+      "kind": "format",
+      "title": "RFC 9111: HTTP Caching",
+      "url": "https://www.rfc-editor.org/info/rfc9111",
+      "year": 2022,
+      "yearBasis": "published",
+      "firstAuthor": "R. Fielding",
+      "authorCount": 3,
+      "summary": "HTTP 응답을 저장하고 조건부 요청으로 다시 쓰는 캐시 규칙을 정한 규격",
+      "tags": [
+        "암호·통신 규약",
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9111"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "조건부 재검증만 단일 파일 캐시에 부분 반영했고 공유 캐시 의미론은 로드맵으로 남겼습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 106,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L106",
+              "excerpt": "- **RFC 9111 (2022-06)** — *HTTP Caching*: https://www.rfc-editor.org/rfc/rfc9111 — only conditional revalidation is implemented; `stale-while-revalidate` (RFC 5861) and shared cache semantics remain roadmap."
+            },
+            {
+              "file": "README.md",
+              "line": 134,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/README.md#L134",
+              "excerpt": "… The kit supplies bounded contracts, validation, consistency verification, and an opt-in single-file ETag/304 cache; it does not auto-paginate or replace a shared HTTP cache (`RFC 9111` remains roadmap)."
+            },
+            {
+              "file": "docs/read-result.md",
+              "line": 176,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/read-result.md#L176",
+              "excerpt": "- `--cache-file` is a single-file local cache with bounded entries; it is not a shared HTTP cache (`RFC 9111` shared `stale-while-revalidate` remains roadmap). …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2506.02040",
+      "kind": "paper",
+      "title": "Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem",
+      "url": "https://arxiv.org/abs/2506.02040",
+      "year": 2025,
+      "yearBasis": "first-version",
+      "firstAuthor": "Hao Song",
+      "authorCount": 9,
+      "summary": "MCP 생태계의 도구 중독과 설명 바꿔치기 등 공격 유형을 정리한 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2506.02040"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "패키지 실행기 버전 고정 통제와 MCP 도구 설명 지문 고정의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 86,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L86",
+              "excerpt": "- *Beyond the Protocol* (`arXiv:2506.02040`): https://arxiv.org/abs/2506.02040 — Tool Poisoning, Puppet, Rug Pull, Malicious External Resources; basis for C33 and tool pinning."
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 81,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L81",
+              "excerpt": "… Beyond the Protocol (`arXiv:2506.02040`), MCPGuard (`arXiv:2510.23673`), Agent Plugins 1.0 `mcp.json`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2510.23673",
+      "kind": "paper",
+      "title": "MCPGuard : Automatically Detecting Vulnerabilities in MCP Servers",
+      "url": "https://arxiv.org/abs/2510.23673",
+      "year": 2025,
+      "yearBasis": "first-version",
+      "firstAuthor": "Bin Wang",
+      "authorCount": 9,
+      "summary": "MCP 서버의 취약점을 자동으로 찾는 기법과 공격 분류를 제시한 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2510.23673"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "MCP 공급망 위험 분류와 점검 항목의 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 87,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L87",
+              "excerpt": "- *MCPGuard* (`arXiv:2510.23673`): https://arxiv.org/abs/2510.23673 — agent hijacking, traditional web flaws, supply-chain axis."
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 81,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/controls.md#L81",
+              "excerpt": "… Beyond the Protocol (`arXiv:2506.02040`), MCPGuard (`arXiv:2510.23673`), Agent Plugins 1.0 `mcp.json`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header",
+      "kind": "article",
+      "title": "draft-ietf-httpapi-idempotency-key-header-09 - The Idempotency-Key HTTP Header Field",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header",
+      "year": null,
+      "summary": "요청을 두 번 보내도 한 번만 처리하게 하는 Idempotency-Key HTTP 헤더 초안",
+      "tags": [
+        "데이터 형식·문자",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "헤더 문법 검증과 요청 지문 계산 도우미로만 반영하고 쓰기 메서드는 열지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 75,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L75",
+              "excerpt": "- `draft-ietf-httpapi-idempotency-key-header-09` (2026-11-21): https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/ — RFC 9651 string grammar validation, JCS request fingerprint and 400/422/409 problems as library helpers only; write methods stay closed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://thebuild.com/blog/all-your-gucs-in-a-row-search_path",
+      "kind": "article",
+      "title": "All Your GUCs in a Row: search_path — The Build",
+      "url": "https://thebuild.com/blog/all-your-gucs-in-a-row-search_path",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "PostgreSQL의 search_path 설정과 SECURITY DEFINER 함수 보안을 설명한 블로그 글",
+      "tags": [
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "url:https://thebuild.com/blog/all-your-gucs-in-a-row-search_path"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "SECURITY DEFINER 함수의 검색 경로를 점검하는 감사 SQL의 출처로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 79,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L79",
+              "excerpt": "- thebuild.com (2026-11-25) — *All your GUCs in a row: search_path*: https://thebuild.com/blog/all-your-gucs-in-a-row-search_path/ — `SEARCH_PATH_AUDIT_SQL` provenance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "kind": "article",
+      "title": "Server Side Request Forgery Prevention - OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "year": null,
+      "summary": "서버 측 요청 위조를 막는 입력 검증과 허용 목록 설계를 정리한 OWASP 안내서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "사설·메타데이터 주소로 접속하지 않게 막는 선택형 가드의 설계 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L80",
+              "excerpt": "- OWASP SSRF Prevention Cheat Sheet / CWE-918: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html · https://cwe.mitre.org/data/definitions/918.html — opt-in private/metadata address guard design basis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cwe.mitre.org/data/definitions/918.html",
+      "kind": "article",
+      "title": "CWE - CWE-918: Server-Side Request Forgery (5.1)",
+      "url": "https://cwe.mitre.org/data/definitions/918.html",
+      "year": null,
+      "summary": "서버가 공격자가 정한 주소로 요청을 보내게 만드는 서버 측 요청 위조 약점의 정의",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://cwe.mitre.org/data/definitions/918.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "사설·메타데이터 주소 차단 가드가 막으려는 위협의 정의를 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 80,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L80",
+              "excerpt": "- OWASP SSRF Prevention Cheat Sheet / CWE-918: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html · https://cwe.mitre.org/data/definitions/918.html — opt-in private/metadata address guard design basis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://w3.org/tr/trace-context",
+      "kind": "format",
+      "title": "Trace Context",
+      "url": "https://www.w3.org/TR/trace-context",
+      "year": 2021,
+      "yearBasis": "published",
+      "summary": "여러 서비스에 걸친 요청을 traceparent 헤더로 이어 추적하는 W3C 표준",
+      "tags": [
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "url:https://w3.org/tr/trace-context"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "요청 ID 전달과 생성에 부분 반영했고 traceparent 전파는 다루지 않습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 81,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L81",
+              "excerpt": "- W3C Trace Context: https://www.w3.org/TR/trace-context/ — `traceparent`/request-id correlation design basis (literal `x-request-id` pass-through only)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2506.13538",
+      "kind": "paper",
+      "title": "Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP Servers",
+      "url": "https://arxiv.org/abs/2506.13538",
+      "year": 2025,
+      "yearBasis": "first-version",
+      "firstAuthor": "Mohammed Mehedi Hasan",
+      "authorCount": 6,
+      "summary": "MCP 서버 1,899개의 보안과 유지보수성을 조사한 실증 연구 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2506.13538"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "MCP 서버 취약점과 도구 중독 위험의 배경 수치로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 84,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L84",
+              "excerpt": "- *MCP at First Glance* (`arXiv:2506.13538`): https://arxiv.org/abs/2506.13538 — 1,899 servers; 7.2% general vulnerabilities, 5.5% MCP-specific tool poisoning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2508.14925",
+      "kind": "paper",
+      "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers",
+      "url": "https://arxiv.org/abs/2508.14925",
+      "year": 2025,
+      "yearBasis": "first-version",
+      "firstAuthor": "Zhiqiang Wang",
+      "authorCount": 9,
+      "summary": "실제 MCP 서버 45개와 도구 353개로 도구 중독 공격을 시험한 평가 논문",
+      "tags": [
+        "에이전트 보안",
+        "모델 평가"
+      ],
+      "keys": [
+        "arxiv:2508.14925"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "MCP 도구 중독 공격의 위험 규모를 보여 주는 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 85,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L85",
+              "excerpt": "- *MCPTox* (`arXiv:2508.14925`): https://arxiv.org/abs/2508.14925 — 45 live servers, 353 tools, 1,348 malicious cases; tool-poisoning benchmark context."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2603.21641",
+      "kind": "paper",
+      "title": "Auditing MCP Servers for Over-Privileged Tool Capabilities",
+      "url": "https://arxiv.org/abs/2603.21641",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Charoes Huang",
+      "authorCount": 3,
+      "summary": "MCP 서버 도구의 과도한 권한 능력을 분류해 감사하는 방법을 제안한 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2603.21641"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "도구의 권한 능력을 분류하는 함수의 분류 기준으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 88,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L88",
+              "excerpt": "- *Auditing MCP Servers for Over-Privileged Tool Capabilities* (`arXiv:2603.21641`): https://arxiv.org/abs/2603.21641 — capability classification basis for `classifyToolCapabilities()`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.18653/2026.emnlp-demos.20",
+      "kind": "paper",
+      "title": "ShieldMCP: An Interactive System for Runtime Security of Model Context Protocol Tool Calls",
+      "url": "https://doi.org/10.18653/2026.emnlp-demos.20",
+      "year": 2026,
+      "yearBasis": "published",
+      "firstAuthor": "Saurabh Yergattikar",
+      "authorCount": 1,
+      "summary": "MCP 도구 호출을 설명 무결성, 매개변수 정제, 응답 분석 세 단계로 지키는 프록시 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "doi:10.18653/2026.emnlp-demos.20",
+        "url:https://aclanthology.org/2026.emnlp-demos.20"
+      ],
+      "aliases": [
+        "ShieldMCP: An Interactive System for Runtime Security of Model Context Protocol Tool Calls - ACL Anthology"
+      ],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "응답 분석 단계의 발상을 선택형 응답 세척 기능에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 89,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L89",
+              "excerpt": "- *ShieldMCP* (EMNLP 2026 Demos, `doi:10.18653/2026.emnlp-demos.20`): https://aclanthology.org/2026.emnlp-demos.20/ — three-stage MCP proxy (description integrity, parameter sanitization, response analysis); basis for opt-in `scrubUntrustedResponses`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://openmoat.dev/docs/egress-proxy",
+      "kind": "article",
+      "title": "Egress proxy | OpenMoat",
+      "url": "https://openmoat.dev/docs/egress-proxy",
+      "year": null,
+      "summary": "에이전트 송신 프록시의 세션 자격증명과 407 인증 요구를 설명한 OpenMoat 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://openmoat.dev/docs/egress-proxy"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "세션 자격증명과 407 인증 요구 패턴을 참고해 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 92,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L92",
+              "excerpt": "- openmoat egress proxy / sessions / MCP tool pinning: https://openmoat.dev/docs/egress-proxy/ · https://openmoat.dev/docs/mcp-servers/tool-pinning/ — session credentials, `407 Proxy Authentication Required`, tool fingerprint scope."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://openmoat.dev/docs/mcp-servers/tool-pinning",
+      "kind": "article",
+      "title": "Pin tool descriptions with the MCP proxy | OpenMoat",
+      "url": "https://openmoat.dev/docs/mcp-servers/tool-pinning",
+      "year": null,
+      "summary": "MCP 프록시에서 도구 설명을 고정해 변조를 막는 방법을 설명한 OpenMoat 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://openmoat.dev/docs/mcp-servers/tool-pinning"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "MCP 도구 설명 지문 고정 범위의 참고로 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 92,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L92",
+              "excerpt": "- openmoat egress proxy / sessions / MCP tool pinning: https://openmoat.dev/docs/egress-proxy/ · https://openmoat.dev/docs/mcp-servers/tool-pinning/ — session credentials, `407 Proxy Authentication Required`, tool fingerprint scope."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:cdalar/sandbox-proxy",
+      "kind": "project",
+      "title": "cdalar/sandbox-proxy",
+      "url": "https://github.com/cdalar/sandbox-proxy",
+      "year": 2026,
+      "yearBasis": "created",
+      "summary": "에이전트 샌드박스용 송신 프록시로 호스트와 저장소를 허용 목록으로 제한하는 도구",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "github:cdalar/sandbox-proxy"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "헤더·본문·쿼리를 남기지 않는 요청별 JSON Lines 감사 로그 형식의 참고로 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 93,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L93",
+              "excerpt": "- sandbox-proxy: https://github.com/cdalar/sandbox-proxy — request-level JSON Lines audit log with no headers/bodies/query strings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:dmytrosytnyk/claw-wrap",
+      "kind": "project",
+      "title": "DmytroSytnyk/claw-wrap",
+      "url": "https://github.com/dmytrosytnyk/claw-wrap",
+      "year": 2026,
+      "yearBasis": "created",
+      "summary": "샌드박스 밖에서 비밀을 쥐고 CLI 도구를 대신 실행하는 자격증명 프록시",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "github:dmytrosytnyk/claw-wrap"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "CLI 래퍼와 HMAC 서명 호스트 데몬 방식은 검토만 하고 로드맵으로 남겼습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 94,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L94",
+              "excerpt": "- claw-wrap: https://github.com/DmytroSytnyk/claw-wrap — CLI wrapper + HMAC-signed host daemon (roadmap only)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:technopoetic/credproxy",
+      "kind": "project",
+      "title": "technopoetic/credproxy",
+      "url": "https://github.com/technopoetic/credproxy",
+      "year": 2026,
+      "yearBasis": "created",
+      "summary": "에이전트 요청에서 자리표시자 토큰을 진짜 자격증명으로 바꿔 넣는 로컬 프록시",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "github:technopoetic/credproxy"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "헤더 자리표시자 치환 패턴만 반영했고 쿼리·본문 치환은 채택하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 95,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L95",
+              "excerpt": "- credproxy: https://github.com/technopoetic/credproxy — header sentinel replacement pattern (`clientToken`), query/body replacement deliberately not adopted (C11)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:keycardai/egress-proxy",
+      "kind": "project",
+      "title": "keycardai/egress-proxy",
+      "url": "https://github.com/keycardai/egress-proxy",
+      "year": 2026,
+      "yearBasis": "created",
+      "summary": "송신 트래픽을 가로채 정책을 적용하고 자격증명을 주입하는 전달 프록시",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "github:keycardai/egress-proxy"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "RFC 8693 토큰 교환에 외부 STS가 필요한 방식이라 검토만 하고 로드맵으로 남겼습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 96,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L96",
+              "excerpt": "- keycardai/egress-proxy: https://github.com/keycardai/egress-proxy — RFC 8693 token exchange egress (roadmap only; external STS)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:rpagliuca/secrets-broker",
+      "kind": "project",
+      "title": "rpagliuca/secrets-broker",
+      "url": "https://github.com/rpagliuca/secrets-broker",
+      "year": 2026,
+      "yearBasis": "created",
+      "summary": "믿지 않는 클라이언트 대신 API 자격증명을 붙여 주는 HTTPS 프록시",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "github:rpagliuca/secrets-broker"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "클라이언트 토큰 인증과 비밀의 호스트 고정 발상을 참고해 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 97,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L97",
+              "excerpt": "- secrets-broker: https://github.com/rpagliuca/secrets-broker — client token authentication + secret-to-host binding."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc5861",
+      "kind": "format",
+      "title": "RFC 5861: HTTP Cache-Control Extensions for Stale Content",
+      "url": "https://www.rfc-editor.org/info/rfc5861",
+      "year": 2010,
+      "yearBasis": "published",
+      "firstAuthor": "M. Nottingham",
+      "authorCount": 1,
+      "summary": "캐시가 오래된 응답을 곧바로 쓰면서 뒤에서 새로 받게 하는 Cache-Control 확장 규격",
+      "tags": [
+        "데이터 형식·문자",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc5861"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "응답이 늦을 때 오래된 로컬 스냅샷을 대신 돌려주는 대체 동작의 근거로 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 106,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L106",
+              "excerpt": "- **RFC 9111 (2022-06)** — *HTTP Caching*: https://www.rfc-editor.org/rfc/rfc9111 — only conditional revalidation is implemented; `stale-while-revalidate` (RFC 5861) and shared cache semantics remain roadmap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://google.aip.dev/158",
+      "kind": "article",
+      "title": "AIP-158: Pagination",
+      "url": "https://google.aip.dev/158",
+      "year": null,
+      "summary": "API 목록 응답의 페이지 크기와 다음 페이지 토큰 규칙을 정한 Google 설계 제안",
+      "tags": [
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "url:https://google.aip.dev/158"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "페이지 크기를 50으로 기본 설정하고 100으로 제한하는 규칙에 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 109,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L109",
+              "excerpt": "… **AWS CLI v2 pagination** https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html and **Google API Improvement Proposal AIP-158 (Pagination)** https://google.aip.dev/158 — bounded page size defaults (`clampPageSize()`, default 50, max 100) and explicit truncated/next-continuation …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://dom.spec.whatwg.org/",
+      "kind": "format",
+      "title": "DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "year": null,
+      "summary": "웹 문서의 구조와 AbortController 같은 중단 신호를 정의한 WHATWG DOM 표준",
+      "tags": [
+        "데이터 형식·문자",
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://dom.spec.whatwg.org/"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "AbortController 기반 하드 데드라인과 C36 통제의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 115,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L115",
+              "excerpt": "- **WHATWG DOM Standard — `AbortController` / `AbortSignal`**: https://dom.spec.whatwg.org/#aborting-ongoing-activities and **Node.js `AbortSignal.timeout()` / `AbortSignal.any()`**: https://nodejs.org/api/globals.html#static-method-abortsignaltimeout — basis for `runWithBudget()` hard deadlines, …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://nodejs.org/api/globals.html",
+      "kind": "article",
+      "title": "Global objects | Node.js v26.15.1 Documentation",
+      "url": "https://nodejs.org/api/globals.html",
+      "year": null,
+      "summary": "Node.js의 AbortSignal.timeout()과 AbortSignal.any() 같은 전역 객체를 설명한 공식 문서",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://nodejs.org/api/globals.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "시간 제한 신호를 붙이는 하드 데드라인 구현과 C36 통제의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 115,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L115",
+              "excerpt": "… / `AbortSignal`**: https://dom.spec.whatwg.org/#aborting-ongoing-activities and **Node.js `AbortSignal.timeout()` / `AbortSignal.any()`**: https://nodejs.org/api/globals.html#static-method-abortsignaltimeout — basis for `runWithBudget()` hard deadlines, read-result `--budget-ms`, and …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "kind": "article",
+      "title": "Writing effective tools for AI agents \\ Anthropic",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "에이전트가 쓰는 도구를 간결하고 지역 우선으로 설계하라는 Anthropic 엔지니어링 글",
+      "tags": [
+        "에이전트 설계·운영",
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://www.anthropic.com/engineering/writing-tools-for-agents"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "간결한 명령 색인, 로컬 사전 검증, 512바이트 음성 브리프 설계의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 117,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L117",
+              "excerpt": "- **Anthropic Engineering — Writing effective tools for agents**: https://www.anthropic.com/engineering/writing-tools-for-agents — concise, local-first tool responses and fewer round trips; basis for the compact command index, local preflight validation, and ≤ 512-byte voice briefs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://datatracker.ietf.org/doc/draft-das-agent-network-egress-finality",
+      "kind": "article",
+      "title": "draft-das-agent-network-egress-finality-00 - Post-Resolution Network Egress Finality and Protected Credential Mediation for AI Agent Sandboxes",
+      "url": "https://datatracker.ietf.org/doc/draft-das-agent-network-egress-finality",
+      "year": null,
+      "summary": "DNS 해석 뒤 실제 연결 주소를 고정하고 자격증명을 중재하는 에이전트 샌드박스 송신 통제 초안",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://datatracker.ietf.org/doc/draft-das-agent-network-egress-finality"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "연결 전 DNS 확인만 하는 현재 가드의 한계를 견주는 대안으로 검토했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 121,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L121",
+              "excerpt": "- IETF `draft-das-agent-network-egress-finality-00`: https://datatracker.ietf.org/doc/draft-das-agent-network-egress-finality/ — connection-generation-bound egress decisions; current SSRF guard is a pre-connect DNS check and does not pin the dialed address on the fetch path."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2610.38458",
+      "kind": "paper",
+      "title": "Tracekit Box: Running AI Agents in Micro-VMs Where Every Way Out Is Decided and Signed",
+      "url": "https://arxiv.org/abs/2610.38458",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Bravish Ghosh",
+      "authorCount": 1,
+      "summary": "마이크로 VM 안에서 에이전트의 모든 외부 연결을 검사하고 서명하는 실행 환경 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2610.38458"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "주소 고정과 비밀 마스킹의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 122,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L122",
+              "excerpt": "- *Tracekit Box* (`arXiv:2610.38458`): https://arxiv.org/abs/2610.38458 — micro-VM egress decisions, post-resolution dial pinning, encoded secret masking."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2609.35659",
+      "kind": "paper",
+      "title": "Tracekit: Tamper-Evident Intent-Reasoning-Action Auditing for AI Agents",
+      "url": "https://arxiv.org/abs/2609.35659",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Bravish Ghosh",
+      "authorCount": 1,
+      "summary": "에이전트의 판단과 행동 기록을 실행별 해시 사슬로 남겨 검증하는 감사 기법 논문",
+      "tags": [
+        "에이전트 보안",
+        "데이터 계보·출처"
+      ],
+      "keys": [
+        "arxiv:2609.35659"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "실행별 해시 사슬 감사의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 123,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L123",
+              "excerpt": "- *Tracekit* (`arXiv:2609.35659`): https://arxiv.org/abs/2609.35659 — per-run hash chains and offline verification bundles (Track B hash-chain completion)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2609.01931",
+      "kind": "paper",
+      "title": "Agent Flight Recorder: Tamper-Evident Audit Trails with On-Chain Anchoring for Long-Horizon Tool-Using Agents",
+      "url": "https://arxiv.org/abs/2609.01931",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Laurent Bindschaedler",
+      "authorCount": 3,
+      "summary": "장기 실행 도구 사용 에이전트의 변조 방지 감사 기록을 온체인에 남기는 방법 논문",
+      "tags": [
+        "에이전트 보안",
+        "데이터 계보·출처"
+      ],
+      "keys": [
+        "arxiv:2609.01931"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "해시 사슬 뿌리의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 124,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L124",
+              "excerpt": "- *Agent Flight Recorder* (`arXiv:2609.01931`), *CapSeal* (`arXiv:2604.16762`), *Aegis OS* (`arXiv:2611.08516`), *MCP-Secure* (`doi:10.1109/OJCS.2026.3664314`) — hash-chain roots, capability-sealed credential mediation, socket-level local identity pinning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2604.16762",
+      "kind": "paper",
+      "title": "CapSeal: Capability-Sealed Secret Mediation for Secure Agent Execution",
+      "url": "https://arxiv.org/abs/2604.16762",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Shutong Jin",
+      "authorCount": 3,
+      "summary": "능력 봉인 방식으로 에이전트의 비밀 사용을 중재하는 실행 보안 기법 논문",
+      "tags": [
+        "에이전트 보안",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "arxiv:2604.16762"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "능력 봉인 자격증명 중재의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 124,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L124",
+              "excerpt": "- *Agent Flight Recorder* (`arXiv:2609.01931`), *CapSeal* (`arXiv:2604.16762`), *Aegis OS* (`arXiv:2611.08516`), *MCP-Secure* (`doi:10.1109/OJCS.2026.3664314`) — hash-chain roots, capability-sealed credential mediation, socket-level local identity pinning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.08516",
+      "kind": "paper",
+      "title": "Aegis OS: A Transactional Multi-Tenant Operating System Runtime for Eliminating Authorization Fatigue in Autonomous Coding Agents",
+      "url": "https://arxiv.org/abs/2611.08516",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Hui Zhao",
+      "authorCount": 1,
+      "summary": "자율 코딩 에이전트의 권한 승인 피로를 줄이는 다중 테넌트 실행 운영체제 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2611.08516"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "소켓 수준 로컬 신원 고정의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 124,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L124",
+              "excerpt": "- *Agent Flight Recorder* (`arXiv:2609.01931`), *CapSeal* (`arXiv:2604.16762`), *Aegis OS* (`arXiv:2611.08516`), *MCP-Secure* (`doi:10.1109/OJCS.2026.3664314`) — hash-chain roots, capability-sealed credential mediation, socket-level local identity pinning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1109/ojcs.2026.3664314",
+      "kind": "paper",
+      "title": "MCP-Secure: A Runtime Access Control Layer for Privilege-Aware LLM Agent Tooling",
+      "url": "https://doi.org/10.1109/ojcs.2026.3664314",
+      "year": 2026,
+      "yearBasis": "published",
+      "firstAuthor": "Gamini Singh",
+      "authorCount": 2,
+      "summary": "권한을 인식해 LLM 에이전트 도구 호출을 런타임에 통제하는 접근 제어 계층 논문",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "doi:10.1109/ojcs.2026.3664314"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "능력 봉인 자격증명 중재의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 124,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L124",
+              "excerpt": "- *Agent Flight Recorder* (`arXiv:2609.01931`), *CapSeal* (`arXiv:2604.16762`), *Aegis OS* (`arXiv:2611.08516`), *MCP-Secure* (`doi:10.1109/OJCS.2026.3664314`) — hash-chain roots, capability-sealed credential mediation, socket-level local identity pinning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc8246",
+      "kind": "format",
+      "title": "RFC 8246: HTTP Immutable Responses",
+      "url": "https://www.rfc-editor.org/info/rfc8246",
+      "year": 2017,
+      "yearBasis": "published",
+      "firstAuthor": "P. McManus",
+      "authorCount": 1,
+      "summary": "내용이 바뀌지 않는 응답에 불변 표시를 붙이는 HTTP 헤더 규격",
+      "tags": [
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "doi:10.17487/rfc8246"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "공유 HTTP 캐시 의미론이 로드맵이라 불변 응답 규칙은 구현하지 않고 검토만 했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 125,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L125",
+              "excerpt": "- RFC 9111 / RFC 5861 / RFC 8246 (`stale-while-revalidate` shared caching): https://www.rfc-editor.org/rfc/rfc9111 — v0.5.0 implements opt-in single-file ETag/304 reuse and v0.6.0 a single-file local voice snapshot fallback; shared HTTP caching semantics remain roadmap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://openmoat.dev/docs/session-taint",
+      "kind": "article",
+      "title": "Session taint | OpenMoat",
+      "url": "https://openmoat.dev/docs/session-taint",
+      "year": null,
+      "summary": "세션에 붙은 데이터 표시와 위험한 조합을 추적하는 OpenMoat 세션 오염 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://openmoat.dev/docs/session-taint"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "단일 출처 고정 프록시 밖의 세션 오염 표시 방식은 검토만 하고 로드맵으로 남겼습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 126,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L126",
+              "excerpt": "- openmoat session taint (data labels, lethal-trifecta, encoded egress): https://openmoat.dev/docs/session-taint/ — outside a single-origin pinned proxy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2601.01241",
+      "kind": "paper",
+      "title": "MCP-SandboxScan: WASM-based Secure Execution and Runtime Analysis for MCP Tools",
+      "url": "https://arxiv.org/abs/2601.01241",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Zhuoran Tan",
+      "authorCount": 5,
+      "summary": "MCP 도구를 WASM 기반 격리 환경에서 실행하고 분석하는 보안 기법 논문",
+      "tags": [
+        "에이전트 보안",
+        "시험 기법"
+      ],
+      "keys": [
+        "arxiv:2601.01241"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "동적 MCP 퍼즈 시험의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 127,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L127",
+              "excerpt": "- *MCP-SandboxScan* (`arXiv:2601.01241`), *Verifiable Manifest Signing* (`arXiv:2601.23132`), OWASP 3rd-party MCP server security guide 1.0: https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0/ — dynamic MCP fuzzing (Docker/eBPF), manifest …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2601.23132",
+      "kind": "paper",
+      "title": "Verifiable Manifest Signing and Transparency Enforcement for Secure MCP-Based LLM Pipelines",
+      "url": "https://arxiv.org/abs/2601.23132",
+      "year": 2026,
+      "yearBasis": "first-version",
+      "firstAuthor": "Saeid Jamshidi",
+      "authorCount": 5,
+      "summary": "MCP 기반 LLM 파이프라인의 매니페스트 서명과 투명성 검증을 제안한 논문",
+      "tags": [
+        "에이전트 보안",
+        "공급망·배포 무결성"
+      ],
+      "keys": [
+        "arxiv:2601.23132"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "매니페스트 서명의 로드맵 후보로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 127,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L127",
+              "excerpt": "- *MCP-SandboxScan* (`arXiv:2601.01241`), *Verifiable Manifest Signing* (`arXiv:2601.23132`), OWASP 3rd-party MCP server security guide 1.0: https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0/ — dynamic MCP fuzzing (Docker/eBPF), manifest …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0",
+      "kind": "article",
+      "title": "CheatSheet - A Practical Guide for Securely Using Third-Party MCP Servers 1.0 - OWASP Gen AI Security Project",
+      "url": "https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "외부 MCP 서버를 안전하게 쓰는 방법을 정리한 OWASP 생성형 AI 보안 지침",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "MCP 게이트웨이와 레지스트리 로드맵의 참고로 검토만 하고 구현하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 127,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/349d69276e39c45bb88c904913455a939cfb0ab8/docs/references.md#L127",
+              "excerpt": "… *Verifiable Manifest Signing* (`arXiv:2601.23132`), OWASP 3rd-party MCP server security guide 1.0: https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0/ — dynamic MCP fuzzing (Docker/eBPF), manifest signatures, MCP gateway/registry."
             }
           ]
         }

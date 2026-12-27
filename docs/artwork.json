@@ -10221,6 +10221,366 @@
       "sha256": "d5495ca60412396226a7133ebd11444c9920e1cca10003064d1f5576063b44a8",
       "made": "procedural",
       "idea": "Event orbs travel a violet tunnel from a distant service drum down to a local terminal box."
+    },
+    {
+      "number": 1098,
+      "source": "arxiv:2506.02040",
+      "caption": "POISONED TOOL PULLS",
+      "file": "media/cards/card-1098-poisoned-tool-pulls.webp",
+      "sha256": "3b9bccd316aa39c8077e6136d6b0cfac38c9c8b233feb32f1c16a1cd738983b1",
+      "made": "procedural",
+      "idea": "A glowing coral tool cartridge hangs from thin puppet strings while a small agent orb waits below on a proxy rail."
+    },
+    {
+      "number": 1099,
+      "source": "arxiv:2506.13538",
+      "caption": "SURVEY OF MANY SERVERS",
+      "file": "media/cards/card-1099-survey-of-many-servers.webp",
+      "sha256": "29c15a619a045fb78eb8868547b22ed735de4a9f073ec7056fa14bd5950d1e08",
+      "made": "procedural",
+      "idea": "A wide tray holds rows of tiny server blocks with two coral warning markers among the quiet mint ones."
+    },
+    {
+      "number": 1100,
+      "source": "arxiv:2508.14925",
+      "caption": "BENCH OF POISONED TOOLS",
+      "file": "media/cards/card-1100-bench-of-poisoned-tools.webp",
+      "sha256": "8a5a382fe75df9c1046f44c3810afe11eafdba5c117658467c453a3909800082",
+      "made": "procedural",
+      "idea": "A rack of tool slots feeds a brass testing hopper where one poisoned coral tool glows brighter than the others."
+    },
+    {
+      "number": 1101,
+      "source": "arxiv:2510.23673",
+      "caption": "GUARD RAIL AROUND MCP",
+      "file": "media/cards/card-1101-guard-rail-around-mcp.webp",
+      "sha256": "07bf257fffa478dc48858d19e43f7c17e380590bd19ca6cc9ee87478582f3a07",
+      "made": "procedural",
+      "idea": "A round jade guard rail circles an MCP hub and stops three coral attack arrows at its rim."
+    },
+    {
+      "number": 1102,
+      "source": "arxiv:2601.01241",
+      "caption": "WASM BOX TESTS TOOLS",
+      "file": "media/cards/card-1102-wasm-box-tests-tools.webp",
+      "sha256": "85520ecc9f99e6dd9fa6dafc5d5efa56b4392dc45a68050b2b9123c88e8b67bf",
+      "made": "procedural",
+      "idea": "A glass sandbox cube encloses a mint tool core while a scanner bar sweeps along the top of its walls."
+    },
+    {
+      "number": 1103,
+      "source": "arxiv:2601.23132",
+      "caption": "MANIFEST SIGNED AND SHOWN",
+      "file": "media/cards/card-1103-manifest-signed-and-shown.webp",
+      "sha256": "3dc3537e28a2a4ef0c2c6ee3f122b4a2781ee9fa6d7c95bd0ab13d4804bbfd4f",
+      "made": "procedural",
+      "idea": "A cream manifest slab bears a round wax seal tied by a brass chain beneath a clear transparency glass."
+    },
+    {
+      "number": 1104,
+      "source": "arxiv:2603.21641",
+      "caption": "CAPABILITY LADDER CUT",
+      "file": "media/cards/card-1104-capability-ladder-cut.webp",
+      "sha256": "2ba32ac0ad6757d6717d6e8534358d7b27c7df821424fce3fd6750253cf1afea",
+      "made": "procedural",
+      "idea": "A tall ladder of capability rungs has its top excess trimmed by a silver caliper above a small gold core."
+    },
+    {
+      "number": 1105,
+      "source": "arxiv:2604.16762",
+      "caption": "CAP SEAL MINTS SECRET",
+      "file": "media/cards/card-1105-cap-seal-mints-secret.webp",
+      "sha256": "bd5b8810feb57cf2ce45f8902cd82fe209ab752e438e6999a1903bf379df21e1",
+      "made": "procedural",
+      "idea": "A brass stamp presses a violet capability cap onto a hidden gold secret orb inside a sealed capsule."
+    },
+    {
+      "number": 1106,
+      "source": "arxiv:2609.01931",
+      "caption": "FLIGHT RECORDER BLOCKS",
+      "file": "media/cards/card-1106-flight-recorder-blocks.webp",
+      "sha256": "24eaf4413bafa2c3254022f9f4b8ff35ef84887dd4c3c2aa4b28525ec5cbf980",
+      "made": "procedural",
+      "idea": "A black flight recorder drum links out a chain of gold audit blocks toward a bright anchored ledger post."
+    },
+    {
+      "number": 1107,
+      "source": "arxiv:2609.35659",
+      "caption": "EACH RUN HASH CHAIN",
+      "file": "media/cards/card-1107-each-run-hash-chain.webp",
+      "sha256": "a698506dc44b0839ff76a82f36b03d71c09443caedb79b6dc67970455671e8df",
+      "made": "procedural",
+      "idea": "A row of run slips links end to end by small brass hash links into one sealed verification packet."
+    },
+    {
+      "number": 1108,
+      "source": "arxiv:2610.38458",
+      "caption": "MICRO VM SEALS EGRESS",
+      "file": "media/cards/card-1108-micro-vm-seals-egress.webp",
+      "sha256": "b86de47a094f8ae7cc0deb1edde5daa0ce6381dcfb65392ac351b009ed4aa37b",
+      "made": "procedural",
+      "idea": "A compact micro-VM box shows one gold egress door where a sliding pin locks the single open port."
+    },
+    {
+      "number": 1109,
+      "source": "arxiv:2611.08516",
+      "caption": "TENANT SHIELDS STACK",
+      "file": "media/cards/card-1109-tenant-shields-stack.webp",
+      "sha256": "4d7256fb5284dadd47ea03f3097f19acd9472d7fddefe7fa417f38cde0e4c462",
+      "made": "procedural",
+      "idea": "Three layered shield plates divide tenant compartments so one approval key opens only a single slot."
+    },
+    {
+      "number": 1110,
+      "source": "doi:10.1109/ojcs.2026.3664314",
+      "caption": "RUNTIME ACCESS GATE",
+      "file": "media/cards/card-1110-runtime-access-gate.webp",
+      "sha256": "1f548a67fa794eca395e8917dcb80a10e8da07d4add2f49c83ea0f6c142bb236",
+      "made": "procedural",
+      "idea": "A metal access gate stands before a tool rack while a silver token wheel turns to check privilege levels."
+    },
+    {
+      "number": 1111,
+      "source": "doi:10.17487/rfc5861",
+      "caption": "STALE COPY SERVED NOW",
+      "file": "media/cards/card-1111-stale-copy-served-now.webp",
+      "sha256": "13802077d1c7a038d9b707105ab05777537066643f4d9e2ac6c417fcdc98ba1c",
+      "made": "procedural",
+      "idea": "A warm lamp keeps an old goal slab on a serving tray while a fresh copy is still baking in a small oven."
+    },
+    {
+      "number": 1112,
+      "source": "doi:10.17487/rfc8246",
+      "caption": "IMMUTABLE SEAL ON RESPONSE",
+      "file": "media/cards/card-1112-immutable-seal-on-response.webp",
+      "sha256": "abab2e76e955bb3fb6da2e97cf8e30acade7862e5402fde613094a9ca791acf4",
+      "made": "procedural",
+      "idea": "A bone response tablet sits locked in a clear ice shell with a small gold padlock that holds it unchanged."
+    },
+    {
+      "number": 1113,
+      "source": "doi:10.17487/rfc8707",
+      "caption": "RESOURCE POSTCARD ROUTES",
+      "file": "media/cards/card-1113-resource-postcard-routes.webp",
+      "sha256": "4fb365e3638e40f7213c95bc0df63fb30be633ae361afcf438b8aec2b2bedf49",
+      "made": "procedural",
+      "idea": "A cream postcard carrying one absolute address line rides a brass rail straight to a single resource building."
+    },
+    {
+      "number": 1114,
+      "source": "doi:10.17487/rfc9111",
+      "caption": "CONDITIONAL CACHE LOCKER",
+      "file": "media/cards/card-1114-conditional-cache-locker.webp",
+      "sha256": "ebeb855a3c08adbbdea293a3e0085bc675e2413d1e4148f457dd7a601780825e",
+      "made": "procedural",
+      "idea": "A row of tiny cache lockers holds stored response boxes, one door tagged with a gold If-None-Match label."
+    },
+    {
+      "number": 1115,
+      "source": "doi:10.17487/rfc9421",
+      "caption": "MESSAGE SEALED IN ED25519",
+      "file": "media/cards/card-1115-message-sealed-in-ed25519.webp",
+      "sha256": "266820e3640e3d331949970c51706e4d7f51508a8367c0c9bdd1c65240e16ca9",
+      "made": "procedural",
+      "idea": "An envelope slab is stamped by an Ed25519 key ring whose silver signature beam locks the flap shut."
+    },
+    {
+      "number": 1116,
+      "source": "doi:10.17487/rfc9530",
+      "caption": "CONTENT DIGEST IMPRINT",
+      "file": "media/cards/card-1116-content-digest-imprint.webp",
+      "sha256": "c91addcd7a370edcdb50f43d6e439f63c6de08e46c6d5388be522b27b50370a1",
+      "made": "procedural",
+      "idea": "A document block presses into a wax pad and leaves a short sha-256 digest imprint beside the seal."
+    },
+    {
+      "number": 1117,
+      "source": "doi:10.17487/rfc9728",
+      "caption": "PROTECTED RESOURCE SIGN",
+      "file": "media/cards/card-1117-protected-resource-sign.webp",
+      "sha256": "3154de03169f00254c920e4894365b0801261dc92dc8489eaafdb8d44e1c8cc4",
+      "made": "procedural",
+      "idea": "A tall signpost beside a locked resource gate points to a small metadata plaque hanging from a silver ring."
+    },
+    {
+      "number": 1118,
+      "source": "doi:10.18653/2026.emnlp-demos.20",
+      "caption": "THREE STAGES OF SHIELD",
+      "file": "media/cards/card-1118-three-stages-of-shield.webp",
+      "sha256": "dca2d0364e58e4cfd189f1a83fc7f5b23d2e293f99e9f802ade3d2fef7e60663",
+      "made": "procedural",
+      "idea": "Three shield plates in a row filter a passing orb stage by stage — description, parameter, then response."
+    },
+    {
+      "number": 1119,
+      "source": "github:cdalar/sandbox-proxy",
+      "caption": "SANDBOX PROXY ALLOWS",
+      "file": "media/cards/card-1119-sandbox-proxy-allows.webp",
+      "sha256": "39779655676819e9efaee2a1d0ecafe4757b233bafb7c2f9d267584363a9a0d3",
+      "made": "procedural",
+      "idea": "A sandbox box sends a request orb through a brass proxy gate that checks two allowlist tags before opening."
+    },
+    {
+      "number": 1120,
+      "source": "github:dmytrosytnyk/claw-wrap",
+      "caption": "CLAW WRAP HOLDS SECRET",
+      "file": "media/cards/card-1120-claw-wrap-holds-secret.webp",
+      "sha256": "049b31f3dde5093c5eb369f13f055b6fbee1839be98566981c9555ebbd6583b9",
+      "made": "procedural",
+      "idea": "A hinged metal claw wraps around a warm secret amulet and hands it only to a signed host daemon stamp."
+    },
+    {
+      "number": 1121,
+      "source": "github:keycardai/egress-proxy",
+      "caption": "KEYCARD EGRESS TOKEN",
+      "file": "media/cards/card-1121-keycard-egress-token.webp",
+      "sha256": "1471f75eeb72e03401506365610fad50a4b2b7d40b10f0b39fe4b58272c7062f",
+      "made": "procedural",
+      "idea": "A keycard slot on an egress tunnel reads a policy card and turns a token exchange wheel behind it."
+    },
+    {
+      "number": 1122,
+      "source": "github:rpagliuca/secrets-broker",
+      "caption": "BROKER BINDS SECRET HOST",
+      "file": "media/cards/card-1122-broker-binds-secret-host.webp",
+      "sha256": "2792a8f7aa5da15cf0f04a0c1468012dc4011ad201a0cf6b4ca1efd01dc67b05",
+      "made": "procedural",
+      "idea": "A small broker cabinet matches a host nameplate to one secret vial and binds them together with a silver clamp."
+    },
+    {
+      "number": 1123,
+      "source": "github:technopoetic/credproxy",
+      "caption": "SENTINEL SWAP AT PROXY",
+      "file": "media/cards/card-1123-sentinel-swap-at-proxy.webp",
+      "sha256": "a3ee6ac75b9a7e216bf8656fc6d894ed9a67fe67c7929d86b3f43ad1e4cff617",
+      "made": "procedural",
+      "idea": "A ceramic sentinel token enters a proxy slot and emerges on the far side as a real glowing gold key orb."
+    },
+    {
+      "number": 1124,
+      "source": "url:https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "caption": "REQUEST REFUSES INNER ROOM",
+      "file": "media/cards/card-1124-request-refuses-inner-room.webp",
+      "sha256": "94f2d8837e6293d8c690cdec0927222398b83afcdcbcfab83cd663f0a639ceee",
+      "made": "procedural",
+      "idea": "A request marble rolls toward a silver gate that turns it away from a dark private inner door."
+    },
+    {
+      "number": 1125,
+      "source": "url:https://cwe.mitre.org/data/definitions/918.html",
+      "caption": "WEAKNESS 918 CATALOGUED",
+      "file": "media/cards/card-1125-weakness-918-catalogued.webp",
+      "sha256": "4a9d174ab0d48da0f3fb6f230d4e39acf8b9f53e1dfb8169562ed3663ad25ce9",
+      "made": "procedural",
+      "idea": "An open bone catalog drawer stamped 918 holds a curled coral arrow that loops back into its own cabinet."
+    },
+    {
+      "number": 1126,
+      "source": "url:https://datatracker.ietf.org/doc/draft-das-agent-network-egress-finality",
+      "caption": "DIALED ADDRESS PINNED",
+      "file": "media/cards/card-1126-dialed-address-pinned.webp",
+      "sha256": "aa4699d1ae6504c9447b659bbffce80ac1195779a17cc8757343b5af7b705a97",
+      "made": "procedural",
+      "idea": "A DNS globe hands an address bead to a dial where a brass pin locks the dialed socket before it opens."
+    },
+    {
+      "number": 1127,
+      "source": "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header",
+      "caption": "ONE KEY ONE DELIVERY",
+      "file": "media/cards/card-1127-one-key-one-delivery.webp",
+      "sha256": "4d1bd312f08a05865f2f44d9f597ca2aa0a7fed5032c297b5054a90ee192858e",
+      "made": "procedural",
+      "idea": "Two identical parcel boxes wait at a doorway where a single brass key lets only one of them through."
+    },
+    {
+      "number": 1128,
+      "source": "url:https://dom.spec.whatwg.org/",
+      "caption": "ABORT SIGNAL STOPS TREE",
+      "file": "media/cards/card-1128-abort-signal-stops-tree.webp",
+      "sha256": "8512c06d5773a36f58b37ed09c77b4e22f4d66e6a2618d0ee89f52dcb40c9834",
+      "made": "procedural",
+      "idea": "A branching DOM tree carries a glowing AbortController lamp at its root that stops a running ticker."
+    },
+    {
+      "number": 1129,
+      "source": "url:https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0",
+      "caption": "THIRD PARTY MCP CHECKLIST",
+      "file": "media/cards/card-1129-third-party-mcp-checklist.webp",
+      "sha256": "d95ab68f7a6c08c481bbc8a27ddda43d8df3ccd7bf0981a77e91c51197ce18e1",
+      "made": "procedural",
+      "idea": "A clipboard checklist stands beside a packed MCP toolbox whose lid is sealed with a jade approval tab."
+    },
+    {
+      "number": 1130,
+      "source": "url:https://google.aip.dev/158",
+      "caption": "CLAMPED PAGE TURNS NEXT",
+      "file": "media/cards/card-1130-clamped-page-turns-next.webp",
+      "sha256": "7205d51adeb48af66d4bc5a175edc617bf39c785abdeaeb2ebb3300b0f05f8c0",
+      "made": "procedural",
+      "idea": "A bone page stack has a sliding clamp that holds the page size while a next-token tab moves to the next sheet."
+    },
+    {
+      "number": 1131,
+      "source": "url:https://nodejs.org/api/globals.html",
+      "caption": "TIMEOUT SIGNAL RINGS",
+      "file": "media/cards/card-1131-timeout-signal-rings.webp",
+      "sha256": "3183e33e6c79ea1b042d68a4903899d5de4820f892172b736c9477924139420c",
+      "made": "procedural",
+      "idea": "A round silver signal bell swings inside a timer ring that drops a coral flag when the timeout expires."
+    },
+    {
+      "number": 1132,
+      "source": "url:https://openmoat.dev/docs/egress-proxy",
+      "caption": "MOAT GATE ASKS FOR 407",
+      "file": "media/cards/card-1132-moat-gate-asks-for-407.webp",
+      "sha256": "6642f40b70d7ea1010f22fb8cadde2e62b77f38758968f9e31778a70144a3eee",
+      "made": "procedural",
+      "idea": "A moat bridge gate raises a small 407 sign before handing over a session credential key."
+    },
+    {
+      "number": 1133,
+      "source": "url:https://openmoat.dev/docs/mcp-servers/tool-pinning",
+      "caption": "TOOL DESCRIPTION PINNED",
+      "file": "media/cards/card-1133-tool-description-pinned.webp",
+      "sha256": "d8af9592f89385eaf65d4a53cd9281ac9c8c4d96a661b65a9d8d9dee27a9545a",
+      "made": "procedural",
+      "idea": "A tool description plate is fixed by three brass pins so no hand can lift or swap it."
+    },
+    {
+      "number": 1134,
+      "source": "url:https://openmoat.dev/docs/session-taint",
+      "caption": "SESSION TAKES A DYE LABEL",
+      "file": "media/cards/card-1134-session-takes-a-dye-label.webp",
+      "sha256": "d94cbf05f5f225cf8f54e42457b5eb5152a6d7ad5547586622353ea22ac24cc6",
+      "made": "procedural",
+      "idea": "A clear session jar takes a drop of coral dye that tags every bead inside with a small warning label."
+    },
+    {
+      "number": 1135,
+      "source": "url:https://thebuild.com/blog/all-your-gucs-in-a-row-search_path",
+      "caption": "SEARCH PATH ORDERED ROW",
+      "file": "media/cards/card-1135-search-path-ordered-row.webp",
+      "sha256": "e8bb43b4f22925df963c41298fb9ef0b19d91ffd35021bcb1599069a9640dcad",
+      "made": "procedural",
+      "idea": "A row of schema folders stands along a path rail while a blue search lamp walks them in the required order."
+    },
+    {
+      "number": 1136,
+      "source": "url:https://w3.org/tr/trace-context",
+      "caption": "TRACE PARENT PASSES LINE",
+      "file": "media/cards/card-1136-trace-parent-passes-line.webp",
+      "sha256": "ae3f0c4f2b60c51d200235991500578cfb0ce229ce328b3c82b3c2a062ef53d7",
+      "made": "procedural",
+      "idea": "A trace token tag rides one long horizontal wire across three service posts, keeping the same parent line."
+    },
+    {
+      "number": 1137,
+      "source": "url:https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "caption": "FEWER ROUND TRIPS BRIEF",
+      "file": "media/cards/card-1137-fewer-round-trips-brief.webp",
+      "sha256": "82114153af86080d48a461c8211b98a2184627be605a537a941cb1c72ef78eca",
+      "made": "procedural",
+      "idea": "A compact command index booklet sits beside a one-line voice brief card at a lean tool counter."
     }
   ]
 }
