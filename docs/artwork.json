@@ -9915,6 +9915,312 @@
       "sha256": "12fd7999f369326979d8e9f1d0d6512aa848c494929f39f96139c59248ea81a4",
       "made": "procedural",
       "idea": "A split jade capsule reveals a compact golden seed core on one half and an unframed silver plate on the other."
+    },
+    {
+      "number": 1063,
+      "source": "url:https://agent-plugins.org/",
+      "caption": "PLUGIN SOCKETS SNAP IN",
+      "file": "media/cards/card-1063-plugin-sockets-snap-in.webp",
+      "sha256": "6606b3e3ca00b90fb877fb738e9be65e65e3317fcc1786e87632dc98c6565375",
+      "made": "procedural",
+      "idea": "Four coloured plugin cartridges plug radially into a central brass socket hub on a dark plinth."
+    },
+    {
+      "number": 1064,
+      "source": "url:https://agentskills.io/specification",
+      "caption": "SKILL FOLDER UNFOLDS",
+      "file": "media/cards/card-1064-skill-folder-unfolds.webp",
+      "sha256": "6340b1d9a478605fd3e0305728cfc9dba3fe19aa1da030f0954aa43f4cb82616",
+      "made": "procedural",
+      "idea": "A cream skill booklet fans open in three hinged leaves above a jade folder spine with tab markers."
+    },
+    {
+      "number": 1065,
+      "source": "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html",
+      "caption": "DAEMON FEEDS THE KEY",
+      "file": "media/cards/card-1065-daemon-feeds-the-key.webp",
+      "sha256": "f6d3263a4f0083288da78978ae60cb8036a54744ec06aa26bf5730cac620fdb3",
+      "made": "procedural",
+      "idea": "A squat bronze credential daemon drum feeds a glowing key orb through a pipe into a waiting terminal block."
+    },
+    {
+      "number": 1066,
+      "source": "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html",
+      "caption": "PAGES TURN BY TOKEN",
+      "file": "media/cards/card-1066-pages-turn-by-token.webp",
+      "sha256": "f8f813811563cff2dc0b71039de3a9f45557fcf2c26dd3e6c7305499d1d6744a",
+      "made": "procedural",
+      "idea": "Offset bone page slabs stair upward while a gold continuation token hops from slab to slab."
+    },
+    {
+      "number": 1067,
+      "source": "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html",
+      "caption": "EXTERNAL SOURCE DRAWS",
+      "file": "media/cards/card-1067-external-source-draws.webp",
+      "sha256": "8cfbadf59ba0c62beee40b6e60a1dd3e7157b6e5b0d4705fbe5874453d3fb53f",
+      "made": "procedural",
+      "idea": "A pipe dips into an outside olive well and draws a bright credential stream up into a CLI vessel."
+    },
+    {
+      "number": 1068,
+      "source": "url:https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats",
+      "caption": "PREFIX BODY CHECKSUM",
+      "file": "media/cards/card-1068-prefix-body-checksum.webp",
+      "sha256": "d8a4f820945d3bac90549ca257dfbd34154c82d08681649ee607e754a0157270",
+      "made": "procedural",
+      "idea": "A long segmented token bar shows a coral prefix block, silver body beads, and a gold checksum ring."
+    },
+    {
+      "number": 1069,
+      "source": "url:https://clig.dev/",
+      "caption": "HUMANE COMMAND RAILS",
+      "file": "media/cards/card-1069-humane-command-rails.webp",
+      "sha256": "cea1ca71bdfb75b016bf846b02196185cf46ca32b19975f03e2d5970c9e06b43",
+      "made": "procedural",
+      "idea": "Twin guide rails carry friendly command beads past signpost flags toward a bright terminal gate."
+    },
+    {
+      "number": 1070,
+      "source": "url:https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents",
+      "caption": "EGRESS GATE STAMPS KEY",
+      "file": "media/cards/card-1070-egress-gate-stamps-key.webp",
+      "sha256": "11a6c141f60dd58773a48e2a78d74b0f54839149fe00336e39e7fadaa38cefcb",
+      "made": "procedural",
+      "idea": "A sealed sandbox box sends plain request orbs through an egress tunnel where a gold stamp injects credentials."
+    },
+    {
+      "number": 1071,
+      "source": "url:https://cli.github.com/manual/gh_help_formatting",
+      "caption": "TEMPLATE SHAPES OUTPUT",
+      "file": "media/cards/card-1071-template-shapes-output.webp",
+      "sha256": "42d659eb92bbde050e62a0dfc69127899c3cd67ab5092a86c8cb7908e4643588",
+      "made": "procedural",
+      "idea": "Rough output blocks pour through a brass template sieve and emerge as neat aligned rows below."
+    },
+    {
+      "number": 1072,
+      "source": "url:https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "caption": "INJECTION HITS SHIELD",
+      "file": "media/cards/card-1072-injection-hits-shield.webp",
+      "sha256": "19c3b2a3f6c8c19ea2fc2a9c9db685c46db5dacf4add0de243ddfa183125c9e5",
+      "made": "procedural",
+      "idea": "A coral injection dart shatters against a round jade shield guarding a calm instruction core."
+    },
+    {
+      "number": 1074,
+      "source": "url:https://node-postgres.com/features/queries",
+      "caption": "PLACEHOLDERS HOLD VALUES",
+      "file": "media/cards/card-1074-placeholders-hold-values.webp",
+      "sha256": "b68794e64a064bc3d7966e932317d5d880b556400891adb5b03e2307e1b779e2",
+      "made": "procedural",
+      "idea": "A query slab carries three empty numbered sockets while value orbs wait on separate gold leads."
+    },
+    {
+      "number": 1075,
+      "source": "url:https://spec.openapis.org/oas/v3.2.0.html",
+      "caption": "API MAP DRAWN ONCE",
+      "file": "media/cards/card-1075-api-map-drawn-once.webp",
+      "sha256": "7a44432791d522c7111f4edb8ce0d1a8ab3b176670e7f0e56eb7965c59dbdada",
+      "made": "procedural",
+      "idea": "A flat blueprint map links route nodes with brass paths and a compass rose at its corner."
+    },
+    {
+      "number": 1076,
+      "source": "url:https://owasp.org/API-Security",
+      "caption": "TEN SENTRIES AT GATE",
+      "file": "media/cards/card-1076-ten-sentries-at-gate.webp",
+      "sha256": "961c7285d48ebdc48f978789fab1aaf98bfbe4fdb65acdff0ace258a676b7aa3",
+      "made": "procedural",
+      "idea": "Ten small sentry posts ring a central API gateway drum beneath a watchful silver halo."
+    },
+    {
+      "number": 1077,
+      "source": "url:https://www.pgbouncer.org/features.html",
+      "caption": "MANY CLIENTS FEW PIPES",
+      "file": "media/cards/card-1077-many-clients-few-pipes.webp",
+      "sha256": "24024aaf7896a6774f0baa1c11df70ccdedfec481b2f63c197bd749f27c1f33f",
+      "made": "procedural",
+      "idea": "Six thin client streams funnel into a jade pool basin that drains through only two server pipes."
+    },
+    {
+      "number": 1078,
+      "source": "url:https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html",
+      "caption": "WEIGHTED READS BALANCE",
+      "file": "media/cards/card-1078-weighted-reads-balance.webp",
+      "sha256": "09bf4d1e872da37ab7d77a62cb7cca926edebe32b617edb55dd2686c6f20fd47",
+      "made": "procedural",
+      "idea": "A tilted balance beam deals read orbs unevenly to three replica drums by their gold weights."
+    },
+    {
+      "number": 1079,
+      "source": "url:https://www.postgresql.org/docs/17/sql-notify.html",
+      "caption": "CHANNEL BELL RINGS OUT",
+      "file": "media/cards/card-1079-channel-bell-rings-out.webp",
+      "sha256": "297cddfc81441b5fc13b54a49a11607ac095dc0f63666b1f29599e6cdc3fce88",
+      "made": "procedural",
+      "idea": "A brass channel bell radiates mint rings toward three listening posts on separate rails."
+    },
+    {
+      "number": 1080,
+      "source": "url:https://www.postgresql.org/docs/17/sql-set-transaction.html",
+      "caption": "ISOLATION DIAL SET",
+      "file": "media/cards/card-1080-isolation-dial-set.webp",
+      "sha256": "1242ef069e9e9eb32a50be909476aca385f402fd5c4fa4d1a950a082d9832252",
+      "made": "procedural",
+      "idea": "A large setting dial with three detent notches locks a transaction drum between glassy walls."
+    },
+    {
+      "number": 1081,
+      "source": "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers",
+      "caption": "REMAINING TICKS RESET",
+      "file": "media/cards/card-1081-remaining-ticks-reset.webp",
+      "sha256": "b50b1507c0d11f3e01565f065388e6311ed65833f52c3ba097b9ad316ebf8a7b",
+      "made": "procedural",
+      "idea": "A semicircular rate gauge shows remaining mint ticks, spent coral ticks, and a reset clock hand."
+    },
+    {
+      "number": 1082,
+      "source": "url:https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf",
+      "caption": "FINDINGS IN ONE LEDGER",
+      "file": "media/cards/card-1082-findings-in-one-ledger.webp",
+      "sha256": "5f0a7b294d15dd02d88ec2cf0baa0deb6892ddd825d2863b7c89d3bd175c3545",
+      "made": "procedural",
+      "idea": "An open bone ledger holds ranked finding pins in coral, gold, and mint above ruled rows."
+    },
+    {
+      "number": 1083,
+      "source": "url:https://simonwillison.net/2025/Jun/16/the-lethal-trifecta",
+      "caption": "THREE LEGS ONE TRAP",
+      "file": "media/cards/card-1083-three-legs-one-trap.webp",
+      "sha256": "118b11e10192c1a591d56df0f38860b685c1cd768afdea1dfa8cb22956857c6f",
+      "made": "procedural",
+      "idea": "Three unlike orbs for private data, untrusted content, and outward sending lock into a red triangle."
+    },
+    {
+      "number": 1084,
+      "source": "doi:10.17487/rfc10095",
+      "caption": "CREDENTIALS STAY VAULTED",
+      "file": "media/cards/card-1084-credentials-stay-vaulted.webp",
+      "sha256": "df8dee7df17bf85b3e767e888e272166d2d229d9a633cc9e8792591a35964b6d",
+      "made": "procedural",
+      "idea": "A heavy vault drum keeps a gold credential sealed behind portcullis bars beside an API conduit."
+    },
+    {
+      "number": 1085,
+      "source": "doi:10.17487/rfc6749",
+      "caption": "FOUR ROLES ONE GRANT",
+      "file": "media/cards/card-1085-four-roles-one-grant.webp",
+      "sha256": "9f1805c94398ca698673be5e39395da9b558a1a07bda898090d9014390f69fc9",
+      "made": "procedural",
+      "idea": "Four role posts exchange a grant orb around a square of brass flow rails."
+    },
+    {
+      "number": 1086,
+      "source": "doi:10.17487/rfc6750",
+      "caption": "BEARER SHOWS THE PASS",
+      "file": "media/cards/card-1086-bearer-shows-the-pass.webp",
+      "sha256": "a8f88c1336d612bc1fe8cf1f7f5fecb7c2dc5620d736fdcd3712abde6ec3232b",
+      "made": "procedural",
+      "idea": "A cream bearer pass disc is held in a brass clamp before an open gate arch."
+    },
+    {
+      "number": 1087,
+      "source": "doi:10.17487/rfc8693",
+      "caption": "EXCHANGE NARROWS SCOPE",
+      "file": "media/cards/card-1087-exchange-narrows-scope.webp",
+      "sha256": "cc65b00a075e61c022e4b092c1c9fea62db48727b7251659b69271d67ceb9fae",
+      "made": "procedural",
+      "idea": "A broad violet token ring passes through a brass funnel and leaves as a narrow mint ring."
+    },
+    {
+      "number": 1088,
+      "source": "doi:10.17487/rfc8705",
+      "caption": "CERTIFICATE BINDS TOKEN",
+      "file": "media/cards/card-1088-certificate-binds-token.webp",
+      "sha256": "0d43cf45b394ac794f4feca7d8458064d9b21d227f48d464c28b59f3c969be6b",
+      "made": "procedural",
+      "idea": "Two certificate discs face each other in mutual handshake while a token is chained to one thumbprint."
+    },
+    {
+      "number": 1089,
+      "source": "doi:10.17487/rfc9110",
+      "caption": "MEANING BEHIND METHODS",
+      "file": "media/cards/card-1089-meaning-behind-methods.webp",
+      "sha256": "f99ae8c6729301e947d65c7e4a419759c72d9d86ef6762488918cde7b8d2b495",
+      "made": "procedural",
+      "idea": "Four method pillars support a shared lintel while a status beacon answers from the far side."
+    },
+    {
+      "number": 1090,
+      "source": "doi:10.17487/rfc9449",
+      "caption": "PROOF WITH EVERY CALL",
+      "file": "media/cards/card-1090-proof-with-every-call.webp",
+      "sha256": "c04ce4f508143efd04098092775dca6b0526b633d49d20a39dfc3ba4aad9754b",
+      "made": "procedural",
+      "idea": "A brass key stamp presses a fresh proof seal onto each token disc along a request rail."
+    },
+    {
+      "number": 1091,
+      "source": "doi:10.17487/rfc9457",
+      "caption": "ERRORS WITH FIELDS",
+      "file": "media/cards/card-1091-errors-with-fields.webp",
+      "sha256": "6cb466dab55217362973c398047a530aa520da11345b9a812f9b43cefbbdd531",
+      "made": "procedural",
+      "idea": "A cracked coral problem slab is neatly divided into labelled field rows with status pins."
+    },
+    {
+      "number": 1092,
+      "source": "doi:10.17487/rfc9651",
+      "caption": "FIELDS WITH TYPES",
+      "file": "media/cards/card-1092-fields-with-types.webp",
+      "sha256": "f48edeee4cc27906caaf2925c6084da6b3b6d3b55c7081ede2265836c4305816",
+      "made": "procedural",
+      "idea": "Three sorting bins hold list beads, dictionary pairs, and parameter tags in distinct shapes."
+    },
+    {
+      "number": 1093,
+      "source": "doi:10.17487/rfc9700",
+      "caption": "HARDENED FLOW CHECKLIST",
+      "file": "media/cards/card-1093-hardened-flow-checklist.webp",
+      "sha256": "003486241c9cc1e2c197b9ab99115ee9d555a0c9f049dfbd5cffa67a7401549b",
+      "made": "procedural",
+      "idea": "An OAuth flow path threads through three checkpoint gates each marked with a mint check pin."
+    },
+    {
+      "number": 1094,
+      "source": "arxiv:2610.30157",
+      "caption": "TWO ROUTES MEASURED",
+      "file": "media/cards/card-1094-two-routes-measured.webp",
+      "sha256": "f8502560cd758129ea3de877471a6299b301688aa024bebfd4752481a2ee641f",
+      "made": "procedural",
+      "idea": "A plug-in protocol track and a plain command rail race side by side toward one agent orb."
+    },
+    {
+      "number": 1095,
+      "source": "github:dubzzz/fast-check",
+      "caption": "SHRINK TO SMALLEST FAIL",
+      "file": "media/cards/card-1095-shrink-to-smallest-fail.webp",
+      "sha256": "188d655bb4cc8e4d527ec65537126046cee112457583e87050496d5026c53b53",
+      "made": "procedural",
+      "idea": "A crowd of random test orbs shrinks down a staircase to one minimal coral counterexample."
+    },
+    {
+      "number": 1096,
+      "source": "github:schemathesis/schemathesis",
+      "caption": "SCHEMA DRIVES THE FUZZ",
+      "file": "media/cards/card-1096-schema-drives-the-fuzz.webp",
+      "sha256": "867aab6f34477cf29f68e56e56e25388afefe7f9cf710d2148765e2d398458a0",
+      "made": "procedural",
+      "idea": "A blueprint schema sheet launches generated test darts at three endpoint drums."
+    },
+    {
+      "number": 1097,
+      "source": "github:stripe/stripe-cli",
+      "caption": "WEBHOOKS TUNNEL HOME",
+      "file": "media/cards/card-1097-webhooks-tunnel-home.webp",
+      "sha256": "d5495ca60412396226a7133ebd11444c9920e1cca10003064d1f5576063b44a8",
+      "made": "procedural",
+      "idea": "Event orbs travel a violet tunnel from a distant service drum down to a local terminal box."
     }
   ]
 }

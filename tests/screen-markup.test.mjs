@@ -344,7 +344,7 @@ test('the about page says what has no card, how much of it there is, and that it
 
 test('the citing repositories are called one thing, and a filter is called a filter', async t => {
   const page = await openApp(t, { path: '?view=atlas', catalog });
-  assert.match(page.app.main.innerHTML, /저장소 여섯 곳이 참고한 논문과 오픈소스, 공식 문서\./);
+  assert.match(page.app.main.innerHTML, /저장소 일곱 곳이 참고한 논문과 오픈소스, 공식 문서\./);
   for (const path of ['?view=atlas', '?view=sources&kind=paper&tag=SQL', '?view=about']) {
     page.follow(path);
     assert.doesNotMatch(page.app.main.markup(), /프로젝트|거르기|걸[림린]|공통 참조/, path);

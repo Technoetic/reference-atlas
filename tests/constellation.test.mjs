@@ -111,13 +111,13 @@ function setup(t, { canvas = true, reduced = false } = {}) {
     visible: yes => observer([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }]) };
 }
 
-test('the map has six labeled hubs, keyboard guidance and a library fallback without the old control panels', () => {
+test('the map has seven labeled hubs, keyboard guidance and a library fallback without the old control panels', () => {
   const markup = mapMarkup(sources);
   assert.doesNotMatch(markup, /\bmap-(toolbar|summary|reader|topic|zoom)\b|\bdata-map\b|<select\b/);
   assert.doesNotMatch(markup, /<button\b|\brole=["']button["']|\borbit-motion\b/i);
   assert.match(markup, /<canvas\b/);
   assert.doesNotMatch(markup, /\bmap-(legend|note)\b/);
-  assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 6);
+  assert.equal((markup.match(/\bclass="map-hub\b/g) || []).length, 7);
   for (const plugin of plugins) assert.ok(markup.includes(`data-plugin="${plugin}"`));
   const stage = markup.match(/<[^>]*class="map-stage"[^>]*>/)?.[0] ?? '';
   for (const attr of ['role="slider"', 'tabindex="0"', 'aria-describedby="map-help"']) assert.ok(stage.includes(attr), attr);

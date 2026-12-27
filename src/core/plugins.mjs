@@ -1,5 +1,5 @@
-// Everything about the six citing repositories lives in repositories.mjs, which
-// the Python tools read too. Adding a seventh means adding one entry there.
+// Everything about the seven citing repositories lives in repositories.mjs, which
+// the Python tools read too. Adding another means adding one entry there.
 import repositories from './repositories.mjs';
 
 export { repositories };

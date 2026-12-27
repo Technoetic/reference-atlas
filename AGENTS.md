@@ -4,8 +4,8 @@ The atlas is a static site and one data file. [README.md](README.md) says what i
 
 ## Rules
 
-1. **Public facts only.** Entries come from the public documents of the six repositories in `src/core/repositories.mjs`. No company data, secrets, personal details or paths of a local computer, in data, code or commit messages.
-2. **Leave the six repositories alone.** If one of their documents is wrong, write a `caution` on the entry and tell the repository's owner. Do not edit it as part of work here.
+1. **Public facts only.** Entries come from the public documents of the seven repositories in `src/core/repositories.mjs`. No company data, secrets, personal details or paths of a local computer, in data, code or commit messages.
+2. **Leave the seven repositories alone.** If one of their documents is wrong, write a `caution` on the entry and tell the repository's owner. Do not edit it as part of work here.
 3. **Every quotation points to a fixed commit** and stands in that document word for word.
 4. **One source, one entry.** Sources are the same when an identifier or address is the same. A similar title is not enough. The `keys` of an entry are addresses of that one source, so two documents never share an entry. A paper and its code, or a paper and the draft standard made from it, are two entries joined by `related`. A page or a single notice that belongs to an entry is a row in `cited`. An issue or a file counts as its code repository.
 5. **Say only what the quoted lines and the original say.** A citation is not proof that code was copied or a result reproduced. Leave out a year, author or number that nobody gives.

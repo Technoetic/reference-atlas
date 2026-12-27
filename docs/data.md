@@ -55,7 +55,7 @@ On 25 December 2026 three fields went away:
 
 | Field | Content |
 |---|---|
-| `plugin` | `agentic-vault`, `semantic-crosscheck`, `node-pg-defense`, `decision-router`, `epcis` or `bqa` |
+| `plugin` | `agentic-vault`, `semantic-crosscheck`, `node-pg-defense`, `decision-router`, `epcis`, `bqa` or `agent-cli-kit` |
 | `status` | How it was used, see below |
 | `role` | `reference` or `background`: an older, coarser label kept for programs that read it. Use `status` |
 | `purpose` | In Korean: what the repository used it for |
@@ -133,7 +133,7 @@ UTF-8 with a byte order mark, so that Excel shows Korean correctly. Several valu
 | `related` | Something that belongs together: a fork, a project page, a package, another part of the same standard, a page about the same standard or vulnerability |
 | `mentioned` | The input is a longer text, and an address, a number or an `owner/repository` in it is known |
 | `name` | Only the name fits |
-| `citing` | The address of one of the six repositories themselves |
+| `citing` | The address of one of the seven repositories themselves |
 
 ## Terms
 
