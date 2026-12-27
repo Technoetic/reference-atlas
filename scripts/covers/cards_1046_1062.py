@@ -3,8 +3,8 @@ from math import cos, pi, sin
 
 import numpy as np
 
-from covers import O, TAU, X, Y, Z, edition, orbit
-from covers.shapes import flow, heading, lathe, slab, turned
+from covers import X, Y, Z, edition
+from covers.shapes import flow, lathe, turned
 
 
 # ---- #1046 ----------------------------------------------------------------

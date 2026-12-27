@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T01:34:33+00:00",
+  "updatedAt": "2026-12-27T02:02:19+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -4182,7 +4182,7 @@
       ],
       "title": "pg-protocol — npm",
       "reason": "part",
-      "see": "url:https://nvd.nist.gov/vuln/detail/CVE-2026-142201",
+      "see": "url:https://www.npmjs.com/package/pg",
       "uses": [
         {
           "plugin": "node-pg-defense",
@@ -49814,7 +49814,7 @@
       "kind": "article",
       "title": "PostgreSQL 18 Documentation — E.7. Release 18",
       "url": "https://www.postgresql.org/docs/18/release-18.html",
-      "year": 2026,
+      "year": 2025,
       "yearBasis": "published",
       "summary": "ssl_groups 도입 등 PostgreSQL 18의 주요 변경 사항을 정리한 공식 릴리스 문서",
       "tags": [
