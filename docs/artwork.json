@@ -9762,6 +9762,159 @@
       "sha256": "cbb77ea7b12daee63e7b7bd71954de6b53aa430bf6798ee9a0d5b65db5e0cc6e",
       "made": "procedural",
       "idea": "Two studio chairs face each other across a ledger of sent notices, one speech arc bright and the other muted."
+    },
+    {
+      "number": 1046,
+      "source": "url:https://eprint.iacr.org/2015/189",
+      "caption": "SEALED CHUNKS LAST FLAG",
+      "file": "media/cards/card-1046-sealed-chunks-last-flag.webp",
+      "sha256": "7801984b8e945c26e52628bcfbdb3766125202690acac104b60f6405810f2bc1",
+      "made": "procedural",
+      "idea": "Numbered jade encryption chunks slide along a rail with gold nonce collars and a red terminal flag."
+    },
+    {
+      "number": 1047,
+      "source": "github:tink-crypto/tink-go",
+      "caption": "STREAMING LOCK IN GO",
+      "file": "media/cards/card-1047-streaming-lock-in-go.webp",
+      "sha256": "9991bb2fafa0cf47ed385b1ef11725fc5f79bd2f7b11c2748837b102c0ccb0be",
+      "made": "procedural",
+      "idea": "Twin sapphire cylinders feed a bright mint stream through a framed bronze counter gate."
+    },
+    {
+      "number": 1048,
+      "source": "github:filosottile/age",
+      "caption": "CLEAN STAVE ONE KEY",
+      "file": "media/cards/card-1048-clean-stave-one-key.webp",
+      "sha256": "ea93c5cbd9fc7c02b8b5d67f0b7b0b328ec57ba814741bdc311ee88062686a43",
+      "made": "procedural",
+      "idea": "A minimal bone cylinder is clasped by a single brass key bar and a glowing amber end seal."
+    },
+    {
+      "number": 1049,
+      "source": "doi:10.17487/rfc9864",
+      "caption": "FIXED NAME NO GUESS",
+      "file": "media/cards/card-1049-fixed-name-no-guess.webp",
+      "sha256": "e2f9d16a04095b7a087e817a9e4099d5a6f40ae4d030436f538af54477266af3",
+      "made": "procedural",
+      "idea": "Three violet plates lock flush into a steel gauge while an ambiguous cylinder waits outside."
+    },
+    {
+      "number": 1050,
+      "source": "doi:10.17487/rfc7519",
+      "caption": "THREE RINGS ONE CLAIM",
+      "file": "media/cards/card-1050-three-rings-one-claim.webp",
+      "sha256": "3359b6f80102181755abe17e32eca82948b142c124ac2b57927d1e4e6976d77b",
+      "made": "procedural",
+      "idea": "Three flat token rings in cream, lapis, and brass link through dot hinges to a golden audience pin."
+    },
+    {
+      "number": 1051,
+      "source": "doi:10.17487/rfc7515",
+      "caption": "WAX SEAL STRICT HEADER",
+      "file": "media/cards/card-1051-wax-seal-strict-header.webp",
+      "sha256": "22629f8a7e3441e63a98ce95d1f81fb07619854badcec7db9b52bceecce1495b",
+      "made": "procedural",
+      "idea": "A bone parchment slab bears a crimson wax seal and a silver collar blocking an unknown tab."
+    },
+    {
+      "number": 1052,
+      "source": "doi:10.6028/nist.sp.800-232",
+      "caption": "LIGHT SPONGE TINY CHIP",
+      "file": "media/cards/card-1052-light-sponge-tiny-chip.webp",
+      "sha256": "f0bd3fb2fd4f258f417cb9ec2b51be29bf4a71723531649e9eacece0a6085352",
+      "made": "procedural",
+      "idea": "A five-lane golden sponge weave hovers above an olive constrained-device plinth inside a ring fence."
+    },
+    {
+      "number": 1053,
+      "source": "arxiv:2411.00072",
+      "caption": "ORDERED LINKS UPWARD",
+      "file": "media/cards/card-1053-ordered-links-upward.webp",
+      "sha256": "13a8f4b8d599000b12310026cf9abb00bb2337f0f4828dae18e08cc34d4a1737",
+      "made": "procedural",
+      "idea": "Linked bronze and ice tiles climb in a strict upward spiral from a dark anchor to a bright apex."
+    },
+    {
+      "number": 1054,
+      "source": "github:c2sp/c2sp",
+      "caption": "CHECKPOINT ON STONE",
+      "file": "media/cards/card-1054-checkpoint-on-stone.webp",
+      "sha256": "c7e2912678c26623d146f9f3b14f415e4c05d6cac5ef8190f2d016b5886a0658",
+      "made": "procedural",
+      "idea": "Three bright inscription bars rest on a dark slate stele stamped by twin jade and gold witness seals."
+    },
+    {
+      "number": 1055,
+      "source": "github:cloudflare/circl",
+      "caption": "TWO ENGINES ONE PROOF",
+      "file": "media/cards/card-1055-two-engines-one-proof.webp",
+      "sha256": "82d9a9b93e0c6df50b22629cb6fcff564d30ff327492dd5be4faa1b239796153",
+      "made": "procedural",
+      "idea": "A copper lattice and a smooth cyan drum send dual glowing arcs into a single golden verification ring."
+    },
+    {
+      "number": 1056,
+      "source": "url:https://eprint.iacr.org/2020/534",
+      "caption": "HANDSHAKE WITHOUT PEN",
+      "file": "media/cards/card-1056-handshake-without-pen.webp",
+      "sha256": "91c82ba20461dd68cb9ec362cf3addb46f387f44482872d9338078a93082f781",
+      "made": "procedural",
+      "idea": "Two domed capsules exchange a glowing violet key orb across a bridge while a brass quill rests aside."
+    },
+    {
+      "number": 1057,
+      "source": "arxiv:2607.28918",
+      "caption": "RUNNING BET SAFE STOP",
+      "file": "media/cards/card-1057-running-bet-safe-stop.webp",
+      "sha256": "ccfe4a442b98be5a631d8df592bd1afccd6c863dc8be3195d6c3a71a35319cf5",
+      "made": "procedural",
+      "idea": "A stepped balance beam holds coral and star-blue evidence weights along an open-ended rail with a stop ring."
+    },
+    {
+      "number": 1058,
+      "source": "url:https://www.postgresql.org/docs/19/release-19.html",
+      "caption": "FLOOR AT NINETEEN ZERO",
+      "file": "media/cards/card-1058-floor-at-nineteen-zero.webp",
+      "sha256": "473dace788b1c5de30a367ae0379f6852b2b2cd08e652f1df6cfff6a6fd2a263",
+      "made": "procedural",
+      "idea": "Ascending lapis steps settle onto a broad golden top platform marked by a bright baseline rod."
+    },
+    {
+      "number": 1059,
+      "source": "url:https://www.postgresql.org/docs/18/release-18.html",
+      "caption": "NEW GROUP OLD ALIAS",
+      "file": "media/cards/card-1059-new-group-old-alias.webp",
+      "sha256": "4f6126b0fdcac807cacfec362102c5005043a46dc1b2b67ba305bcac3c2175ee",
+      "made": "procedural",
+      "idea": "A bright mint conduit and a muted bronze conduit merge smoothly into one jade valve manifold."
+    },
+    {
+      "number": 1060,
+      "source": "url:https://docs.haproxy.org/",
+      "caption": "BIND LINE OVERRIDE",
+      "file": "media/cards/card-1060-bind-line-override.webp",
+      "sha256": "7f80d489c6f5b26b653e5bc887a2a012f97034737962af247637db071e9ba17a",
+      "made": "procedural",
+      "idea": "A dark slate front arch directs traffic onto three brass rails while a bright collar overrides the default ring."
+    },
+    {
+      "number": 1061,
+      "source": "url:https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+      "caption": "SEMICOLON CURVE GATE",
+      "file": "media/cards/card-1061-semicolon-curve-gate.webp",
+      "sha256": "b66b61c394bed35ee6d1b5f6d1876903908f4ac0e03b4ca2d22685e8c633e49e",
+      "made": "procedural",
+      "idea": "An emerald gateway topped with semicolon finials guides an auto-curve arc through a silver lens."
+    },
+    {
+      "number": 1062,
+      "source": "url:https://nodejs.org/en/blog/release/v24.15.0",
+      "caption": "RAW SEED BARE KEY",
+      "file": "media/cards/card-1062-raw-seed-bare-key.webp",
+      "sha256": "12fd7999f369326979d8e9f1d0d6512aa848c494929f39f96139c59248ea81a4",
+      "made": "procedural",
+      "idea": "A split jade capsule reveals a compact golden seed core on one half and an unframed silver plate on the other."
     }
   ]
 }

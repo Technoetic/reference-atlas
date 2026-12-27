@@ -3,6 +3,36 @@ export const releases = [
   {
     "date": "2026-12-27",
     "versions": {
+      "node-pg-defense": [
+        "v0.31.0",
+        "v0.33.0"
+      ]
+    },
+    "added": [
+      "arxiv:2411.00072",
+      "arxiv:2607.28918",
+      "doi:10.17487/rfc7515",
+      "doi:10.17487/rfc7519",
+      "doi:10.17487/rfc9864",
+      "doi:10.6028/nist.sp.800-232",
+      "github:c2sp/c2sp",
+      "github:cloudflare/circl",
+      "github:filosottile/age",
+      "github:tink-crypto/tink-go",
+      "url:https://docs.haproxy.org/",
+      "url:https://eprint.iacr.org/2015/189",
+      "url:https://eprint.iacr.org/2020/534",
+      "url:https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+      "url:https://nodejs.org/en/blog/release/v24.15.0",
+      "url:https://www.postgresql.org/docs/18/release-18.html",
+      "url:https://www.postgresql.org/docs/19/release-19.html"
+    ],
+    "removed": 0,
+    "total": 1050
+  },
+  {
+    "date": "2026-12-27",
+    "versions": {
       "decision-router": [
         "v0.26.0",
         "v0.28.0"
@@ -431,32 +461,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 809
-  },
-  {
-    "date": "2026-12-22",
-    "versions": {
-      "bqa": [
-        null,
-        "v0.2.0"
-      ]
-    },
-    "added": [
-      "arxiv:2610.34788",
-      "doi:10.1145/3632410.3632461",
-      "github:dmtx/libdmtx",
-      "github:metafloor/bwip-js",
-      "github:zint/zint",
-      "github:zxing-cpp/zxing-cpp",
-      "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
-      "url:https://ref.gs1.org/guidelines/barcode-verification/1D",
-      "url:https://ref.gs1.org/guidelines/barcode-verification/2D",
-      "url:https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf",
-      "url:https://www.iso.org/committee/45332/x/catalogue",
-      "url:https://www.iso.org/standard/78819.html",
-      "url:https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp",
-      "url:https://www.mdpi.com/1424-8220/22/19/7230"
-    ],
-    "removed": 0,
-    "total": 807
   }
 ];
