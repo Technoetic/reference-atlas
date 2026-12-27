@@ -3,6 +3,26 @@ export const releases = [
   {
     "date": "2026-12-28",
     "versions": {
+      "agentic-vault": [
+        "v0.86.0",
+        "v0.90.0"
+      ]
+    },
+    "added": [
+      "arxiv:2507.15715",
+      "arxiv:2611.35443",
+      "arxiv:2611.35619",
+      "doi:10.1007/s10686-012-9296-z",
+      "doi:10.1016/j.softx.2021.100677",
+      "github:dagster-io/dagster",
+      "github:gwpy/gwpy"
+    ],
+    "removed": 0,
+    "total": 1151
+  },
+  {
+    "date": "2026-12-28",
+    "versions": {
       "epcis": [
         "v0.14.1",
         "v0.17.0"
@@ -541,17 +561,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 811
-  },
-  {
-    "date": "2026-12-22",
-    "versions": {
-      "decision-router": [
-        "v0.21.0",
-        "v0.22.0"
-      ]
-    },
-    "added": [],
-    "removed": 0,
-    "total": 810
   }
 ];

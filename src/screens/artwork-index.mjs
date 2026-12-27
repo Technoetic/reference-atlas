@@ -1144,4 +1144,11 @@ export const artworkIndex = Object.freeze({
   "github:louisaxel-ambroise/epcis": Object.freeze({key: "card-1155-shared-event-vault", src: new URL("../../media/cards/card-1155-shared-event-vault.webp", import.meta.url).href, label: "SHARED EVENT VAULT", word: "SHARED EVENT VAULT"}),
   "github:openepcis/epcis-repository-ce": Object.freeze({key: "card-1156-open-sandbox-depot", src: new URL("../../media/cards/card-1156-open-sandbox-depot.webp", import.meta.url).href, label: "OPEN SANDBOX DEPOT", word: "OPEN SANDBOX DEPOT"}),
   "github:spotd-com/epcis2.js": Object.freeze({key: "card-1157-event-packet-launcher", src: new URL("../../media/cards/card-1157-event-packet-launcher.webp", import.meta.url).href, label: "EVENT PACKET LAUNCHER", word: "EVENT PACKET LAUNCHER"}),
+  "doi:10.1016/j.softx.2021.100677": Object.freeze({key: "card-1158-observing-windows", src: new URL("../../media/cards/card-1158-observing-windows.webp", import.meta.url).href, label: "OBSERVING WINDOWS", word: "OBSERVING WINDOWS"}),
+  "github:gwpy/gwpy": Object.freeze({key: "card-1159-known-and-active", src: new URL("../../media/cards/card-1159-known-and-active.webp", import.meta.url).href, label: "KNOWN AND ACTIVE", word: "KNOWN AND ACTIVE"}),
+  "doi:10.1007/s10686-012-9296-z": Object.freeze({key: "card-1160-trace-a-star-back", src: new URL("../../media/cards/card-1160-trace-a-star-back.webp", import.meta.url).href, label: "TRACE A STAR BACK", word: "TRACE A STAR BACK"}),
+  "github:dagster-io/dagster": Object.freeze({key: "card-1161-version-fork", src: new URL("../../media/cards/card-1161-version-fork.webp", import.meta.url).href, label: "VERSION FORK", word: "VERSION FORK"}),
+  "arxiv:2611.35443": Object.freeze({key: "card-1162-one-leaf-to-repair", src: new URL("../../media/cards/card-1162-one-leaf-to-repair.webp", import.meta.url).href, label: "ONE LEAF TO REPAIR", word: "ONE LEAF TO REPAIR"}),
+  "arxiv:2507.15715": Object.freeze({key: "card-1163-gauges-for-the-sky", src: new URL("../../media/cards/card-1163-gauges-for-the-sky.webp", import.meta.url).href, label: "GAUGES FOR THE SKY", word: "GAUGES FOR THE SKY"}),
+  "arxiv:2611.35619": Object.freeze({key: "card-1164-the-missing-passage", src: new URL("../../media/cards/card-1164-the-missing-passage.webp", import.meta.url).href, label: "THE MISSING PASSAGE", word: "THE MISSING PASSAGE"}),
 });
