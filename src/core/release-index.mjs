@@ -3,6 +3,30 @@ export const releases = [
   {
     "date": "2026-12-27",
     "versions": {
+      "agentic-vault": [
+        "v0.86.0",
+        "v0.88.1"
+      ],
+      "semantic-crosscheck": [
+        "v0.65.0",
+        "v0.66.0"
+      ],
+      "node-pg-defense": [
+        "v0.31.0",
+        "v0.32.0"
+      ],
+      "epcis": [
+        "v0.14.1",
+        "v0.16.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1033
+  },
+  {
+    "date": "2026-12-27",
+    "versions": {
       "decision-router": [
         "v0.26.0",
         "v0.28.0"
@@ -431,32 +455,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 809
-  },
-  {
-    "date": "2026-12-22",
-    "versions": {
-      "bqa": [
-        null,
-        "v0.2.0"
-      ]
-    },
-    "added": [
-      "arxiv:2610.34788",
-      "doi:10.1145/3632410.3632461",
-      "github:dmtx/libdmtx",
-      "github:metafloor/bwip-js",
-      "github:zint/zint",
-      "github:zxing-cpp/zxing-cpp",
-      "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC2859730",
-      "url:https://ref.gs1.org/guidelines/barcode-verification/1D",
-      "url:https://ref.gs1.org/guidelines/barcode-verification/2D",
-      "url:https://www.gs1.org/docs/barcodes/GSCN-23-112-MagFactor.pdf",
-      "url:https://www.iso.org/committee/45332/x/catalogue",
-      "url:https://www.iso.org/standard/78819.html",
-      "url:https://www.keyence.com/resources/barcode-2d-code-verification-guide_689418001.jsp",
-      "url:https://www.mdpi.com/1424-8220/22/19/7230"
-    ],
-    "removed": 0,
-    "total": 807
   }
 ];
