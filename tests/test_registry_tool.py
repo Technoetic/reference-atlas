@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -101,8 +102,10 @@ class Case(unittest.TestCase):
 
     def run_tool(self, *words):
         out, err = io.StringIO(), io.StringIO()
-        with redirect_stdout(out), redirect_stderr(err):
-            code = tool.main([*map(str, words)], self.root, Asker(self.get, NoTime()))
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', ResourceWarning)
+            with redirect_stdout(out), redirect_stderr(err):
+                code = tool.main([*map(str, words)], self.root, Asker(self.get, NoTime()))
         return code, out.getvalue() + err.getvalue()
 
     def cards(self, *command):

@@ -34,7 +34,7 @@ const ORDERS = {
 
 const OWNED = `${OWNER.toLowerCase()}/`;
 
-/** One of the six repositories, when the text is its name or its address. */
+/** One of the seven repositories, when the text is its name or its address. */
 function citingRepository(query) {
   const text = query.trim().toLowerCase();
   const address = canonicalKey(query)?.key.toLowerCase().replace(/^github:/, '') ?? '';
@@ -79,7 +79,7 @@ function select(catalog, query) {
 /**
  * Cards after every filter, in order. The list carries `partial: true` when no card
  * holds all the words and the nearest ones are shown instead, and `citing` when the
- * words name one of the six repositories: its id, whether its own card is in the list,
+ * words name one of the seven repositories: its id, whether its own card is in the list,
  * and whether cards called by that name come first.
  */
 export function filterSources(catalog, { query = '', plugin = 'all', compare = '', kind = 'all', status = 'all', tag = 'all', release = '', sort = '' } = {}) {

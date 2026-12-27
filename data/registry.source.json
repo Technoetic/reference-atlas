@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T02:02:19+00:00",
+  "updatedAt": "2026-12-27T05:53:28+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -42,6 +42,12 @@
       "version": "v0.6.0",
       "commit": "738e8ee3cb59394c1ff8ac99d25183180df3a407",
       "url": "https://github.com/Technoetic/bqa/tree/738e8ee3cb59394c1ff8ac99d25183180df3a407"
+    },
+    "agent-cli-kit": {
+      "name": "Agent CLI Kit",
+      "version": "v0.3.0",
+      "commit": "982cb0f92a288f03c8cfac861de9692ceefac4ea",
+      "url": "https://github.com/Technoetic/agent-cli-kit/tree/982cb0f92a288f03c8cfac861de9692ceefac4ea"
     }
   },
   "historicalSnapshots": {
@@ -4231,6 +4237,122 @@
               "file": "docs/references.md",
               "line": 111,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/references.md#L111"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-42208"
+      ],
+      "title": "https://www.cve.org/CVERecord?id=CVE-2026-42208",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 44,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L44"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 20,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2024-10976"
+      ],
+      "title": "https://www.cve.org/CVERecord?id=CVE-2024-10976",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 64,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L64"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 11,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L11"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 70,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://agent-cli-kit.dev/problems/forbidden-api-key-flag"
+      ],
+      "title": "https://agent-cli-kit.dev/problems/forbidden-api-key-flag",
+      "reason": "identifier",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/exit-codes.md",
+              "line": 21,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/exit-codes.md#L21",
+              "lineEnd": 27
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-109561"
+      ],
+      "title": "https://www.cve.org/CVERecord?id=CVE-2026-109561",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 45,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L45"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2024-10978"
+      ],
+      "title": "https://www.cve.org/CVERecord?id=CVE-2024-10978",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 64,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L64"
             }
           ]
         }
@@ -11158,6 +11280,20 @@
               "excerpt": "| 35 | [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | 소스·컨테이너 설정 내 하드코딩 자격증명 제거 및 시크릿 외부 주입 기준 |"
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "비밀 저장·노출 방지 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 22,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L22",
+              "excerpt": "15. **OWASP Secrets Management Cheat Sheet**: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            }
+          ]
         }
       ]
     },
@@ -11274,6 +11410,20 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/skills/agentic-vault/scripts/vault_memory_guard.py#L5",
               "excerpt": "… propagation, the secret filter, hidden-text sanitizing) onto the memory and context poisoning risk class that OWASP's agentic applications list names ASI06, in this project's own words, and audits notes for the signals that class cares about: missing provenance, instruction-shaped text, secret …",
               "lineEnd": 9
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "읽기 전용 표면과 프롬프트 인젝션 통제 항목에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 20,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L20",
+              "excerpt": "13. **OWASP Top 10 for Agentic Applications 2026** (`ASI01`–`ASI03`): https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
             }
           ]
         }
@@ -12389,6 +12539,20 @@
               "excerpt": "- PostgreSQL 17 Documentation — Row Security Policies (`ENABLE`/`FORCE ROW LEVEL SECURITY`, `current_setting`): <https://www.postgresql.org/docs/17/ddl-rowsecurity.html>"
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "FORCE RLS와 정책 생성 규칙의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 30,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L30",
+              "excerpt": "- https://www.postgresql.org/docs/17/ddl-rowsecurity.html"
+            }
+          ]
         }
       ]
     },
@@ -13275,6 +13439,20 @@
               "line": 309,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/references.md#L309",
               "excerpt": "| 19 | [PostgreSQL 17 Documentation — CREATE VIEW](https://www.postgresql.org/docs/17/sql-createview.html) | RLS 테이블 조회 뷰의 `security_invoker = true` 옵션 적용 기준 |"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "security_invoker 뷰 규칙의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L31",
+              "excerpt": "- https://www.postgresql.org/docs/17/sql-createview.html"
             }
           ]
         }
@@ -16770,7 +16948,8 @@
       ],
       "keys": [
         "url:https://modelcontextprotocol.io/specification/2025-11-25",
-        "github:modelcontextprotocol/modelcontextprotocol"
+        "github:modelcontextprotocol/modelcontextprotocol",
+        "url:https://modelcontextprotocol.io/specification"
       ],
       "aliases": [
         "MCP specification",
@@ -16806,6 +16985,20 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/c55fda7e7e9982b7b1df6e914a5d463704cf649b/skills/agentic-vault/scripts/vault_mcp_server.py#L32",
               "excerpt": "The wire shapes follow the MCP specification (permissively licensed); this is an independent reimplementation of the pattern, not copied reference code.",
               "lineEnd": 33
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "MCP 연동 배경으로 이름만 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L25",
+              "excerpt": "18. **Model Context Protocol (MCP) Specification (`2026-07-28` / `2025-11-25`)**: https://modelcontextprotocol.io/specification/"
             }
           ]
         }
@@ -17129,6 +17322,32 @@
               "line": 29,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/references.md#L29",
               "excerpt": "| 일회용 번호 | [NIST SP 800-63B-4의 Replay Resistance](https://pages.nist.gov/800-63-4/sp800-63b.html#replay) | 인증에 쓰는 일회용 요청 원칙을 증거 제출에 응용했다. 검토자가 발급한 난수와 정책 지문을 서명에 넣고 이미 사용한 번호를 거부한다. |"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "키 엔트로피와 다이제스트 저장 규칙의 근거로 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L19",
+              "excerpt": "12. **NIST SP 800-63B-4 (Final, 2025-07-31)** — *Digital Identity Guidelines: Authentication and Authenticator Management*: https://pages.nist.gov/800-63-4/sp800-63b.html"
+            },
+            {
+              "file": "README.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 18,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L18",
+              "excerpt": "| `C05` | `critical` | Never store plaintext API keys or unpeppered/weak digests (`MD5`, `SHA-1`, raw `SHA-256`); use peppered `HMAC-SHA256` | NIST SP 800-63B-4, OWASP Secrets |"
             }
           ]
         }
@@ -20850,6 +21069,20 @@
               "excerpt": "- [AgentDojo](https://arxiv.org/abs/2406.13352), [공식 코드](https://github.com/ethz-spylab/agentdojo): 정상 업무와 공격 목표를 독립 사후 조건으로 평가하는 방법 참고."
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "양성·음성 정책 통제 방법론만 부분 반영했고 외부 모델 벤치마크는 실행하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 50,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L50",
+              "excerpt": "- Debenedetti et al., *AgentDojo* (NeurIPS 2024): https://arxiv.org/abs/2406.13352 and https://github.com/ethz-spylab/agentdojo — positive and negative policy controls; no external-model benchmark run."
+            }
+          ]
         }
       ]
     },
@@ -24101,6 +24334,20 @@
               "excerpt": "… The tag travels with the value, and `vault_lineage.gate_decision(tag, action)` is the action-time check, after the CaMeL pattern ([arXiv:2503.18813](https://arxiv.org/abs/2503.18813)): the check belongs where the value would be used, not where it was written."
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "데이터와 실행 권한 분리 원칙만 부분 반영했고 전체 시스템 구현은 주장하지 않습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 49,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L49",
+              "excerpt": "- Debenedetti et al., *Defeating Prompt Injections by Design (CaMeL)* (2025): https://arxiv.org/abs/2503.18813 — separate data from execution authority; no claim that the toolkit implements the whole CaMeL system."
+            }
+          ]
         }
       ]
     },
@@ -24179,6 +24426,32 @@
               "line": 88,
               "url": "https://github.com/Technoetic/bqa/blob/738e8ee3cb59394c1ff8ac99d25183180df3a407/docs/references.md#L88",
               "excerpt": "… (Microsoft Research, arXiv:2403.14720, 2024)**, *Defending Against Indirect Prompt Injection Attacks With Spotlighting* — https://arxiv.org/abs/2403.14720 — Data-vs-instruction spotlighting envelope for untrusted scanned/encoded barcode strings (`spotlightUntrustedData`, `lib/core/diagnose.mjs`)."
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "신뢰할 수 없는 텍스트 프레이밍 기법으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 40,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L40",
+              "excerpt": "24. **Hines et al. (Microsoft, `arXiv:2403.14720`)** — *Defending Against Indirect Prompt Injection Attacks With Spotlighting*: https://arxiv.org/abs/2403.14720"
+            },
+            {
+              "file": "README.md",
+              "line": 38,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L38",
+              "excerpt": "| `lib/scrubber.mjs` · `scrub` | Strips invisible Unicode Tags (`U+E0000`–`U+E007F`), BiDi/Format (`\\p{Cf}`), and control chars; applies Spotlighting framing (`delimit` / `datamark`) and secret redaction | OWASP `ASI01`, Hines et al. (`arXiv:2403.14720`) |"
+            },
+            {
+              "file": "docs/controls.md",
+              "line": 57,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L57",
+              "excerpt": "| `C24` | `medium` | Exclude untrusted free-text note/remark columns by default, or scrub invisible Unicode/BiDi chars and apply Spotlighting framing | OWASP Agentic `ASI01`, Hines et al. (`arXiv:2403.14720`) |"
             }
           ]
         }
@@ -26817,6 +27090,20 @@
               "line": 22,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/references.md#L22",
               "excerpt": "| 검토 범위 | [in-toto 논문](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias) · [Statement v1](https://github.com/in-toto/attestation/blob/e3812a5945cb419e3829a416ea7fbed3e725bae2/spec/v1/statement.md#L35-L56) | 외부 기준의 대상 지문과 실행 맥락을 대조한다. 이 프로젝트가 정의한 제출 목록만 처리한다. |"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "빌드 출처 증거 원칙에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 56,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L56",
+              "excerpt": "- Torres-Arias et al., *in-toto: Providing farm-to-table guarantees for bits and bytes* (USENIX Security 2019): https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias — exact build provenance evidence. GitHub signed attestation is separate from operational security guarantees."
             }
           ]
         }
@@ -37783,6 +38070,20 @@
               "excerpt": "- [AgentDojo](https://arxiv.org/abs/2406.13352), [공식 코드](https://github.com/ethz-spylab/agentdojo): 정상 업무와 공격 목표를 독립 사후 조건으로 평가하는 방법 참고."
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "방법론 출처로 인용했고 코드는 가져오지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 50,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L50",
+              "excerpt": "- Debenedetti et al., *AgentDojo* (NeurIPS 2024): https://arxiv.org/abs/2406.13352 and https://github.com/ethz-spylab/agentdojo — positive and negative policy controls; no external-model benchmark run."
+            }
+          ]
         }
       ]
     },
@@ -42668,6 +42969,20 @@
               "lineEnd": 8
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "자격증명과 실행 분리 원칙만 부분 반영했고 의존성은 두지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 51,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L51",
+              "excerpt": "- Pickle Credential Enclave: https://github.com/pickle-com/credential-enclave — separation of credentials from execution; no enclave dependency."
+            }
+          ]
         }
       ]
     },
@@ -44218,6 +44533,20 @@
               "excerpt": "| 24, 36 | [Semgrep Rules (`semgrep/semgrep-rules`)](https://github.com/semgrep/semgrep-rules) | Node.js SQL 원시 호출 및 `NODE_TLS_REJECT_UNAUTHORIZED` 탐지 패턴 기준 |"
             }
           ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "범위 지정 발견 보고 배경으로 인용했고 외부 분석기는 실행하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 55,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L55",
+              "excerpt": "- Semgrep rules: https://github.com/semgrep/semgrep-rules ; Schemathesis: https://github.com/schemathesis/schemathesis — scoped findings and contract counterexamples; no external analyzer execution."
+            }
+          ]
         }
       ]
     },
@@ -45127,6 +45456,20 @@
               "line": 236,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/references.md#L236",
               "excerpt": "| 19, 26 | [pgTAP](https://github.com/theory/pgtap) | PostgreSQL의 테스트 계획과 단언으로 테넌트 전환 전후의 접근 결과를 확인한다. |"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "독립 권한 시험 대안으로 검토했고 psql 픽스처를 대신 썼습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 52,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L52",
+              "excerpt": "- pgTAP: https://github.com/theory/pgtap — independent PostgreSQL privilege tests; toolkit uses psql fixture rather than importing pgTAP."
             }
           ]
         }
@@ -47066,6 +47409,20 @@
               "line": 6,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/6f8512dc0a84ed0c1792c4d334e17f6c29a38825/docs/releases/v0.14.0.md#L6",
               "excerpt": "- RFC 8785(JCS) 정규화와 Node.js 22 내장 `node:crypto` Ed25519를 결합한 W3C VC Data Integrity 1.0 `eddsa-jcs-2022` 서명·검증을 추가했습니다(`dte wrap/verify`, `contracts validationReceipt/verifyReceipt`, `contracts judgmentProfile/judgmentStaleness`, `contracts signArtifact/verifyArtifact`). …"
+            }
+          ]
+        },
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "서명 대상 정규화 대안으로 이름만 인용해 배경으로 두었습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 12,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L12",
+              "excerpt": "7. **RFC 8785 (2020-06)** — *JSON Canonicalization Scheme (JCS)*: https://www.rfc-editor.org/rfc/rfc8785"
             }
           ]
         }
@@ -49948,6 +50305,1137 @@
               "line": 215,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/3dafe88f63e71776187bf465b60b726ce3a96b59/docs/references.md#L215",
               "excerpt": "| 39, 41, 43, 45 | [Node.js Crypto API](https://nodejs.org/api/crypto.html) · [Node.js TLS API](https://nodejs.org/api/tls.html) · [v24.7.0](https://nodejs.org/en/blog/release/v24.7.0) · [v24.8.0](https://nodejs.org/en/blog/release/v24.8.0) · [v24.15.0](https://nodejs.org/en/blog/release/v24.15.0) | 네이티브 `encapsulate`/`decapsulate`(24.7.0), `raw-seed`/`raw-public`(`asymmetricKeyType`, 24.15.0), `sign(null, { context })`, `ecdhCurve` 및 `socket.getEphemeralKeyInfo()` 검증 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc10095",
+      "kind": "format",
+      "title": "RFC 10095: Protecting Credentials with HTTP APIs",
+      "url": "https://doi.org/10.17487/rfc10095",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "HTTP API 자격증명 보호 모범 규범",
+      "tags": [
+        "암호·통신 규약",
+        "에이전트 보안"
+      ],
+      "keys": [
+        "doi:10.17487/rfc10095"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "평문 HTTP 차단과 리다이렉트 자격증명 보호 규칙의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 6,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L6",
+              "excerpt": "1. **RFC 10095 (BCP 249, 2026-12)** — *Protecting Credentials with HTTP APIs*: https://www.rfc-editor.org/rfc/rfc10095"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 35,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L35",
+              "excerpt": "- `lib/transport.mjs`: RFC 10095 (BCP 249) / RFC 9700 (BCP 240) URL, header, redirect (`redirect: 'error'`), CLI flag (`--api-key`/`--token` forbidden), and identifier safety validators."
+            },
+            {
+              "file": "README.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9700",
+      "kind": "format",
+      "title": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+      "url": "https://doi.org/10.17487/rfc9700",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "OAuth 2.0 보안 모범 규범",
+      "tags": [
+        "암호·통신 규약",
+        "에이전트 보안"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9700"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "쿼리 문자열 토큰 금지와 CLI 비밀 플래그 거부 규칙의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L7",
+              "excerpt": "2. **RFC 9700 (BCP 240, 2025-01)** — *Best Current Practice for OAuth 2.0 Security*: https://www.rfc-editor.org/rfc/rfc9700"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 35,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L35",
+              "excerpt": "- `lib/transport.mjs`: RFC 10095 (BCP 249) / RFC 9700 (BCP 240) URL, header, redirect (`redirect: 'error'`), CLI flag (`--api-key`/`--token` forbidden), and identifier safety validators."
+            },
+            {
+              "file": "README.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9457",
+      "kind": "format",
+      "title": "RFC 9457: Problem Details for HTTP APIs",
+      "url": "https://doi.org/10.17487/rfc9457",
+      "year": 2023,
+      "yearBasis": "published",
+      "summary": "HTTP API 문제 상세 응답 형식",
+      "tags": [
+        "데이터 형식·문자",
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9457"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "기계 판독 오류 응답 형식으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L8",
+              "excerpt": "3. **RFC 9457 (2023-07)** — *Problem Details for HTTP APIs*: https://www.rfc-editor.org/rfc/rfc9457"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 29,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L29",
+              "excerpt": "- `lib/errors.mjs`: `sysexits`-based 8-code CLI exit contract (`0, 64, 65, 69, 75, 77, 78, 1`) and RFC 9457 `application/problem+json` builder."
+            },
+            {
+              "file": "README.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L24",
+              "excerpt": "**Agent CLI Kit** turns modern standards—**RFC 10095 (BCP 249)**, **RFC 9700 (BCP 240)**, **RFC 9457**, **IETF `draft-ietf-httpapi-ratelimit-headers-12`**, **NIST SP 800-63B-4**, and **OWASP Agentic Top 10 (2026)**—into directly usable zero-dependency Node.js modules, a strict JSON CLI, a Tier-1 …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9110",
+      "kind": "format",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://doi.org/10.17487/rfc9110",
+      "year": 2022,
+      "yearBasis": "published",
+      "summary": "HTTP 의미론 핵심 규격 문서",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9110"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "429 Retry-After와 Cache-Control no-store 규칙에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L13",
+              "excerpt": "8. **RFC 9110 (2022-06)** — *HTTP Semantics* (`405 Allow`, `429 Retry-After`, `Cache-Control: no-store`): https://www.rfc-editor.org/rfc/rfc9110"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/CHANGELOG.md#L33",
+              "excerpt": "- `lib/ratelimit.mjs`: IETF `draft-ietf-httpapi-ratelimit-headers-12` (`RateLimit-Policy`, `RateLimit` `a`/`w`/`c`, `RateLimit-Partition`) formatter/parser paired with RFC 9110 `Retry-After`."
+            },
+            {
+              "file": "README.md",
+              "line": 39,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/README.md#L39",
+              "excerpt": "| `lib/ratelimit.mjs` · `ratelimit build` | Formats/parses IETF `draft-ietf-httpapi-ratelimit-headers-12` (`a`/`w`/`c`/`RateLimit-Partition`) paired with RFC 9110 `Retry-After` | Interoperable `429` pacing + flags stale `r`/`t` draft headers |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc6749",
+      "kind": "format",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://doi.org/10.17487/rfc6749",
+      "year": 2012,
+      "yearBasis": "published",
+      "summary": "OAuth 2.0 인가 프레임워크",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc6749"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "키 발급 응답 캐시 금지 규칙의 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/controls.md",
+              "line": 22,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/controls.md#L22",
+              "excerpt": "| `C09` | `medium` | Emit `Cache-Control: no-store` on key issuance and rotation responses | RFC 9110, RFC 6749 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9449",
+      "kind": "format",
+      "title": "RFC 9449: OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
+      "url": "https://doi.org/10.17487/rfc9449",
+      "year": 2023,
+      "yearBasis": "published",
+      "summary": "OAuth 2.0 소유 증명 DPoP 규격",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9449"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "위임 인증 대안으로 이름만 인용해 배경으로 두었습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L9",
+              "excerpt": "4. **RFC 9449 (2023-09)** — *OAuth 2.0 Demonstrating Proof of Possession (DPoP)*: https://www.rfc-editor.org/rfc/rfc9449"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc8693",
+      "kind": "format",
+      "title": "RFC 8693: OAuth 2.0 Token Exchange",
+      "url": "https://doi.org/10.17487/rfc8693",
+      "year": 2020,
+      "yearBasis": "published",
+      "summary": "OAuth 2.0 토큰 교환 규격",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc8693"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "위임 인증 대안으로 이름만 인용해 배경으로 두었습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 10,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L10",
+              "excerpt": "5. **RFC 8693 (2020-01)** — *OAuth 2.0 Token Exchange*: https://www.rfc-editor.org/rfc/rfc8693"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc8705",
+      "kind": "format",
+      "title": "RFC 8705: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens",
+      "url": "https://doi.org/10.17487/rfc8705",
+      "year": 2020,
+      "yearBasis": "published",
+      "summary": "OAuth 2.0 상호 TLS 인증 규격",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc8705"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "위임 인증 대안으로 이름만 인용해 배경으로 두었습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 11,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L11",
+              "excerpt": "6. **RFC 8705 (2020-02)** — *OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens*: https://www.rfc-editor.org/rfc/rfc8705"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc9651",
+      "kind": "format",
+      "title": "RFC 9651: Structured Field Values for HTTP",
+      "url": "https://doi.org/10.17487/rfc9651",
+      "year": 2024,
+      "yearBasis": "published",
+      "summary": "HTTP 구조화 필드 값 규격",
+      "tags": [
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "doi:10.17487/rfc9651"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "헤더 형식 배경으로 이름만 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 14,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L14",
+              "excerpt": "9. **RFC 9651 (2024-09)** — *Structured Field Values for HTTP*: https://www.rfc-editor.org/rfc/rfc9651"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.17487/rfc6750",
+      "kind": "format",
+      "title": "RFC 6750: The OAuth 2.0 Authorization Framework: Bearer Token Usage",
+      "url": "https://doi.org/10.17487/rfc6750",
+      "year": 2012,
+      "yearBasis": "published",
+      "summary": "OAuth 2.0 Bearer 토큰 사용 규격",
+      "tags": [
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "doi:10.17487/rfc6750"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "Bearer 인증 배경으로 이름만 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 15,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L15",
+              "excerpt": "10. **RFC 6750 (2012-10)** — *The OAuth 2.0 Authorization Framework: Bearer Token Usage*: https://www.rfc-editor.org/rfc/rfc6750"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers",
+      "kind": "article",
+      "title": "RateLimit header fields for HTTP",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-12",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "RateLimit 헤더 필드 인터넷 초안",
+      "tags": [
+        "암호·통신 규약",
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "draft-12 a/w/c 파라미터 형식으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 16,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L16",
+              "excerpt": "11. **IETF `draft-ietf-httpapi-ratelimit-headers-12` (2026-11-20, Internet-Draft)** — *RateLimit header fields for HTTP* (`a`/`w`/`c`/`RateLimit-Partition`): https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "kind": "article",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "year": null,
+      "summary": "LLM 프롬프트 인젝션 방지 치트시트",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "프롬프트 인젝션 방어 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 21,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L21",
+              "excerpt": "14. **OWASP LLM Prompt Injection Prevention Cheat Sheet**: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://owasp.org/API-Security",
+      "kind": "article",
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security",
+      "year": 2023,
+      "yearBasis": "published",
+      "summary": "OWASP API 보안 위협 목록 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://owasp.org/API-Security"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "API 보안 위협의 배경 자료로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 23,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L23",
+              "excerpt": "16. **OWASP API Security Top 10 (2023)**: https://owasp.org/API-Security/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://spec.openapis.org/oas/v3.2.0.html",
+      "kind": "article",
+      "title": "OpenAPI Specification 3.2.0",
+      "url": "https://spec.openapis.org/oas/v3.2.0.html",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "OpenAPI 명세 3.2.0",
+      "tags": [
+        "데이터 형식·문자",
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://spec.openapis.org/oas/v3.2.0.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "API 계약 배경으로 이름만 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 24,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L24",
+              "excerpt": "17. **OpenAPI Specification 3.2.0 (2025-09-19)**: https://spec.openapis.org/oas/v3.2.0.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://clig.dev/",
+      "kind": "article",
+      "title": "Command Line Interface Guidelines",
+      "url": "https://clig.dev/",
+      "year": null,
+      "summary": "명령줄 인터페이스 설계 지침",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://clig.dev/"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "비대화형 JSON stdout 규칙에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 26,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L26",
+              "excerpt": "19. **Command Line Interface Guidelines (`clig.dev`)**: https://clig.dev/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/sql-notify.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 Documentation — NOTIFY",
+      "url": "https://www.postgresql.org/docs/17/sql-notify.html",
+      "year": null,
+      "summary": "PostgreSQL NOTIFY 문서",
+      "tags": [
+        "데이터베이스 운영"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/sql-notify.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "키 무효화 LISTEN/NOTIFY 트리거의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 32,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L32",
+              "excerpt": "- https://www.postgresql.org/docs/17/sql-notify.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.postgresql.org/docs/17/sql-set-transaction.html",
+      "kind": "article",
+      "title": "PostgreSQL 17 Documentation — SET TRANSACTION",
+      "url": "https://www.postgresql.org/docs/17/sql-set-transaction.html",
+      "year": null,
+      "summary": "PostgreSQL 트랜잭션 설정 문서",
+      "tags": [
+        "데이터베이스 운영",
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "url:https://www.postgresql.org/docs/17/sql-set-transaction.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "읽기 전용 트랜잭션 규칙의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 33,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L33",
+              "excerpt": "- https://www.postgresql.org/docs/17/sql-set-transaction.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://node-postgres.com/features/queries",
+      "kind": "article",
+      "title": "node-postgres — Queries",
+      "url": "https://node-postgres.com/features/queries",
+      "year": null,
+      "summary": "node-postgres 질의·타입 파싱 문서",
+      "tags": [
+        "데이터베이스 운영"
+      ],
+      "keys": [
+        "url:https://node-postgres.com/features/queries"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "풀별 타입 파서 주입 방식에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 34,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L34",
+              "excerpt": "21. **node-postgres (`pg`) Queries & Type Parsing**: https://node-postgres.com/features/queries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats",
+      "kind": "article",
+      "title": "Behind GitHub's new authentication token formats",
+      "url": "https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats",
+      "year": null,
+      "summary": "GitHub 토큰 형식 설계 글",
+      "tags": [
+        "암호·통신 규약",
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "고정 폭 키 형식과 체크섬 게이트 설계에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 35,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L35",
+              "excerpt": "22. **GitHub Engineering — Behind GitHub's New Authentication Token Formats**: https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html",
+      "kind": "article",
+      "title": "AWS CLI — Pagination",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html",
+      "year": null,
+      "summary": "AWS CLI 페이지네이션 문서",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "페이지 상한 설계 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 37,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L37",
+              "excerpt": "- https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html",
+      "kind": "article",
+      "title": "AWS CLI — Sourcing credentials from external processes",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html",
+      "year": null,
+      "summary": "AWS CLI 외부 자격증명 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "자격증명 분리 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 38,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L38",
+              "excerpt": "- https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html",
+      "kind": "article",
+      "title": "AWS CLI — credsd",
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html",
+      "year": null,
+      "summary": "AWS credsd 자격증명 데몬 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "자격증명 브로커 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 39,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L39",
+              "excerpt": "- https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2610.30157",
+      "kind": "paper",
+      "title": "MCP vs CLI for AI Agents",
+      "url": "https://arxiv.org/abs/2610.30157",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "MCP와 CLI를 비교한 에이전트 연구",
+      "tags": [
+        "에이전트 설계·운영",
+        "모델 평가"
+      ],
+      "keys": [
+        "arxiv:2610.30157"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "CLI 표면 선택 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 41,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L41",
+              "excerpt": "25. **Malik et al. (`arXiv:2610.30157`)** — *MCP vs CLI for AI Agents*: https://arxiv.org/abs/2610.30157"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://simonwillison.net/2025/Jun/16/the-lethal-trifecta",
+      "kind": "article",
+      "title": "The lethal trifecta for AI agents",
+      "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta",
+      "year": 2025,
+      "yearBasis": "published",
+      "summary": "에이전트 치명적 삼중 조건 글",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://simonwillison.net/2025/Jun/16/the-lethal-trifecta"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "자격증명·외부 데이터·전송 경계 배경으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 42,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L42",
+              "excerpt": "26. **Simon Willison (2025-06-16)** — *The Lethal Trifecta for AI Agents*: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents",
+      "kind": "article",
+      "title": "Credential-Injecting Egress Proxies for Sandboxed AI Agents",
+      "url": "https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "자격증명 주입 프록시 연구 글",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "Tier-1 자격증명 주입 프록시 설계에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 43,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L43",
+              "excerpt": "27. **Zylos Research (2026-12-17)** — *Credential-Injecting Egress Proxies for Sandboxed AI Agents*: https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cli.github.com/manual/gh_help_formatting",
+      "kind": "article",
+      "title": "gh help formatting",
+      "url": "https://cli.github.com/manual/gh_help_formatting",
+      "year": null,
+      "summary": "GitHub CLI 출력 형식 문서",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "url:https://cli.github.com/manual/gh_help_formatting"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "구조화 기계 판독 출력 설계에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 53,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L53",
+              "excerpt": "- GitHub CLI output formats: https://cli.github.com/manual/gh_help_formatting ; Stripe CLI command generation: https://github.com/stripe/stripe-cli/blob/master/ARCHITECTURE.md — structured machine-readable output and bounded pages."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:stripe/stripe-cli",
+      "kind": "project",
+      "title": "stripe/stripe-cli",
+      "url": "https://github.com/stripe/stripe-cli",
+      "year": null,
+      "summary": "Stripe CLI 코드 저장소",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "github:stripe/stripe-cli"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "명령 생성과 제한 페이지 설계에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 53,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L53",
+              "excerpt": "- GitHub CLI output formats: https://cli.github.com/manual/gh_help_formatting ; Stripe CLI command generation: https://github.com/stripe/stripe-cli/blob/master/ARCHITECTURE.md — structured machine-readable output and bounded pages."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:dubzzz/fast-check",
+      "kind": "project",
+      "title": "dubzzz/fast-check",
+      "url": "https://github.com/dubzzz/fast-check",
+      "year": null,
+      "summary": "속성 기반 무작위 시험 라이브러리",
+      "tags": [
+        "시험 기법"
+      ],
+      "keys": [
+        "github:dubzzz/fast-check"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "경계값 시험 방법론 배경으로 인용했고 런타임 의존성은 없습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 54,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L54",
+              "excerpt": "- fast-check: https://github.com/dubzzz/fast-check — property-based edge-case testing methodology; no runtime dependency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:schemathesis/schemathesis",
+      "kind": "project",
+      "title": "schemathesis/schemathesis",
+      "url": "https://github.com/schemathesis/schemathesis",
+      "year": null,
+      "summary": "API 계약 시험 도구 저장소",
+      "tags": [
+        "시험 기법"
+      ],
+      "keys": [
+        "github:schemathesis/schemathesis"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "background",
+          "purpose": "계약 반례 시험 배경으로 인용했고 외부 도구는 실행하지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 55,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L55",
+              "excerpt": "- Semgrep rules: https://github.com/semgrep/semgrep-rules ; Schemathesis: https://github.com/schemathesis/schemathesis — scoped findings and contract counterexamples; no external analyzer execution."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://agent-plugins.org/",
+      "kind": "article",
+      "title": "Agent Plugins Specification 1.0.0",
+      "url": "https://agent-plugins.org/",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "Agent Plugins 1.0 포터블 플러그인 규격",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "url:https://agent-plugins.org/"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "포터블 매니페스트 이중 방출과 닫힌 스키마 검증으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 61,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L61",
+              "excerpt": "- Agent Plugins Specification 1.0.0: https://agent-plugins.org/ — portable `plugin.json` + `mcp.json` + `skills/` packaging; spec text CC BY 4.0, schemas Apache-2.0. Claude Code legacy manifest dual-emitted because it does not read the portable root manifest yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://agentskills.io/specification",
+      "kind": "article",
+      "title": "Agent Skills Specification",
+      "url": "https://agentskills.io/specification",
+      "year": null,
+      "summary": "Agent Skills SKILL.md 규격",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "url:https://agentskills.io/specification"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "SKILL.md frontmatter 제약 검증으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 62,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L62",
+              "excerpt": "- Agent Skills specification: https://agentskills.io/specification — `SKILL.md` frontmatter constraints (name ≤64 matching directory, description ≤1024, body ≤500 lines recommended)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf",
+      "kind": "article",
+      "title": "Static Analysis Results Interchange Format (SARIF) Version 2.1.0",
+      "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf",
+      "year": 2020,
+      "yearBasis": "published",
+      "summary": "SARIF 2.1.0 정적 분석 결과 교환 규격",
+      "tags": [
+        "코드 분석·개발 도구",
+        "공급망·배포 무결성"
+      ],
+      "keys": [
+        "url:https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "감사 결과 SARIF 출력과 baseline·suppression 의미론으로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 63,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L63",
+              "excerpt": "- SARIF 2.1.0 (OASIS): https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf — static-analysis result interchange; GitHub code scanning baseline/suppression semantics."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.pgbouncer.org/features.html",
+      "kind": "article",
+      "title": "PgBouncer Features",
+      "url": "https://www.pgbouncer.org/features.html",
+      "year": null,
+      "summary": "PgBouncer 기능 문서",
+      "tags": [
+        "데이터베이스 운영",
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "url:https://www.pgbouncer.org/features.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "applied",
+          "purpose": "트랜잭션 풀링 세션 상태 누수 통제 규칙의 근거로 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 65,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L65",
+              "excerpt": "- PgBouncer transaction pooling session-state behavior: https://www.pgbouncer.org/features.html — session `SET` leaks across tenants; `SET LOCAL` is transaction-scoped."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html",
+      "kind": "article",
+      "title": "Pgpool-II Load Balancing",
+      "url": "https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html",
+      "year": null,
+      "summary": "Pgpool-II 부하 분산 질의 분류 문서",
+      "tags": [
+        "데이터베이스 운영",
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "url:https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "잠금 SELECT와 CTE 내 DML의 쓰기 분류 규칙에 부분 반영했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 66,
+              "url": "https://github.com/Technoetic/agent-cli-kit/blob/982cb0f92a288f03c8cfac861de9692ceefac4ea/docs/references.md#L66",
+              "excerpt": "- Pgpool-II query classification: https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html — `SELECT ... FOR UPDATE` and CTE-embedded DML are write-class."
             }
           ]
         }

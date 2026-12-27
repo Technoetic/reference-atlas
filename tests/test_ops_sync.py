@@ -264,7 +264,7 @@ class Repositories(Case):
         world = World(old=URLError('no'), new=URLError('no'), plugins=ALL)
         result, report = self.run_plan(registry(plugins=ALL), world)
         self.assertEqual((result, report['status']), (registry(plugins=ALL), 'error'))
-        self.assertEqual([row['problems'] for row in report['repositories'].values()], [[{'kind': 'failed', 'error': 'URLError'}]] * 6)
+        self.assertEqual([row['problems'] for row in report['repositories'].values()], [[{'kind': 'failed', 'error': 'URLError'}]] * 7)
 
 
 class Unregistered(Case):

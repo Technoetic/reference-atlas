@@ -39,7 +39,7 @@ const CITED = {
   mentioned: '카드는 없지만 글에 든 주소나 번호가 저장소에 나옵니다',
 };
 
-/** What the list under the box holds when the words name one of the six repositories. */
+/** What the list under the box holds when the words name one of the seven repositories. */
 const citingNote = ({ id, own, named }) => `<p>아래는 ‘${esc(pluginLabel(id))}’ 저장소${own ? '의 카드와 이 저장소' : ''}가 참고한 자료입니다.${named ? ' 이름에 맞는 자료를 먼저 보여 줍니다.' : ''}</p>`;
 
 function words(catalog, query, found, note) {

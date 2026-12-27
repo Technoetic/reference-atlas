@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-Six public repositories cite papers, open-source projects, standards and official documents. All six are made by Technoetic, and all are plugins for the coding agents Claude Code and Codex. The atlas shows each of those sources once, with the lines that cite it and what it was used for. Its main use is one question: **has this source already been used, and where?**
+Seven public repositories cite papers, open-source projects, standards and official documents. All seven are made by Technoetic, and all are plugins for the coding agents Claude Code and Codex. The atlas shows each of those sources once, with the lines that cite it and what it was used for. Its main use is one question: **has this source already been used, and where?**
 
 **[Open the atlas](https://technoetic.github.io/reference-atlas/)** · [every source on one page](https://technoetic.github.io/reference-atlas/s/) · [JSON](https://technoetic.github.io/reference-atlas/data/catalog.json) · [CSV](https://technoetic.github.io/reference-atlas/data/catalog.csv)
 
@@ -16,10 +16,11 @@ The app and its descriptions are in Korean. Titles and quoted lines stay in thei
 | [Decision Router](https://github.com/Technoetic/decision-router) | Finds the decision model or the tool that fits a request |
 | [EPCIS & CBV](https://github.com/Technoetic/epcis-cbv) | Manufacturing traceability with GS1 EPCIS 2.0 on PostgreSQL |
 | [BarcodeQA](https://github.com/Technoetic/bqa) | Validates and reads the 1D and 2D barcodes on manufacturing labels |
+| [Agent CLI Kit](https://github.com/Technoetic/agent-cli-kit) | Designs, scaffolds, runs and audits read-only remote-query CLIs for coding agents |
 
 ## Look something up
 
-Browse the [library](https://technoetic.github.io/reference-atlas/?view=sources) by repository, kind or topic. A [lookup link](https://technoetic.github.io/reference-atlas/?view=sources&q=arXiv+2502.12110) can carry a title, web address, arXiv number, DOI, GitHub address or RFC, ISO or CVE number in its `q` parameter. The arXiv, DOI, conference and PubMed addresses of a paper lead to one entry when they are known to be the same paper. The name of one of the six repositories, such as `EPCIS`, lists what it cites. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
+Browse the [library](https://technoetic.github.io/reference-atlas/?view=sources) by repository, kind or topic. A [lookup link](https://technoetic.github.io/reference-atlas/?view=sources&q=arXiv+2502.12110) can carry a title, web address, arXiv number, DOI, GitHub address or RFC, ISO or CVE number in its `q` parameter. The arXiv, DOI, conference and PubMed addresses of a paper lead to one entry when they are known to be the same paper. The name of one of the seven repositories, such as `EPCIS`, lists what it cites. Any other words are searched in titles, descriptions and quoted lines, in Korean or English.
 
 From a terminal you need Git and Python 3.10 or later, and nothing else. If `python` is not found, type `python3`. This downloads the scripts without the pictures:
 
@@ -54,14 +55,14 @@ For a program, add `--json`: the answers and the error messages are then JSON. O
 
 ## What it does not tell you
 
-- It knows the sources and numbers in the public documents of the six repositories, and the standards and vulnerability numbers in their code. Something that was read but never written down is not here.
+- It knows the sources and numbers in the public documents of the seven repositories, and the standards and vulnerability numbers in their code. Something that was read but never written down is not here.
 - A citation is not proof that code was copied or that a result was reproduced.
 - The Korean sentences were written by an AI model from the quoted lines and checked by other AI runs and by tests. No author of a source reviewed them, and they can be wrong. The quoted lines are exact copies, so trust those first.
 - The picture on a card is an illustration, not a figure from the source.
 
 ## How it stays current
 
-- **Daily:** a job looks for new releases of the six repositories, moves every citation to the new release, and compares each quoted line with the document it came from.
+- **Daily:** a job looks for new releases of the seven repositories, moves every citation to the new release, and compares each quoted line with the document it came from.
 - **Weekly:** a job asks every source address whether it still answers.
 - When something needs a person, the job writes it into [one open issue](https://github.com/Technoetic/reference-atlas/issues?q=label%3Aatlas-audit). New sources are added by pull request, never automatically.
 - The [About page](https://technoetic.github.io/reference-atlas/?view=about) shows which release of each repository was read and whether a newer one is out.
