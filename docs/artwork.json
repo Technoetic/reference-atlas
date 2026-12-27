@@ -10761,6 +10761,69 @@
       "sha256": "8e49fa338eca17b41c15db8b3cb345c9cb66cae8f3aec0dc70672e2be366d973",
       "made": "procedural",
       "idea": "A crisp silver assembly cradle snaps modular gold and jade JSON event blocks together and sends them along a curved wire toward a receiver tower."
+    },
+    {
+      "number": 1158,
+      "source": "doi:10.1016/j.softx.2021.100677",
+      "caption": "OBSERVING WINDOWS",
+      "file": "media/cards/card-1158-observing-windows.webp",
+      "sha256": "31b64e6ba776f2b6f35993e541c29fb09fe4e0649ccfb992094fb9f601f9b6b7",
+      "made": "procedural",
+      "idea": "Two interferometer arms feed a segmented timeline with two empty observing intervals."
+    },
+    {
+      "number": 1159,
+      "source": "github:gwpy/gwpy",
+      "caption": "KNOWN AND ACTIVE",
+      "file": "media/cards/card-1159-known-and-active.webp",
+      "sha256": "6dc749de9bad56a49b62045ed5ab7b9d7b24f797e25888951c0b8a46be84a975",
+      "made": "procedural",
+      "idea": "A brass dial indicates known observing arcs in blue and active intervals in luminous orange."
+    },
+    {
+      "number": 1160,
+      "source": "doi:10.1007/s10686-012-9296-z",
+      "caption": "TRACE A STAR BACK",
+      "file": "media/cards/card-1160-trace-a-star-back.webp",
+      "sha256": "b5b38979ae47a4210fd4d632f5cfbf491df1a83127ca1fbd070fe0b07ed33cff",
+      "made": "procedural",
+      "idea": "A telescope projects one star across three stepped plates connected by a luminous thread."
+    },
+    {
+      "number": 1161,
+      "source": "github:dagster-io/dagster",
+      "caption": "VERSION FORK",
+      "file": "media/cards/card-1161-version-fork.webp",
+      "sha256": "adb7369cc586cea2e3e8090719970928567e3ae398c5e6940481da7baa2a47de",
+      "made": "procedural",
+      "idea": "Twin conveyor lines split from a version drum and one line swaps a single coral cartridge."
+    },
+    {
+      "number": 1162,
+      "source": "arxiv:2611.35443",
+      "caption": "ONE LEAF TO REPAIR",
+      "file": "media/cards/card-1162-one-leaf-to-repair.webp",
+      "sha256": "54b5a2bd104ffa3cfd083b5238ae1cd5e89b7f49a74d46c9ec02388fa3be71b6",
+      "made": "procedural",
+      "idea": "A small brass tree has a loupe over one chipped leaf while the other leaves stay intact."
+    },
+    {
+      "number": 1163,
+      "source": "arxiv:2507.15715",
+      "caption": "GAUGES FOR THE SKY",
+      "file": "media/cards/card-1163-gauges-for-the-sky.webp",
+      "sha256": "b455fc6ff89b9d945808e8959640af9b8cbc1a513322faf74b1d773d27beb723",
+      "made": "procedural",
+      "idea": "Three calibrated sliders line up with different stars on the curved edge of a midnight chart."
+    },
+    {
+      "number": 1164,
+      "source": "arxiv:2611.35619",
+      "caption": "THE MISSING PASSAGE",
+      "file": "media/cards/card-1164-the-missing-passage.webp",
+      "sha256": "98f6612f0d985a64c941090847e4172378f121fb6a604bf07f833296adb6764b",
+      "made": "procedural",
+      "idea": "An open Korean report carries a Hangul tile and a vacant line with its missing strip lifted away."
     }
   ]
 }
