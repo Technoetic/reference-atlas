@@ -35,6 +35,14 @@
   },
   {
     "same": [
+      "https://nodejs.org/en/blog/release/v24.15.0",
+      "https://nodejs.org/ko/blog/release/v24.15.0",
+      "https://nodejs.org/blog/release/v24.15.0"
+    ],
+    "other": ["https://nodejs.org/en/blog/release/v24.7.0", "https://nodejs.org/en/blog/release/v24.8.0"]
+  },
+  {
+    "same": [
       "https://docs.python.org/3/library/re.html",
       "https://docs.python.org/3.14/library/re.html",
       "https://docs.python.org/ko/3/library/re.html",

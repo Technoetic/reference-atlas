@@ -146,6 +146,7 @@ export default {
     ["doi:10\\.6028/nist\\.ir\\.(\\d+[a-z]?)(?:r\\d+)?", "nist ir {1}"],
     ["url:postgresql\\.org/docs/(?:\\d+(?:\\.\\d+)?|current|devel)/(?:(?:static|interactive)/)?(.+)", "postgresql docs {1}"],
     ["url:nodejs\\.org/(?:(?:docs|dist|download/[a-z-]+)/[^/]+/(?:docs/)?)?api/(.+)", "nodejs api {1}"],
+    ["url:nodejs\\.org/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?blog/release/(v\\d+(?:\\.\\d+)+)", "nodejs release {1}"],
     ["url:docs\\.python\\.org/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?(?:\\d[\\d.]*|dev)/(.+)", "python docs {1}"],
     ["url:docs\\.github\\.com/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?(?:enterprise-(?:cloud|server)@[^/]+/)?(.+)", "github docs {1}"],
     ["url:(?:learn|docs)\\.microsoft\\.com/(?:(?:en|ko|ja|zh|de|fr|es|pt|it|ru)(?:-[a-z]{2,4})?/)?(.+)", "microsoft docs {1}"],
