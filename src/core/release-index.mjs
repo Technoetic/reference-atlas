@@ -4,6 +4,59 @@ export const releases = [
     "date": "2026-12-27",
     "versions": {
       "agent-cli-kit": [
+        "v0.3.0",
+        "v0.6.0"
+      ]
+    },
+    "added": [
+      "arxiv:2506.02040",
+      "arxiv:2506.13538",
+      "arxiv:2508.14925",
+      "arxiv:2510.23673",
+      "arxiv:2601.01241",
+      "arxiv:2601.23132",
+      "arxiv:2603.21641",
+      "arxiv:2604.16762",
+      "arxiv:2609.01931",
+      "arxiv:2609.35659",
+      "arxiv:2610.38458",
+      "arxiv:2611.08516",
+      "doi:10.1109/ojcs.2026.3664314",
+      "doi:10.17487/rfc5861",
+      "doi:10.17487/rfc8246",
+      "doi:10.17487/rfc8707",
+      "doi:10.17487/rfc9111",
+      "doi:10.17487/rfc9421",
+      "doi:10.17487/rfc9530",
+      "doi:10.17487/rfc9728",
+      "doi:10.18653/2026.emnlp-demos.20",
+      "github:cdalar/sandbox-proxy",
+      "github:dmytrosytnyk/claw-wrap",
+      "github:keycardai/egress-proxy",
+      "github:rpagliuca/secrets-broker",
+      "github:technopoetic/credproxy",
+      "url:https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "url:https://cwe.mitre.org/data/definitions/918.html",
+      "url:https://datatracker.ietf.org/doc/draft-das-agent-network-egress-finality",
+      "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header",
+      "url:https://dom.spec.whatwg.org/",
+      "url:https://genai.owasp.org/resource/cheatsheet-a-practical-guide-for-securely-using-third-party-mcp-servers-1-0",
+      "url:https://google.aip.dev/158",
+      "url:https://nodejs.org/api/globals.html",
+      "url:https://openmoat.dev/docs/egress-proxy",
+      "url:https://openmoat.dev/docs/mcp-servers/tool-pinning",
+      "url:https://openmoat.dev/docs/session-taint",
+      "url:https://thebuild.com/blog/all-your-gucs-in-a-row-search_path",
+      "url:https://w3.org/tr/trace-context",
+      "url:https://www.anthropic.com/engineering/writing-tools-for-agents"
+    ],
+    "removed": 0,
+    "total": 1124
+  },
+  {
+    "date": "2026-12-27",
+    "versions": {
+      "agent-cli-kit": [
         null,
         "v0.3.0"
       ]
@@ -477,20 +530,6 @@ export const releases = [
       ]
     },
     "added": [],
-    "removed": 0,
-    "total": 810
-  },
-  {
-    "date": "2026-12-22",
-    "versions": {
-      "decision-router": [
-        "v0.19.0",
-        "v0.20.0"
-      ]
-    },
-    "added": [
-      "github:pytorch/executorch"
-    ],
     "removed": 0,
     "total": 810
   }
