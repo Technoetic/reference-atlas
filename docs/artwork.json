@@ -9717,6 +9717,51 @@
       "sha256": "187db26c1074cdd4252aaccb2094abe7a051bab9a9645155a29c579493b7304c",
       "made": "procedural",
       "idea": "A sealed pale-bone vitrine frames an untouched brass outlier-sieve model to mark a clean-room concept-only boundary."
+    },
+    {
+      "number": 1041,
+      "source": "arxiv:2503.18666",
+      "caption": "THREE GATES ONE WALL",
+      "file": "media/cards/card-1041-three-gates-one-wall.webp",
+      "sha256": "f63c4b4496194cf26c075f71a3bdb95a921a89bbc1da13a237d1929546b19d25",
+      "made": "procedural",
+      "idea": "A coral path meets three declared gates in order, deny, ask, then allow, before a closed default wall."
+    },
+    {
+      "number": 1042,
+      "source": "arxiv:2610.22671",
+      "caption": "ONE THREAD FROM THE STACKS",
+      "file": "media/cards/card-1042-one-thread-from-the-stacks.webp",
+      "sha256": "ff1c5bac146980a6db8a776787b9ad18ab7a5b526a352e92a0115461f9eadfa4",
+      "made": "procedural",
+      "idea": "Tall memory shelves hold many dim beads while one golden thread leaves the stacks through a narrow timing gate."
+    },
+    {
+      "number": 1043,
+      "source": "arxiv:2410.12361",
+      "caption": "SILENCE GETS A TRAY",
+      "file": "media/cards/card-1043-silence-gets-a-tray.webp",
+      "sha256": "1a9df1c2c9744d40e7d13ef4d0fb61c64ccd18cc7f2c1e9ad642862ff0006401",
+      "made": "procedural",
+      "idea": "Three scoring trays labelled by height hold accepted, rejected and reject-all events, the silent tray fullest."
+    },
+    {
+      "number": 1044,
+      "source": "github:xiaowu0162/longmemeval",
+      "caption": "NEEDLES IN A LONG YEAR",
+      "file": "media/cards/card-1044-needles-in-a-long-year.webp",
+      "sha256": "fb80957f7561de98a8461e30c68ee54633e183dc20fc70d44995932426551af2",
+      "made": "procedural",
+      "idea": "A long timeline of pale session beads carries a few golden needles and one empty ring where the answer is withheld."
+    },
+    {
+      "number": 1045,
+      "source": "url:https://youtube.com/watch?v=E-gf_s1dJ-c",
+      "caption": "TWO CHAIRS ONE LEDGER",
+      "file": "media/cards/card-1045-two-chairs-one-ledger.webp",
+      "sha256": "cbb77ea7b12daee63e7b7bd71954de6b53aa430bf6798ee9a0d5b65db5e0cc6e",
+      "made": "procedural",
+      "idea": "Two studio chairs face each other across a ledger of sent notices, one speech arc bright and the other muted."
     }
   ]
 }
