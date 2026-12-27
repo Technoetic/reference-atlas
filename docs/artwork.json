@@ -10581,6 +10581,186 @@
       "sha256": "82114153af86080d48a461c8211b98a2184627be605a537a941cb1c72ef78eca",
       "made": "procedural",
       "idea": "A compact command index booklet sits beside a one-line voice brief card at a lean tool counter."
+    },
+    {
+      "number": 1138,
+      "source": "doi:10.17487/rfc9901",
+      "caption": "SALTED CLAIM VEIL",
+      "file": "media/cards/card-1138-salted-claim-veil.webp",
+      "sha256": "a430d9df42df10beef0f5998e1a98323ec209045675f4620ce07ef178d86d8bb",
+      "made": "procedural",
+      "idea": "A cream JWT seal slab holds four recessed hash wells where two salted gold claim discs step forward while two coral decoys stay veiled behind an ice screen."
+    },
+    {
+      "number": 1139,
+      "source": "url:https://w3.org/tr/vc-di-bbs",
+      "caption": "UNLINKED PAIRING RING",
+      "file": "media/cards/card-1139-unlinked-pairing-ring.webp",
+      "sha256": "3fb52a643adf6e28326af69fbf5e881f1f9791ec6609e4d35353812ed4d66854",
+      "made": "procedural",
+      "idea": "Two tilted violet and ice pairing rings interlock around a floating silver credential prism casting unlinked star reflections."
+    },
+    {
+      "number": 1140,
+      "source": "arxiv:2405.12324",
+      "caption": "ONE NORM CYCLE WAVE",
+      "file": "media/cards/card-1140-one-norm-cycle-wave.webp",
+      "sha256": "fc57c0d45684e8e8ee4151f3316635b516029e05a444336d8ccff2534c21b715",
+      "made": "procedural",
+      "idea": "A jagged brass baseline supports a smooth mint cosine wave trimmed by crisp L1 vertical bars so two tall coral outlier spikes leave the cycle intact."
+    },
+    {
+      "number": 1141,
+      "source": "arxiv:0711.0330",
+      "caption": "FALSE ALARM CEILING",
+      "file": "media/cards/card-1141-false-alarm-ceiling.webp",
+      "sha256": "b16bdcea1827d8a3342798320ad82dc8f45e73291e729bf00e1195b5c56b5d86",
+      "made": "procedural",
+      "idea": "A curved silver significance dome arches over a row of periodogram needles while one tall gold harmonic spear pierces above the ceiling ring."
+    },
+    {
+      "number": 1142,
+      "source": "arxiv:2505.06368",
+      "caption": "GAPPED COHERENCE BRIDGE",
+      "file": "media/cards/card-1142-gapped-coherence-bridge.webp",
+      "sha256": "6327247f8650c39d553a4c9503984cafca04504af41c3c25890a0b944f833f15",
+      "made": "procedural",
+      "idea": "Two parallel lapis signal rails with open gaps carry a glowing jade coherence arch only across the shared overlapping spans."
+    },
+    {
+      "number": 1143,
+      "source": "arxiv:2502.15074",
+      "caption": "DRIFTING PROBE ENSEMBLE",
+      "file": "media/cards/card-1143-drifting-probe-ensemble.webp",
+      "sha256": "d295ca5f19eff4e53aae4dd0f7f79cc2b7aa809218c7f4e97875928a03df9529",
+      "made": "procedural",
+      "idea": "Four upright mint sensor rods stand aligned in a bronze fixture while a fifth coral probe leans off center with a rose drift flag at its tip."
+    },
+    {
+      "number": 1144,
+      "source": "doi:10.14778/3551793.3551830",
+      "caption": "SLOPED SURFACE VOLUME",
+      "file": "media/cards/card-1144-sloped-surface-volume.webp",
+      "sha256": "508b53e2dab5107683cfc292863fdc94761b66f23aad76d7b437ef6fcc4e3ac7",
+      "made": "procedural",
+      "idea": "A terraced jade and ice buffer ramp curves smoothly under a gold precision ridge forming a sculpted volume over an ink base."
+    },
+    {
+      "number": 1145,
+      "source": "arxiv:1203.0847",
+      "caption": "LINEAGE CATALOG RINGS",
+      "file": "media/cards/card-1145-lineage-catalog-rings.webp",
+      "sha256": "0d1caee0edb94e4e743cb2ba9f8abbff02c4588ab8393e7099a78b0cf9e09aa0",
+      "made": "procedural",
+      "idea": "Two intersecting bronze and lapis catalog platters share an amber overlap lens joined by fine silver provenance threads to a top root bead."
+    },
+    {
+      "number": 1146,
+      "source": "arxiv:2610.04707",
+      "caption": "TWIN TORQUE DISAGREE",
+      "file": "media/cards/card-1146-twin-torque-disagree.webp",
+      "sha256": "6f15b2ab4ffec54a8963cfd217fc379902637fc3fe7c45c402ba5247bea8cc9d",
+      "made": "procedural",
+      "idea": "A balanced brass torsion beam holds opposing cream and coral measurement weights separated by a gleaming silver tolerance caliper."
+    },
+    {
+      "number": 1147,
+      "source": "arxiv:2407.14290",
+      "caption": "PROVENANCE JSON PRISM",
+      "file": "media/cards/card-1147-provenance-json-prism.webp",
+      "sha256": "4c6d0b150c68ff10ef202b954a399027af392edd156cd38de909e95d9ae685fd",
+      "made": "procedural",
+      "idea": "Three faceted bone entity, activity, and agent blocks revolve around a central lapis prism linked by directed gold arrows."
+    },
+    {
+      "number": 1148,
+      "source": "arxiv:2505.09198",
+      "caption": "NAMED GRAPH DECK",
+      "file": "media/cards/card-1148-named-graph-deck.webp",
+      "sha256": "6afa804f1025e7ca3f03bd8c3faad05c74541a12d3cebbf90558688ac1dc3be6",
+      "made": "procedural",
+      "idea": "Three stacked translucent ice graph plates float on silver corner pins while a glowing ember cross-graph beam checks an orphan link between decks."
+    },
+    {
+      "number": 1149,
+      "source": "arxiv:2111.04127",
+      "caption": "SELECTION WINDOW DOME",
+      "file": "media/cards/card-1149-selection-window-dome.webp",
+      "sha256": "c69a63b147d778c4a2d8abfde5f431cd46783683e537efbeb97f8f1f41a8c94e",
+      "made": "procedural",
+      "idea": "A pierced bronze hemisphere frames a tilted field of tiny star beads where an inner mint aperture separates counted entries from missed sky."
+    },
+    {
+      "number": 1150,
+      "source": "arxiv:2011.12385",
+      "caption": "STREAM BROKER FUNNEL",
+      "file": "media/cards/card-1150-stream-broker-funnel.webp",
+      "sha256": "5727807344a91eaaf29f83428126ebfab92a7de0c13438545d6430c0b1f6cc50",
+      "made": "procedural",
+      "idea": "A wide lapis collector dish channels falling star alerts through concentric brass filter rings into three sorted jade and rose troughs."
+    },
+    {
+      "number": 1151,
+      "source": "arxiv:2308.05011",
+      "caption": "THREE INLIER SHELLS",
+      "file": "media/cards/card-1151-three-inlier-shells.webp",
+      "sha256": "afbf92b9b77b6f02e6fe74abf001f8701e3076853ce679fcda6b6131279c07f5",
+      "made": "procedural",
+      "idea": "Three separate mint, ice, and gold spherical cages stand apart on a carbon stage keeping a solitary red anomaly orb outside every boundary."
+    },
+    {
+      "number": 1152,
+      "source": "arxiv:2403.14742",
+      "caption": "TRANSIENT CLASS GATES",
+      "file": "media/cards/card-1152-transient-class-gates.webp",
+      "sha256": "ead6fc99b722fddd2e436282edac0e78e30b1fdf651d0d36fab0632f22c619b2",
+      "made": "procedural",
+      "idea": "Four stepped olive and cream classifier arches channel distinct normal arcs while diverting an unexpected ember spike onto a side spur."
+    },
+    {
+      "number": 1153,
+      "source": "arxiv:2203.04173",
+      "caption": "INJECTED TRANSIT DIP",
+      "file": "media/cards/card-1153-injected-transit-dip.webp",
+      "sha256": "413ea6006b5318b58de55443524c0c5464f430c7b996c876fd5e6fea014cc313",
+      "made": "procedural",
+      "idea": "A polished silver mirror dish reflects a curved cream light-curve ribbon dipping cleanly into a known mint recovery notch above a rust noise floor."
+    },
+    {
+      "number": 1154,
+      "source": "github:openepcis/openepcis-document-converter",
+      "caption": "XML TO JSON TURNSTILE",
+      "file": "media/cards/card-1154-xml-to-json-turnstile.webp",
+      "sha256": "3e9e16e9e8081f0d890573119b90fcd74dd60b852eb4f31aa529029dca79e08e",
+      "made": "procedural",
+      "idea": "An angled cream XML sheet feeds into a revolving brass cylinder and emerges on the far side as nested mint JSON tiles."
+    },
+    {
+      "number": 1155,
+      "source": "github:louisaxel-ambroise/epcis",
+      "caption": "SHARED EVENT VAULT",
+      "file": "media/cards/card-1155-shared-event-vault.webp",
+      "sha256": "fc25336dfcadbf4d2b4bc09b560e81e553a7580ff453cfce609871ff5aada38a",
+      "made": "procedural",
+      "idea": "A tall bone database cylinder flanked by three lapis intake pipes anchors a glowing gold query ring for multi-user event lookup."
+    },
+    {
+      "number": 1156,
+      "source": "github:openepcis/epcis-repository-ce",
+      "caption": "OPEN SANDBOX DEPOT",
+      "file": "media/cards/card-1156-open-sandbox-depot.webp",
+      "sha256": "2f124207a53e30aeb215e251de1a75c352d5d82e1f274132648791d95fa33319",
+      "made": "procedural",
+      "idea": "An open-walled carbon warehouse frame with bright mint storage crates displays a tilted brass warning gate marking its non-production boundary."
+    },
+    {
+      "number": 1157,
+      "source": "github:spotd-com/epcis2.js",
+      "caption": "EVENT PACKET LAUNCHER",
+      "file": "media/cards/card-1157-event-packet-launcher.webp",
+      "sha256": "8e49fa338eca17b41c15db8b3cb345c9cb66cae8f3aec0dc70672e2be366d973",
+      "made": "procedural",
+      "idea": "A crisp silver assembly cradle snaps modular gold and jade JSON event blocks together and sends them along a curved wire toward a receiver tower."
     }
   ]
 }
