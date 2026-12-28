@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T20:41:20+00:00",
+  "updatedAt": "2026-12-28T22:16:06+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -70,11 +70,6 @@
         "version": "v0.14.1",
         "commit": "6f8512dc0a84ed0c1792c4d334e17f6c29a38825",
         "url": "https://github.com/Technoetic/epcis-cbv/tree/6f8512dc0a84ed0c1792c4d334e17f6c29a38825"
-      },
-      {
-        "version": "v0.17.0",
-        "commit": "815e738276148b9a0f3127c85c181def6e04ecc0",
-        "url": "https://github.com/Technoetic/epcis-cbv/tree/815e738276148b9a0f3127c85c181def6e04ecc0"
       }
     ],
     "decision-router": [
@@ -6345,7 +6340,8 @@
               "url": "https://github.com/Technoetic/cli-kit/blob/4d8eee58a257dd316f5ebd8d7715316d6de08bc3/docs/controls.md#L95",
               "excerpt": "… `pgrls`, `supabase/splinter` (`materialized_view_in_api`), CVE-2024-4317"
             }
-          ]
+          ],
+          "caution": "문서는 이 취약점을 구체화 뷰와 함께 적었지만, 공식 공지는 확장 통계를 보여 주는 두 뷰(pg_stats_ext와 pg_stats_ext_exprs)의 권한 문제만 다룹니다."
         }
       ]
     },
@@ -7194,7 +7190,8 @@
               "url": "https://github.com/Technoetic/cli-kit/blob/4d8eee58a257dd316f5ebd8d7715316d6de08bc3/docs/controls.md#L70",
               "excerpt": "… PgBouncer versions (`pgbouncer:1.25.0`, `pgbouncer_version=`) must be `>= 1.26.2` (CVE-2026-107350 SCRAM auth bypass). Major-only pins are unmeasured, … PostgreSQL 2024-11-14 & 2025-02-13 advisories; PgBouncer CVE-2026-107350"
             }
-          ]
+          ],
+          "caution": "문서는 이 취약점이 PgBouncer 1.26.2에서 고쳐졌다고 적었지만 실제로 고친 판은 1.26.1입니다. 1.26.2는 다른 취약점들을 고친 판입니다."
         }
       ]
     },
@@ -7249,7 +7246,8 @@
               "url": "https://github.com/Technoetic/cli-kit/blob/4d8eee58a257dd316f5ebd8d7715316d6de08bc3/docs/controls.md#L97",
               "excerpt": "| `C39` | `medium` | Python invocations in `mcp.json` stdio servers and JS/TS `spawn`/`execFile` calls must pass isolated mode `-I` (e.g. `python3 -I -B`) so working-directory files cannot shadow Python standard-library modules | CVE-2026-115791 |"
             }
-          ]
+          ],
+          "caution": "문서는 이 번호를 작업 폴더의 파일이 표준 라이브러리를 가리는 문제로 소개하지만, 공개 기록은 gzip·tarfile·zipfile 명령으로 압축을 풀 때의 문제만 다룹니다."
         }
       ]
     },
@@ -17016,18 +17014,16 @@
           "purpose": "해시로 고정해 둔 이 파일로 어휘의 웹 주소와 URN 표기가 짝이 맞는지 검증 도구가 대조합니다.",
           "evidence": [
             {
+              "file": "docs/references.md",
+              "line": 65,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L65",
+              "excerpt": "| [JSON-LD 컨텍스트](https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld) · [CBV 온톨로지](https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl) | [검증 도구](../scripts/verify-standards.py)가 고정한 SHA-256에 맞는 자료로 180개 용어, 필드별 웹 URI와 대응 URN 106쌍을 확인합니다. GS1 구문 사전으로 19개 AI의 길이와 글자도 확인합니다. 한국어 설명은 프로젝트의 참고용 풀이입니다. |"
+            },
+            {
               "file": "docs/cbv.md",
               "line": 33,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/cbv.md#L33",
               "excerpt": "- 106개는 [CBV 온톨로지](https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl)의 웹 URI와 유형별 URN 쌍으로 대조합니다. `shipping`은 `https://ref.gs1.org/cbv/BizStep-shipping`과 `urn:epcglobal:cbv:bizstep:shipping`에 대응합니다."
-            },
-            {
-              "file": "docs/references.md",
-              "line": 65,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L65",
-              "excerpt": "| [JSON-LD 컨텍스트](https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld) · [CBV 온톨로지](https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl) | [검증 도구](../scripts/verify-standards.py)가 고정한 SHA-256에 맞는 자료로 180개 용어, 필드별 웹 URI와 대응 URN 106쌍을 확인합니다. 한국어 설명은 프로젝트의 참고용 풀이입니다. |",
-              "historical": true,
-              "version": "v0.17.0"
             }
           ]
         }
@@ -17126,16 +17122,8 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "식별자 변환 규칙과 자릿수·접미사 점검을 직접 구현했습니다. 규격의 전체 문법이나 업체 코드 배정까지는 검사하지 않습니다.",
+          "purpose": "식별자 16종의 URN과 웹 주소를 서로 바꾸는 규칙, 검사숫자, 자릿수를 직접 구현했습니다. 회사 접두부의 길이는 부르는 쪽이 적어 줍니다.",
           "evidence": [
-            {
-              "file": "docs/cbv.md",
-              "line": 243,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/cbv.md#L243",
-              "excerpt": "물건·장소·당사자 역할 검사에서는 알려진 EPC 형식과 `id.gs1.org`의 대표 AI를 구별합니다. [GS1 TDS 2.3](https://ref.gs1.org/standards/tds/2.3.0/)의 SGTIN·LGTIN·SSCC·SGLN·PGLN에서 숫자 구성 길이와 필수 접미사를 점검합니다. Digital Link 경로의 중복 AI와 빈 값도 거부합니다. 전체 TDS 문법, 업체 코드 배정, 발급 권한이나 모든 사설 도메인은 검사하지 않습니다.",
-              "historical": true,
-              "version": "v0.17.0"
-            },
             {
               "file": "docs/references.md",
               "line": 49,
@@ -17273,10 +17261,14 @@
             {
               "file": "docs/references.md",
               "line": 65,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L65",
-              "excerpt": "| [JSON-LD 컨텍스트](https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld) · [CBV 온톨로지](https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl) | [검증 도구](../scripts/verify-standards.py)가 고정한 SHA-256에 맞는 자료로 180개 용어, 필드별 웹 URI와 대응 URN 106쌍을 확인합니다. 한국어 설명은 프로젝트의 참고용 풀이입니다. |",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L65",
+              "excerpt": "| [JSON-LD 컨텍스트](https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld) · [CBV 온톨로지](https://ref.gs1.org/standards/epcis/2.0.1/cbv-ontology.ttl) | [검증 도구](../scripts/verify-standards.py)가 고정한 SHA-256에 맞는 자료로 180개 용어, 필드별 웹 URI와 대응 URN 106쌍을 확인합니다. GS1 구문 사전으로 19개 AI의 길이와 글자도 확인합니다. 한국어 설명은 프로젝트의 참고용 풀이입니다. |"
+            },
+            {
+              "file": "docs/cbv.md",
+              "line": 31,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/cbv.md#L31",
+              "excerpt": "사전에 있는 **8개 어휘군 180개**는 [GS1 EPCIS 2.0.1 컨텍스트](https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld)의 해당 필드에 연결한 값입니다. 한글 풀이는 이 프로젝트에서 붙인 설명입니다. 표준 코드와 번역은 별개입니다."
             }
           ]
         }
@@ -18082,6 +18074,10 @@
         "url:https://w3.org/tr/prov-dm"
       ],
       "aliases": [],
+      "related": [
+        "url:https://www.w3.org/submissions/prov-json",
+        "url:https://pypi.org/project/prov"
+      ],
       "uses": [
         {
           "plugin": "agentic-vault",
@@ -18101,14 +18097,14 @@
         {
           "plugin": "epcis",
           "role": "reference",
-          "status": "applied",
-          "purpose": "PROV-JSON 출력에 쓰이는 엔티티와 활동, 출처 관계 필드의 표준 의미를 따르는 기준으로 반영했습니다.",
+          "status": "partial",
+          "purpose": "결과의 출처를 PROV-JSON으로 내보낼 때 필드의 뜻을 이 규격에서 가져왔습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 220,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L220",
-              "excerpt": "[The PROV-JSON Serialization](https://www.w3.org/submissions/prov-json/) (W3C에 제출된 문서, 2013-04-24) · [PROV-DM](https://www.w3.org/TR/prov-dm/) (W3C 권고안) … PROV-JSON 자체는 W3C 권고안이 아닙니다. v0.17.0이 근거로 적은 [Evaluation of Provenance Serialisations for Astronomical Provenance (`arXiv:2407.14290`)](https://arxiv.org/abs/2407.14290)는 천문 자료에서 두 표기를 견준 글이며 형식을 정의하지 않습니다."
+              "excerpt": "[The PROV-JSON Serialization](https://www.w3.org/submissions/prov-json/) (W3C에 제출된 문서, 2013-04-24) · [PROV-DM](https://www.w3.org/TR/prov-dm/) (W3C 권고안) … `--format prov-json`의 형식과 필드의 뜻입니다. [prov.cjs](../kits/full/epcis/prov.cjs)의 출력을 제출 문서의 JSON Schema로 검사하고 파이썬 [`prov`](https://pypi.org/project/prov/) 3.3.1로 읽어 봤습니다. …"
             },
             {
               "file": "docs/epcis.md",
@@ -20402,7 +20398,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "GS1 EPCIS 2.0.1 공식 SHACL 파일에서 sh:NodeShape에 sh:path가 섞인 21개 오류를 W3C 노드 셰이프 규칙에 따라 분리 진단하는 기준으로 삼았습니다.",
+          "purpose": "GS1이 낸 SHACL 파일에서 이 규격에 어긋난 정의 21개를 가려내는 기준입니다. 원본을 고쳐서 검사하지 않고, 검사하지 못했다고 적습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -20412,11 +20408,9 @@
             },
             {
               "file": "docs/shacl-diagnostic.md",
-              "line": 30,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/shacl-diagnostic.md#L30",
-              "excerpt": "- `officialShacl`: 원본 Turtle의 `sh:NodeShape`이면서 `sh:path`가 있는 21개를 먼저 보고한다. [W3C SHACL Node Shapes](https://www.w3.org/TR/shacl/#node-shapes) 규칙상 허용되지 않는다. pySHACL 0.30.1은 정상 합성 capture에도 `ShapeLoadError`를 반환한다. 이 원본은 `shape_load_error`이며, 엔진이 오류를 무시하거나 대상이 없더라도 통과로 기록하지 않는다.",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 5,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/shacl-diagnostic.md#L5",
+              "excerpt": "**`--local`로 하는 검사는 지금 어떤 문서를 넣어도 종료 코드가 2입니다.** GS1의 SHACL 파일(문서가 지킬 규칙을 적은 파일)에 [W3C 규칙](https://www.w3.org/TR/shacl/#node-shapes)에 어긋난 정의가 21개 있어, 검사 엔진이 그 파일을 읽다가 멈추기 때문입니다. 원본을 고쳐서 검사하지 않고, 검사하지 못했다고 적습니다. 그러니 종료 코드가 아니라 [네 가지 결과](#read)를 읽으세요."
             }
           ]
         }
@@ -38199,10 +38193,8 @@
             {
               "file": "docs/references.md",
               "line": 151,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L151",
-              "excerpt": "| [SpannerCG](https://github.com/cloudspannerecosystem/spannercg) | census식 사전 제외, 정확도 티어링, 출력 예산 패턴을 로컬 그래프 탐색에 적용했습니다. Spanner 서비스는 도입하지 않았습니다. |",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L151",
+              "excerpt": "| [SpannerCG](https://github.com/cloudspannerecosystem/spannercg) | census식 사전 제외, 정확도 구분, 출력 예산 패턴을 로컬 그래프 탐색에 적용했습니다. Spanner 서비스는 도입하지 않았습니다. |"
             }
           ]
         }
@@ -48565,15 +48557,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "단위 환산표와 폐기된 단위 코드 목록을 정리할 때 참고했습니다. 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
+          "purpose": "단위를 서로 바꿔 셈할 때의 규칙을 정하면서 참고했습니다. 환산값과 폐기된 단위 코드는 다른 자료에서 가져왔고, 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 193,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L193",
-              "excerpt": "[IVOA VOUnits (`arXiv:1509.07267`)](https://arxiv.org/abs/1509.07267) · [VOUnits Spec](https://www.ivoa.net/documents/VOUnits/) · [UCUM](https://github.com/ucum-org/ucum) · [QUDT Units](https://github.com/qudt/qudt-public-repo/blob/843d71a798ea18b13fbee69ce8d47da8363b6c8c/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl) … 이미 고정된 QUDT 스냅샷의 112개 `conversionMultiplier`/`conversionOffset`과 Rec 20 폐기(`D` 71건)·삭제 예정(`X` 309건) 목록을 [unit-conversions.json](../kits/full/epcis/cbv/unit-conversions.json)과 [unit-convert.cjs](../kits/full/epcis/cbv/unit-convert.cjs)로 정리하고 `verify-unit-table.py`에서 기계 대조합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L193",
+              "excerpt": "[IVOA VOUnits (`arXiv:1509.07267`)](https://arxiv.org/abs/1509.07267) … 이미 고정된 QUDT 스냅샷의 단위 125개의 `conversionMultiplier`/`conversionOffset`과 Rec 20 폐기(`D` 71건)·삭제 예정(`X` 309건) 목록을 [unit-conversions.json](../kits/full/epcis/cbv/unit-conversions.json)과 [unit-convert.cjs](../kits/full/epcis/cbv/unit-convert.cjs)로 정리하고 `verify-unit-table.py`에서 기계 대조합니다. … 임의의 VOUnits/UCUM 복합식 파서(예: `kg.m-2.s-1` 구문 해석)나 물성 밀도 기반 질량↔부피 환산은 구현하지 않았습니다."
             }
           ]
         }
@@ -48602,15 +48592,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "단위 환산표와 폐기된 단위 코드 목록을 정리할 때 참고했습니다. 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
+          "purpose": "단위를 서로 바꿔 셈할 때의 규칙을 정하면서 참고했습니다. 환산값과 폐기된 단위 코드는 다른 자료에서 가져왔고, 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 193,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L193",
-              "excerpt": "[IVOA VOUnits (`arXiv:1509.07267`)](https://arxiv.org/abs/1509.07267) · [VOUnits Spec](https://www.ivoa.net/documents/VOUnits/) · [UCUM](https://github.com/ucum-org/ucum) · [QUDT Units](https://github.com/qudt/qudt-public-repo/blob/843d71a798ea18b13fbee69ce8d47da8363b6c8c/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl) … 이미 고정된 QUDT 스냅샷의 112개 `conversionMultiplier`/`conversionOffset`과 Rec 20 폐기(`D` 71건)·삭제 예정(`X` 309건) 목록을 [unit-conversions.json](../kits/full/epcis/cbv/unit-conversions.json)과 [unit-convert.cjs](../kits/full/epcis/cbv/unit-convert.cjs)로 정리하고 `verify-unit-table.py`에서 기계 대조합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L193",
+              "excerpt": "… [UCUM](https://github.com/ucum-org/ucum) … 이미 고정된 QUDT 스냅샷의 단위 125개의 `conversionMultiplier`/`conversionOffset`과 Rec 20 폐기(`D` 71건)·삭제 예정(`X` 309건) 목록을 [unit-conversions.json](../kits/full/epcis/cbv/unit-conversions.json)과 [unit-convert.cjs](../kits/full/epcis/cbv/unit-convert.cjs)로 정리하고 `verify-unit-table.py`에서 기계 대조합니다. … 임의의 VOUnits/UCUM 복합식 파서(예: `kg.m-2.s-1` 구문 해석)나 물성 밀도 기반 질량↔부피 환산은 구현하지 않았습니다."
             }
           ]
         }
@@ -48650,24 +48638,14 @@
             {
               "file": "docs/references.md",
               "line": 194,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L194",
-              "excerpt": "[Poisson-FOCuS (`arXiv:2312.08817`, Dilillo 외)](https://arxiv.org/abs/2312.08817) · [Gaussian-FOCuS (`arXiv:2110.08205`, Romano 외, JMLR 2023)](https://arxiv.org/abs/2110.08205) … 인과형 워밍업 기준선과 2차 로그우도 상한 포락선 가지치기(FOCuS) 패턴을 [sensor-focus.cjs](../kits/full/epcis/sensor-focus.cjs)에 구현해 `sensorTraceAnomaly --method focus-online`와 `benchmark-sensor.cjs`에서 접두사 단조성(420/420 위반 0건)을 확보했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L194",
+              "excerpt": "[Poisson-FOCuS (`arXiv:2312.08817`, Dilillo 외)](https://arxiv.org/abs/2312.08817) … 인과형 워밍업 기준선과 2차 로그우도 상한 포락선 가지치기(FOCuS) 패턴을 [sensor-focus.cjs](../kits/full/epcis/sensor-focus.cjs)에 구현해 `sensorTraceAnomaly --method focus-online`와 `benchmark-sensor.cjs`에서 접두사 단조성(표본이 시간 순서로 도착할 때, 420회 중 위반 0건)을 확보했습니다. … 포아송 계수 감마선 천체 배경 모델 자체는 이식하지 않았으며 …"
             },
             {
               "file": "docs/sensor-benchmark.md",
               "line": 68,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/sensor-benchmark.md#L68",
               "excerpt": "기존 k-NN 및 이동 중앙값/MAD 메서드의 임계값과 수치는 그대로 유지하면서, 인과형 온라인 변화점 탐지기 **`focus-online`**(Dilillo 외 `arXiv:2312.08817` Poisson-FOCuS 및 Romano 외 `arXiv:2110.08205` / JMLR 2023 Gaussian-FOCuS 패턴)과 불규칙 표본용 **`--interval-weighted`** 통계(`arXiv:1304.6616`)를 옵트인으로 추가했습니다."
-            },
-            {
-              "file": "docs/releases/v0.14.0.md",
-              "line": 13,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/releases/v0.14.0.md#L13",
-              "excerpt": "- `contracts sensorTraceAnomaly --method focus-online`는 Dilillo 외(`arXiv:2312.08817`, Poisson-FOCuS) 및 FOCuS 계열(Romano 외, `arXiv:2110.08205` / JMLR 2023)의 인과형 온라인 2차 포락선 CUSUM 패턴을 적용해 미래 표본이 도착해도 이전 경보가 소급 생성·취소되지 않습니다(합성 holdout 12건 420회 접두사 검사에서 비단조 0건, 이탈 재현율 1.0, 중앙 탐지 지연 0분).",
-              "historical": true,
-              "version": "v0.17.0"
             }
           ]
         }
@@ -48702,29 +48680,19 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "센서 값의 평균이 바뀐 때를 그때그때 찾는 선택 기능을 이 방법으로 만들었습니다. 나중 자료가 들어와도 앞서 낸 경보는 바뀌지 않습니다.",
+          "purpose": "센서 값의 평균이 바뀐 때를 그때그때 찾는 선택 기능을 이 방법으로 만들었습니다. 값이 시간 순서로 들어오면 앞서 낸 경보는 바뀌지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 194,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L194",
-              "excerpt": "[Poisson-FOCuS (`arXiv:2312.08817`, Dilillo 외)](https://arxiv.org/abs/2312.08817) · [Gaussian-FOCuS (`arXiv:2110.08205`, Romano 외, JMLR 2023)](https://arxiv.org/abs/2110.08205) … 인과형 워밍업 기준선과 2차 로그우도 상한 포락선 가지치기(FOCuS) 패턴을 [sensor-focus.cjs](../kits/full/epcis/sensor-focus.cjs)에 구현해 `sensorTraceAnomaly --method focus-online`와 `benchmark-sensor.cjs`에서 접두사 단조성(420/420 위반 0건)을 확보했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L194",
+              "excerpt": "… [Gaussian-FOCuS (`arXiv:2110.08205`, Romano 외, JMLR 2023)](https://arxiv.org/abs/2110.08205) … 인과형 워밍업 기준선과 2차 로그우도 상한 포락선 가지치기(FOCuS) 패턴을 [sensor-focus.cjs](../kits/full/epcis/sensor-focus.cjs)에 구현해 `sensorTraceAnomaly --method focus-online`와 `benchmark-sensor.cjs`에서 접두사 단조성(표본이 시간 순서로 도착할 때, 420회 중 위반 0건)을 확보했습니다. …"
             },
             {
               "file": "docs/sensor-benchmark.md",
               "line": 68,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/sensor-benchmark.md#L68",
               "excerpt": "기존 k-NN 및 이동 중앙값/MAD 메서드의 임계값과 수치는 그대로 유지하면서, 인과형 온라인 변화점 탐지기 **`focus-online`**(Dilillo 외 `arXiv:2312.08817` Poisson-FOCuS 및 Romano 외 `arXiv:2110.08205` / JMLR 2023 Gaussian-FOCuS 패턴)과 불규칙 표본용 **`--interval-weighted`** 통계(`arXiv:1304.6616`)를 옵트인으로 추가했습니다."
-            },
-            {
-              "file": "docs/releases/v0.14.0.md",
-              "line": 13,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/releases/v0.14.0.md#L13",
-              "excerpt": "- `contracts sensorTraceAnomaly --method focus-online`는 Dilillo 외(`arXiv:2312.08817`, Poisson-FOCuS) 및 FOCuS 계열(Romano 외, `arXiv:2110.08205` / JMLR 2023)의 인과형 온라인 2차 포락선 CUSUM 패턴을 적용해 미래 표본이 도착해도 이전 경보가 소급 생성·취소되지 않습니다(합성 holdout 12건 420회 접두사 검사에서 비단조 0건, 이탈 재현율 1.0, 중앙 탐지 지연 0분).",
-              "historical": true,
-              "version": "v0.17.0"
             }
           ]
         }
@@ -49663,7 +49631,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "M. Zechmeister",
       "authorCount": 2,
-      "summary": "불규칙 시계열에서 부동평균과 가중치를 반영한 일반화 롬-스카글(GLS) 주기표 논문",
+      "summary": "불규칙 시계열에서 부동평균과 가중치를 반영한 일반화 롬-스카글(GLS) 주기도 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -49712,7 +49680,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Jacob T. VanderPlas",
       "authorCount": 1,
-      "summary": "롬-스카글 주기표의 샘플링 창 앨리어싱과 오경보 확률(FAP) 해석을 정리한 지침 논문",
+      "summary": "롬-스카글 주기도의 샘플링 창 앨리어싱과 오경보 확률(FAP) 해석을 정리한 지침 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -49754,15 +49722,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "불규칙 샘플링 창으로 인한 가짜 주기 피크를 걸러내고 반복 제상 주기와 단일 온도 이탈을 구분하는 주기 점검 로직에 반영했습니다.",
+          "purpose": "간격이 고르지 않은 기록에서 주기를 찾는 계산(주기도)을 참고해, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다. 논문은 제상을 다루지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 213,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L213",
-              "excerpt": "… · [Baluev Analytical FAP (`arXiv:0711.0330`)](https://arxiv.org/abs/0711.0330) · [Multi-Instrument GLS (`arXiv:2608.20436`)](https://arxiv.org/abs/2608.20436) · [Lomb-Scargle Aliasing (`arXiv:1703.09824`)](https://arxiv.org/abs/1703.09824) … 불규칙 콜드체인 시계열에서 반복 제상 주기를 분리하는 `--periodic-defrost`를 [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)에 구현했습니다. 순위·GLS 스캔 + Baluev FAP 상한 + L1·위상 폴딩 주기 중앙값으로 단일 이탈을 보존합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L213",
+              "excerpt": "… [Understanding the Lomb-Scargle Periodogram (`arXiv:1703.09824`)](https://arxiv.org/abs/1703.09824) … 간격이 고르지 않은 기록에서 주기를 찾는 주기도, 그만한 봉우리가 우연히 나올 확률의 추정, 튀는 값에 덜 흔들리는 1-노름입니다. [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)의 `--periodic-defrost`에 씁니다. … 천문 관측을 다룬 글이며 제상을 말하지 않습니다. 몇 번 되풀이되어야 주기로 볼지는 이 프로젝트가 합성 자료로 정했습니다. …"
             }
           ]
         }
@@ -49819,23 +49785,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "불규칙 콜드체인 센서 시계열에서 여러 장비 기준선 차이를 보정해 반복 제상 주기를 분리하는 주기 제상 옵션 계산에 반영했습니다.",
+          "purpose": "간격이 고르지 않은 센서 기록에서 주기를 찾는 계산을, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다. 몇 번 되풀이되어야 주기로 볼지는 따로 정했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 213,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L213",
-              "excerpt": "… · [Baluev Analytical FAP (`arXiv:0711.0330`)](https://arxiv.org/abs/0711.0330) · [Multi-Instrument GLS (`arXiv:2608.20436`)](https://arxiv.org/abs/2608.20436) · [Lomb-Scargle Aliasing (`arXiv:1703.09824`)](https://arxiv.org/abs/1703.09824) … 불규칙 콜드체인 시계열에서 반복 제상 주기를 분리하는 `--periodic-defrost`를 [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)에 구현했습니다. 순위·GLS 스캔 + Baluev FAP 상한 + L1·위상 폴딩 주기 중앙값으로 단일 이탈을 보존합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/sensor-benchmark.md",
-              "line": 109,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L109",
-              "excerpt": "- **`--periodic-defrost` (`focus-periodic-defrost`)**: 멀티-인스트루먼트 GLS + Baluev 분석적 FAP 상한(`arXiv:0711.0330`, `arXiv:2608.20436`)과 1-노름(L1)·위상 폴딩 주기 중앙값(`arXiv:2405.12324`)으로 반복 제상 주기를 분리합니다. 합성 holdout 12건에서 `focus-periodic-defrost`(임계값 10)는 이탈 재현율 1.0000(4/4), 오경보 0건(정밀도 1.0000)을 기록했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L213",
+              "excerpt": "[A Multi-instrument Generalized Lomb-Scargle Periodogram Implementation (`arXiv:2608.20436`)](https://arxiv.org/abs/2608.20436) … 간격이 고르지 않은 기록에서 주기를 찾는 주기도, 그만한 봉우리가 우연히 나올 확률의 추정, 튀는 값에 덜 흔들리는 1-노름입니다. [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)의 `--periodic-defrost`에 씁니다. … 천문 관측을 다룬 글이며 제상을 말하지 않습니다. 몇 번 되풀이되어야 주기로 볼지는 이 프로젝트가 합성 자료로 정했습니다. …"
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -49945,23 +49901,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "센서 이상 탐지 명령에 선형 시간 단일 패스로 급변 구간을 나누는 pdrs-linear 탐지 방식을 추가하는 설계에 반영했습니다.",
+          "purpose": "간격이 고르지 않은 기록에서 활동이 큰 구간을 적은 계산으로 나눈다는 생각을, 센서 이상을 찾는 선택 방식의 바탕으로 삼았습니다. 구간을 찾는 계산과 중앙값의 위아래로 나눠 알리는 것은 따로 정했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 214,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L214",
-              "excerpt": "[PDRS Linear Segmentation (`arXiv:2605.02843`)](https://arxiv.org/abs/2605.02843) · [Multitaper Coherence with Missing Data (`arXiv:2505.06368`)](https://arxiv.org/abs/2505.06368) · … `O(N)` 단일 패스 분할(`--method pdrs-linear`)과 명시적 다중 `deviceID` 간 공백 비보간 상관·앙상블 드리프트 감사(`--cross-sensor-drift`)를 추가했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/sensor-benchmark.md",
-              "line": 110,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L110",
-              "excerpt": "- **`--method pdrs-linear`**: `O(N)` 단일 패스 버스트 분할(`arXiv:2605.02843`)입니다. 합성 holdout 12건(임계값 2.5)에서 재현율 1.0000(4/4), 정밀도 0.4000(출하당 오경보 0.5000)입니다.",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L214",
+              "excerpt": "| [PDRS: A Linear O(N) Algorithm for Segmentation of High-Activity Regions in Irregularly Sampled Time Series (`arXiv:2605.02843`)](https://arxiv.org/abs/2605.02843) | 기록을 한 번 훑어 활동이 큰 구간을 나누는 방법입니다. `--method pdrs-linear`의 바탕입니다. | 중앙값보다 높거나 낮은 구간으로 나눠 알리는 것은 이 프로젝트의 방식입니다. |"
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -49969,7 +49915,8 @@
               "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/releases/v0.17.0.md#L14",
               "excerpt": "- `contracts sensorTraceAnomaly --method pdrs-linear`는 `O(N)` 단일 패스 버스트 분할(`arXiv:2605.02843`)을 제공합니다."
             }
-          ]
+          ],
+          "caution": "문서는 기록을 한 번 훑어 구간을 나누는 방법이라고 적었지만, 논문의 방법은 봉우리 찾기, 넓히기, 합치기, 거르기의 네 단계입니다."
         }
       ]
     },
@@ -50323,7 +50270,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Lehman H. Garrison",
       "authorCount": 4,
-      "summary": "비균일 푸리에 변환(NUFFT)으로 롬-스카글 주기표를 고속 계산하는 nifty-ls 논문",
+      "summary": "비균일 푸리에 변환(NUFFT)으로 롬-스카글 주기도를 고속 계산하는 nifty-ls 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터"
@@ -50341,7 +50288,7 @@
           "plugin": "bqa",
           "role": "reference",
           "status": "background",
-          "purpose": "롬-스카글 주기표의 정확도 검증 기준과 주파수 격자 연산 예산 설계의 개념 참고 자료로 인용했으며 원본 코드는 복사하지 않았습니다.",
+          "purpose": "롬-스카글 주기도의 정확도 검증 기준과 주파수 격자 연산 예산 설계의 개념 참고 자료로 인용했으며 원본 코드는 복사하지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -50360,7 +50307,7 @@
       "url": "https://github.com/flatironinstitute/nifty-ls",
       "year": 2024,
       "yearBasis": "created",
-      "summary": "비균일 FFT 기반 고속 롬-스카글 주기표 계산 오픈소스 프로젝트(Apache-2.0)",
+      "summary": "비균일 FFT 기반 고속 롬-스카글 주기도 계산 오픈소스 프로젝트(Apache-2.0)",
       "tags": [
         "통계·실험 설계",
         "과학 데이터"
@@ -50377,7 +50324,7 @@
           "plugin": "bqa",
           "role": "reference",
           "status": "background",
-          "purpose": "롬-스카글 주기표의 수치 검증과 연산 한도 설계 개념 참고 대상으로 인용했으며 코드나 패키지는 포함하지 않았습니다.",
+          "purpose": "롬-스카글 주기도의 수치 검증과 연산 한도 설계 개념 참고 대상으로 인용했으며 코드나 패키지는 포함하지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -53948,34 +53895,23 @@
         {
           "plugin": "epcis",
           "role": "reference",
-          "status": "applied",
-          "purpose": "발행자 개인키 없이 중개자가 민감 필드를 가린 채 Ed25519 서명을 오프라인 검증하는 SD-JWT 선택 공개 명령 구현에 반영했습니다.",
+          "status": "partial",
+          "purpose": "처음 서명한 회사의 서명을 그대로 둔 채 일부 필드를 빼고 넘기는 명령을 이 형식으로 만들었습니다. 넘기는 쪽이 제 키로 자기 파일임을 보이는 기능은 넣지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 212,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L212",
-              "excerpt": "[RFC 9901 (SD-JWT)](https://www.rfc-editor.org/rfc/rfc9901) · [W3C Data Integrity BBS Cryptosuites v1.0](https://www.w3.org/TR/vc-di-bbs/) … Node.js 내장 `node:crypto`(Ed25519 `EdDSA` + SHA-256 + base64url)로 솔트 `_sd` 다이제스트·미끼 다이제스트·중개자 선택 공개(`dte sd-sign`·`sd-disclose`·`sd-verify`)를 [sdjwt.cjs](../kits/full/epcis/sdjwt.cjs)에 구현했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L212",
+              "excerpt": "[RFC 9901: Selective Disclosure for JSON Web Tokens](https://www.rfc-editor.org/rfc/rfc9901) … 필드의 값 대신, 무작위 값(salt)을 섞어 만든 해시를 서명하고 값은 따로 붙이는 형식, 뜻 없는 해시(decoy), 거절해야 하는 파일의 조건입니다. … 목록의 원소 하나만 가리기, 받는 사람의 키로 묶기(`kb+jwt`), DID 문서와 폐지 목록 조회. …"
             },
             {
               "file": "docs/signing.md",
-              "line": 216,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/signing.md#L216",
-              "excerpt": "`dte mask`는 필드를 가리면 원래 서명이 깨집니다. **v0.17.0**의 RFC 9901 SD-JWT 명령은 발행자가 각 민감 필드의 솔트 SHA-256 다이제스트(`_sd`)를 Ed25519 JWS로 서명해 두므로, 중개자가 개인키 없이 선택한 필드만 빼고 전달해도 받는 쪽에서 발행자 서명을 오프라인으로 검증할 수 있습니다.",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "skills/epcis/SKILL.md",
-              "line": 61,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/skills/epcis/SKILL.md#L61",
-              "excerpt": "… `epcis dte sd-sign|sd-disclose|sd-verify` (offline RFC 9901 SD-JWT selective disclosure), …",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 217,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/signing.md#L217",
+              "excerpt": "`dte mask`로 필드를 가리면 원래 서명이 깨집니다. 아래 세 명령은 처음 서명한 회사의 서명을 그대로 둔 채 일부 필드를 빼고 넘기게 합니다. 서명할 때 필드마다 값 대신 해시를 넣고 값은 따로 붙여 두므로, 넘기는 쪽은 보여 주기 싫은 값만 떼어 내면 됩니다. 받는 쪽은 인터넷 없이 서명과 값을 확인합니다. 형식은 [RFC 9901](https://www.rfc-editor.org/rfc/rfc9901)입니다."
             }
-          ]
+          ],
+          "caution": "문서는 넣지 않은 기능인 Key Binding을 받는 사람의 키로 묶는 것이라고 적었지만, 이 규격에서 그 키는 파일을 보여 주는 쪽(Holder)의 것입니다."
         }
       ]
     },
@@ -54145,7 +54081,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "선언된 기대 공정 분모와 실제 관측 편향·출처를 분리해 기록 범위를 점검하는 오프라인 검증 패턴 설계에 참고했습니다.",
+          "purpose": "있어야 할 기록과 실제로 본 기록을 따로 두는 생각을 여기서 얻었습니다. 논문의 방법을 옮겨 쓴 것은 아닙니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -54155,12 +54091,9 @@
             },
             {
               "file": "docs/expected-event-coverage.md",
-              "line": 97,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/expected-event-coverage.md#L97",
-              "excerpt": "Research inspiration: [selection functions and completeness in Gaia](https://arxiv.org/abs/2111.04127) and [the ANTARES astronomical event broker](https://arxiv.org/abs/2011.12385). This is an offline design analogy, not adoption of an astronomical model or proof of EPCIS conformance.",
-              "lineEnd": 100,
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 98,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/expected-event-coverage.md#L98",
+              "excerpt": "기대한 것과 본 것을 따로 두는 생각은 천문학의 [선택 함수와 완전성 연구](https://arxiv.org/abs/2111.04127)와 [ANTARES 사건 중계기](https://arxiv.org/abs/2011.12385)에서 얻었습니다. 방법을 옮겨 쓴 것은 아니며 EPCIS 적합성의 근거도 아닙니다."
             }
           ]
         },
@@ -54206,7 +54139,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "기대 이벤트 범위 점검에서 관측 누락과 이벤트 출처를 분리 기록하는 오프라인 점검 구조 설계에 참고했습니다.",
+          "purpose": "기대한 사건과 실제로 본 사건을 따로 두고 출처를 나누는 생각을 여기서 얻었습니다. 중계기의 방법을 옮겨 쓴 것은 아닙니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -54216,12 +54149,9 @@
             },
             {
               "file": "docs/expected-event-coverage.md",
-              "line": 97,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/expected-event-coverage.md#L97",
-              "excerpt": "Research inspiration: [selection functions and completeness in Gaia](https://arxiv.org/abs/2111.04127) and [the ANTARES astronomical event broker](https://arxiv.org/abs/2011.12385). This is an offline design analogy, not adoption of an astronomical model or proof of EPCIS conformance.",
-              "lineEnd": 100,
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 98,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/expected-event-coverage.md#L98",
+              "excerpt": "기대한 것과 본 것을 따로 두는 생각은 천문학의 [선택 함수와 완전성 연구](https://arxiv.org/abs/2111.04127)와 [ANTARES 사건 중계기](https://arxiv.org/abs/2011.12385)에서 얻었습니다. 방법을 옮겨 쓴 것은 아니며 EPCIS 적합성의 근거도 아닙니다."
             }
           ]
         }
@@ -54344,7 +54274,7 @@
       "url": "https://www.w3.org/TR/vc-di-bbs",
       "year": 2026,
       "yearBasis": "published",
-      "summary": "페어링 암호 기반 비연결 선택 공개를 지원하는 W3C 데이터 무결성 BBS 규격",
+      "summary": "한 번 서명한 자료에서 일부만 보여 주고 서로 이어 볼 수 없게 하는 BBS 서명 방식을 정하는 W3C 권고 후보 초안",
       "tags": [
         "암호·통신 규약",
         "제조 이력 추적"
@@ -54361,15 +54291,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "compared",
-          "purpose": "외부 의존성 없이 구현한 RFC 9901 SD-JWT와 견주어 비연결 다중 제시가 필요한 경우의 상위 규격이자 범위 밖 한계로 비교했습니다.",
+          "purpose": "한 번 서명한 파일에서 나온 두 결과를 서로 이어 볼 수 없게 하는 방식으로 견주었습니다. 구현하지는 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 212,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L212",
-              "excerpt": "[RFC 9901 (SD-JWT)](https://www.rfc-editor.org/rfc/rfc9901) · [W3C Data Integrity BBS Cryptosuites v1.0](https://www.w3.org/TR/vc-di-bbs/) … Node.js 내장 `node:crypto`(Ed25519 `EdDSA` + SHA-256 + base64url)로 솔트 `_sd` 다이제스트·미끼 다이제스트·중개자 선택 공개(`dte sd-sign`·`sd-disclose`·`sd-verify`)를 [sdjwt.cjs](../kits/full/epcis/sdjwt.cjs)에 구현했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L212",
+              "excerpt": "… 한 번 서명한 파일에서 나온 두 결과는 서로 이어 볼 수 있습니다. 이어 볼 수 없게 하는 [W3C BBS 방식](https://www.w3.org/TR/vc-di-bbs/)은 구현하지 않았습니다."
             }
           ]
         }
@@ -54384,7 +54312,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Valeri V. Makarov",
       "authorCount": 5,
-      "summary": "불규칙 간격의 비가우스 잡음 시계열에 강한 1-노름 주기표를 제안한 논문",
+      "summary": "불규칙 간격의 비가우스 잡음 시계열에 강한 1-노름 주기도를 제안한 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -54402,23 +54330,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "콜드체인 온도 시계열에서 이상치에 흔들리지 않고 반복 제상 주기를 분리하는 1-노름 주기 분석과 위상 폴딩 중앙값 계산에 반영했습니다.",
+          "purpose": "튀는 값에 덜 흔들리는 1-노름 계산을, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다. 논문은 천문 관측을 다루며 제상을 말하지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 213,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L213",
-              "excerpt": "[Robust 1-norm Periodograms (`arXiv:2405.12324`)](https://arxiv.org/abs/2405.12324) · [Baluev Analytical FAP (`arXiv:0711.0330`)](https://arxiv.org/abs/0711.0330) · [Multi-Instrument GLS (`arXiv:2608.20436`)](https://arxiv.org/abs/2608.20436) · … 불규칙 콜드체인 시계열에서 반복 제상 주기를 분리하는 `--periodic-defrost`를 [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)에 구현했습니다. 순위·GLS 스캔 + Baluev FAP 상한 + L1·위상 폴딩 주기 중앙값으로 단일 이탈을 보존합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/sensor-benchmark.md",
-              "line": 109,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L109",
-              "excerpt": "- **`--periodic-defrost` (`focus-periodic-defrost`)**: 멀티-인스트루먼트 GLS + Baluev 분석적 FAP 상한(`arXiv:0711.0330`, `arXiv:2608.20436`)과 1-노름(L1)·위상 폴딩 주기 중앙값(`arXiv:2405.12324`)으로 반복 제상 주기를 분리합니다. 합성 holdout 12건에서 `focus-periodic-defrost`(임계값 10)는 이탈 재현율 1.0000(4/4), 오경보 0건(정밀도 1.0000)을 기록했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L213",
+              "excerpt": "… [Robust 1-norm periodograms for analysis of noisy non-Gaussian time series with irregular cadences (`arXiv:2405.12324`)](https://arxiv.org/abs/2405.12324) … 간격이 고르지 않은 기록에서 주기를 찾는 주기도, 그만한 봉우리가 우연히 나올 확률의 추정, 튀는 값에 덜 흔들리는 1-노름입니다. [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)의 `--periodic-defrost`에 씁니다. … 천문 관측을 다룬 글이며 제상을 말하지 않습니다. 몇 번 되풀이되어야 주기로 볼지는 이 프로젝트가 합성 자료로 정했습니다. …"
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -54465,7 +54383,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Roman V. Baluev",
       "authorCount": 1,
-      "summary": "주기표 피크의 통계적 유의성을 닫힌 형태 상한으로 계산하는 Baluev 오경보 확률 논문",
+      "summary": "주기도 피크의 통계적 유의성을 닫힌 형태 상한으로 계산하는 Baluev 오경보 확률 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -54482,23 +54400,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "반복 제상 주기 검출에서 우연한 잡음 피크를 걸러내는 해석적 오경보 확률(FAP) 상한 공식을 센서 주기 분석 모듈에 구현했습니다.",
+          "purpose": "찾은 주기의 봉우리가 우연히 나올 확률을 어림하는 식을, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 213,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L213",
-              "excerpt": "[Robust 1-norm Periodograms (`arXiv:2405.12324`)](https://arxiv.org/abs/2405.12324) · [Baluev Analytical FAP (`arXiv:0711.0330`)](https://arxiv.org/abs/0711.0330) · [Multi-Instrument GLS (`arXiv:2608.20436`)](https://arxiv.org/abs/2608.20436) · … 불규칙 콜드체인 시계열에서 반복 제상 주기를 분리하는 `--periodic-defrost`를 [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)에 구현했습니다. 순위·GLS 스캔 + Baluev FAP 상한 + L1·위상 폴딩 주기 중앙값으로 단일 이탈을 보존합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/sensor-benchmark.md",
-              "line": 109,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L109",
-              "excerpt": "- **`--periodic-defrost` (`focus-periodic-defrost`)**: 멀티-인스트루먼트 GLS + Baluev 분석적 FAP 상한(`arXiv:0711.0330`, `arXiv:2608.20436`)과 1-노름(L1)·위상 폴딩 주기 중앙값(`arXiv:2405.12324`)으로 반복 제상 주기를 분리합니다. 합성 holdout 12건에서 `focus-periodic-defrost`(임계값 10)는 이탈 재현율 1.0000(4/4), 오경보 0건(정밀도 1.0000)을 기록했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L213",
+              "excerpt": "… [Assessing statistical significance of periodogram peaks (`arXiv:0711.0330`)](https://arxiv.org/abs/0711.0330) … 간격이 고르지 않은 기록에서 주기를 찾는 주기도, 그만한 봉우리가 우연히 나올 확률의 추정, 튀는 값에 덜 흔들리는 1-노름입니다. [sensor-periodic.cjs](../kits/full/epcis/sensor-periodic.cjs)의 `--periodic-defrost`에 씁니다. …"
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -54534,23 +54442,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "여러 온도 센서 기기가 공백을 두고 기록한 시계열을 임의로 보간하지 않고 겹치는 구간만 대조하는 교차 센서 감사에 반영했습니다.",
+          "purpose": "빠진 구간이 있는 두 기록을 견주는 생각을 여기서 얻어, 센서끼리 견주는 선택 기능에 썼습니다. 논문의 결맞음 계산은 하지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 214,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L214",
-              "excerpt": "… · [Multitaper Coherence with Missing Data (`arXiv:2505.06368`)](https://arxiv.org/abs/2505.06368) · [Ensemble Instrumental Drift (`arXiv:2502.15074`)](https://arxiv.org/abs/2502.15074) … `O(N)` 단일 패스 분할(`--method pdrs-linear`)과 명시적 다중 `deviceID` 간 공백 비보간 상관·앙상블 드리프트 감사(`--cross-sensor-drift`)를 추가했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/sensor-benchmark.md",
-              "line": 111,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L111",
-              "excerpt": "- **`--cross-sensor-drift`**: 같은 측정 유형·성분·단위를 공유하는 명시적 다중 `deviceID` 계열의 겹치는 구간(공백 건너뛰기 없음)에서 상관·오프셋·앙상블 잔차를 비교해(`arXiv:2505.06368`, `arXiv:2502.15074`) 공통 이탈(`corroborated_excursion`)과 단일 기기 드리프트(`single_device_drift`, `SINGLE_DEVICE_DRIFT` 경고)를 구분합니다.",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 215,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L215",
+              "excerpt": "[Multitaper magnitude-squared coherence for time series with missing data (`arXiv:2505.06368`)](https://arxiv.org/abs/2505.06368) … 빠진 구간이 있는 두 기록을 견주는 것과, 여럿을 함께 보아 기기의 어긋남을 찾는 것입니다. `--cross-sensor-drift`의 생각을 여기서 얻었습니다. … 두 글의 계산(결맞음, 분광기 보정)은 하지 않습니다. …"
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -54612,23 +54510,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "같은 출하에 부착된 다중 센서의 앙상블 잔차를 비교해 실제 공통 온도 이탈과 단일 센서 드리프트 오작동을 구분하는 감사에 반영했습니다.",
+          "purpose": "여러 측정을 함께 보아 기기의 어긋남을 찾는 생각을 여기서 얻어, 센서끼리 견주는 선택 기능에 썼습니다. 논문은 별 11개를 함께 보아 분광기 한 대를 보정한 글이며, 그 계산은 하지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 214,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L214",
-              "excerpt": "… · [Multitaper Coherence with Missing Data (`arXiv:2505.06368`)](https://arxiv.org/abs/2505.06368) · [Ensemble Instrumental Drift (`arXiv:2502.15074`)](https://arxiv.org/abs/2502.15074) … `O(N)` 단일 패스 분할(`--method pdrs-linear`)과 명시적 다중 `deviceID` 간 공백 비보간 상관·앙상블 드리프트 감사(`--cross-sensor-drift`)를 추가했습니다. …",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/sensor-benchmark.md",
-              "line": 111,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L111",
-              "excerpt": "- **`--cross-sensor-drift`**: 같은 측정 유형·성분·단위를 공유하는 명시적 다중 `deviceID` 계열의 겹치는 구간(공백 건너뛰기 없음)에서 상관·오프셋·앙상블 잔차를 비교해(`arXiv:2505.06368`, `arXiv:2502.15074`) 공통 이탈(`corroborated_excursion`)과 단일 기기 드리프트(`single_device_drift`, `SINGLE_DEVICE_DRIFT` 경고)를 구분합니다.",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 215,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L215",
+              "excerpt": "… [Calibrating the Instrumental Drift in MAROON-X using an Ensemble Analysis (`arXiv:2502.15074`)](https://arxiv.org/abs/2502.15074) … 빠진 구간이 있는 두 기록을 견주는 것과, 여럿을 함께 보아 기기의 어긋남을 찾는 것입니다. `--cross-sensor-drift`의 생각을 여기서 얻었습니다. … 두 글의 계산(결맞음, 분광기 보정)은 하지 않습니다. …"
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -54692,29 +54580,19 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "논문의 버퍼 경사 구간 AUC 적분 수학 정의를 외부 코드 복사 없이 독립 구현해 센서 벤치마크의 VUS-ROC 및 VUS-PR 관찰 지표로 추가했습니다.",
+          "purpose": "정답의 경계에 여유를 두고 여러 임계값을 함께 보는 이 지표를 본떠 센서 벤치마크에 더했습니다. 새로 썼고 외부 코드는 쓰지 않았으며, 세부 셈은 논문과 조금 다릅니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 215,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L215",
-              "excerpt": "| [VUS: Volume Under the Surface (Paparrizos 외, PVLDB 2022)](https://doi.org/10.14778/3551793.3551830) | 논문의 버퍼 경사 존재-가중 구간 AUC 적분 수학 정의만 클린룸 구현해 `benchmark-sensor.cjs`의 `vusMetrics` 관찰 블록으로 추가했습니다. | 라이선스가 명시되지 않은 외부 참조 저장소의 코드는 복사하지 않았습니다. 합성 비교 수치이며 현장 정확도를 보장하지 않습니다. |",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 216,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L216",
+              "excerpt": "| [Volume Under the Surface (Paparrizos 외, PVLDB 15(11), 2022)](https://doi.org/10.14778/3551793.3551830) | 정답의 경계에 여유를 두고 여러 임계값을 함께 보는 지표입니다. 벤치마크의 `vusMetrics`입니다. | 정의를 보고 새로 썼습니다. 라이선스가 적혀 있지 않은 외부 저장소의 코드는 쓰지 않았습니다. |"
             },
             {
               "file": "docs/sensor-benchmark.md",
-              "line": 112,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/sensor-benchmark.md#L112",
-              "excerpt": "- **`vusMetrics`**: [Paparrizos 외 PVLDB 2022](https://doi.org/10.14778/3551793.3551830)의 수학 정의를 클린룸으로 구현한 VUS-ROC / VUS-PR 구간 지표(양성 라벨 출하 기준)를 `benchmark-sensor.cjs` 관찰 블록으로 기록합니다. 합성 비교 수치이며 실제 현장 성능이나 제품 적합성 판정이 아닙니다.",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/releases/v0.17.0.md",
-              "line": 16,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/releases/v0.17.0.md#L16",
-              "excerpt": "- `npm run benchmark:sensor`에 클린룸 VUS-ROC / VUS-PR 구간 지표(`DOI:10.14778/3551793.3551830`) 관찰 블록 `vusMetrics`를 추가했습니다. 합성 비교이며 현장 성능이나 제품 적합성 판정이 아닙니다."
+              "line": 245,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/sensor-benchmark.md#L245",
+              "excerpt": "`vusMetrics`는 임계값 하나가 아니라 여러 임계값과 경계의 여유를 함께 보는 지표([Paparrizos 외, PVLDB 2022](https://doi.org/10.14778/3551793.3551830))입니다. 이탈이 있는 4건에서 VUS-ROC와 VUS-PR은 `rolling-median-mad` 0.80과 0.57, `focus-online` 0.84와 0.73, `focus-periodic-defrost` 0.82와 0.71, `pdrs-linear` 0.77과 0.71입니다. 이 4건에는 제상이 없어 `--periodic-defrost`의 효과는 여기서 보이지 않습니다."
             }
           ]
         }
@@ -54745,17 +54623,16 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "파트너 간 이력 대조와 시점 재비교에서 두 사건 목록의 포함·교차·분리 집합 관계를 분류 보고하는 대조 로직에 반영했습니다.",
+          "purpose": "두 목록이 같은지, 한쪽이 다른 쪽에 들어 있는지를 따로 적는 생각을, 두 회사의 기록을 견주는 명령에 썼습니다. 목록을 열지 않고 계보로 관계를 추론하는 논문의 방법은 쓰지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 217,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L217",
-              "excerpt": "[Data Lineage for Catalog Relationships (`arXiv:1203.0847`)](https://arxiv.org/abs/1203.0847) · [Cross-Measurement Disagreement (`arXiv:2610.04707`)](https://arxiv.org/abs/2610.04707) … `partnerReconcile`/`snapshotRevisit`에서 집합 관계(`equal`/`subset`/`superset`/`disjoint`/`overlapping`)와 허용 오차를 넘는 수량·센서 불일치(`QUANTITY_OR_SENSOR_DISAGREEMENT`)를 분리 보고합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 219,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L219",
+              "excerpt": "[Leveraging Data Lineage to Infer Logical Relationships between Astronomical Catalogs (`arXiv:1203.0847`)](https://arxiv.org/abs/1203.0847) … 두 목록이 서로 어떤 관계인지 따로 적는 것과, 적힌 오차보다 큰 측정값의 차이를 드러내는 것입니다. [reconcile.cjs](../kits/full/epcis/reconcile.cjs)의 `catalogRelationship`과 `QUANTITY_OR_SENSOR_DISAGREEMENT`입니다. … `equal`, `subset` 같은 다섯 이름과 허용 범위는 이 프로젝트가 정했습니다. …"
             }
-          ]
+          ],
+          "caution": "문서는 equal과 subset 같은 관계 이름을 이 저장소가 정했다고 적었지만, 논문도 같은 이름을 씁니다."
         }
       ]
     },
@@ -54783,15 +54660,13 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "다자 이력 대조에서 허용 오차 이내의 단위 차이와 허용 오차를 넘는 수량·센서 측정 불일치를 분리 보고하는 진단 규칙에 반영했습니다.",
+          "purpose": "적힌 오차보다 큰 측정값의 차이를 드러내는 생각을, 두 회사의 기록을 견주는 명령에 썼습니다. 허용 범위는 따로 정했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 217,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L217",
-              "excerpt": "[Data Lineage for Catalog Relationships (`arXiv:1203.0847`)](https://arxiv.org/abs/1203.0847) · [Cross-Measurement Disagreement (`arXiv:2610.04707`)](https://arxiv.org/abs/2610.04707) … `partnerReconcile`/`snapshotRevisit`에서 집합 관계(`equal`/`subset`/`superset`/`disjoint`/`overlapping`)와 허용 오차를 넘는 수량·센서 불일치(`QUANTITY_OR_SENSOR_DISAGREEMENT`)를 분리 보고합니다. …",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 219,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L219",
+              "excerpt": "… [Covariance scaling and a dual-mode torque diagnostic in measurements of the gravitational constant (`arXiv:2610.04707`)](https://arxiv.org/abs/2610.04707) … 두 목록이 서로 어떤 관계인지 따로 적는 것과, 적힌 오차보다 큰 측정값의 차이를 드러내는 것입니다. [reconcile.cjs](../kits/full/epcis/reconcile.cjs)의 `catalogRelationship`과 `QUANTITY_OR_SENSOR_DISAGREEMENT`입니다. … `equal`, `subset` 같은 다섯 이름과 허용 범위는 이 프로젝트가 정했습니다. …"
             }
           ]
         }
@@ -54820,16 +54695,14 @@
         {
           "plugin": "epcis",
           "role": "reference",
-          "status": "partial",
-          "purpose": "검증 결과, 판단 프로파일, 다자 대조 보고서를 W3C PROV-JSON 형식으로 내보내는 옵트인 직렬화 모듈 구현에 반영했습니다.",
+          "status": "background",
+          "purpose": "v0.17.0이 출처 기록 형식의 근거로 적은 글입니다. v0.18.0 문서는 이 글이 두 표기를 견준 것이며 형식을 정의하지 않는다고 바로잡았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 218,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L218",
-              "excerpt": "| [Evaluation of Provenance Serialisations (`arXiv:2407.14290`)](https://arxiv.org/abs/2407.14290) | `validationReceipt`, `judgmentProfile`, `partnerReconcile`, `snapshotRevisit`의 옵트인 `--format prov-json` W3C PROV-JSON 직렬화를 [prov.cjs](../kits/full/epcis/prov.cjs)에 추가했습니다. | PROV-N/PROV-O RDF 트리플스토어 저장은 범위 밖입니다. |",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 220,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L220",
+              "excerpt": "… PROV-JSON 자체는 W3C 권고안이 아닙니다. v0.17.0이 근거로 적은 [Evaluation of Provenance Serialisations for Astronomical Provenance (`arXiv:2407.14290`)](https://arxiv.org/abs/2407.14290)는 천문 자료에서 두 표기를 견준 글이며 형식을 정의하지 않습니다."
             },
             {
               "file": "docs/releases/v0.17.0.md",
@@ -54866,29 +54739,19 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "여러 EPCIS 문서를 별도 명명 그래프로 묶어 그래프 간 사건 충돌, 미아 정정, 접두사 드리프트를 오프라인 진단하는 기능에 반영했습니다.",
+          "purpose": "그래프 여럿을 함께 검사한다는 생각을 따라, 여러 문서의 사건이 서로 맞는지 보는 규칙 다섯 개를 썼습니다. 이 글의 어휘와 알고리즘은 구현하지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
-              "line": 219,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/references.md#L219",
-              "excerpt": "| [SHACL-DS: RDF Dataset Validation (`arXiv:2505.09198`)](https://arxiv.org/abs/2505.09198) | `scripts/verify-shacl.py --dataset`에서 다중 EPCIS 문서를 명명 그래프로 취급해 그래프 간 사건 충돌·미아 정정·컨텍스트 드리프트·수령 권고를 오프라인 진단합니다. | 전체 SHACL-DS SPARQL/엔진 명세를 대체하거나 GS1 적합성을 인증하지 않습니다. |",
-              "historical": true,
-              "version": "v0.17.0"
+              "line": 221,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L221",
+              "excerpt": "| [From RDF Graph Validation to RDF Dataset Validation with SHACL-DS (`arXiv:2505.09198`)](https://arxiv.org/abs/2505.09198) | 그래프 하나가 아니라 여럿을 함께 검사한다는 생각입니다. [verify-shacl.py](../scripts/verify-shacl.py) `--dataset`의 다섯 규칙은 파이썬으로 따로 썼습니다. | SHACL-DS의 어휘와 알고리즘은 구현하지 않았습니다. GS1 인증이 아닙니다. |"
             },
             {
               "file": "docs/shacl-diagnostic.md",
-              "line": 53,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/815e738276148b9a0f3127c85c181def6e04ecc0/docs/shacl-diagnostic.md#L53",
-              "excerpt": "`--dataset` 옵션과 반복 `--file`을 주면 [SHACL-DS (`arXiv:2505.09198`)](https://arxiv.org/abs/2505.09198) 패턴에 따라 각 EPCIS 문서를 별도 명명 그래프(`urn:epcis:dataset:graph:0`, `1`, …)로 취급해 그래프 간 참조·모순 규칙을 오프라인으로 점검합니다. 기존 단일 파일(`--local` + 단일 `--file`) 동작과 종료 코드는 변경하지 않습니다.",
-              "historical": true,
-              "version": "v0.17.0"
-            },
-            {
-              "file": "docs/releases/v0.17.0.md",
-              "line": 27,
-              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/releases/v0.17.0.md#L27",
-              "excerpt": "- `scripts/verify-shacl.py --dataset --file ...`는 여러 EPCIS 문서를 별도 명명 그래프로 묶어 그래프 간 사건 충돌, 미아 정정, 확장 접두사 드리프트, 출하 없는 수령 권고를 진단합니다(`arXiv:2505.09198`). 기존 단일 파일 고정 SHA-256 진단은 변경하지 않았습니다."
+              "line": 97,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/shacl-diagnostic.md#L97",
+              "excerpt": "다섯 규칙은 여러 그래프를 함께 검사하자는 제안인 [SHACL-DS](https://arxiv.org/abs/2505.09198)의 생각을 따라 파이썬으로 썼습니다. SHACL-DS 엔진을 돌리는 것은 아닙니다. 위반이 없어도 GS1 인증이나 물건이 실제로 움직였다는 증명은 아닙니다."
             }
           ]
         }
@@ -56122,12 +55985,14 @@
     },
     {
       "id": "url:https://www.w3.org/submissions/prov-json",
-      "kind": "article",
+      "kind": "format",
       "title": "The PROV-JSON Serialization",
       "url": "https://www.w3.org/submissions/prov-json",
       "year": 2013,
       "yearBasis": "published",
-      "summary": "W3C PROV 데이터 모델을 JSON 형식으로 직렬화하는 방법을 정리한 제출 문서",
+      "firstAuthor": "Trung Dong Huynh",
+      "authorCount": 6,
+      "summary": "출처 기록 모델 PROV를 JSON으로 적는 방법을 제안해 W3C에 제출한 문서",
       "tags": [
         "데이터 계보·출처",
         "데이터 형식·문자",
@@ -56137,18 +56002,22 @@
         "url:https://www.w3.org/submissions/prov-json"
       ],
       "aliases": [],
+      "related": [
+        "url:https://www.w3.org/TR/prov-dm",
+        "url:https://pypi.org/project/prov"
+      ],
       "uses": [
         {
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "검증 결과와 판단 프로필, 스냅샷 비교 결과를 PROV-JSON 형식으로 내보내는 직렬화 모듈(prov.cjs)에 반영했습니다.",
+          "purpose": "어느 문서로 언제 무엇이 만든 결과인지를 이 형식으로 내보냅니다. 출력은 제출 문서에 딸린 JSON 스키마로 검사했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
               "line": 220,
               "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L220",
-              "excerpt": "[The PROV-JSON Serialization](https://www.w3.org/submissions/prov-json/) (W3C에 제출된 문서, 2013-04-24) · [PROV-DM](https://www.w3.org/TR/prov-dm/) (W3C 권고안) … PROV-JSON 자체는 W3C 권고안이 아닙니다. v0.17.0이 근거로 적은 [Evaluation of Provenance Serialisations for Astronomical Provenance (`arXiv:2407.14290`)](https://arxiv.org/abs/2407.14290)는 천문 자료에서 두 표기를 견준 글이며 형식을 정의하지 않습니다."
+              "excerpt": "[The PROV-JSON Serialization](https://www.w3.org/submissions/prov-json/) (W3C에 제출된 문서, 2013-04-24) · [PROV-DM](https://www.w3.org/TR/prov-dm/) (W3C 권고안) … `--format prov-json`의 형식과 필드의 뜻입니다. [prov.cjs](../kits/full/epcis/prov.cjs)의 출력을 제출 문서의 JSON Schema로 검사하고 파이썬 [`prov`](https://pypi.org/project/prov/) 3.3.1로 읽어 봤습니다. …"
             },
             {
               "file": "docs/epcis.md",
@@ -56163,7 +56032,7 @@
     {
       "id": "arxiv:1106.2068",
       "kind": "paper",
-      "title": "Asymptotic optimality of the Westfall--Young permutation procedure for multiple testing under dependence",
+      "title": "Asymptotic optimality of the Westfall–Young permutation procedure for multiple testing under dependence",
       "url": "https://arxiv.org/abs/1106.2068",
       "year": 2011,
       "yearBasis": "first-version",
@@ -56184,7 +56053,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "여러 동시발생 짝을 검정할 때 무작위 순열의 최대 통계량과 비교해 우연한 신호 증가를 억제하는 보정(adjustedPValue)에 반영했습니다.",
+          "purpose": "함께 나온 원료·설비·공급사의 짝이 우연인지 볼 때, 섞은 자료마다 가장 센 짝과 견주는 웨스트폴·영(1993)의 보정을 씁니다. 짝이 많아도 우연한 신호가 늘지 않게 하려는 것이며, 이 논문은 그 보정의 성질을 밝힌 글입니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -56245,9 +56114,14 @@
         "제조 이력 추적"
       ],
       "keys": [
-        "url:https://pypi.org/project/prov"
+        "url:https://pypi.org/project/prov",
+        "github:trungdong/prov"
       ],
       "aliases": [],
+      "related": [
+        "url:https://www.w3.org/TR/prov-dm",
+        "url:https://www.w3.org/submissions/prov-json"
+      ],
       "uses": [
         {
           "plugin": "epcis",
@@ -56344,7 +56218,7 @@
               "excerpt": "- *Speculative Tool Calls* (`arXiv:2601.15690`): https://arxiv.org/abs/2601.15690 — lossless read-only speculative prefetch (`session.speculate` + `turn.commitOrQuery`/`commit_or_query`) and barge-in spoken-prefix accounting (`recordBargeIn`/`record_barge_in`) across Node.js and Python 3.12."
             }
           ],
-          "caution": "인용 문서에는 Speculative Tool Calls로 적혀 있으나 실제 arXiv:2601.15690 원문 제목은 불확실성 정량화 서베이 논문입니다."
+          "caution": "문서는 이 번호를 Speculative Tool Calls로 적었지만 실제 제목은 From Passive Metric to Active Signal: The Evolving Role of Uncertainty Quantification in Large Language Models입니다."
         }
       ]
     },
@@ -56644,6 +56518,34 @@
               "line": 325,
               "url": "https://github.com/Technoetic/agentic-vault/blob/afcba2d733f6b74399d48490ee6c98305048d358/docs/integrity-interop.md#L325",
               "excerpt": "- [Skepthical Benchmark](https://github.com/inigozubeldia/skepthical-benchmark) inspired changing one condition per pair and checking the reason for each alert."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name:resampling based multiple testing",
+      "kind": "research-name",
+      "title": "Resampling-Based Multiple Testing",
+      "url": null,
+      "year": null,
+      "tags": [
+        "통계·실험 설계"
+      ],
+      "keys": [
+        "name:resampling based multiple testing"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "epcis",
+          "role": "unresolved",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 217,
+              "url": "https://github.com/Technoetic/epcis-cbv/blob/a73e2aa38fc8a33dcdf260bdfa52bb07cee5faa3/docs/references.md#L217",
+              "excerpt": "Westfall·Young, *Resampling-Based Multiple Testing* (Wiley, 1993) … 무작위로 섞은 자료마다 가장 센 짝과 견주어, 짝이 많아도 우연한 신호가 늘지 않게 하는 보정(`adjustedPValue`)과, p값을 0으로 적지 않는 셈입니다. v0.18.0부터 [cooccurrence-stats.cjs](../kits/full/epcis/cooccurrence-stats.cjs)의 `--null-control`에 씁니다. …"
             }
           ]
         }
