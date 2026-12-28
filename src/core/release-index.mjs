@@ -3,9 +3,21 @@ export const releases = [
   {
     "date": "2026-12-28",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.65.0",
+        "v0.66.0"
+      ],
+      "decision-router": [
+        "v0.28.0",
+        "v0.29.0"
+      ],
       "epcis": [
         "v0.17.0",
         "v0.18.0"
+      ],
+      "agent-cli-kit": [
+        "v0.6.0",
+        "v0.11.0"
       ]
     },
     "added": [
