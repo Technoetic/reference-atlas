@@ -10824,6 +10824,42 @@
       "sha256": "98f6612f0d985a64c941090847e4172378f121fb6a604bf07f833296adb6764b",
       "made": "procedural",
       "idea": "An open Korean report carries a Hangul tile and a vacant line with its missing strip lifted away."
+    },
+    {
+      "number": 1165,
+      "source": "url:https://www.w3.org/submissions/prov-json",
+      "caption": "ORIGIN IN BRACES",
+      "file": "media/cards/card-1165-origin-in-braces.webp",
+      "sha256": "e7b62111b8f5b3204343b94774924013aca83d3bd150085f6914311d4d91b88d",
+      "made": "procedural",
+      "idea": "Two tall gold curly braces enclose an oval, a block and a pentagon that a bright thread joins into one record."
+    },
+    {
+      "number": 1166,
+      "source": "github:trungdong/prov",
+      "caption": "PAGE IN GRAPH OUT",
+      "file": "media/cards/card-1166-page-in-graph-out.webp",
+      "sha256": "f2f7a5007ea1efaaf254104387f56b0aff0272a8ef3aef708930484951d1c539",
+      "made": "procedural",
+      "idea": "A cream strip of notches runs into a jade reader drum and leaves it as a chain of linked beads in the same order."
+    },
+    {
+      "number": 1167,
+      "source": "arxiv:1106.2068",
+      "caption": "TALLEST OF EVERY SHUFFLE",
+      "file": "media/cards/card-1167-tallest-of-every-shuffle.webp",
+      "sha256": "15a468df6d75ddd229a2bd8f69d4c426d13393d9fd028c751d870115c9240d10",
+      "made": "procedural",
+      "idea": "Five racks of shuffled rods each light their tallest one, and a gold rod in front is measured against that row of peaks."
+    },
+    {
+      "number": 1168,
+      "source": "doi:10.2202/1544-6115.1585",
+      "caption": "ONE BEAD ABOVE ZERO",
+      "file": "media/cards/card-1168-one-bead-above-zero.webp",
+      "sha256": "c4f707e212a8f59741caec06465814d556bf26bfe389a1ef117f2c8776fc64b4",
+      "made": "procedural",
+      "idea": "Glass columns sink step by step toward a gold zero line, and the last one still holds a single coral bead."
     }
   ]
 }

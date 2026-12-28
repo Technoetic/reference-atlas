@@ -3,6 +3,23 @@ export const releases = [
   {
     "date": "2026-12-28",
     "versions": {
+      "epcis": [
+        "v0.17.0",
+        "v0.18.0"
+      ]
+    },
+    "added": [
+      "arxiv:1106.2068",
+      "doi:10.2202/1544-6115.1585",
+      "github:trungdong/prov",
+      "url:https://www.w3.org/submissions/prov-json"
+    ],
+    "removed": 0,
+    "total": 1155
+  },
+  {
+    "date": "2026-12-28",
+    "versions": {
       "agentic-vault": [
         "v0.86.0",
         "v0.90.0"
@@ -547,19 +564,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 824
-  },
-  {
-    "date": "2026-12-23",
-    "versions": {
-      "epcis": [
-        "v0.10.0",
-        "v0.12.0"
-      ]
-    },
-    "added": [
-      "url:https://untp.unece.org/docs/design-patterns/ChainOfCustody"
-    ],
-    "removed": 0,
-    "total": 811
   }
 ];

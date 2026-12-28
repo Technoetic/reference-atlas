@@ -1151,4 +1151,8 @@ export const artworkIndex = Object.freeze({
   "arxiv:2611.35443": Object.freeze({key: "card-1162-one-leaf-to-repair", src: new URL("../../media/cards/card-1162-one-leaf-to-repair.webp", import.meta.url).href, label: "ONE LEAF TO REPAIR", word: "ONE LEAF TO REPAIR"}),
   "arxiv:2507.15715": Object.freeze({key: "card-1163-gauges-for-the-sky", src: new URL("../../media/cards/card-1163-gauges-for-the-sky.webp", import.meta.url).href, label: "GAUGES FOR THE SKY", word: "GAUGES FOR THE SKY"}),
   "arxiv:2611.35619": Object.freeze({key: "card-1164-the-missing-passage", src: new URL("../../media/cards/card-1164-the-missing-passage.webp", import.meta.url).href, label: "THE MISSING PASSAGE", word: "THE MISSING PASSAGE"}),
+  "url:https://www.w3.org/submissions/prov-json": Object.freeze({key: "card-1165-origin-in-braces", src: new URL("../../media/cards/card-1165-origin-in-braces.webp", import.meta.url).href, label: "ORIGIN IN BRACES", word: "ORIGIN IN BRACES"}),
+  "github:trungdong/prov": Object.freeze({key: "card-1166-page-in-graph-out", src: new URL("../../media/cards/card-1166-page-in-graph-out.webp", import.meta.url).href, label: "PAGE IN GRAPH OUT", word: "PAGE IN GRAPH OUT"}),
+  "arxiv:1106.2068": Object.freeze({key: "card-1167-tallest-of-every-shuffle", src: new URL("../../media/cards/card-1167-tallest-of-every-shuffle.webp", import.meta.url).href, label: "TALLEST OF EVERY SHUFFLE", word: "TALLEST OF EVERY SHUFFLE"}),
+  "doi:10.2202/1544-6115.1585": Object.freeze({key: "card-1168-one-bead-above-zero", src: new URL("../../media/cards/card-1168-one-bead-above-zero.webp", import.meta.url).href, label: "ONE BEAD ABOVE ZERO", word: "ONE BEAD ABOVE ZERO"}),
 });
