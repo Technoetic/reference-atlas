@@ -3,6 +3,30 @@ export const releases = [
   {
     "date": "2026-12-28",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.65.0",
+        "v0.66.0"
+      ],
+      "decision-router": [
+        "v0.28.0",
+        "v0.29.0"
+      ],
+      "epcis": [
+        "v0.17.0",
+        "v0.18.0"
+      ],
+      "agent-cli-kit": [
+        "v0.6.0",
+        "v0.11.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1151
+  },
+  {
+    "date": "2026-12-28",
+    "versions": {
       "agentic-vault": [
         "v0.86.0",
         "v0.90.0"
@@ -547,19 +571,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 824
-  },
-  {
-    "date": "2026-12-23",
-    "versions": {
-      "epcis": [
-        "v0.10.0",
-        "v0.12.0"
-      ]
-    },
-    "added": [
-      "url:https://untp.unece.org/docs/design-patterns/ChainOfCustody"
-    ],
-    "removed": 0,
-    "total": 811
   }
 ];
