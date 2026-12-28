@@ -54,6 +54,7 @@ test('the map has a labelled hub for each repository, in a colour of its own', a
   assert.equal(new Set(Object.values(TONES)).size, repositories.length);
   for (const [, css] of styles.matchAll(/\.hub-([\w-]+)/g)) assert.ok(repositories.some(row => row.css === css), `.hub-${css} is the style of no repository`);
   assert.match(styles, /\.hub-bqa b \{[^}]*text-transform: none/, 'BarcodeQA is written with its own capitals');
+  assert.match(styles, /\.hub-ack b \{[^}]*text-transform: none/, 'CLI Kit is written with its own capitals');
 });
 
 test('the about page counts the repositories and says which version of each was read', () => {
