@@ -16,7 +16,7 @@ The app and its descriptions are in Korean. Titles and quoted lines stay in thei
 | [Decision Router](https://github.com/Technoetic/decision-router) | Finds the decision model or the tool that fits a request |
 | [EPCIS & CBV](https://github.com/Technoetic/epcis-cbv) | Manufacturing traceability with GS1 EPCIS 2.0 on PostgreSQL |
 | [BarcodeQA](https://github.com/Technoetic/bqa) | Validates and reads the 1D and 2D barcodes on manufacturing labels |
-| [Agent CLI Kit](https://github.com/Technoetic/agent-cli-kit) | Designs, scaffolds, runs and audits read-only remote-query CLIs for coding agents |
+| [CLI Kit](https://github.com/Technoetic/cli-kit) | Designs, scaffolds, runs and audits read-only remote-query CLIs for coding agents |
 
 ## Look something up
 

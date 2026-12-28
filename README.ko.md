@@ -16,7 +16,7 @@
 | [Decision Router](https://github.com/Technoetic/decision-router) | 요청에 맞는 판단 모델이나 도구 찾기 |
 | [EPCIS & CBV](https://github.com/Technoetic/epcis-cbv) | PostgreSQL에서 GS1 EPCIS 2.0으로 제조 이력 추적 |
 | [BarcodeQA](https://github.com/Technoetic/bqa) | 제조 라벨의 1차원·2차원 바코드 검증과 판독 |
-| [Agent CLI Kit](https://github.com/Technoetic/agent-cli-kit) | 코딩 에이전트용 읽기 전용 원격 쿼리 CLI 설계·스캐폴드·실행·감사 |
+| [CLI Kit](https://github.com/Technoetic/cli-kit) | 코딩 에이전트용 읽기 전용 원격 쿼리 CLI 설계·스캐폴드·실행·감사 |
 
 ## 자료 찾기
 

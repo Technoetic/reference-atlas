@@ -40,9 +40,9 @@ export default [
       "note": "디지털 사전 검증은 실물 인쇄 등급 인증과 다릅니다."
     }  },
   {
-    "id": "agent-cli-kit", "label": "Agent CLI Kit", "slug": "agent-cli-kit", "css": "ack",
-    "former": [],
-    "heading": ["Agent", "CLI Kit"], "eyebrow": "READ-ONLY AGENT CLI",
+    "id": "agent-cli-kit", "label": "CLI Kit", "slug": "cli-kit", "css": "ack",
+    "former": ["agent-cli-kit", "agent cli kit", "Agent CLI Kit", "cli-kit", "cli kit", "CLI Kit"],
+    "heading": ["CLI Kit"], "eyebrow": "READ-ONLY AGENT CLI",
     "lines": ["읽기 전용 원격 쿼리 CLI와", "API 키 경계를 설계·감사합니다."]
   }
 ];
