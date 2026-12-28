@@ -10824,6 +10824,276 @@
       "sha256": "98f6612f0d985a64c941090847e4172378f121fb6a604bf07f833296adb6764b",
       "made": "procedural",
       "idea": "An open Korean report carries a Hangul tile and a vacant line with its missing strip lifted away."
+    },
+    {
+      "number": 1165,
+      "source": "arxiv:astro-ph/0206099",
+      "caption": "BOX NOTCH WINDOW",
+      "file": "media/cards/card-1165-box-notch-window.webp",
+      "sha256": "c99166d5279ca58edf05c237998ac1fe97618cf564c964e1cdf6789d2e91185f",
+      "made": "procedural",
+      "idea": "A brass wheel of phase slots drops one luminous coral block into a square notch."
+    },
+    {
+      "number": 1166,
+      "source": "arxiv:2103.06193",
+      "caption": "UNBINNED PHASE BEADS",
+      "file": "media/cards/card-1166-unbinned-phase-beads.webp",
+      "sha256": "66b8d82f6e0ee18c6d6ba2c14e6a12450854d07699f683d51f72212722ece082",
+      "made": "procedural",
+      "idea": "Irregularly spaced beads ride a slender gold ring while two brass calipers clasp a tight dip."
+    },
+    {
+      "number": 1167,
+      "source": "arxiv:1901.02015",
+      "caption": "SLOPED DIP TEMPLATE",
+      "file": "media/cards/card-1167-sloped-dip-template.webp",
+      "sha256": "7228f8b908538eb51ec590e2f11bf6fc99eb7e90a7856e00992a9b3c6ec65d36",
+      "made": "procedural",
+      "idea": "A continuous silver ribbon descends smoothly down angled ramps into a glowing amber trough."
+    },
+    {
+      "number": 1168,
+      "source": "github:hippke/tls",
+      "caption": "TRANSIT DIP BENCH",
+      "file": "media/cards/card-1168-transit-dip-bench.webp",
+      "sha256": "55c90e7bddae91f9460df5886c6920ba67582af2fe0f6e6d7b164777dec57081",
+      "made": "procedural",
+      "idea": "An optical caliper bench compares a square block gauge beside a beveled brass trough."
+    },
+    {
+      "number": 1169,
+      "source": "arxiv:2509.10619",
+      "caption": "TARGET PIXEL SHIELD",
+      "file": "media/cards/card-1169-target-pixel-shield.webp",
+      "sha256": "f5aabd6a3ca87c6a2aa6f7d5c829daa316bceb3aa8b8ae4716b58da1914092bb",
+      "made": "procedural",
+      "idea": "A central brass aperture isolates a bright target column while blocking an off-axis coral flare."
+    },
+    {
+      "number": 1170,
+      "source": "arxiv:astro-ph/0108003",
+      "caption": "LAPLACIAN SPARK SIEVE",
+      "file": "media/cards/card-1170-laplacian-spark-sieve.webp",
+      "sha256": "2ac830811b8892270543a022cfea4ebb39a95044b8e107618fd965a0869b85ec",
+      "made": "procedural",
+      "idea": "A fine perforated brass sieve lifts sharp white glare needles away from parallel black barcode bars."
+    },
+    {
+      "number": 1171,
+      "source": "github:astropy/photutils",
+      "caption": "MESH LIGHT CANOPY",
+      "file": "media/cards/card-1171-mesh-light-canopy.webp",
+      "sha256": "1179d31012f3863665dc130727cff0ae832d12be2965886c077f8265186ac03e",
+      "made": "procedural",
+      "idea": "A curved luminous canopy floats above a grid of leveled silver measurement pedestals."
+    },
+    {
+      "number": 1172,
+      "source": "arxiv:2312.12518",
+      "caption": "LAYERED SIGMA DECK",
+      "file": "media/cards/card-1172-layered-sigma-deck.webp",
+      "sha256": "2e7a8c483e9260777f6fa79f435084d2a7b8cce3cf9d362d2db8f64f6926bd8a",
+      "made": "procedural",
+      "idea": "Three stepped jade decks clip away outlying amber spheres to leave a calm central plane."
+    },
+    {
+      "number": 1173,
+      "source": "github:dlbeer/quirc",
+      "caption": "FOUR CORNER UNWARP",
+      "file": "media/cards/card-1173-four-corner-unwarp.webp",
+      "sha256": "6225c5edcfa69fb20923095e686c5809427dbf9acce6f0bf2706c36c91a395f8",
+      "made": "procedural",
+      "idea": "Four gold tension rods pull a tilted slate quadrilateral flat onto a crisp white square frame."
+    },
+    {
+      "number": 1174,
+      "source": "github:wanzenbug/rqrr",
+      "caption": "PROJECTIVE GRID FRAME",
+      "file": "media/cards/card-1174-projective-grid-frame.webp",
+      "sha256": "0a36aa432e15526f79ba0942dda1afb41ca710e8a40ad882c3fdc333bd14609d",
+      "made": "procedural",
+      "idea": "A copper-toned lattice casts straight sample rays through a slanted mesh onto dark module cells."
+    },
+    {
+      "number": 1175,
+      "source": "doi:10.1364/ol.33.000156",
+      "caption": "SUBPIXEL PHASE PEAK",
+      "file": "media/cards/card-1175-subpixel-phase-peak.webp",
+      "sha256": "78515654e367cebac8dad1eaa2d07ebcb208ba4a0c6c360e38a345e723860405",
+      "made": "procedural",
+      "idea": "Concentric blue phase rings focus into a fine brass reticle pinpointing a fractional-pixel peak."
+    },
+    {
+      "number": 1176,
+      "source": "arxiv:2312.11784",
+      "caption": "SCATTER EDGE RESTORE",
+      "file": "media/cards/card-1176-scatter-edge-restore.webp",
+      "sha256": "3ee5b36dd0bfb6541c035eab9274d40cf4be952cb4f4e03cb0081af84e799519",
+      "made": "procedural",
+      "idea": "Twin brass guard plates gather stray edge light back onto a sharpened central bar profile."
+    },
+    {
+      "number": 1177,
+      "source": "arxiv:2505.10283",
+      "caption": "MISE STOP METER",
+      "file": "media/cards/card-1177-mise-stop-meter.webp",
+      "sha256": "5f3c509d73e100cbce5613f82e7dc0794874ec5ab0197953fd93660e0ca25115",
+      "made": "procedural",
+      "idea": "A brass balance beam descends along a U-shaped valley and halts an indicator jewel at the exact minimum."
+    },
+    {
+      "number": 1178,
+      "source": "arxiv:2609.11401",
+      "caption": "WEIGHTED GRADE BAND",
+      "file": "media/cards/card-1178-weighted-grade-band.webp",
+      "sha256": "e45e37244b331d6a1b7a7a5bb323758a3bf720d6e0522a1773c023cf47044208",
+      "made": "procedural",
+      "idea": "Weighted bronze counterweights widen two translucent jade brackets around a floating golden grade mark."
+    },
+    {
+      "number": 1179,
+      "source": "github:mapping-commons/sssom-py",
+      "caption": "CURIE MAPPING TABLE",
+      "file": "media/cards/card-1179-curie-mapping-table.webp",
+      "sha256": "827842fb8ecb9189edf1e0098232b062b170b4b7b1b9687dd1b3af206e793ff9",
+      "made": "procedural",
+      "idea": "Two parallel ivory ledgers link matching prefix tiles with crisp gold crossbars."
+    },
+    {
+      "number": 1180,
+      "source": "arxiv:2504.12897",
+      "caption": "ASTRO ONTOLOGY VAULT",
+      "file": "media/cards/card-1180-astro-ontology-vault.webp",
+      "sha256": "9c134e53cc008e15191d65fad4562e1142ca661e05b923257a58a0272b7cbc3b",
+      "made": "procedural",
+      "idea": "A tiered sapphire observatory dome houses brass version rings around a luminous star."
+    },
+    {
+      "number": 1181,
+      "source": "arxiv:2207.01946",
+      "caption": "GAIA VARIABLE CROSSMATCH",
+      "file": "media/cards/card-1181-gaia-variable-crossmatch.webp",
+      "sha256": "fb446db665b37ede91e74bc2c3f9c0c551aa25fbc7841f3c17195ca05a487784",
+      "made": "procedural",
+      "idea": "Two intersecting bronze celestial hoops pair pulsing amber stars across twin catalogs."
+    },
+    {
+      "number": 1182,
+      "source": "arxiv:1609.00818",
+      "caption": "PROBABILISTIC STAR PAIR",
+      "file": "media/cards/card-1182-probabilistic-star-pair.webp",
+      "sha256": "b825939e074791aeed5a88ab583a9807ddc147a626a8efd85d1cc46e6039b2fd",
+      "made": "procedural",
+      "idea": "Three nested translucent error ellipses surround twin silver spheres linked by a probability bridge."
+    },
+    {
+      "number": 1183,
+      "source": "url:https://w3.org/tr/skos-reference",
+      "caption": "SKOS CONCEPT LATTICE",
+      "file": "media/cards/card-1183-skos-concept-lattice.webp",
+      "sha256": "42080224ffb0ce938443d208eb9a50874c1da0af3f410af14f391d5fc7a82e2f",
+      "made": "procedural",
+      "idea": "A hierarchical jade pyramid connects broader and narrower concept cubes with brass rungs."
+    },
+    {
+      "number": 1184,
+      "source": "github:ernestojimenezruiz/logmap-matcher",
+      "caption": "LOGMAP ALIGNMENT ARCH",
+      "file": "media/cards/card-1184-logmap-alignment-arch.webp",
+      "sha256": "1c353a885b832388dcd21e47b7a7a69487799d6d31a24051db4b5f31a6ad5525",
+      "made": "procedural",
+      "idea": "Two opposing marble columns join through a calibrated brass keystone that rejects a loose coral wedge."
+    },
+    {
+      "number": 1185,
+      "source": "arxiv:1307.5322",
+      "caption": "MODULAR ALIGNMENT REPAIR",
+      "file": "media/cards/card-1185-modular-alignment-repair.webp",
+      "sha256": "da7fc514ef9db1a7156741d85c0e21f86e55849f1c3dce732b7050be66eac463",
+      "made": "procedural",
+      "idea": "A surgical brass frame lifts one cracked vermilion block cleanly out of an interlocked jade mosaic."
+    },
+    {
+      "number": 1186,
+      "source": "github:open-policy-agent/opa",
+      "caption": "POLICY BRANCH GATE",
+      "file": "media/cards/card-1186-policy-branch-gate.webp",
+      "sha256": "4f0eb30c28903487384d3c1fbcfe0eaa5eafe5c767c5d58237ce049390dfa53d",
+      "made": "procedural",
+      "idea": "A dark steel turnstile splits incoming brass tracks into green allow, amber ask, and coral deny gates."
+    },
+    {
+      "number": 1187,
+      "source": "arxiv:2609.28197",
+      "caption": "TRAJECTORY SAFETY RAIL",
+      "file": "media/cards/card-1187-trajectory-safety-rail.webp",
+      "sha256": "81a3c9406e659f0ea25151e1f21bd6083e02f33d3e0b2c8eee63729fa8ba7be8",
+      "made": "procedural",
+      "idea": "A winding silver path threads five brass checkpoints before stopping short of a crimson cliff marker."
+    },
+    {
+      "number": 1188,
+      "source": "arxiv:2612.33482",
+      "caption": "SCORE BIN REWEIGHT",
+      "file": "media/cards/card-1188-score-bin-reweight.webp",
+      "sha256": "4c0067a3aa46b22ef3fccdc32db7bdf1d63d1b48f29688ac191bc62f415bd6a7",
+      "made": "procedural",
+      "idea": "Five stepped cobalt bins adjust their heights on brass screws to match a shifted gold horizon bar."
+    },
+    {
+      "number": 1189,
+      "source": "url:https://www.w3.org/submissions/prov-json",
+      "caption": "PROV JSON LEDGER",
+      "file": "media/cards/card-1189-prov-json-ledger.webp",
+      "sha256": "a76ccf3abcc6f38af4fe7d37a3ae6f9d67ff4f6bdf42f7f4b059ee38cf434977",
+      "made": "procedural",
+      "idea": "Connected bronze entity blocks, jade activity discs, and a brass agent crown form a provenance chain."
+    },
+    {
+      "number": 1190,
+      "source": "arxiv:1106.2068",
+      "caption": "WESTFALL YOUNG PEAK",
+      "file": "media/cards/card-1190-westfall-young-peak.webp",
+      "sha256": "dcba25674d01bb605e11b5b8517c821d04d64eec516f249ed497ef3d70d55f39",
+      "made": "procedural",
+      "idea": "A bronze crest bar sits atop shuffled slate bars, admitting only the tallest glowing emerald spire."
+    },
+    {
+      "number": 1191,
+      "source": "arxiv:1603.05766",
+      "caption": "NONZERO PERMUTATION P",
+      "file": "media/cards/card-1191-nonzero-permutation-p.webp",
+      "sha256": "8f5fe2d3568e25f762f8e1f8527235f16f4eebd70a1ec8458d67579b87b8b2a1",
+      "made": "procedural",
+      "idea": "A brass floor rail holds a single luminous pearl strictly above zero beside stacked silver draw counters."
+    },
+    {
+      "number": 1192,
+      "source": "doi:10.17487/rfc7638",
+      "caption": "JWK THUMBPRINT SEAL",
+      "file": "media/cards/card-1192-jwk-thumbprint-seal.webp",
+      "sha256": "baf74d6ae608d2c17a50d71de1ff5c8bc190f652d321d14415d1df973caf853f",
+      "made": "procedural",
+      "idea": "Three interlocking brass key rings stamp a crisp hexagonal obsidian seal onto a luminous token."
+    },
+    {
+      "number": 1193,
+      "source": "arxiv:2601.15690",
+      "caption": "ACTIVE SIGNAL GAUGE",
+      "file": "media/cards/card-1193-active-signal-gauge.webp",
+      "sha256": "78db64532c797c1156ea82e230d7a0ce1ef0bc6369ec758bbccc92a3510f355d",
+      "made": "procedural",
+      "idea": "A calibrated brass dial converts a hazy indigo uncertainty cloud into a focused amber pointer beam."
+    },
+    {
+      "number": 1194,
+      "source": "url:https://pypi.org/project/prov",
+      "caption": "PROV PYTHON PARSER",
+      "file": "media/cards/card-1194-prov-python-parser.webp",
+      "sha256": "c0ae00552383ca218f19ef7c422c7d4937f8f50bf3092a1d39f29f1a154bc563",
+      "made": "procedural",
+      "idea": "A brass inspection lens reads three linked provenance cubes sliding through a sapphire reader arch."
     }
   ]
 }
