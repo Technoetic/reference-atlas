@@ -11094,6 +11094,78 @@
       "sha256": "c0ae00552383ca218f19ef7c422c7d4937f8f50bf3092a1d39f29f1a154bc563",
       "made": "procedural",
       "idea": "A brass inspection lens reads three linked provenance cubes sliding through a sapphire reader arch."
+    },
+    {
+      "number": 1195,
+      "source": "url:https://w3.org/tr/annotation-model",
+      "caption": "BETWEEN QUOTATION MARKS",
+      "file": "media/cards/card-1195-between-quotation-marks.webp",
+      "sha256": "d1379b3d982e28f0abb2a281416f5f0bcc13b7f7e142e01fd24c242a93d05653",
+      "made": "procedural",
+      "idea": "Two pairs of sculpted quotation marks suspend a turquoise phrase between brass end stops."
+    },
+    {
+      "number": 1196,
+      "source": "github:hypothesis/client",
+      "caption": "A NOTE IN THE MARGIN",
+      "file": "media/cards/card-1196-a-note-in-the-margin.webp",
+      "sha256": "670616df51550bc4f76111ad90e6e756c41dc30626d9c8c402fb141e9010e54e",
+      "made": "procedural",
+      "idea": "A highlighted passage on an upright page connects to a red pin and a small note outside the margin."
+    },
+    {
+      "number": 1197,
+      "source": "arxiv:2610.32135",
+      "caption": "WHO TOOK THE SIGNAL",
+      "file": "media/cards/card-1197-who-took-the-signal.webp",
+      "sha256": "eceaf323e9c4ef9c4a3052d0c51e8bb612d9a955014f5adc39b3f65fb17d2aa4",
+      "made": "procedural",
+      "idea": "A dish antenna feeds a single glowing observation into a row of sockets on an instrument rack."
+    },
+    {
+      "number": 1198,
+      "source": "arxiv:1904.01608",
+      "caption": "SCAFFOLD FOR INTENT",
+      "file": "media/cards/card-1198-scaffold-for-intent.webp",
+      "sha256": "2ce20141562e8949c7a65c7d212bfe4f0259c478fd4f48dd4ddacb22ea3adad8",
+      "made": "procedural",
+      "idea": "A triangular construction truss holds three distinct symbols above a single open manuscript."
+    },
+    {
+      "number": 1199,
+      "source": "github:allenai/scicite",
+      "caption": "CITATION SORTER",
+      "file": "media/cards/card-1199-citation-sorter.webp",
+      "sha256": "5ef9b5f2db694a02804bcfe0a3d8e0ce1b9fabb7c54aecbf96d369748d3c532c",
+      "made": "procedural",
+      "idea": "Three fanned collections of paper slips sit in a dark tray beneath differently coloured index tabs."
+    },
+    {
+      "number": 1200,
+      "source": "arxiv:2611.08583",
+      "caption": "A CATALOGUE OF HALOS",
+      "file": "media/cards/card-1200-a-catalogue-of-halos.webp",
+      "sha256": "8532ec43308403f739842973ff0be284878d829aa8ec8d3176792306ff837ec0",
+      "made": "procedural",
+      "idea": "A spiral of star tracers circles a dark centre above three indexed layers of a catalogue."
+    },
+    {
+      "number": 1201,
+      "source": "github:ioanazelko/darkmatterfm-registry",
+      "caption": "ONE WEIGHT PER FINDING",
+      "file": "media/cards/card-1201-one-weight-per-finding.webp",
+      "sha256": "8b757eea8b8b134970f429e3bfc7b14abe90e25b69a7385f62fe3f85ea12709b",
+      "made": "procedural",
+      "idea": "Three sets of brass weights slide up independent posts and only the highest collar on each post glows."
+    },
+    {
+      "number": 1202,
+      "source": "github:inigozubeldia/skepthical-benchmark",
+      "caption": "FIND THE ALTERED TILE",
+      "file": "media/cards/card-1202-find-the-altered-tile.webp",
+      "sha256": "9f6be4947f62cac88d29130ea2794329a26725a974be55203cba06424fee2bc4",
+      "made": "procedural",
+      "idea": "A jeweller's loupe frames one rotated red tile on a pair of otherwise matching manuscript plates."
     }
   ]
 }

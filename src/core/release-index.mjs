@@ -3,6 +3,27 @@ export const releases = [
   {
     "date": "2026-12-29",
     "versions": {
+      "agentic-vault": [
+        "v0.90.0",
+        "v0.91.0"
+      ]
+    },
+    "added": [
+      "arxiv:1904.01608",
+      "arxiv:2610.32135",
+      "arxiv:2611.08583",
+      "github:allenai/scicite",
+      "github:hypothesis/client",
+      "github:inigozubeldia/skepthical-benchmark",
+      "github:ioanazelko/darkmatterfm-registry",
+      "url:https://w3.org/tr/annotation-model"
+    ],
+    "removed": 0,
+    "total": 1189
+  },
+  {
+    "date": "2026-12-29",
+    "versions": {
       "bqa": [
         "v0.6.0",
         "v0.7.0"
@@ -574,19 +595,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 844
-  },
-  {
-    "date": "2026-12-24",
-    "versions": {
-      "epcis": [
-        "v0.12.0",
-        "v0.13.0"
-      ]
-    },
-    "added": [
-      "github:bsafdi/axionmultiphysics"
-    ],
-    "removed": 0,
-    "total": 825
   }
 ];
