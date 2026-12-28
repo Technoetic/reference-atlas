@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { LIST_SIZE, PAGE_SIZE, canonicalTag, explainMatch, filterSources, releaseId, sourcePage } from '../src/core/catalog.mjs';
 import { plainExcerpt } from '../src/core/excerpt.mjs';
+import { canonicalPlugin, repositoryURL } from '../src/core/plugins.mjs';
 import { nameKey } from '../src/core/identity.mjs';
 import { KINDS } from '../src/core/labels.mjs';
 import { releases } from '../src/core/release-index.mjs';
@@ -361,6 +362,20 @@ test('the names a topic and a repository had before still select the same cards'
     assert.deepEqual(pick(MIXED, { plugin: 'bqa', compare: plugin }), ['RFC 9846'], plugin);
   }
   assert.deepEqual(pick(MIXED, { plugin: 'mes-barcode-bqa' }), pick(MIXED, { plugin: 'bqa' }));
+});
+
+test('CLI Kit accepts both repository names and keeps existing filter links', () => {
+  const id = 'agent-cli-kit';
+  const example = [card('CLI example', { uses: [use(id)] }), ...MIXED];
+  assert.equal(repositoryURL(id), 'https://github.com/Technoetic/cli-kit');
+  for (const name of [id, 'cli-kit', 'Agent CLI Kit', 'CLI Kit']) {
+    assert.equal(canonicalPlugin(name), id);
+    assert.deepEqual(pick(example, { plugin: name }), ['CLI example'], name);
+    assert.deepEqual(search(example, name), ['CLI example'], name);
+  }
+  for (const slug of [id, 'cli-kit']) {
+    assert.deepEqual(search(example, 'https://github.com/Technoetic/' + slug), ['CLI example'], slug);
+  }
 });
 
 test('a repository in the search box selects what it cites, with its own card first', () => {

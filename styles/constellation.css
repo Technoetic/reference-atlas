@@ -46,6 +46,7 @@
   text-transform: uppercase;
 }
 .map-hub.hub-bqa b { font-size: 14px; text-transform: none; }
+.map-hub.hub-ack b { text-transform: none; }
 .map-hub.hub-sc b { font-size: 12px; }
 .map-hub[data-muted] { opacity: .75; }
 .map-hub[data-connected] b { text-decoration: underline; text-underline-offset: 3px; }
