@@ -26,7 +26,7 @@ PLUGIN = 'agent-cli-kit'
 TARGET = {
     'version': 'v0.6.0',
     'commit': '349d69276e39c45bb88c904913455a939cfb0ab8',
-    'url': 'https://github.com/Technoetic/agent-cli-kit/tree/349d69276e39c45bb88c904913455a939cfb0ab8',
+    'url': 'https://github.com/Technoetic/cli-kit/tree/349d69276e39c45bb88c904913455a939cfb0ab8',
 }
 
 
