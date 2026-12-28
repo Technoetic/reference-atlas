@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T02:09:53+00:00",
+  "updatedAt": "2026-12-28T02:10:20+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -18155,7 +18155,7 @@
       "url": "https://www.w3.org/TR/vc-di-bbs",
       "year": 2026,
       "yearBasis": "published",
-      "summary": "페어링 암호 기반 비연결 선택 공개를 지원하는 W3C 데이터 무결성 BBS 규격",
+      "summary": "한 번 서명한 자료에서 일부만 보여 주고 서로 이어 볼 수 없게 하는 BBS 서명 방식을 정하는 W3C 권고 후보 초안",
       "tags": [
         "암호·통신 규약",
         "제조 이력 추적"
@@ -20657,7 +20657,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "물건 번호로 쓴 두 주소가 표기만 다를 때 같은 이름으로 보는 규칙에, 이 규격의 6.2.2절을 썼습니다.",
+          "purpose": "물건 번호로 쓴 두 주소가 서버 이름의 대소문자나 퍼센트 표기만 다를 때 같은 이름으로 보는 규칙을, 이 규격의 6.2.2절에서 가져왔습니다.",
           "evidence": [
             {
               "file": "kits/full/epcis/identity.cjs",
@@ -22896,7 +22896,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "처음 서명한 회사의 서명을 그대로 둔 채 일부 필드를 빼고 넘기는 명령을 이 형식으로 만들었습니다. 받는 사람의 키로 묶는 기능은 넣지 않았습니다.",
+          "purpose": "처음 서명한 회사의 서명을 그대로 둔 채 일부 필드를 빼고 넘기는 명령을 이 형식으로 만들었습니다. 넘기는 쪽이 제 키로 자기 파일임을 보이는 기능은 넣지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -24444,7 +24444,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "간격이 고르지 않은 센서 기록에서 주기를 찾는 계산을 되풀이되는 제상을 가려내는 선택 기능에 썼습니다. 몇 번 되풀이되어야 주기로 볼지는 따로 정했습니다.",
+          "purpose": "간격이 고르지 않은 센서 기록에서 주기를 찾는 계산을, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다. 몇 번 되풀이되어야 주기로 볼지는 따로 정했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -26367,7 +26367,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Roman V. Baluev",
       "authorCount": 1,
-      "summary": "주기표 피크의 통계적 유의성을 닫힌 형태 상한으로 계산하는 Baluev 오경보 확률 논문",
+      "summary": "주기도 피크의 통계적 유의성을 닫힌 형태 상한으로 계산하는 Baluev 오경보 확률 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -26384,7 +26384,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "찾은 주기의 봉우리가 우연히 나올 확률을 어림하는 식을, 되풀이되는 제상을 가려내는 선택 기능에 썼습니다.",
+          "purpose": "찾은 주기의 봉우리가 우연히 나올 확률을 어림하는 식을, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -26411,7 +26411,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Nicolai Meinshausen",
       "authorCount": 3,
-      "summary": "서로 얽힌 검정이 많을 때 자료를 섞어 보정하는 웨스트폴·영 방법의 검정력이 점근적으로 최적임을 보인 논문",
+      "summary": "묶음 안에서만 얽힌 검정이 아주 많고 참인 신호가 드물 때 웨스트폴·영 순열 보정의 검정력이 점근적으로 최적임을 보인 논문",
       "tags": [
         "통계·실험 설계"
       ],
@@ -26425,7 +26425,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "함께 나온 로트 짝이 우연인지 볼 때, 섞은 자료마다 가장 센 짝과 견주는 이 보정을 씁니다. 짝이 많아도 우연한 신호가 늘지 않게 하려는 것입니다.",
+          "purpose": "함께 나온 원료·설비·공급사의 짝이 우연인지 볼 때, 섞은 자료마다 가장 센 짝과 견주는 웨스트폴·영(1993)의 보정을 씁니다. 짝이 많아도 우연한 신호가 늘지 않게 하려는 것이며, 이 논문은 그 보정의 성질을 밝힌 글입니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -27334,7 +27334,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "여러 센서를 함께 보아 어긋난 기기를 찾는 생각을 여기서 얻었습니다. 논문의 분광기 보정 계산은 하지 않습니다.",
+          "purpose": "여러 측정을 함께 보아 기기의 어긋남을 찾는 생각을 여기서 얻어, 센서끼리 견주는 선택 기능에 썼습니다. 논문은 별 11개를 함께 보아 분광기 한 대를 보정한 글이며, 그 계산은 하지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -32567,7 +32567,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "단위 환산표와 폐기된 단위 코드 목록을 정리할 때 참고했습니다. 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
+          "purpose": "단위를 서로 바꿔 셈할 때의 규칙을 정하면서 참고했습니다. 환산값과 폐기된 단위 코드는 다른 자료에서 가져왔고, 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -32971,7 +32971,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "두 목록이 서로 어떤 관계인지 따로 적는 생각을, 두 회사의 기록을 견주는 명령에 썼습니다. 관계의 다섯 이름은 따로 정했습니다.",
+          "purpose": "두 목록이 같은지, 한쪽이 다른 쪽에 들어 있는지를 따로 적는 생각을, 두 회사의 기록을 견주는 명령에 썼습니다. 목록을 열지 않고 계보로 관계를 추론하는 논문의 방법은 쓰지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -34470,7 +34470,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "빠진 구간이 있는 두 센서 기록을 견주는 생각을 여기서 얻었습니다. 논문의 결맞음 계산은 하지 않습니다.",
+          "purpose": "빠진 구간이 있는 두 기록을 견주는 생각을 여기서 얻어, 센서끼리 견주는 선택 기능에 썼습니다. 논문의 결맞음 계산은 하지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -34536,7 +34536,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Lehman H. Garrison",
       "authorCount": 4,
-      "summary": "비균일 푸리에 변환(NUFFT)으로 롬-스카글 주기표를 고속 계산하는 nifty-ls 논문",
+      "summary": "비균일 푸리에 변환(NUFFT)으로 롬-스카글 주기도를 고속 계산하는 nifty-ls 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터"
@@ -34554,7 +34554,7 @@
           "plugin": "bqa",
           "role": "reference",
           "status": "background",
-          "purpose": "롬-스카글 주기표의 정확도 검증 기준과 주파수 격자 연산 예산 설계의 개념 참고 자료로 인용했으며 원본 코드는 복사하지 않았습니다.",
+          "purpose": "롬-스카글 주기도의 정확도 검증 기준과 주파수 격자 연산 예산 설계의 개념 참고 자료로 인용했으며 원본 코드는 복사하지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -35346,7 +35346,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "기록을 한 번 훑어 활동이 큰 구간을 나누는 방법을 센서 이상을 찾는 선택 방식의 바탕으로 삼았습니다. 중앙값의 위아래로 나눠 알리는 것은 따로 정했습니다.",
+          "purpose": "간격이 고르지 않은 기록에서 활동이 큰 구간을 적은 계산으로 나눈다는 생각을, 센서 이상을 찾는 선택 방식의 바탕으로 삼았습니다. 구간을 찾는 계산과 중앙값의 위아래로 나눠 알리는 것은 따로 정했습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -35425,7 +35425,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "applied",
-          "purpose": "함께 나온 로트 짝의 p값을 0으로 적지 않는 셈을 여기서 가져왔습니다.",
+          "purpose": "함께 나온 원료·설비·공급사 짝의 p값을 0으로 적지 않는 셈을 여기서 가져왔습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -37382,7 +37382,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Valeri V. Makarov",
       "authorCount": 5,
-      "summary": "불규칙 간격의 비가우스 잡음 시계열에 강한 1-노름 주기표를 제안한 논문",
+      "summary": "불규칙 간격의 비가우스 잡음 시계열에 강한 1-노름 주기도를 제안한 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -37400,7 +37400,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "튀는 값에 덜 흔들리는 1-노름 계산을 되풀이되는 제상을 가려내는 선택 기능에 썼습니다. 논문은 천문 관측을 다루며 제상을 말하지 않습니다.",
+          "purpose": "튀는 값에 덜 흔들리는 1-노름 계산을, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다. 논문은 천문 관측을 다루며 제상을 말하지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -39548,7 +39548,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "M. Zechmeister",
       "authorCount": 2,
-      "summary": "불규칙 시계열에서 부동평균과 가중치를 반영한 일반화 롬-스카글(GLS) 주기표 논문",
+      "summary": "불규칙 시계열에서 부동평균과 가중치를 반영한 일반화 롬-스카글(GLS) 주기도 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -40508,7 +40508,7 @@
       "yearBasis": "first-version",
       "firstAuthor": "Jacob T. VanderPlas",
       "authorCount": 1,
-      "summary": "롬-스카글 주기표의 샘플링 창 앨리어싱과 오경보 확률(FAP) 해석을 정리한 지침 논문",
+      "summary": "롬-스카글 주기도의 샘플링 창 앨리어싱과 오경보 확률(FAP) 해석을 정리한 지침 논문",
       "tags": [
         "통계·실험 설계",
         "과학 데이터",
@@ -40550,7 +40550,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "간격이 고르지 않은 기록에서 주기를 찾는 계산(주기도)을 참고해, 되풀이되는 제상을 가려내는 선택 기능에 썼습니다. 논문은 제상을 다루지 않습니다.",
+          "purpose": "간격이 고르지 않은 기록에서 주기를 찾는 계산(주기도)을 참고해, 제상처럼 되풀이되는 오르내림을 찾아 빼는 선택 기능에 썼습니다. 논문은 제상을 다루지 않습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -41079,7 +41079,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "정답의 경계에 여유를 두고 여러 임계값을 함께 보는 이 지표를 센서 벤치마크에 더했습니다. 정의를 보고 새로 썼고 외부 코드는 쓰지 않았습니다.",
+          "purpose": "정답의 경계에 여유를 두고 여러 임계값을 함께 보는 이 지표를 본떠 센서 벤치마크에 더했습니다. 새로 썼고 외부 코드는 쓰지 않았으며, 세부 셈은 논문과 조금 다릅니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -45448,7 +45448,7 @@
       "url": "https://github.com/flatironinstitute/nifty-ls",
       "year": 2024,
       "yearBasis": "created",
-      "summary": "비균일 FFT 기반 고속 롬-스카글 주기표 계산 오픈소스 프로젝트(Apache-2.0)",
+      "summary": "비균일 FFT 기반 고속 롬-스카글 주기도 계산 오픈소스 프로젝트(Apache-2.0)",
       "tags": [
         "통계·실험 설계",
         "과학 데이터"
@@ -45465,7 +45465,7 @@
           "plugin": "bqa",
           "role": "reference",
           "status": "background",
-          "purpose": "롬-스카글 주기표의 수치 검증과 연산 한도 설계 개념 참고 대상으로 인용했으며 코드나 패키지는 포함하지 않았습니다.",
+          "purpose": "롬-스카글 주기도의 수치 검증과 연산 한도 설계 개념 참고 대상으로 인용했으며 코드나 패키지는 포함하지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",
@@ -53634,7 +53634,7 @@
           "plugin": "epcis",
           "role": "reference",
           "status": "partial",
-          "purpose": "단위 환산표와 폐기된 단위 코드 목록을 정리할 때 참고했습니다. 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
+          "purpose": "단위를 서로 바꿔 셈할 때의 규칙을 정하면서 참고했습니다. 환산값과 폐기된 단위 코드는 다른 자료에서 가져왔고, 여러 단위를 곱하고 나눈 표기를 해석하는 기능은 넣지 않았습니다.",
           "evidence": [
             {
               "file": "docs/references.md",

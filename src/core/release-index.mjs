@@ -2,6 +2,18 @@
 export const releases = [
   {
     "date": "2026-12-28",
+    "versions": {},
+    "added": [
+      "arxiv:1106.2068",
+      "doi:10.2202/1544-6115.1585",
+      "github:trungdong/prov",
+      "url:https://www.w3.org/submissions/prov-json"
+    ],
+    "removed": 0,
+    "total": 1155
+  },
+  {
+    "date": "2026-12-28",
     "versions": {
       "semantic-crosscheck": [
         "v0.65.0",
@@ -20,14 +32,9 @@ export const releases = [
         "v0.11.0"
       ]
     },
-    "added": [
-      "arxiv:1106.2068",
-      "doi:10.2202/1544-6115.1585",
-      "github:trungdong/prov",
-      "url:https://www.w3.org/submissions/prov-json"
-    ],
+    "added": [],
     "removed": 0,
-    "total": 1155
+    "total": 1151
   },
   {
     "date": "2026-12-28",
@@ -550,31 +557,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 825
-  },
-  {
-    "date": "2026-12-23",
-    "versions": {
-      "node-pg-defense": [
-        "v0.27.0",
-        "v0.30.0"
-      ]
-    },
-    "added": [
-      "github:dsse-lf/dsse",
-      "github:in-toto/attestation",
-      "github:secure-systems-lab/go-securesystemslib",
-      "github:sigstore/sigstore-js",
-      "url:https://nodejs.org/api/crypto.html",
-      "url:https://nodejs.org/api/sqlite.html",
-      "url:https://pages.nist.gov/800-63-4/sp800-63b.html",
-      "url:https://theupdateframework.github.io/papers/survivable-key-compromise-ccs2010.pdf",
-      "url:https://theupdateframework.io/docs/security",
-      "url:https://www.sqlite.org/atomiccommit.html",
-      "url:https://www.sqlite.org/lang_transaction.html",
-      "url:https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/nikitin",
-      "url:https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias"
-    ],
-    "removed": 0,
-    "total": 824
   }
 ];
