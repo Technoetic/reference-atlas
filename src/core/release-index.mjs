@@ -3,6 +3,26 @@ export const releases = [
   {
     "date": "2026-12-29",
     "versions": {
+      "node-pg-defense": [
+        "v0.33.0",
+        "v0.34.0"
+      ],
+      "decision-router": [
+        "v0.29.0",
+        "v0.30.0"
+      ],
+      "agent-cli-kit": [
+        "v0.11.0",
+        "v0.12.2"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1189
+  },
+  {
+    "date": "2026-12-29",
+    "versions": {
       "agentic-vault": [
         "v0.90.0",
         "v0.91.0"
@@ -563,37 +583,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 845
-  },
-  {
-    "date": "2026-12-24",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.60.0",
-        "v0.64.0"
-      ]
-    },
-    "added": [
-      "arxiv:2507.12286",
-      "arxiv:2607.07272",
-      "arxiv:2607.08044",
-      "arxiv:2609.00095",
-      "arxiv:2609.06301",
-      "arxiv:2610.22442",
-      "arxiv:2611.17052",
-      "arxiv:2611.28516",
-      "arxiv:2612.04426",
-      "doi:10.14778/3749646.3749727",
-      "doi:10.24963/kr.2026/19",
-      "github:apache/ossie",
-      "github:apache/ossie-converters",
-      "github:eyereasoner/eyeleng",
-      "github:haoran-ding/sqlution",
-      "github:wanteatfruit/sqlwitness",
-      "url:https://dev.meta.ai/docs/muse-glimmer",
-      "url:https://www.w3.org/TR/shacl12-profiling",
-      "url:https://www.w3.org/TR/sparql12-rl"
-    ],
-    "removed": 0,
-    "total": 844
   }
 ];
