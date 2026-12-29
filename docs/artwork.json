@@ -11166,6 +11166,303 @@
       "sha256": "9f6be4947f62cac88d29130ea2794329a26725a974be55203cba06424fee2bc4",
       "made": "procedural",
       "idea": "A jeweller's loupe frames one rotated red tile on a pair of otherwise matching manuscript plates."
+    },
+    {
+      "number": 1203,
+      "source": "arxiv:2610.13276",
+      "caption": "COMPLEMENTARY PAIR DIAL",
+      "file": "media/cards/card-1203-complementary-pair-dial.webp",
+      "sha256": "d7dda1db6698698a73f20351b398ced0898161e52bc9c6fdce340fdbb4f92b87",
+      "made": "procedural",
+      "idea": "Two counter-rotating brass arcs bypass a paired red error wedge to bridge an emerald reviewer."
+    },
+    {
+      "number": 1204,
+      "source": "arxiv:2612.28080",
+      "caption": "UNLABELED JURY WHEEL",
+      "file": "media/cards/card-1204-unlabeled-jury-wheel.webp",
+      "sha256": "287099def69d52fd3f7c1bab86514a24b8f4db794a92c621fcbc974f884ddc05",
+      "made": "procedural",
+      "idea": "Four porcelain judge tokens orbit a glowing amber truth spindle without an external gold scale."
+    },
+    {
+      "number": 1205,
+      "source": "arxiv:2411.04424",
+      "caption": "BAYESIAN WIN BALANCE",
+      "file": "media/cards/card-1205-bayesian-win-balance.webp",
+      "sha256": "44e673887b7502132e909e30b6afeb7fc087018c2f7cabcd84417cef08646aab",
+      "made": "procedural",
+      "idea": "A brass balance beam anchors a small gold coin against a cluster of sapphire evaluator beads."
+    },
+    {
+      "number": 1206,
+      "source": "arxiv:2605.29800",
+      "caption": "EFFECTIVE VOTE PRISM",
+      "file": "media/cards/card-1206-effective-vote-prism.webp",
+      "sha256": "055abec139e81e92ac463b52bc8b599863f7d7a45359847d4ac5dcc3ea672386",
+      "made": "procedural",
+      "idea": "Nine upright ivory staves compress through a bronze funnel into two luminous teal pillars."
+    },
+    {
+      "number": 1207,
+      "source": "arxiv:2208.02814",
+      "caption": "MONOTONE RISK RAIL",
+      "file": "media/cards/card-1207-monotone-risk-rail.webp",
+      "sha256": "6e0771a17318515b770499be072986d2d56af07b23c4ee066803b103961c64f8",
+      "made": "procedural",
+      "idea": "A descending jade staircase passes beneath a level crimson risk ceiling anchored by brass posts."
+    },
+    {
+      "number": 1208,
+      "source": "arxiv:2310.01262",
+      "caption": "DECAY WEIGHT PENDULUM",
+      "file": "media/cards/card-1208-decay-weight-pendulum.webp",
+      "sha256": "e03f15fc8d8bb6708dc5ca1f41e5ea70b9bfb87e2ebb9cf6637646ab1abc19af",
+      "made": "procedural",
+      "idea": "Graduated bronze discs grow heavier toward the right end of a tilted violet balance track."
+    },
+    {
+      "number": 1209,
+      "source": "arxiv:2202.13415",
+      "caption": "DRIFT HORIZON GAUGE",
+      "file": "media/cards/card-1209-drift-horizon-gauge.webp",
+      "sha256": "413f1cda412abe7d12c8b760553602fbca57107ea0d0a79df5be6903d832901f",
+      "made": "procedural",
+      "idea": "Two offset sapphire arcs measure a glowing amber gap between yesterday and today."
+    },
+    {
+      "number": 1210,
+      "source": "arxiv:1904.06019",
+      "caption": "COVARIATE RATIO BRIDGE",
+      "file": "media/cards/card-1210-covariate-ratio-bridge.webp",
+      "sha256": "f1ef60699e7e620d32781676db13d049044b42d96b73ea36f021c029efa37881",
+      "made": "procedural",
+      "idea": "Five tilted silver planks tilt upward from a pale source quay to a bright sapphire target pier."
+    },
+    {
+      "number": 1211,
+      "source": "arxiv:2501.11413",
+      "caption": "SAMPLE SIZE HOURGLASS",
+      "file": "media/cards/card-1211-sample-size-hourglass.webp",
+      "sha256": "0379940e4fdc4452863655f93f8a5bc011faa5a12187f732f569aa30ea10db61",
+      "made": "procedural",
+      "idea": "A brass hourglass narrows thick indigo weight beads into a compact gold core below."
+    },
+    {
+      "number": 1212,
+      "source": "arxiv:2106.11211",
+      "caption": "STRATUM LOCK CABINET",
+      "file": "media/cards/card-1212-stratum-lock-cabinet.webp",
+      "sha256": "66fa025c828f8e7019ce8704329b8b01fb645a56028714785f5f651b45726473",
+      "made": "procedural",
+      "idea": "Four stacked emerald and cobalt drawers slide out to capped brass stoppers along one vertical rail."
+    },
+    {
+      "number": 1213,
+      "source": "arxiv:2603.20000",
+      "caption": "AMBIGUOUS LABEL CLOUD",
+      "file": "media/cards/card-1213-ambiguous-label-cloud.webp",
+      "sha256": "2313d37b69db33b6cc58d33c6d0158cb3130298b0dde92ab95a756b0da4bec93",
+      "made": "procedural",
+      "idea": "Three nested translucent rings suspend shimmering rose and ice dice over a calibrated slate dial."
+    },
+    {
+      "number": 1214,
+      "source": "arxiv:2408.02581",
+      "caption": "SAFE ENVELOPE CAGE",
+      "file": "media/cards/card-1214-safe-envelope-cage.webp",
+      "sha256": "266b96057c6e4d7311306b0466c4072ba17cde26e05dface5d9bbd8cef37b049",
+      "made": "procedural",
+      "idea": "A faceted brass boundary frame encloses an emerald core while holding an amber outlier at arm's length."
+    },
+    {
+      "number": 1215,
+      "source": "arxiv:2510.07429",
+      "caption": "SPLIT PREFERENCE SLIDER",
+      "file": "media/cards/card-1215-split-preference-slider.webp",
+      "sha256": "99d2aaf119d538036d8084f48b3f90ebd75a4d189b3453bb66273d66f881a7ff",
+      "made": "procedural",
+      "idea": "Two parallel brass vernier sliders move independently over sapphire quality and amber cost scales."
+    },
+    {
+      "number": 1216,
+      "source": "arxiv:2506.14067",
+      "caption": "ADAPTIVE ABSTAIN GATE",
+      "file": "media/cards/card-1216-adaptive-abstain-gate.webp",
+      "sha256": "b06d8dbd893a74a0b7759480a5bbf95146d9bdcd78bbe7df2fa45112ec5938c3",
+      "made": "procedural",
+      "idea": "A hinged crimson barrier rises on a threaded gold screw above a stream of passing ivory tokens."
+    },
+    {
+      "number": 1217,
+      "source": "arxiv:2103.05331",
+      "caption": "WEIGHTED URN SAMPLER",
+      "file": "media/cards/card-1217-weighted-urn-sampler.webp",
+      "sha256": "ddaf437878c62a544dd35ae13d0119ac490c3a833679c6797c9fe72a48563f03",
+      "made": "procedural",
+      "idea": "A dark slate basin holds twelve spheres while brass calipers lift three bright coral specimens."
+    },
+    {
+      "number": 1218,
+      "source": "arxiv:2008.03303",
+      "caption": "ALERT STREAM FUNNEL",
+      "file": "media/cards/card-1218-alert-stream-funnel.webp",
+      "sha256": "d5cba03cfd20a0e1b5816e068f250a63ea5e2020cd87134f8331986588669b3e",
+      "made": "procedural",
+      "idea": "A wide cobalt parabolic dish channels incoming starlight beads into three sorted brass chutes."
+    },
+    {
+      "number": 1219,
+      "source": "arxiv:2502.19555",
+      "caption": "SPECTROSCOPY QUEUE DIAL",
+      "file": "media/cards/card-1219-spectroscopy-queue-dial.webp",
+      "sha256": "8e0550d5155f71810d8cb6747f243cf2e3eaf69cdc30082e443d61280d8b7f9f",
+      "made": "procedural",
+      "idea": "A revolving brass telescope slit singles out one burning ember star from six orbiting transients."
+    },
+    {
+      "number": 1220,
+      "source": "arxiv:2612.11320",
+      "caption": "EARLY LIGHT CURVE ARC",
+      "file": "media/cards/card-1220-early-light-curve-arc.webp",
+      "sha256": "69a9ca634a9c12936e20069d3309d12b5746335758d3c9bfc8f71fe4de54d2dd",
+      "made": "procedural",
+      "idea": "A rising luminous gold trajectory cuts across three narrow emerald checkpoint gates near launch."
+    },
+    {
+      "number": 1221,
+      "source": "github:astrolabsoftware/fink-science",
+      "caption": "BROKER MODULE RACK",
+      "file": "media/cards/card-1221-broker-module-rack.webp",
+      "sha256": "8f85ffe10f0fec1b5d5583f706deb4798c2c47c93aa47353283a0ff2837f3089",
+      "made": "procedural",
+      "idea": "Five interchangeable teal and sapphire circuit blades slot cleanly into a heavy bronze backplane."
+    },
+    {
+      "number": 1222,
+      "source": "arxiv:2404.17769",
+      "caption": "TWO STAGE SIEVE",
+      "file": "media/cards/card-1222-two-stage-sieve.webp",
+      "sha256": "52e31fc2f38a7b72f9383f38f931efb0e2ecdca9768181932e8e067dd2b06242",
+      "made": "procedural",
+      "idea": "Upper coarse cobalt bars and lower fine gold wires filter spheres into a compact emerald tray."
+    },
+    {
+      "number": 1223,
+      "source": "arxiv:2611.34954",
+      "caption": "CONFORMAL TOOL SHELF",
+      "file": "media/cards/card-1223-conformal-tool-shelf.webp",
+      "sha256": "2a537dbcbb8bbf21527b1717a3917232aa3bba8486382f02fe036f73326cef2b",
+      "made": "procedural",
+      "idea": "Three bright teal tool blocks stay locked on a brass rail while faded grey blocks drop below the rim."
+    },
+    {
+      "number": 1224,
+      "source": "arxiv:2609.32474",
+      "caption": "SUBMODULAR FAN DECK",
+      "file": "media/cards/card-1224-submodular-fan-deck.webp",
+      "sha256": "cc73f1921b3187a33fcbf837b524680e14f8820b7b86cfdc87903cdaccb77863",
+      "made": "procedural",
+      "idea": "Four distinct coloured tiles fan radially inside a brass semicircular caliper with zero overlap."
+    },
+    {
+      "number": 1225,
+      "source": "arxiv:1605.04812",
+      "caption": "SLATE MATRIX TABLET",
+      "file": "media/cards/card-1225-slate-matrix-tablet.webp",
+      "sha256": "a9b3c7e1825fc415b124473b8706204d772c0a156c5f6e9d94ce2ea540fdb405",
+      "made": "procedural",
+      "idea": "A three-by-three basalt slate grid links its diagonal tiles with intersecting brass estimation rods."
+    },
+    {
+      "number": 1226,
+      "source": "github:aiueola/wsdm2022-cascade-dr",
+      "caption": "CASCADE DOMINO LINE",
+      "file": "media/cards/card-1226-cascade-domino-line.webp",
+      "sha256": "3b33707b1e330a9d0e6cf9040f0ddcb0738ea40d84dd39d646b92e0bb22e168b",
+      "made": "procedural",
+      "idea": "Four ranked cobalt dominoes fall sequentially into twin brass correction pillars."
+    },
+    {
+      "number": 1227,
+      "source": "github:aiueola/kdd2023-aips",
+      "caption": "ADAPTIVE WEIGHT DIAL",
+      "file": "media/cards/card-1227-adaptive-weight-dial.webp",
+      "sha256": "5db0d6ef25dd95cd73bfdc85ff9523a1d3eff13f5deb2563291f0b5ae2c4e156",
+      "made": "procedural",
+      "idea": "A split emerald and gold vernier ring trims tall inverse-propensity needles to one safe arc."
+    },
+    {
+      "number": 1228,
+      "source": "arxiv:2506.00446",
+      "caption": "EMBEDDING ORBIT RANK",
+      "file": "media/cards/card-1228-embedding-orbit-rank.webp",
+      "sha256": "684dbe244353e1ac893f16bb2684e5fed7d7f72c2ba9bb6f44572ff110d164f8",
+      "made": "procedural",
+      "idea": "A coiled violet trajectory threads floating pearl user-state beads along an ordered brass axis."
+    },
+    {
+      "number": 1229,
+      "source": "arxiv:2308.14165",
+      "caption": "LOWER TAIL CURVE",
+      "file": "media/cards/card-1229-lower-tail-curve.webp",
+      "sha256": "a7fb030d341193b4e5a9e4aa7d2e72616118a83bd1124a3dacd02ee953ad1e3c",
+      "made": "procedural",
+      "idea": "A smooth sapphire bell silhouette slices its left red tail behind a sharp gold quantile blade."
+    },
+    {
+      "number": 1230,
+      "source": "github:snyk/agent-scan",
+      "caption": "SEALED TOOL PIN",
+      "file": "media/cards/card-1230-sealed-tool-pin.webp",
+      "sha256": "9e9069a1e3d6603b68546a9a4c47140eca0fd8d447d5a95d643edeb33eab2b88",
+      "made": "procedural",
+      "idea": "Three interlocking brass padlocks secure a sapphire tool card while a red probe flags a cracked seal."
+    },
+    {
+      "number": 1231,
+      "source": "doi:10.17487/rfc9207",
+      "caption": "ISSUER SEAL STAMP",
+      "file": "media/cards/card-1231-issuer-seal-stamp.webp",
+      "sha256": "74029b3949df2e31187db9517eba667bb733f492cae8a8547e833ec1f48c881f",
+      "made": "procedural",
+      "idea": "A heavy gold wax seal stamps an unmistakable sapphire issuer crest onto a folded ivory token."
+    },
+    {
+      "number": 1232,
+      "source": "doi:10.17487/rfc8215",
+      "caption": "NAT64 PREFIX BARRIER",
+      "file": "media/cards/card-1232-nat64-prefix-barrier.webp",
+      "sha256": "246aea4ded4e4e6754448e8c90c85063920f3128c6db038ea5e84b1be2289f8f",
+      "made": "procedural",
+      "idea": "Twin indigo and teal bridges halt before a crimson local-prefix wall guarding an inner silver core."
+    },
+    {
+      "number": 1233,
+      "source": "arxiv:2610.26233",
+      "caption": "HEARTBEAT PULSE COIL",
+      "file": "media/cards/card-1233-heartbeat-pulse-coil.webp",
+      "sha256": "8dc46d471a7f1602a828ada2a2aafae92e18d962a7ebd10668a2b5d3b6cf9d03",
+      "made": "procedural",
+      "idea": "A luminous mint heartbeat waveform rises between three rhythmic brass metronome beads."
+    },
+    {
+      "number": 1234,
+      "source": "arxiv:2609.20995",
+      "caption": "DUPLEX ACOUSTIC ARCH",
+      "file": "media/cards/card-1234-duplex-acoustic-arch.webp",
+      "sha256": "9cc1bac19b307a5185a8acab2794c405ed2a27206ccfe17885b899952cd91239",
+      "made": "procedural",
+      "idea": "Two opposing turquoise and amber sound waves interleave smoothly without colliding across a bronze bridge."
+    },
+    {
+      "number": 1235,
+      "source": "arxiv:2611.01953",
+      "caption": "STEP ZERO SHIELD",
+      "file": "media/cards/card-1235-step-zero-shield.webp",
+      "sha256": "23741d80d1fa08159efb7db91b8cffb6f145db613eb7905c1f6c079e61ed66ce",
+      "made": "procedural",
+      "idea": "An upright curved obsidian and gold shield blocks a crimson dart before it crosses the starting line."
     }
   ]
 }
