@@ -1222,4 +1222,12 @@ export const artworkIndex = Object.freeze({
   "arxiv:2610.26233": Object.freeze({key: "card-1233-heartbeat-pulse-coil", src: new URL("../../media/cards/card-1233-heartbeat-pulse-coil.webp", import.meta.url).href, label: "HEARTBEAT PULSE COIL", word: "HEARTBEAT PULSE COIL"}),
   "arxiv:2609.20995": Object.freeze({key: "card-1234-duplex-acoustic-arch", src: new URL("../../media/cards/card-1234-duplex-acoustic-arch.webp", import.meta.url).href, label: "DUPLEX ACOUSTIC ARCH", word: "DUPLEX ACOUSTIC ARCH"}),
   "arxiv:2611.01953": Object.freeze({key: "card-1235-step-zero-shield", src: new URL("../../media/cards/card-1235-step-zero-shield.webp", import.meta.url).href, label: "STEP ZERO SHIELD", word: "STEP ZERO SHIELD"}),
+  "arxiv:2211.12641": Object.freeze({key: "card-1236-exchanging-cells", src: new URL("../../media/cards/card-1236-exchanging-cells.webp", import.meta.url).href, label: "EXCHANGING CELLS", word: "EXCHANGING CELLS"}),
+  "github:simonw/csv-diff": Object.freeze({key: "card-1237-a-key-for-each-row", src: new URL("../../media/cards/card-1237-a-key-for-each-row.webp", import.meta.url).href, label: "A KEY FOR EACH ROW", word: "A KEY FOR EACH ROW"}),
+  "arxiv:1705.10711": Object.freeze({key: "card-1238-x-ray-counterparts", src: new URL("../../media/cards/card-1238-x-ray-counterparts.webp", import.meta.url).href, label: "X RAY COUNTERPARTS", word: "X RAY COUNTERPARTS"}),
+  "github:johannesbuchner/nway": Object.freeze({key: "card-1239-matching-channels", src: new URL("../../media/cards/card-1239-matching-channels.webp", import.meta.url).href, label: "MATCHING CHANNELS", word: "MATCHING CHANNELS"}),
+  "arxiv:2207.11125": Object.freeze({key: "card-1240-one-sky-many-catalogues", src: new URL("../../media/cards/card-1240-one-sky-many-catalogues.webp", import.meta.url).href, label: "ONE SKY MANY CATALOGUES", word: "ONE SKY MANY CATALOGUES"}),
+  "github:moj-analytical-services/splink": Object.freeze({key: "card-1241-one-crossing", src: new URL("../../media/cards/card-1241-one-crossing.webp", import.meta.url).href, label: "ONE CROSSING", word: "ONE CROSSING"}),
+  "github:networkx/networkx": Object.freeze({key: "card-1242-the-common-vertex", src: new URL("../../media/cards/card-1242-the-common-vertex.webp", import.meta.url).href, label: "THE COMMON VERTEX", word: "THE COMMON VERTEX"}),
+  "github:dbt-labs/dbt": Object.freeze({key: "card-1243-the-two-clocks", src: new URL("../../media/cards/card-1243-the-two-clocks.webp", import.meta.url).href, label: "THE TWO CLOCKS", word: "THE TWO CLOCKS"}),
 });

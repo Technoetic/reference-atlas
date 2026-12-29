@@ -3,6 +3,27 @@ export const releases = [
   {
     "date": "2026-12-30",
     "versions": {
+      "agentic-vault": [
+        "v0.91.0",
+        "v0.92.0"
+      ]
+    },
+    "added": [
+      "arxiv:1705.10711",
+      "arxiv:2207.11125",
+      "arxiv:2211.12641",
+      "github:dbt-labs/dbt",
+      "github:johannesbuchner/nway",
+      "github:moj-analytical-services/splink",
+      "github:networkx/networkx",
+      "github:simonw/csv-diff"
+    ],
+    "removed": 0,
+    "total": 1230
+  },
+  {
+    "date": "2026-12-30",
+    "versions": {
       "decision-router": [
         "v0.30.0",
         "v0.31.0"
@@ -592,28 +613,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 857
-  },
-  {
-    "date": "2026-12-25",
-    "versions": {
-      "epcis": [
-        "v0.13.0",
-        "v0.14.1"
-      ]
-    },
-    "added": [
-      "arxiv:1304.6616",
-      "arxiv:1509.07267",
-      "arxiv:2110.08205",
-      "arxiv:2312.08817",
-      "doi:10.17487/rfc8785",
-      "doi:10.17487/rfc9942",
-      "doi:10.17487/rfc9943",
-      "github:ucum-org/ucum",
-      "url:https://w3.org/tr/vc-data-integrity",
-      "url:https://w3.org/tr/vc-di-eddsa"
-    ],
-    "removed": 0,
-    "total": 855
   }
 ];
