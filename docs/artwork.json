@@ -11463,6 +11463,78 @@
       "sha256": "23741d80d1fa08159efb7db91b8cffb6f145db613eb7905c1f6c079e61ed66ce",
       "made": "procedural",
       "idea": "An upright curved obsidian and gold shield blocks a crimson dart before it crosses the starting line."
+    },
+    {
+      "number": 1236,
+      "source": "arxiv:2211.12641",
+      "caption": "EXCHANGING CELLS",
+      "file": "media/cards/card-1236-exchanging-cells.webp",
+      "sha256": "64acdd412b5291a478246636424d9a6532969e49e6eb1f38a6697fd26f81bac5",
+      "made": "procedural",
+      "idea": "Two coloured cells trade places over a porcelain table along a pair of curved rails."
+    },
+    {
+      "number": 1237,
+      "source": "github:simonw/csv-diff",
+      "caption": "A KEY FOR EACH ROW",
+      "file": "media/cards/card-1237-a-key-for-each-row.webp",
+      "sha256": "3db5ba12b89d9037f35106f3ef24b81488cb51a08e41f1796d2806bc0896d5eb",
+      "made": "procedural",
+      "idea": "A brass key lines up two indexed files whose middle fields have different lengths."
+    },
+    {
+      "number": 1238,
+      "source": "arxiv:1705.10711",
+      "caption": "X RAY COUNTERPARTS",
+      "file": "media/cards/card-1238-x-ray-counterparts.webp",
+      "sha256": "3f01687ae6c23f468c9e56bcd809ea8605fb33ae84c342334f6f386615369ffe",
+      "made": "procedural",
+      "idea": "A miniature space telescope sights a field of unequal stars through one broad targeting ring."
+    },
+    {
+      "number": 1239,
+      "source": "github:johannesbuchner/nway",
+      "caption": "MATCHING CHANNELS",
+      "file": "media/cards/card-1239-matching-channels.webp",
+      "sha256": "c7c85fdafff70018957a58420b7ff70bf61f13f97229f99a8abb378e13585c2c",
+      "made": "procedural",
+      "idea": "Three catalogue sockets feed a selector with separate routes for each possible counterpart."
+    },
+    {
+      "number": 1240,
+      "source": "arxiv:2207.11125",
+      "caption": "ONE SKY MANY CATALOGUES",
+      "file": "media/cards/card-1240-one-sky-many-catalogues.webp",
+      "sha256": "61a3ea9a5ea4b262f68b6e2a54e5eae87304a9fda549ac1bc3baeb93e7197bd4",
+      "made": "procedural",
+      "idea": "A triangular observatory matches three coloured constellations across its open catalogue frames."
+    },
+    {
+      "number": 1241,
+      "source": "github:moj-analytical-services/splink",
+      "caption": "ONE CROSSING",
+      "file": "media/cards/card-1241-one-crossing.webp",
+      "sha256": "6cddd1e9def77b8d7c8e55e89e7f08049680c3a848aab88ccb33d57f80ed5c15",
+      "made": "procedural",
+      "idea": "A single luminous span links two triangulated groups of coloured beads."
+    },
+    {
+      "number": 1242,
+      "source": "github:networkx/networkx",
+      "caption": "THE COMMON VERTEX",
+      "file": "media/cards/card-1242-the-common-vertex.webp",
+      "sha256": "dc3ce47a8fd2500a4fbb8b762ff5ddcb65c9893ef6d48735e0b530fd59f40a89",
+      "made": "procedural",
+      "idea": "Three independent loops of a folding instrument share a single gold pivot."
+    },
+    {
+      "number": 1243,
+      "source": "github:dbt-labs/dbt",
+      "caption": "THE TWO CLOCKS",
+      "file": "media/cards/card-1243-the-two-clocks.webp",
+      "sha256": "41efa7aa55655e229b9f3925d462d914e9bf560ad140d749ef3dda48d0a1cc11",
+      "made": "procedural",
+      "idea": "A small brass dial on the data stack keeps a different time from the large observation clock."
     }
   ]
 }
