@@ -3,6 +3,30 @@ export const releases = [
   {
     "date": "2026-12-30",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.66.0",
+        "v0.67.0"
+      ],
+      "node-pg-defense": [
+        "v0.34.0",
+        "v0.34.1"
+      ],
+      "epcis": [
+        "v0.18.0",
+        "v0.18.1"
+      ],
+      "bqa": [
+        "v0.7.0",
+        "v0.8.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1230
+  },
+  {
+    "date": "2026-12-30",
+    "versions": {
       "agentic-vault": [
         "v0.91.0",
         "v0.92.0"
@@ -598,20 +622,5 @@ export const releases = [
     ],
     "removed": 2,
     "total": 1012
-  },
-  {
-    "date": "2026-12-25",
-    "versions": {
-      "semantic-crosscheck": [
-        "v0.64.0",
-        "v0.65.0"
-      ]
-    },
-    "added": [
-      "github:cube-js/cube",
-      "github:mapping-commons/sssom"
-    ],
-    "removed": 0,
-    "total": 857
   }
 ];
