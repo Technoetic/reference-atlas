@@ -252,11 +252,12 @@ test('the home screen pairs the introduction with the map and links each reposit
   const html = page.app.main.innerHTML;
   inOrder(html, 'RESEARCH', 'hero-description', 'hero-map', 'hero-stats', 'system-grid', 'featured-grid');
   assert.doesNotMatch(html, /<form\b|home-search|hero-search|전체 자료 둘러보기/);
-  for (const { id } of repositories) assert.ok(html.includes(`href="?view=sources&plugin=${id}"`), id);
+  for (const { id, route = id } of repositories) assert.ok(html.includes(`href="?view=sources&plugin=${route}"`), id);
   assert.equal(html.match(/class="system-panel /g).length, repositories.length);
   const panels = [...html.matchAll(/<a class="system-panel [^"]*"[^>]*href="\?view=sources&(?:amp;)?plugin=([^"&]+)"[\s\S]*?<div class="system-bottom">([\s\S]*?)<\/div>/g)];
   assert.equal(panels.length, repositories.length);
-  for (const [, id, bottom] of panels) {
+  for (const [, route, bottom] of panels) {
+    const id = state('?plugin=' + route).plugin;
     const items = [...bottom.matchAll(/<span><b>[\s\S]*?data-countup-target="(\d+)"[\s\S]*?<\/b>\s*([^<]+)<\/span>/g)]
       .map(([, value, label]) => [Number(value), label.trim()]);
     const expected = catalogKindCounts(catalog, id);

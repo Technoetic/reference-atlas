@@ -1,4 +1,4 @@
-import { PLUGINS, canonicalPlugin, repositories, repositoryURL } from '../core/plugins.mjs';
+import { PLUGINS, canonicalPlugin, pluginRoute, repositories, repositoryURL } from '../core/plugins.mjs';
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ENTITIES[char]);
@@ -26,6 +26,18 @@ export const FILTERS_CLEARED = Object.freeze(
   Object.fromEntries(Object.keys(STATE_DEFAULTS).filter(key => !['view', 'layout'].includes(key)).map(key => [key, null])),
 );
 
+const PLUGIN_FILTERS = ['plugin', 'compare'];
+
+function publicFilters(params) {
+  for (const key of PLUGIN_FILTERS) {
+    const value = params.get(key);
+    if (value === null) continue;
+    const route = pluginRoute(value);
+    if (route !== value) params.set(key, route);
+  }
+  return params;
+}
+
 export function routeURL(patch = {}, base = globalThis.location?.href || 'https://example.com/') {
   const url = new URL(base);
   const params = url.searchParams;
@@ -38,20 +50,19 @@ export function routeURL(patch = {}, base = globalThis.location?.href || 'https:
   params.delete('_build');
   if (params.get('view') === 'check') params.set('view', 'sources');
   if (params.get('kind') === 'research-name') params.delete('kind');
-  for (const key of ['plugin', 'compare']) {
-    const value = params.get(key);
-    if (value !== null && canonicalPlugin(value) !== value) params.set(key, canonicalPlugin(value));
-  }
+  publicFilters(params);
   return url;
 }
 
 export function readState(url) {
   const params = routeURL({}, url).searchParams;
-  return Object.fromEntries(Object.entries(STATE_DEFAULTS).map(([key, value]) => [key, params.get(key) || value]));
+  const state = Object.fromEntries(Object.entries(STATE_DEFAULTS).map(([key, value]) => [key, params.get(key) || value]));
+  for (const key of PLUGIN_FILTERS) state[key] = canonicalPlugin(state[key]);
+  return state;
 }
 
 // Addresses written into links stay relative, so a copied page works anywhere.
-export const link = params => `?${new URLSearchParams(params)}`;
+export const link = params => `?${publicFilters(new URLSearchParams(params))}`;
 export const linkFrom = patch => routeURL({ page: null, source: null, ...patch }).search || '?';
 export const sourceHref = id => routeURL({ source: id }).search;
 

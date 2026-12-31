@@ -16,3 +16,9 @@ export const repositoryURL = plugin => `https://github.com/${OWNER}/${repository
 // Only citing repositories are normalized here. External works (including
 // GS1/EPCIS) keep their own identity in the source registry.
 export const canonicalPlugin = value => former.get(value) ?? value;
+
+// A public filter name can change without renaming the keys used by every citation.
+export function pluginRoute(value) {
+  const id = canonicalPlugin(value);
+  return byID.get(id)?.route ?? id;
+}

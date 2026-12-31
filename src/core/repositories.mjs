@@ -6,7 +6,7 @@ export default [
     "lines": ["세션을 넘어 기억을 연결하는", "파일 기반 에이전틱 메모리."]
   },
   {
-    "id": "semantic-crosscheck", "label": "Semantic Checker", "slug": "semantic-checker", "css": "sc",
+    "id": "semantic-crosscheck", "label": "Semantic Checker", "slug": "semantic-checker", "route": "semantic-checker", "css": "sc",
     "former": ["semantic-crosscheck", "semantic crosscheck", "Semantic Crosscheck", "semantic-checker", "semantic checker", "Semantic Checker"],
     "heading": ["Semantic", "Checker"], "eyebrow": "CROSSCHECK THE MEANING",
     "lines": ["데이터와 규칙의 의미를 대조하는", "다층 검증 도구."]
