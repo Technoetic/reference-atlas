@@ -34,7 +34,7 @@ TARGETS = {
     'semantic-crosscheck': {
         'version': 'v0.68.0',
         'commit': '2c631999bde8449294f77ca316fe976cf8f8e8ab',
-        'url': 'https://github.com/Technoetic/semantic-crosscheck/tree/2c631999bde8449294f77ca316fe976cf8f8e8ab',
+        'url': 'https://github.com/Technoetic/semantic-checker/tree/2c631999bde8449294f77ca316fe976cf8f8e8ab',
     },
     'epcis': {
         'version': 'v0.18.3',

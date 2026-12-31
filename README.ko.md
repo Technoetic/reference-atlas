@@ -11,7 +11,7 @@
 | 저장소 | 하는 일 |
 |---|---|
 | [Agentic Vault](https://github.com/Technoetic/agentic-vault) | 코딩 에이전트가 세션이 바뀌어도 이어 쓰는 파일 기반 기억 |
-| [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck) | 온톨로지, 시맨틱 레이어, PostgreSQL 데이터베이스가 서로 맞는지 대조 |
+| [Semantic Checker](https://github.com/Technoetic/semantic-checker) | 온톨로지, 시맨틱 레이어, PostgreSQL 데이터베이스가 서로 맞는지 대조 |
 | [Node PG Defense](https://github.com/Technoetic/node-pg-defense) | Node.js와 PostgreSQL의 SQL 주입 방어와 양자내성 TLS 규칙 |
 | [Decision Router](https://github.com/Technoetic/decision-router) | 요청에 맞는 판단 모델이나 도구 찾기 |
 | [EPCIS & CBV](https://github.com/Technoetic/epcis-cbv) | PostgreSQL에서 GS1 EPCIS 2.0으로 제조 이력 추적 |

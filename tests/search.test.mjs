@@ -364,6 +364,20 @@ test('the names a topic and a repository had before still select the same cards'
   assert.deepEqual(pick(MIXED, { plugin: 'mes-barcode-bqa' }), pick(MIXED, { plugin: 'bqa' }));
 });
 
+test('Semantic Checker accepts both repository names and keeps existing filter links', () => {
+  const id = 'semantic-crosscheck';
+  const example = [card('Metric example', { uses: [use(id)] }), ...MIXED];
+  assert.equal(repositoryURL(id), 'https://github.com/Technoetic/semantic-checker');
+  for (const name of [id, 'semantic-checker', 'Semantic Crosscheck', 'Semantic Checker']) {
+    assert.equal(canonicalPlugin(name), id);
+    assert.deepEqual(pick(example, { plugin: name }), ['Metric example'], name);
+    assert.deepEqual(search(example, name), ['Metric example'], name);
+  }
+  for (const slug of [id, 'semantic-checker']) {
+    assert.deepEqual(search(example, 'https://github.com/Technoetic/' + slug), ['Metric example'], slug);
+  }
+});
+
 test('CLI Kit accepts both repository names and keeps existing filter links', () => {
   const id = 'agent-cli-kit';
   const example = [card('CLI example', { uses: [use(id)] }), ...MIXED];

@@ -37,6 +37,8 @@ test('no name and no style belongs to two repositories', () => {
 
 test('the map has a labelled hub for each repository, in a colour of its own', async () => {
   const map = mapMarkup();
+  assert.match(map, /class="map-hub hub-sc"[^>]*><b>Semantic<br>Checker<\/b>/);
+  assert.equal(catalog.snapshots['semantic-crosscheck'].name, 'Semantic Checker');
   assert.match(map, /class="map-hub hub-ack"[^>]*><b>CLI Kit<\/b>/, 'CLI Kit fits on one line');
   const [tokens, base, styles] = await Promise.all(['tokens', 'base', 'constellation'].map(name => read(`styles/${name}.css`)));
   const token = name => {

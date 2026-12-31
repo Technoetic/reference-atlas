@@ -1,6 +1,6 @@
 # Before you recommend a source
 
-This is for research on improving Agentic Vault, Semantic Crosscheck, Node PG Defense, Decision Router, EPCIS & CBV or BarcodeQA. It stops a paper or project from being presented as new when one of the six repositories already uses it. It does not forbid reading something again.
+This is for research on improving Agentic Vault, Semantic Checker, Node PG Defense, Decision Router, EPCIS & CBV or BarcodeQA. It stops a paper or project from being presented as new when one of the six repositories already uses it. It does not forbid reading something again.
 
 ## 1. Ask the atlas
 

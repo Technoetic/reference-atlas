@@ -11,7 +11,7 @@ The app and its descriptions are in Korean. Titles and quoted lines stay in thei
 | Repository | What it does |
 |---|---|
 | [Agentic Vault](https://github.com/Technoetic/agentic-vault) | File-based memory that lasts between sessions of a coding agent |
-| [Semantic Crosscheck](https://github.com/Technoetic/semantic-crosscheck) | Checks an ontology, a semantic layer and a PostgreSQL database against each other |
+| [Semantic Checker](https://github.com/Technoetic/semantic-checker) | Checks an ontology, a semantic layer and a PostgreSQL database against each other |
 | [Node PG Defense](https://github.com/Technoetic/node-pg-defense) | SQL injection and post-quantum TLS rules for Node.js and PostgreSQL |
 | [Decision Router](https://github.com/Technoetic/decision-router) | Finds the decision model or the tool that fits a request |
 | [EPCIS & CBV](https://github.com/Technoetic/epcis-cbv) | Manufacturing traceability with GS1 EPCIS 2.0 on PostgreSQL |
