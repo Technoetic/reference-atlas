@@ -11832,6 +11832,123 @@
       "sha256": "6e6312a0e2731e5c61f00702105174f2324c180bdbaafc781218bc933caa49ea",
       "made": "procedural",
       "idea": "Behind a lost reply bead, two identical write boxes appear one after the other."
+    },
+    {
+      "number": 1277,
+      "source": "url:https://bizrouter.ai/docs/rate-limits",
+      "caption": "A PAUSE AT THE GATE",
+      "file": "media/cards/card-1277-a-pause-at-the-gate.webp",
+      "sha256": "4757375eb6f0e0885a1c4506ef73bc954eae566688ef4da300c0ca73957a8ac2",
+      "made": "procedural",
+      "idea": "Two parallel request lanes share a striped barrier while a neighbouring lane stays open."
+    },
+    {
+      "number": 1278,
+      "source": "github:urllib3/urllib3",
+      "caption": "REUSE THE CONNECTION",
+      "file": "media/cards/card-1278-reuse-the-connection.webp",
+      "sha256": "568458ac5131a437c765623c3f50c0841bb29510e2e37afed8e08c836b4d194b",
+      "made": "procedural",
+      "idea": "A bundle of curved hoses couples two brass ports around a socket left in reserve."
+    },
+    {
+      "number": 1279,
+      "source": "arxiv:2510.04516",
+      "caption": "THE METERED FLOW",
+      "file": "media/cards/card-1279-the-metered-flow.webp",
+      "sha256": "b743ed814393e3a2af9a08dfc04ace1b98c192220c0d85492bd2d929ed8c4e5b",
+      "made": "procedural",
+      "idea": "A mechanical water clock lets pale drops fall from a sculpted funnel into a shallow gauge."
+    },
+    {
+      "number": 1280,
+      "source": "github:prefecthq/fastmcp",
+      "caption": "THE PATCH BAY",
+      "file": "media/cards/card-1280-the-patch-bay.webp",
+      "sha256": "ddbc22dbcd1cd42d1dd2bdd5daaea6545804c882f7c6d817b75bd56ee1880a47",
+      "made": "procedural",
+      "idea": "Looped leads connect an allowed pair of sockets on a panel while a cap covers another path."
+    },
+    {
+      "number": 1281,
+      "source": "arxiv:2403.06551",
+      "caption": "RANKED FAMILIES",
+      "file": "media/cards/card-1281-ranked-families.webp",
+      "sha256": "6574d11be8bb2eba1a9ad4115715b8742a6efbd5beeeb619fe7c61e5a4792060",
+      "made": "procedural",
+      "idea": "Coloured tokens from three families rise on a stair as a gold arc lifts the leading choice."
+    },
+    {
+      "number": 1282,
+      "source": "arxiv:2610.41905",
+      "caption": "ALL SPANS REQUIRED",
+      "file": "media/cards/card-1282-all-spans-required.webp",
+      "sha256": "e85dada61f60541045293df05f500a06937abb3d4ac32b6bce13b414369d45f3",
+      "made": "procedural",
+      "idea": "Suspension cables rise above a bridge whose final deck panel hangs in the gap."
+    },
+    {
+      "number": 1283,
+      "source": "arxiv:2010.05941",
+      "caption": "A NIGHT TO ALLOCATE",
+      "file": "media/cards/card-1283-a-night-to-allocate.webp",
+      "sha256": "cbbce82521967e9a8a092b0079aff379f2ac7f3dcc475a410ba2d57dcd9242a5",
+      "made": "procedural",
+      "idea": "A brass telescope on a three legged mount turns toward a handful of coloured transients."
+    },
+    {
+      "number": 1284,
+      "source": "github:cointoolbox/resspect",
+      "caption": "SPLIT EXPOSURES",
+      "file": "media/cards/card-1284-split-exposures.webp",
+      "sha256": "832065b537fc4bc9da68a503a06220f16aa8181ad92eb4de415ed869152c9e98",
+      "made": "procedural",
+      "idea": "Long and short exposure slots fill a pair of segmented bronze time wheels."
+    },
+    {
+      "number": 1285,
+      "source": "url:https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.hypergeom.html",
+      "caption": "DRAW WITHOUT REPLACEMENT",
+      "file": "media/cards/card-1285-draw-without-replacement.webp",
+      "sha256": "8ac9416ae516997710716bcedd60a48a78b53a36f3e15f0956ceddbee8fbc7d7",
+      "made": "procedural",
+      "idea": "An open blue urn holds a mix of beads beside a tray containing the drawn sample."
+    },
+    {
+      "number": 1286,
+      "source": "arxiv:2006.04347",
+      "caption": "NARROWING BANDS",
+      "file": "media/cards/card-1286-narrowing-bands.webp",
+      "sha256": "bf7e84d2effc35c18720a4bc17f21ff1844f436f4e80cb544094cc9937dc56f1",
+      "made": "procedural",
+      "idea": "Copper frames shrink along a path of suspended points as observations accumulate."
+    },
+    {
+      "number": 1287,
+      "source": "arxiv:2404.04689",
+      "caption": "OPPOSING ERRORS",
+      "file": "media/cards/card-1287-opposing-errors.webp",
+      "sha256": "84bb421882898fa2eaf656a23d66c712629d9a036840ea3b9075dff97281f63e",
+      "made": "procedural",
+      "idea": "Two needles on opposite sides of a shared reference line make a level crossbar."
+    },
+    {
+      "number": 1288,
+      "source": "arxiv:2205.14568",
+      "caption": "LOCAL DENSITIES",
+      "file": "media/cards/card-1288-local-densities.webp",
+      "sha256": "e2dc05630625d562cd5c013c294f61c84320c619b6b39a48fcf0e053979773e0",
+      "made": "procedural",
+      "idea": "A sequence of offset density crests crosses a gold slice on a dark plotting bed."
+    },
+    {
+      "number": 1289,
+      "source": "github:lee-group-cmu/cal-pit",
+      "caption": "THE DIAGNOSTIC LENS",
+      "file": "media/cards/card-1289-the-diagnostic-lens.webp",
+      "sha256": "f537dc26484c90c36866824c7021ed433636334b03ae78a4b9a7d68facc66cdd",
+      "made": "procedural",
+      "idea": "A brass inspection lens floats over a regular lattice whose centre has shifted."
     }
   ]
 }

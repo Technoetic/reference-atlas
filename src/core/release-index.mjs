@@ -3,6 +3,32 @@ export const releases = [
   {
     "date": "2026-12-31",
     "versions": {
+      "decision-router": [
+        "v0.31.0",
+        "v0.32.0"
+      ]
+    },
+    "added": [
+      "arxiv:2006.04347",
+      "arxiv:2010.05941",
+      "arxiv:2205.14568",
+      "arxiv:2403.06551",
+      "arxiv:2404.04689",
+      "arxiv:2510.04516",
+      "arxiv:2610.41905",
+      "github:cointoolbox/resspect",
+      "github:lee-group-cmu/cal-pit",
+      "github:prefecthq/fastmcp",
+      "github:urllib3/urllib3",
+      "url:https://bizrouter.ai/docs/rate-limits",
+      "url:https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.hypergeom.html"
+    ],
+    "removed": 0,
+    "total": 1276
+  },
+  {
+    "date": "2026-12-31",
+    "versions": {
       "semantic-crosscheck": [
         "v0.67.0",
         "v0.68.0"
@@ -466,34 +492,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 1033
-  },
-  {
-    "date": "2026-12-26",
-    "versions": {
-      "bqa": [
-        "v0.5.0",
-        "v0.6.0"
-      ]
-    },
-    "added": [
-      "arxiv:0901.2573",
-      "arxiv:1304.2405",
-      "arxiv:1703.09824",
-      "arxiv:1804.00174",
-      "arxiv:1905.07096",
-      "arxiv:2012.05480",
-      "arxiv:2301.07838",
-      "arxiv:2409.08090",
-      "arxiv:2411.00991",
-      "arxiv:2602.17816",
-      "arxiv:2605.02843",
-      "arxiv:2608.20436",
-      "arxiv:2611.05510",
-      "doi:10.1016/0197-2456(86)90046-2",
-      "github:flatironinstitute/nifty-ls",
-      "github:nickk124/robust-outlier-rejection"
-    ],
-    "removed": 0,
-    "total": 1028
   }
 ];
