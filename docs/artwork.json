@@ -11535,6 +11535,78 @@
       "sha256": "41efa7aa55655e229b9f3925d462d914e9bf560ad140d749ef3dda48d0a1cc11",
       "made": "procedural",
       "idea": "A small brass dial on the data stack keeps a different time from the large observation clock."
+    },
+    {
+      "number": 1244,
+      "source": "iso:15424",
+      "caption": "THE NAME BEFORE THE NUMBER",
+      "file": "media/cards/card-1244-the-name-before-the-number.webp",
+      "sha256": "5da7b344f4dc8ad3b78df3712c86054ef2dc466af4d6f5de2e01a00a4ba65052",
+      "made": "procedural",
+      "idea": "A brass nameplate of three raised glyphs stands before a row of black barcode bars."
+    },
+    {
+      "number": 1245,
+      "source": "url:https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html",
+      "caption": "FINDINGS IN ENVELOPES",
+      "file": "media/cards/card-1245-findings-in-envelopes.webp",
+      "sha256": "715e0bb50b1575b6a1a0442a25bb1620965e6bc85133354f7c79180e142f6410",
+      "made": "procedural",
+      "idea": "Three sealed envelopes carry coloured finding pins above a ruled audit ledger."
+    },
+    {
+      "number": 1246,
+      "source": "iso:7870-4",
+      "caption": "THE CLIMBING SUM",
+      "file": "media/cards/card-1246-the-climbing-sum.webp",
+      "sha256": "739b20ef3d739637b7e4d60303d81c6e51d8902c4c44f7859263dfefacd9ae40",
+      "made": "procedural",
+      "idea": "A staircase of small steps climbs toward a red decision line on a dark chart."
+    },
+    {
+      "number": 1247,
+      "source": "iso:22514-2",
+      "caption": "THE CROOKED BELL",
+      "file": "media/cards/card-1247-the-crooked-bell.webp",
+      "sha256": "317bcc4ba8eb86fb10fa3f555702da5a8ab0170ae21d084ad769374b4d3605cd",
+      "made": "procedural",
+      "idea": "A skewed bell of stacked discs leans between two percentile gate posts."
+    },
+    {
+      "number": 1248,
+      "source": "doi:10.1016/j.neuroimage.2015.05.092",
+      "caption": "BLOCKS KEEP THEIR SHAPE",
+      "file": "media/cards/card-1248-blocks-keep-their-shape.webp",
+      "sha256": "9ab5160f17bfc6a5f28cfd372a6dfad3bd6d33bc255147ab589dd555b32c59ad",
+      "made": "procedural",
+      "idea": "Coloured blocks shuffle only inside three fenced pens on a porcelain board."
+    },
+    {
+      "number": 1249,
+      "source": "url:https://fsl.fmrib.ox.ac.uk/fsl/docs/statistics/palm/exchangeability_blocks.html",
+      "caption": "THE FENCED EXCHANGE",
+      "file": "media/cards/card-1249-the-fenced-exchange.webp",
+      "sha256": "210ec92a32d72bfbdf10eb02a6e021bc20b752fe4f1ac751b535d68c5fb7fb29",
+      "made": "procedural",
+      "idea": "Two tokens trade places on curved rails inside a single fenced yard."
+    },
+    {
+      "number": 1250,
+      "source": "doi:10.1186/s12859-019-3002-3",
+      "caption": "THE ONTOLOGY WORKBENCH",
+      "file": "media/cards/card-1250-the-ontology-workbench.webp",
+      "sha256": "aa084ddb50711f447b664a197839aebbce75caec87d3972d69b4369eeb045f7f",
+      "made": "procedural",
+      "idea": "A brass workbench carries a branching tree of labelled spheres through a conveyor gate."
+    },
+    {
+      "number": 1251,
+      "source": "doi:10.1007/978-3-030-49461-2_29",
+      "caption": "SHAPES FROM A TREE",
+      "file": "media/cards/card-1251-shapes-from-a-tree.webp",
+      "sha256": "6bf6f7524ce99eaaf0a75a3da8856e5d54034feddd1e6dc137329970fae539eb",
+      "made": "procedural",
+      "idea": "A porcelain tree sheds geometric shape tiles that land in a ruled tray."
     }
   ]
 }
