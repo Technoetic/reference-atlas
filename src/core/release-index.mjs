@@ -3,6 +3,26 @@ export const releases = [
   {
     "date": "2026-12-31",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.67.0",
+        "v0.68.0"
+      ],
+      "epcis": [
+        "v0.18.1",
+        "v0.18.3"
+      ],
+      "agent-cli-kit": [
+        "v0.12.2",
+        "v0.13.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1238
+  },
+  {
+    "date": "2026-12-31",
+    "versions": {
       "bqa": [
         "v0.8.0",
         "v0.9.0"
@@ -449,17 +469,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 1028
-  },
-  {
-    "date": "2026-12-25",
-    "versions": {
-      "decision-router": [
-        "v0.25.0",
-        "v0.26.0"
-      ]
-    },
-    "added": [],
-    "removed": 0,
-    "total": 1012
   }
 ];
