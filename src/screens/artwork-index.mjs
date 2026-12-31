@@ -1236,4 +1236,6 @@ export const artworkIndex = Object.freeze({
   "iso:22514-2": Object.freeze({key: "card-1247-the-crooked-bell", src: new URL("../../media/cards/card-1247-the-crooked-bell.webp", import.meta.url).href, label: "THE CROOKED BELL", word: "THE CROOKED BELL"}),
   "doi:10.1016/j.neuroimage.2015.05.092": Object.freeze({key: "card-1248-blocks-keep-their-shape", src: new URL("../../media/cards/card-1248-blocks-keep-their-shape.webp", import.meta.url).href, label: "BLOCKS KEEP THEIR SHAPE", word: "BLOCKS KEEP THEIR SHAPE"}),
   "url:https://fsl.fmrib.ox.ac.uk/fsl/docs/statistics/palm/exchangeability_blocks.html": Object.freeze({key: "card-1249-the-fenced-exchange", src: new URL("../../media/cards/card-1249-the-fenced-exchange.webp", import.meta.url).href, label: "THE FENCED EXCHANGE", word: "THE FENCED EXCHANGE"}),
+  "doi:10.1186/s12859-019-3002-3": Object.freeze({key: "card-1250-the-ontology-workbench", src: new URL("../../media/cards/card-1250-the-ontology-workbench.webp", import.meta.url).href, label: "THE ONTOLOGY WORKBENCH", word: "THE ONTOLOGY WORKBENCH"}),
+  "doi:10.1007/978-3-030-49461-2_29": Object.freeze({key: "card-1251-shapes-from-a-tree", src: new URL("../../media/cards/card-1251-shapes-from-a-tree.webp", import.meta.url).href, label: "SHAPES FROM A TREE", word: "SHAPES FROM A TREE"}),
 });

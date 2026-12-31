@@ -11589,6 +11589,24 @@
       "sha256": "210ec92a32d72bfbdf10eb02a6e021bc20b752fe4f1ac751b535d68c5fb7fb29",
       "made": "procedural",
       "idea": "Two tokens trade places on curved rails inside a single fenced yard."
+    },
+    {
+      "number": 1250,
+      "source": "doi:10.1186/s12859-019-3002-3",
+      "caption": "THE ONTOLOGY WORKBENCH",
+      "file": "media/cards/card-1250-the-ontology-workbench.webp",
+      "sha256": "aa084ddb50711f447b664a197839aebbce75caec87d3972d69b4369eeb045f7f",
+      "made": "procedural",
+      "idea": "A brass workbench carries a branching tree of labelled spheres through a conveyor gate."
+    },
+    {
+      "number": 1251,
+      "source": "doi:10.1007/978-3-030-49461-2_29",
+      "caption": "SHAPES FROM A TREE",
+      "file": "media/cards/card-1251-shapes-from-a-tree.webp",
+      "sha256": "6bf6f7524ce99eaaf0a75a3da8856e5d54034feddd1e6dc137329970fae539eb",
+      "made": "procedural",
+      "idea": "A porcelain tree sheds geometric shape tiles that land in a ruled tray."
     }
   ]
 }

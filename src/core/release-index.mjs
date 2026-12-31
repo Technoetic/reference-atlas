@@ -9,7 +9,9 @@ export const releases = [
       ]
     },
     "added": [
+      "doi:10.1007/978-3-030-49461-2_29",
       "doi:10.1016/j.neuroimage.2015.05.092",
+      "doi:10.1186/s12859-019-3002-3",
       "iso:15424",
       "iso:22514-2",
       "iso:7870-4",
@@ -17,7 +19,7 @@ export const releases = [
       "url:https://fsl.fmrib.ox.ac.uk/fsl/docs/statistics/palm/exchangeability_blocks.html"
     ],
     "removed": 0,
-    "total": 1236
+    "total": 1238
   },
   {
     "date": "2026-12-30",

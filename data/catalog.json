@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T01:03:48+00:00",
+  "updatedAt": "2026-12-31T01:19:48+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -287,13 +287,13 @@
     "provenance": "데이터 계보·출처"
   },
   "counts": {
-    "paper": 466,
+    "paper": 468,
     "project": 310,
     "article": 311,
     "format": 149,
-    "total": 1236,
+    "total": 1238,
     "shared": 154,
-    "citations": 2391
+    "citations": 2393
   },
   "countsByPlugin": {
     "agentic-vault": {
@@ -306,13 +306,13 @@
       "citations": 672
     },
     "semantic-crosscheck": {
-      "paper": 96,
+      "paper": 98,
       "project": 82,
       "article": 45,
       "format": 19,
-      "total": 242,
+      "total": 244,
       "shared": 63,
-      "citations": 424
+      "citations": 426
     },
     "node-pg-defense": {
       "paper": 54,
@@ -4989,6 +4989,271 @@
               "file": "docs/releases/v0.12.0.md",
               "line": 8,
               "url": "https://github.com/Technoetic/cli-kit/blob/c99f28e0e1af430c25516049a47c0fcfb5e89f85/docs/releases/v0.12.0.md#L8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-R9W7-75Q6-R884"
+      ],
+      "title": "https://github.com/advisories/GHSA-R9W7-75Q6-R884",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 6,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-42H4-GPJH-8XHF"
+      ],
+      "title": "https://github.com/advisories/GHSA-42H4-GPJH-8XHF",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 17,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-5PWF-QWQ7-CWXJ"
+      ],
+      "title": "https://github.com/advisories/GHSA-5PWF-QWQ7-CWXJ",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 26,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L26"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-67QX-9G9R-35QR"
+      ],
+      "title": "https://github.com/advisories/GHSA-67QX-9G9R-35QR",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 35,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-F3VC-4W2G-4762"
+      ],
+      "title": "https://github.com/advisories/GHSA-F3VC-4W2G-4762",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 44,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L44"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-PVQX-4GHW-X6GP"
+      ],
+      "title": "https://github.com/advisories/GHSA-PVQX-4GHW-X6GP",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 53,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L53"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-QX47-VPJG-465W"
+      ],
+      "title": "https://github.com/advisories/GHSA-QX47-VPJG-465W",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "tools/npm-advisories.json",
+              "line": 62,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/tools/npm-advisories.json#L62"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://cli.github.com/"
+      ],
+      "title": "https://cli.github.com/",
+      "reason": "tool",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 645,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/README.md#L645"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-39WJ-F2F4-978V"
+      ],
+      "title": "https://github.com/advisories/GHSA-39WJ-F2F4-978V",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "SECURITY.md",
+              "line": 170,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/SECURITY.md#L170",
+              "lineEnd": 174
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "ghsa:GHSA-X8RM-F576-GQ67"
+      ],
+      "title": "https://github.com/advisories/GHSA-X8RM-F576-GQ67",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "THIRD_PARTY.md",
+              "line": 186,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/THIRD_PARTY.md#L186",
+              "lineEnd": 187
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://repo1.maven.org/maven2/org/apache/jena/apache-jena"
+      ],
+      "title": "https://repo1.maven.org/maven2/org/apache/jena/apache-jena",
+      "reason": "tool",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "docs/shacl-corpus.md",
+              "line": 385,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/docs/shacl-corpus.md#L385",
+              "lineEnd": 388
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://archive.apache.org/dist/jena/binaries"
+      ],
+      "title": "https://archive.apache.org/dist/jena/binaries",
+      "reason": "tool",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "docs/shacl-corpus.md",
+              "line": 385,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/docs/shacl-corpus.md#L385",
+              "lineEnd": 388
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "url:https://archive.apache.org/dist/jena/binaries/apache-jena-6.2.0.zip"
+      ],
+      "title": "https://archive.apache.org/dist/jena/binaries/apache-jena-6.2.0.zip",
+      "reason": "tool",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "evidence": [
+            {
+              "file": "docs/shacl-corpus.md",
+              "line": 401,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/docs/shacl-corpus.md#L401",
+              "lineEnd": 402
             }
           ]
         }
@@ -27697,6 +27962,38 @@
       ]
     },
     {
+      "id": "doi:10.1007/978-3-030-49461-2_29",
+      "kind": "paper",
+      "title": "Astrea: Automatic Generation of SHACL Shapes from Ontologies",
+      "url": "https://doi.org/10.1007/978-3-030-49461-2_29",
+      "year": null,
+      "summary": "온톨로지에서 SHACL shape를 자동 생성하는 Astrea 논문",
+      "tags": [
+        "온톨로지·규칙 검증"
+      ],
+      "keys": [
+        "doi:10.1007/978-3-030-49461-2_29"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "reference",
+          "status": "background",
+          "purpose": "Astrea shape 생성 방법의 원 논문으로 인용합니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 25,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/docs/references.md#L25",
+              "excerpt": "- Cimmino, A., Fernández-Izquierdo, A., García-Castro, R. \"Astrea: Automatic Generation of SHACL Shapes from Ontologies.\" ESWC 2020, 497–513. https://doi.org/10.1007/978-3-030-49461-2_29 · https://github.com/oeg-upm/Astrea · Apache-2.0.",
+              "lineEnd": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:1106.2068",
       "kind": "paper",
       "title": "Asymptotic optimality of the Westfall–Young permutation procedure for multiple testing under dependence",
@@ -40364,6 +40661,38 @@
               "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/docs/releases/v0.46.0.md#L123",
               "excerpt": "… arXiv astro-ph FTS5) for the cross-calibration direction: 2110.09316 (already cited), 2611.07936 (new), 2509.06805 (Euclid XCI, external-data validation of catalogue detections), 1409.6543 (Good/Bad/Ugly, three-method classification agreement), astro-ph/0505431 (van Leeuwen, Hipparcos reassessment).",
               "lineEnd": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1186/s12859-019-3002-3",
+      "kind": "paper",
+      "title": "ROBOT: A Tool for Automating Ontology Workflows",
+      "url": "https://doi.org/10.1186/s12859-019-3002-3",
+      "year": null,
+      "summary": "온톨로지 작업 흐름을 자동화하는 ROBOT 도구 논문",
+      "tags": [
+        "온톨로지·규칙 검증"
+      ],
+      "keys": [
+        "doi:10.1186/s12859-019-3002-3"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "semantic-crosscheck",
+          "role": "reference",
+          "status": "background",
+          "purpose": "ROBOT 오라클 도구의 원 논문으로 인용합니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 13,
+              "url": "https://github.com/Technoetic/semantic-crosscheck/blob/2c4d4dcd4408d46a7b3ce449a55d551f67f5f005/docs/references.md#L13",
+              "excerpt": "https://doi.org/10.1186/s12859-019-3002-3 · https://github.com/ontodev/robot · BSD 3-Clause.",
+              "lineEnd": 14
             }
           ]
         }
