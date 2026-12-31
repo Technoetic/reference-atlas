@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readState, routeURL } from '../src/screens/util.mjs';
+import { link, readState, routeURL } from '../src/screens/util.mjs';
 import { BASE, lightCatalog, openApp, sampleCatalog } from './fixtures/fake-browser.mjs';
 
 const param = (name, url = location) => url.searchParams.get(name);
@@ -13,6 +13,27 @@ test('old addresses still open: the check view, old repository names, old kinds 
   assert.equal(state('?view=sources&kind=research-name').kind, 'all');
   assert.equal(routeURL({}, `${BASE}?view=sources&_build=abc#x`).href, `${BASE}?view=sources#x`);
   assert.equal(state('?view=unknown').view, 'unknown');
+});
+
+test('Semantic Checker has one shareable address for both spellings and both filters', () => {
+  for (const filter of ['plugin', 'compare']) {
+    for (const value of ['semantic-crosscheck', 'semantic-checker', 'Semantic Crosscheck', 'Semantic Checker']) {
+      const base = BASE + '?view=sources&' + filter + '=' + encodeURIComponent(value) + '&page=2#results';
+      const url = routeURL({}, base);
+      assert.equal(url.search, '?view=sources&' + filter + '=semantic-checker&page=2');
+      assert.equal(url.hash, '#results');
+      assert.equal(readState(url)[filter], 'semantic-crosscheck');
+      assert.equal(routeURL({}, url).href, url.href);
+    }
+    assert.equal(link({ view: 'sources', [filter]: 'semantic-crosscheck' }),
+      '?view=sources&' + filter + '=semantic-checker');
+  }
+  const byTool = routeURL({ plugin: 'semantic-crosscheck', q: 'semantic-crosscheck' }, BASE);
+  assert.equal(byTool.search, '?plugin=semantic-checker&q=semantic-crosscheck');
+  assert.equal(routeURL({ plugin: 'all' }, byTool).search, '?q=semantic-crosscheck');
+  for (const id of ['agent-cli-kit', 'epcis', 'bqa', 'shared']) {
+    assert.equal(link({ plugin: id }), '?plugin=' + id);
+  }
 });
 
 test('setting a filter to its default removes it, but a search for the word "all" stays', () => {
