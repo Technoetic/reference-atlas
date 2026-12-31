@@ -3,6 +3,52 @@ export const releases = [
   {
     "date": "2026-12-31",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.67.0",
+        "v0.68.0"
+      ],
+      "epcis": [
+        "v0.18.1",
+        "v0.18.3"
+      ],
+      "agent-cli-kit": [
+        "v0.12.2",
+        "v0.13.0"
+      ]
+    },
+    "added": [
+      "arxiv:2510.21236",
+      "arxiv:2605.22333",
+      "arxiv:2608.26130",
+      "arxiv:2609.12582",
+      "arxiv:2609.29095",
+      "arxiv:2609.35692",
+      "arxiv:2610.22301",
+      "arxiv:2610.40071",
+      "arxiv:2611.30932",
+      "arxiv:2612.03586",
+      "arxiv:2612.11838",
+      "arxiv:2612.20339",
+      "arxiv:2612.22975",
+      "arxiv:2612.25155",
+      "arxiv:2612.39352",
+      "doi:10.17487/rfc10092",
+      "doi:10.5281/zenodo.21990776",
+      "doi:10.5281/zenodo.22075469",
+      "url:https://docs.cube.dev/admin/ai/evals",
+      "url:https://docs.getdbt.com/docs/build/data-tests",
+      "url:https://docs.getdbt.com/docs/build/unit-tests",
+      "url:https://docs.greatexpectations.io/docs/core/introduction",
+      "url:https://docs.soda.io/",
+      "url:https://pgtap.org/",
+      "url:https://zylos.ai/research/2026-12-12-unix-domain-socket-access-control-agent-supervisors"
+    ],
+    "removed": 0,
+    "total": 1263
+  },
+  {
+    "date": "2026-12-31",
+    "versions": {
       "bqa": [
         "v0.8.0",
         "v0.9.0"
@@ -449,17 +495,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 1028
-  },
-  {
-    "date": "2026-12-25",
-    "versions": {
-      "decision-router": [
-        "v0.25.0",
-        "v0.26.0"
-      ]
-    },
-    "added": [],
-    "removed": 0,
-    "total": 1012
   }
 ];

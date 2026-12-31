@@ -11607,6 +11607,231 @@
       "sha256": "6bf6f7524ce99eaaf0a75a3da8856e5d54034feddd1e6dc137329970fae539eb",
       "made": "procedural",
       "idea": "A porcelain tree sheds geometric shape tiles that land in a ruled tray."
+    },
+    {
+      "number": 1252,
+      "source": "url:https://docs.getdbt.com/docs/build/data-tests",
+      "caption": "FAILING ROWS RETURNED",
+      "file": "media/cards/card-1252-failing-rows-returned.webp",
+      "sha256": "1bb12b066bb130e0a8972c7c34e437e71bdd23eaa8eae9cadf230c9f2a34256e",
+      "made": "procedural",
+      "idea": "A grid of row tiles reports two coral failing rows, one circled in gold."
+    },
+    {
+      "number": 1253,
+      "source": "url:https://docs.getdbt.com/docs/build/unit-tests",
+      "caption": "SMALL FIXED INPUTS",
+      "file": "media/cards/card-1253-small-fixed-inputs.webp",
+      "sha256": "db455f4c8159297139cf8c05b9b7f6364e5e54c56c61db314a8fa698ad9c4c1e",
+      "made": "procedural",
+      "idea": "Three small fixed input blocks feed one model block through brass pipes."
+    },
+    {
+      "number": 1254,
+      "source": "url:https://docs.greatexpectations.io/docs/core/introduction",
+      "caption": "EXPECTATIONS FOR DATA",
+      "file": "media/cards/card-1254-expectations-for-data.webp",
+      "sha256": "8ce20d0dc4b82c7a5cf07d71af9d5643e7cb6d4fc8b356540e616fc5670cfb1f",
+      "made": "procedural",
+      "idea": "A porcelain shelf holds three expectation seals above a row of data tiles."
+    },
+    {
+      "number": 1255,
+      "source": "url:https://docs.soda.io/",
+      "caption": "BUBBLES OVER THE DATA",
+      "file": "media/cards/card-1255-bubbles-over-the-data.webp",
+      "sha256": "5777c47eed8fb3424e5cf85094d1e0b6569a9bab4691198314f99afe1b1d69d1",
+      "made": "procedural",
+      "idea": "A bottle built from stacked rings releases small bubbles above a data tile."
+    },
+    {
+      "number": 1256,
+      "source": "url:https://pgtap.org/",
+      "caption": "TESTS TAPPED FROM SQL",
+      "file": "media/cards/card-1256-tests-tapped-from-sql.webp",
+      "sha256": "62efaa080cc96897472634e10d21900f58f258ccb08f97b10164c321a41081cb",
+      "made": "procedural",
+      "idea": "A brass tap drips test beads onto a stack of database discs."
+    },
+    {
+      "number": 1257,
+      "source": "url:https://docs.cube.dev/admin/ai/evals",
+      "caption": "KNOWN ANSWERS COMPARED",
+      "file": "media/cards/card-1257-known-answers-compared.webp",
+      "sha256": "90b8028cffd1adab1607ca7bece1e92f306746d9232d2df9581fee736b0befcd",
+      "made": "procedural",
+      "idea": "A cube stands between two matching result hoops that compare an agent answer with the gold answer."
+    },
+    {
+      "number": 1258,
+      "source": "url:https://zylos.ai/research/2026-12-12-unix-domain-socket-access-control-agent-supervisors",
+      "caption": "SOCKET PERMISSION GATE",
+      "file": "media/cards/card-1258-socket-permission-gate.webp",
+      "sha256": "fb4ca2f92887bbda8bd2d89ee0b76d7ac2fbb7198f8bd6404733acae77db7c40",
+      "made": "procedural",
+      "idea": "A round socket in a dark plate sits behind a narrow keyed gate of silver bars."
+    },
+    {
+      "number": 1259,
+      "source": "doi:10.17487/rfc10092",
+      "caption": "CHAINED AUTHORITY",
+      "file": "media/cards/card-1259-chained-authority.webp",
+      "sha256": "5e37465ac66dec9940be1e0cf15098e51b06d3edb45b2be16fb8b0d219977fdf",
+      "made": "procedural",
+      "idea": "Three credential tokens hang on a brass chain, each passing a gold seal to the next."
+    },
+    {
+      "number": 1260,
+      "source": "arxiv:2605.22333",
+      "caption": "OPEN ENDPOINTS COUNTED",
+      "file": "media/cards/card-1260-open-endpoints-counted.webp",
+      "sha256": "2379ed3b4e5badf7b39cfd8e86bdcc08b4a14132066d481d66686683a5efcac1",
+      "made": "procedural",
+      "idea": "A wall of small server boxes shows only some carrying a lock ring."
+    },
+    {
+      "number": 1261,
+      "source": "arxiv:2510.21236",
+      "caption": "BOUNDED EXECUTION",
+      "file": "media/cards/card-1261-bounded-execution.webp",
+      "sha256": "202bf35fc743e247f5ced2cfbe87eaf1e8e2bed571d50d46da941626470fc5ba",
+      "made": "procedural",
+      "idea": "A walking bead stays inside a square fence with one guarded gate."
+    },
+    {
+      "number": 1262,
+      "source": "arxiv:2610.40071",
+      "caption": "THE EVIDENCE LEDGER",
+      "file": "media/cards/card-1262-the-evidence-ledger.webp",
+      "sha256": "c6003c1784f2ad6bf46f8e1965f22217c8520d641801682614a2741325c1b33a",
+      "made": "procedural",
+      "idea": "A ledger tablet carries stacked evidence rows and a raised seal stamp."
+    },
+    {
+      "number": 1263,
+      "source": "arxiv:2608.26130",
+      "caption": "THE FIRST CHUNK",
+      "file": "media/cards/card-1263-the-first-chunk.webp",
+      "sha256": "0f06f61b4ca91601f6a2daa2ffc986d43e230a05cb684d452d94386f6a32e0a9",
+      "made": "procedural",
+      "idea": "From a tall stack of response slabs only the top slab is lifted and ringed in gold."
+    },
+    {
+      "number": 1264,
+      "source": "arxiv:2612.39352",
+      "caption": "LOST IN TRANSLATION",
+      "file": "media/cards/card-1264-lost-in-translation.webp",
+      "sha256": "6b1efbb3c1950ab5532d670cb2562ffe592b2233e3aec667c646c1048fefb295",
+      "made": "procedural",
+      "idea": "Two panels stand side by side while a small coral token fades from one into the other."
+    },
+    {
+      "number": 1265,
+      "source": "arxiv:2611.30932",
+      "caption": "SKILLS CARRY THREATS",
+      "file": "media/cards/card-1265-skills-carry-threats.webp",
+      "sha256": "930ba2a2a4fb8f872d5a8b9d9098d768cfd2120f159075d704ca4be1ffddc4e5",
+      "made": "procedural",
+      "idea": "Boxes ride a conveyor belt with one coral package marked by a warning ring."
+    },
+    {
+      "number": 1266,
+      "source": "arxiv:2612.25155",
+      "caption": "ONE PAGE OF COMMANDS",
+      "file": "media/cards/card-1266-one-page-of-commands.webp",
+      "sha256": "5b4bced1d23e2e4ae0cea87f3ece2cb12ab25041e8a6cdf808191113483a29d2",
+      "made": "procedural",
+      "idea": "A single cream index sheet of command rows outweighs a tall stack of dark help pages."
+    },
+    {
+      "number": 1267,
+      "source": "arxiv:2612.20339",
+      "caption": "THE GAP BETWEEN CHECK",
+      "file": "media/cards/card-1267-the-gap-between-check.webp",
+      "sha256": "319241f774012284b7a2d27651a494988231cf3d18b6ea863980035dcecad15a",
+      "made": "procedural",
+      "idea": "A bead slips through the narrow gap between a check gate and an act gate."
+    },
+    {
+      "number": 1268,
+      "source": "arxiv:2610.22301",
+      "caption": "DECLARED WITHOUT FILES",
+      "file": "media/cards/card-1268-declared-without-files.webp",
+      "sha256": "10f7197b28e194272202892909bdc95333049874647eed83206234978264e259",
+      "made": "procedural",
+      "idea": "A server box pulls open a hidden drawer holding a gold key."
+    },
+    {
+      "number": 1269,
+      "source": "arxiv:2609.12582",
+      "caption": "TAMPER EVIDENT RUN",
+      "file": "media/cards/card-1269-tamper-evident-run.webp",
+      "sha256": "cda0a404855f1d06fca2fdfbc44a7a455bc4222417bfb1c80cab243ecd7b9ae1",
+      "made": "procedural",
+      "idea": "A chain of receipt plates has one bent link glowing ember red."
+    },
+    {
+      "number": 1270,
+      "source": "arxiv:2609.35692",
+      "caption": "LOAD ONLY WHAT IS NEEDED",
+      "file": "media/cards/card-1270-load-only-what-is-needed.webp",
+      "sha256": "e477570977c9a1456bf5e6fdbb88e7495355290fc55707bece5fd6893f6c6860",
+      "made": "procedural",
+      "idea": "Three drawers open in steps and each releases only a few token beads."
+    },
+    {
+      "number": 1271,
+      "source": "arxiv:2612.22975",
+      "caption": "KEY ON THE FIRST WRITE",
+      "file": "media/cards/card-1271-key-on-the-first-write.webp",
+      "sha256": "7cd89d96f2e96cf90d444d2ff0f409aa6622ad34db65837f205199892c9a1eb9",
+      "made": "procedural",
+      "idea": "A gold key stamps the first write card while a later retry card stands without its mark."
+    },
+    {
+      "number": 1272,
+      "source": "arxiv:2612.03586",
+      "caption": "INTENT BOUND TICKET",
+      "file": "media/cards/card-1272-intent-bound-ticket.webp",
+      "sha256": "e3fcf543ba2bbadb56ebe66310cbf315dd735731392c7a2eb5d310ba046a0da4",
+      "made": "procedural",
+      "idea": "A signed passport ticket joins a bead and its stated intent to the tool it may use."
+    },
+    {
+      "number": 1273,
+      "source": "arxiv:2612.11838",
+      "caption": "STOPPED BEFORE IT ACTS",
+      "file": "media/cards/card-1273-stopped-before-it-acts.webp",
+      "sha256": "8e77f886ac3e35236e74f413fc61d57198810167e6c5cf562af50793f91e9e86",
+      "made": "procedural",
+      "idea": "A gate stops a bead before it reaches a tool block, checked by a pre-install seal."
+    },
+    {
+      "number": 1274,
+      "source": "doi:10.5281/zenodo.22075469",
+      "caption": "GUARD THE SOCKET",
+      "file": "media/cards/card-1274-guard-the-socket.webp",
+      "sha256": "7c2e749fcd26ad9d6391254097355d1a04e955de3f1217657054a869d542e3e6",
+      "made": "procedural",
+      "idea": "Three different pipes lead into one socket ring pinned by a gold seal."
+    },
+    {
+      "number": 1275,
+      "source": "doi:10.5281/zenodo.21990776",
+      "caption": "LOOKALIKE LETTERS FOLD",
+      "file": "media/cards/card-1275-lookalike-letters-fold.webp",
+      "sha256": "fff945d77fb9ff3673ed419a4695c5d216932272012828297a6cbd0323d49ca6",
+      "made": "procedural",
+      "idea": "Two similar glyph blocks slide together into a single folded plate ringed in gold."
+    },
+    {
+      "number": 1276,
+      "source": "arxiv:2609.29095",
+      "caption": "THE DUPLICATE WRITE",
+      "file": "media/cards/card-1276-the-duplicate-write.webp",
+      "sha256": "6e6312a0e2731e5c61f00702105174f2324c180bdbaafc781218bc933caa49ea",
+      "made": "procedural",
+      "idea": "Behind a lost reply bead, two identical write boxes appear one after the other."
     }
   ]
 }
