@@ -328,7 +328,7 @@ class CommandLine(Case):
         self.assertEqual(json.loads(after.pop('report.json')), report)
         self.assertEqual({name for name in after if after[name] != self.before.get(name)}, set(sync.PUBLISHED))
         self.assertEqual(set(after), set(self.before))
-        self.assertEqual(list(self.root.iterdir()), [self.root / 'data', out], 'a temporary folder was left behind')
+        self.assertCountEqual(self.root.iterdir(), [self.root / 'data', out], 'a temporary folder was left behind')
         for name in sync.PUBLISHED:
             self.assertIn(blob(AV, NEW, FILE, 2), after[name].decode('utf-8'))
         written = after[sync.REGISTRY].decode('utf-8')
