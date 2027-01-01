@@ -3,6 +3,26 @@ export const releases = [
   {
     "date": "2027-01-01",
     "versions": {
+      "agentic-vault": [
+        "v0.92.0",
+        "v0.93.0"
+      ],
+      "node-pg-defense": [
+        "v0.34.1",
+        "v0.37.0"
+      ],
+      "bqa": [
+        "v0.9.0",
+        "v0.10.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1313
+  },
+  {
+    "date": "2027-01-01",
+    "versions": {
       "agent-cli-kit": [
         "v0.13.0",
         "v0.14.0"
@@ -460,52 +480,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 1124
-  },
-  {
-    "date": "2026-12-27",
-    "versions": {
-      "agent-cli-kit": [
-        null,
-        "v0.3.0"
-      ]
-    },
-    "added": [
-      "arxiv:2610.30157",
-      "doi:10.17487/rfc10095",
-      "doi:10.17487/rfc6749",
-      "doi:10.17487/rfc6750",
-      "doi:10.17487/rfc8693",
-      "doi:10.17487/rfc8705",
-      "doi:10.17487/rfc9110",
-      "doi:10.17487/rfc9449",
-      "doi:10.17487/rfc9457",
-      "doi:10.17487/rfc9651",
-      "doi:10.17487/rfc9700",
-      "github:dubzzz/fast-check",
-      "github:schemathesis/schemathesis",
-      "github:stripe/stripe-cli",
-      "url:https://agent-plugins.org/",
-      "url:https://agentskills.io/specification",
-      "url:https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
-      "url:https://cli.github.com/manual/gh_help_formatting",
-      "url:https://clig.dev/",
-      "url:https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers",
-      "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-credsd.html",
-      "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html",
-      "url:https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html",
-      "url:https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.pdf",
-      "url:https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats",
-      "url:https://node-postgres.com/features/queries",
-      "url:https://owasp.org/API-Security",
-      "url:https://simonwillison.net/2025/Jun/16/the-lethal-trifecta",
-      "url:https://spec.openapis.org/oas/v3.2.0.html",
-      "url:https://www.pgbouncer.org/features.html",
-      "url:https://www.pgpool.net/docs/latest/en/html/runtime-config-load-balancing.html",
-      "url:https://www.postgresql.org/docs/17/sql-notify.html",
-      "url:https://www.postgresql.org/docs/17/sql-set-transaction.html",
-      "url:https://zylos.ai/research/2026-12-17-credential-injecting-egress-proxies-sandboxed-ai-agents"
-    ],
-    "removed": 0,
-    "total": 1084
   }
 ];
