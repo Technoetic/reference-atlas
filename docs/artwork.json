@@ -11949,6 +11949,87 @@
       "sha256": "f537dc26484c90c36866824c7021ed433636334b03ae78a4b9a7d68facc66cdd",
       "made": "procedural",
       "idea": "A brass inspection lens floats over a regular lattice whose centre has shifted."
+    },
+    {
+      "number": 1290,
+      "source": "doi:10.1007/978-3-031-82225-4_25",
+      "caption": "A CASE AND LOOSE UNITS",
+      "file": "media/cards/card-1290-a-case-and-loose-units.webp",
+      "sha256": "867e50137cc41336ed98dc2ddf766131b59396880ed70b62028c9f4f7e14606d",
+      "made": "procedural",
+      "idea": "A strapped green case and three small ivory parcels share the same slatted pallet."
+    },
+    {
+      "number": 1291,
+      "source": "github:rwth-pads/qrpm",
+      "caption": "TRANSFER BY MEASURE",
+      "file": "media/cards/card-1291-transfer-by-measure.webp",
+      "sha256": "bc28221b02aa2433433ca59144639dd7953320fddcc6820e558874b80d674aa6",
+      "made": "procedural",
+      "idea": "A rising copper pipe connects two graduated vessels with different fill levels."
+    },
+    {
+      "number": 1292,
+      "source": "doi:10.1016/j.is.2021.101810",
+      "caption": "EITHER ORDER",
+      "file": "media/cards/card-1292-either-order.webp",
+      "sha256": "fc54518271cb4b8ad2c18357a517cba73b704a114c8ac5d6432811e17e9859c7",
+      "made": "procedural",
+      "idea": "Two clock faces float on separate arcs that depart from the same point and meet again."
+    },
+    {
+      "number": 1293,
+      "source": "doi:10.1007/s44311-026-00043-x",
+      "caption": "THE MISSING JOINT",
+      "file": "media/cards/card-1293-the-missing-joint.webp",
+      "sha256": "a7db2b30ce3b9c3a7a2ecbdbce766ffba6c799655563a262fbdebed874d7ed2b",
+      "made": "procedural",
+      "idea": "An unfilled joint in a spatial lattice separates a pair of bright fractured rods."
+    },
+    {
+      "number": 1294,
+      "source": "github:openepcis/epcis-testdata-generator",
+      "caption": "REPEAT THE TEMPLATE",
+      "file": "media/cards/card-1294-repeat-the-template.webp",
+      "sha256": "1909f7efbac2386f2f1a17b3f2a7157047148fc80a74007ca3e9b071698d74e5",
+      "made": "procedural",
+      "idea": "A brass stamping press marks a run of small tiles carried on a blue roller bed."
+    },
+    {
+      "number": 1295,
+      "source": "doi:10.21203/rs.3.rs-11950030/v1",
+      "caption": "A BATTERY IN TRANSIT",
+      "file": "media/cards/card-1295-a-battery-in-transit.webp",
+      "sha256": "6a05b1c5df88855a3dc77ac45f9a928e4a4db73e75498c43be02c91d40ae44f7",
+      "made": "procedural",
+      "idea": "Two cradles on opposing rails align with the terminals of a suspended battery pack."
+    },
+    {
+      "number": 1296,
+      "source": "doi:10.21203/rs.3.rs-12239864/v1",
+      "caption": "INSIDE THE RFID TAG",
+      "file": "media/cards/card-1296-inside-the-rfid-tag.webp",
+      "sha256": "315d4d0d20d114ff6d208f366a3058e026bdc77d686c03d8fce76300f9a32042",
+      "made": "procedural",
+      "idea": "A tight rectangular copper coil surrounds a chip with three waves radiating from one end."
+    },
+    {
+      "number": 1297,
+      "source": "arxiv:2610.24003",
+      "caption": "INTERRUPTED LIGHT",
+      "file": "media/cards/card-1297-interrupted-light.webp",
+      "sha256": "bd4f2b5f339fad10c30403090c520695eadde10da3c88cb04d80e95ae24227c5",
+      "made": "procedural",
+      "idea": "A high arc of detector beads falls dark directly above the vacant places in a readout strip."
+    },
+    {
+      "number": 1298,
+      "source": "doi:10.3847/2515-5172/ad3dfc",
+      "caption": "FOLLOW THE THREAD",
+      "file": "media/cards/card-1298-follow-the-thread.webp",
+      "sha256": "ca0c6eea927781291b6b4e8c36f02be3b85e773838c5c40d431f27d03b590416",
+      "made": "procedural",
+      "idea": "A single red thread runs from a wound spool through a brass eye to a second reel."
     }
   ]
 }
