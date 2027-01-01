@@ -3,6 +3,47 @@ export const releases = [
   {
     "date": "2027-01-01",
     "versions": {
+      "agent-cli-kit": [
+        "v0.13.0",
+        "v0.14.0"
+      ]
+    },
+    "added": [
+      "arxiv:2612.26127",
+      "arxiv:2612.36092",
+      "arxiv:2612.36688",
+      "arxiv:2612.38059",
+      "arxiv:2612.38798",
+      "arxiv:2612.41217",
+      "arxiv:2612.44721",
+      "doi:10.17487/rfc9396",
+      "doi:10.20944/preprints202612.2000.v1",
+      "doi:10.20944/preprints202612.2768.v1",
+      "doi:10.20944/preprints202612.3031.v1",
+      "doi:10.20944/preprints202612.3169.v1",
+      "doi:10.21203/rs.3.rs-12218826/v1",
+      "doi:10.21203/rs.3.rs-12231195/v1",
+      "doi:10.6084/m9.figshare.35515147.v3",
+      "github:duriantaco/skylos",
+      "github:microsoft/quicksand",
+      "github:pipelab-org/pipelock",
+      "github:stacklok/toolhive",
+      "github:treeol/hisn",
+      "url:https://datatracker.ietf.org/doc/draft-das-agent-network-api-action-authorization",
+      "url:https://datatracker.ietf.org/doc/draft-davliatshin-oauth-attenuation-chains-report",
+      "url:https://datatracker.ietf.org/doc/draft-hamr-oauth-agent-delegation",
+      "url:https://datatracker.ietf.org/doc/draft-ietf-wimse-aims",
+      "url:https://datatracker.ietf.org/doc/draft-klrc-aiagent-auth",
+      "url:https://datatracker.ietf.org/doc/draft-mohiuddin-mcp-security-considerations",
+      "url:https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens",
+      "url:https://nextrxiv.org/docs"
+    ],
+    "removed": 0,
+    "total": 1313
+  },
+  {
+    "date": "2027-01-01",
+    "versions": {
       "epcis": [
         "v0.18.3",
         "v0.19.0"
@@ -466,35 +507,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 1084
-  },
-  {
-    "date": "2026-12-27",
-    "versions": {
-      "node-pg-defense": [
-        "v0.31.0",
-        "v0.33.0"
-      ]
-    },
-    "added": [
-      "arxiv:2411.00072",
-      "arxiv:2607.28918",
-      "doi:10.17487/rfc7515",
-      "doi:10.17487/rfc7519",
-      "doi:10.17487/rfc9864",
-      "doi:10.6028/nist.sp.800-232",
-      "github:c2sp/c2sp",
-      "github:cloudflare/circl",
-      "github:filosottile/age",
-      "github:tink-crypto/tink-go",
-      "url:https://docs.haproxy.org/",
-      "url:https://eprint.iacr.org/2015/189",
-      "url:https://eprint.iacr.org/2020/534",
-      "url:https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
-      "url:https://nodejs.org/en/blog/release/v24.15.0",
-      "url:https://www.postgresql.org/docs/18/release-18.html",
-      "url:https://www.postgresql.org/docs/19/release-19.html"
-    ],
-    "removed": 0,
-    "total": 1050
   }
 ];

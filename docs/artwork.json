@@ -12030,6 +12030,258 @@
       "sha256": "ca0c6eea927781291b6b4e8c36f02be3b85e773838c5c40d431f27d03b590416",
       "made": "procedural",
       "idea": "A single red thread runs from a wound spool through a brass eye to a second reel."
+    },
+    {
+      "number": 1299,
+      "source": "doi:10.17487/rfc9396",
+      "caption": "THE DETAIL STAMP",
+      "file": "media/cards/card-1299-the-detail-stamp.webp",
+      "sha256": "8153dbcf1b80bc482ca5d3dfee778c5b85472980d5ba18c4777c195e2b25784a",
+      "made": "procedural",
+      "idea": "A square bronze seal press divides four recessed compartments for action, place, tool and limit."
+    },
+    {
+      "number": 1300,
+      "source": "doi:10.20944/preprints202612.2000.v1",
+      "caption": "SHARED SOCKET EIGHTY",
+      "file": "media/cards/card-1300-shared-socket-eighty.webp",
+      "sha256": "866591e3db7beb8961a49e85af442e6d36ba347b50e57b296a2f9f821e44937e",
+      "made": "procedural",
+      "idea": "Two brass plugs crowd a single lit receptacle while an empty neighbour socket waits open."
+    },
+    {
+      "number": 1301,
+      "source": "arxiv:2612.41217",
+      "caption": "THE VANISHING SCRIPT",
+      "file": "media/cards/card-1301-the-vanishing-script.webp",
+      "sha256": "cd7c2af91d74acd678ee28a198540cef074c6b094fd91505919b6b62337f0971",
+      "made": "procedural",
+      "idea": "A pale translucent slip glides out from beneath a stamped brass ledger plate leaving no mark."
+    },
+    {
+      "number": 1302,
+      "source": "arxiv:2612.26127",
+      "caption": "THE WIDE KEYWAY",
+      "file": "media/cards/card-1302-the-wide-keyway.webp",
+      "sha256": "a2e672e85c286fb7cdc501b5f7019cf4429610f2aed1b4b5f666e173c550dbc8",
+      "made": "procedural",
+      "idea": "One oversized skeleton key engages three bronze cylinders at once beside a single guarded pin."
+    },
+    {
+      "number": 1303,
+      "source": "arxiv:2612.36092",
+      "caption": "SLEEPING GATEKEEPER",
+      "file": "media/cards/card-1303-sleeping-gatekeeper.webp",
+      "sha256": "334e2ba9c5dce5e1dfc826d4ec1cfe4e1093018eb0d0f542bebfc5e49a621986",
+      "made": "procedural",
+      "idea": "An automated pendulum swings past an open barrier while a tall watch lantern dims beside it."
+    },
+    {
+      "number": 1304,
+      "source": "doi:10.21203/rs.3.rs-12218826/v1",
+      "caption": "DUAL LATTICE SLUICE",
+      "file": "media/cards/card-1304-dual-lattice-sluice.webp",
+      "sha256": "aeec2f5abf42a62cee9b2d80cadfac2ef527b8f786ce4a6f95585bbb91e0e666",
+      "made": "procedural",
+      "idea": "A dark canal passes through paired jade integrity and lapis confidentiality weir gates."
+    },
+    {
+      "number": 1305,
+      "source": "arxiv:2612.36688",
+      "caption": "OUTSIDE THE GLASS",
+      "file": "media/cards/card-1305-outside-the-glass.webp",
+      "sha256": "a4b5d0c5c5235cfd7c367a9694029bcd155d81ac26e9fb814bf27a3d260553c9",
+      "made": "procedural",
+      "idea": "A bright core sits under a clear ring cage while a separate brass badge orbits outside the wall."
+    },
+    {
+      "number": 1306,
+      "source": "url:https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens",
+      "caption": "TELESCOPING RINGS",
+      "file": "media/cards/card-1306-telescoping-rings.webp",
+      "sha256": "d5579a0b7932a8c65626a9716535f11d134c360f5b1edc5410382ae89b4959ce",
+      "made": "procedural",
+      "idea": "Five nested metal hoops step strictly smaller along one tilted brass spine."
+    },
+    {
+      "number": 1307,
+      "source": "url:https://datatracker.ietf.org/doc/draft-hamr-oauth-agent-delegation",
+      "caption": "SIGNED CHAIN LINKS",
+      "file": "media/cards/card-1307-signed-chain-links.webp",
+      "sha256": "d480af5495b9cf55f3f0321767fd8791e519b87c54726024d5af76c96950faa6",
+      "made": "procedural",
+      "idea": "Four descending brass chain rings interlock across the frame with a jade seal on every clasp."
+    },
+    {
+      "number": 1308,
+      "source": "url:https://datatracker.ietf.org/doc/draft-davliatshin-oauth-attenuation-chains-report",
+      "caption": "MONOTONIC CALIPER",
+      "file": "media/cards/card-1308-monotonic-caliper.webp",
+      "sha256": "b8116e03289c43168b238f02245446b6e6ca0dcc559cb67dbaa2425fe8e4ebb4",
+      "made": "procedural",
+      "idea": "Stepped brass caliper jaws narrow smoothly down a graduated ink beam to prove monotonic bounds."
+    },
+    {
+      "number": 1309,
+      "source": "url:https://datatracker.ietf.org/doc/draft-das-agent-network-api-action-authorization",
+      "caption": "PER CALL TICKET",
+      "file": "media/cards/card-1309-per-call-ticket.webp",
+      "sha256": "aa067e6b1ccd6ac470ea1e5445524e50d0ae888bbba6ce5b033744cfa9b1cd60",
+      "made": "procedural",
+      "idea": "Individual brass action discs drop through a single tall slot into a glowing relay drum."
+    },
+    {
+      "number": 1310,
+      "source": "github:pipelab-org/pipelock",
+      "caption": "THE OUTER SEAL",
+      "file": "media/cards/card-1310-the-outer-seal.webp",
+      "sha256": "ffc10f0a8aa6a3cb43f040868c82ea5c62f871b9b534ad7ecb5eed7e670a22a9",
+      "made": "procedural",
+      "idea": "A dark conduit carries bright capsules beneath an external brass stamping hammer."
+    },
+    {
+      "number": 1311,
+      "source": "doi:10.20944/preprints202612.3031.v1",
+      "caption": "BRANCHING DECODER",
+      "file": "media/cards/card-1311-branching-decoder.webp",
+      "sha256": "cfa61dc08c8b6714835e0cf360200999789a3f0db0f2716736417eba3b550476",
+      "made": "procedural",
+      "idea": "One entry stem splits into six angled channel tubes that recombine on a faceted prism."
+    },
+    {
+      "number": 1312,
+      "source": "doi:10.21203/rs.3.rs-12231195/v1",
+      "caption": "HIDDEN GLYPH SHADOW",
+      "file": "media/cards/card-1312-hidden-glyph-shadow.webp",
+      "sha256": "2a5b65899209c2427c1ab0ec7201d369fa48057a081c2ab3bb6c286d68dc0527",
+      "made": "procedural",
+      "idea": "A bright emblem medallion casts a neat trail of faint trailing silver beads behind its edge."
+    },
+    {
+      "number": 1313,
+      "source": "doi:10.20944/preprints202612.3169.v1",
+      "caption": "REPLAY REEL",
+      "file": "media/cards/card-1313-replay-reel.webp",
+      "sha256": "b51ef167be7f22a40f06e4e72f892fc4a933caf29fd3b64d74844fea517ead93",
+      "made": "procedural",
+      "idea": "Dual brass reels feed an audit ribbon across a sorting comb into two separate trays."
+    },
+    {
+      "number": 1314,
+      "source": "url:https://nextrxiv.org/docs",
+      "caption": "TWO PHASE DEPOSIT",
+      "file": "media/cards/card-1314-two-phase-deposit.webp",
+      "sha256": "64588b500f17ba814102609882d9683fbe0273e9b9150d484d575273e5d43a30",
+      "made": "procedural",
+      "idea": "A twin-bay archive tray pairs an ice preview prism with a locked gold publishing stamp."
+    },
+    {
+      "number": 1315,
+      "source": "url:https://datatracker.ietf.org/doc/draft-mohiuddin-mcp-security-considerations",
+      "caption": "SEVEN WATCH POINTS",
+      "file": "media/cards/card-1315-seven-watch-points.webp",
+      "sha256": "e0afed480523d38646e5b36611a4f8ce56998eb31ea48bd11475e47e77e39372",
+      "made": "procedural",
+      "idea": "Seven bronze beacons stand on a heptagonal stone parapet overlooking a single central bridge."
+    },
+    {
+      "number": 1316,
+      "source": "arxiv:2612.38798",
+      "caption": "PROBE BEFORE DRAWER",
+      "file": "media/cards/card-1316-probe-before-drawer.webp",
+      "sha256": "86532515d9b875163a6a533d450e4ba3b8a988d4a2caae01d2a982e2ee887dd6",
+      "made": "procedural",
+      "idea": "A closed cabinet keeps its drawers shut while a slim brass dipstick lifts one bright bead."
+    },
+    {
+      "number": 1317,
+      "source": "url:https://datatracker.ietf.org/doc/draft-ietf-wimse-aims",
+      "caption": "WORKLOAD BADGE",
+      "file": "media/cards/card-1317-workload-badge.webp",
+      "sha256": "094764e87b2ef87ee5441082ae41696c3c04f2f9b2454475dfe3dc21c9ef8552",
+      "made": "procedural",
+      "idea": "A hexagonal brass badge hangs between two slender silver towers on taut suspension cables."
+    },
+    {
+      "number": 1318,
+      "source": "url:https://datatracker.ietf.org/doc/draft-klrc-aiagent-auth",
+      "caption": "CREDENTIAL TURNSTILE",
+      "file": "media/cards/card-1318-credential-turnstile.webp",
+      "sha256": "9a30a084c11a6af220f83dda0b6ff44538cb37989f71bf65a19b07ae0d70e1d6",
+      "made": "procedural",
+      "idea": "A three-arm brass turnstile guards a crisp lapis arch on a circular floor plate."
+    },
+    {
+      "number": 1319,
+      "source": "arxiv:2612.38059",
+      "caption": "TWIN SANDBOX BRIDGE",
+      "file": "media/cards/card-1319-twin-sandbox-bridge.webp",
+      "sha256": "a5a26f97af1e0c98bb33998bda0ee03942cca3655d67caef2db0778e6d66af18",
+      "made": "procedural",
+      "idea": "Two walled stone enclosures connect across a single narrow ice bridge with a gated midpoint."
+    },
+    {
+      "number": 1320,
+      "source": "doi:10.6084/m9.figshare.35515147.v3",
+      "caption": "THE CONTEXT FORK",
+      "file": "media/cards/card-1320-the-context-fork.webp",
+      "sha256": "b2965bd0099b473d21f3f47e8a8ca9e8a19087840fbe0696aebd22ec8c385712",
+      "made": "procedural",
+      "idea": "A brass Y-junction splits one bright conduit into two separate bounded parallel channels."
+    },
+    {
+      "number": 1321,
+      "source": "doi:10.20944/preprints202612.2768.v1",
+      "caption": "CONCURRENT LATCH",
+      "file": "media/cards/card-1321-concurrent-latch.webp",
+      "sha256": "df25b9b0533a1f46269f655d856e7dce8257a09a2f1e4bee896f70d60f154cd9",
+      "made": "procedural",
+      "idea": "Two opposing runners approach an interlocking brass tumbler over a split twin track."
+    },
+    {
+      "number": 1322,
+      "source": "arxiv:2612.44721",
+      "caption": "FULL DUPLEX HORNS",
+      "file": "media/cards/card-1322-full-duplex-horns.webp",
+      "sha256": "66c5cc8b47f4ab41319991b33505a5becd5359ebce7110d0711b5c54579e392d",
+      "made": "procedural",
+      "idea": "Two opposing acoustic bells flank a smaller floating relay sphere for simultaneous turns."
+    },
+    {
+      "number": 1323,
+      "source": "github:microsoft/quicksand",
+      "caption": "DISPOSABLE CELL",
+      "file": "media/cards/card-1323-disposable-cell.webp",
+      "sha256": "13fe2cd90d6cebc0f61a31dbf5b9a71159f0b13d9694e6dfbc3646a3e5afadfa",
+      "made": "procedural",
+      "idea": "A crisp square micro-enclosure hovers above rippled bone sand ready to vanish cleanly."
+    },
+    {
+      "number": 1324,
+      "source": "github:duriantaco/skylos",
+      "caption": "THE REVIEW GATE",
+      "file": "media/cards/card-1324-the-review-gate.webp",
+      "sha256": "2421c13ae4dc4b574532bf577b0516a2be81eaac770978020eeab39fd79e32b3",
+      "made": "procedural",
+      "idea": "An arched brass portal straddles a single code track under twin amber and jade lanterns."
+    },
+    {
+      "number": 1325,
+      "source": "github:stacklok/toolhive",
+      "caption": "HEXAGONAL HIVE",
+      "file": "media/cards/card-1325-hexagonal-hive.webp",
+      "sha256": "e9d1e4a40a2e6af8435046219273ae07e744b09c75ec5bc3f7ad21a044928a23",
+      "made": "procedural",
+      "idea": "Seven stepped hexagonal pods cluster tightly inside one gleaming brass policy collar."
+    },
+    {
+      "number": 1326,
+      "source": "github:treeol/hisn",
+      "caption": "ROOTLESS CITADEL",
+      "file": "media/cards/card-1326-rootless-citadel.webp",
+      "sha256": "1b4bcdaf5b320fa697c1f65b419896c23c839e74788efc0a8cc26539ba8df7d5",
+      "made": "procedural",
+      "idea": "A terraced circular citadel sits light on a flat plate with overlapping bronze shield arcs."
     }
   ]
 }
