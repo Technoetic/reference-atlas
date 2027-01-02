@@ -3,6 +3,24 @@ export const releases = [
   {
     "date": "2027-01-02",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.70.0",
+        "v0.71.0"
+      ]
+    },
+    "added": [
+      "arxiv:2609.00381",
+      "arxiv:2612.38209",
+      "doi:10.21203/rs.3.rs-12241056/v1",
+      "github:linkml/linkml",
+      "github:zuhalsicim/sql-rewrite-scorecard"
+    ],
+    "removed": 0,
+    "total": 1356
+  },
+  {
+    "date": "2027-01-02",
+    "versions": {
       "agentic-vault": [
         "v0.93.0",
         "v0.95.0"
@@ -455,26 +473,6 @@ export const releases = [
       ]
     },
     "added": [],
-    "removed": 0,
-    "total": 1151
-  },
-  {
-    "date": "2026-12-28",
-    "versions": {
-      "agentic-vault": [
-        "v0.86.0",
-        "v0.90.0"
-      ]
-    },
-    "added": [
-      "arxiv:2507.15715",
-      "arxiv:2611.35443",
-      "arxiv:2611.35619",
-      "doi:10.1007/s10686-012-9296-z",
-      "doi:10.1016/j.softx.2021.100677",
-      "github:dagster-io/dagster",
-      "github:gwpy/gwpy"
-    ],
     "removed": 0,
     "total": 1151
   }

@@ -12624,6 +12624,51 @@
       "sha256": "7c0ae72402a7e2934fe934282c3ffe5d8aab9bca998b8554e127f35957c8a9a8",
       "made": "procedural",
       "idea": "Three bronze judges cluster tightly together on one side while a lone jade reference peg sits apart."
+    },
+    {
+      "number": 1365,
+      "source": "github:linkml/linkml",
+      "caption": "NAMED CONVERSION LOSSES",
+      "file": "media/cards/card-1365-named-conversion-losses.webp",
+      "sha256": "2bb2bd46935b4bf5db248e145fda6cedad9694e4450dbec9f06824cb418b70a2",
+      "made": "procedural",
+      "idea": "A jade model block passes through a brass converter gate while three coral loss tags hang beside it, named instead of dropped."
+    },
+    {
+      "number": 1366,
+      "source": "arxiv:2612.38209",
+      "caption": "INTENT GUARD RAILS",
+      "file": "media/cards/card-1366-intent-guard-rails.webp",
+      "sha256": "71f0fd71b3a222ee15390d1d6a4cf4bff66f924d5381f61383e0e707962e9682",
+      "made": "procedural",
+      "idea": "Silver query rails run between two guard posts while a gold intent peg checks each crossing bar."
+    },
+    {
+      "number": 1367,
+      "source": "github:zuhalsicim/sql-rewrite-scorecard",
+      "caption": "REWRITE SCORECARD TILES",
+      "file": "media/cards/card-1367-rewrite-scorecard-tiles.webp",
+      "sha256": "3fe2516884e094eb49a7c1f16b1f78adb15dc4cd5e5100cedd9a73c91f5e8e3c",
+      "made": "procedural",
+      "idea": "Seven scorecard tiles stand in a row, five mint and two coral, under a silver rewrite arrow."
+    },
+    {
+      "number": 1368,
+      "source": "arxiv:2609.00381",
+      "caption": "CONDITIONED ERROR BAND",
+      "file": "media/cards/card-1368-conditioned-error-band.webp",
+      "sha256": "9a440d19b62d626237d5f90f8a5fa5ff211e56c8b920cb6bde4360607a017103",
+      "made": "procedural",
+      "idea": "A violet aggregate curve runs inside a widening amber error band judged against a gold exact line."
+    },
+    {
+      "number": 1369,
+      "source": "doi:10.21203/rs.3.rs-12241056/v1",
+      "caption": "ALLOCATION SWAP PRINT",
+      "file": "media/cards/card-1369-allocation-swap-print.webp",
+      "sha256": "b76a6ba236402ce673960f0e9466950e42ed1be6d2992bfd19efa609f95550bb",
+      "made": "procedural",
+      "idea": "Two gold token stacks trade places along crossing silver arcs while their total height stays level."
     }
   ]
 }
