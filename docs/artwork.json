@@ -12624,6 +12624,312 @@
       "sha256": "7c0ae72402a7e2934fe934282c3ffe5d8aab9bca998b8554e127f35957c8a9a8",
       "made": "procedural",
       "idea": "Three bronze judges cluster tightly together on one side while a lone jade reference peg sits apart."
+    },
+    {
+      "number": 1365,
+      "source": "github:linkml/linkml",
+      "caption": "NAMED CONVERSION LOSSES",
+      "file": "media/cards/card-1365-named-conversion-losses.webp",
+      "sha256": "2bb2bd46935b4bf5db248e145fda6cedad9694e4450dbec9f06824cb418b70a2",
+      "made": "procedural",
+      "idea": "A jade model block passes through a brass converter gate while three coral loss tags hang beside it, named instead of dropped."
+    },
+    {
+      "number": 1366,
+      "source": "arxiv:2612.38209",
+      "caption": "INTENT GUARD RAILS",
+      "file": "media/cards/card-1366-intent-guard-rails.webp",
+      "sha256": "71f0fd71b3a222ee15390d1d6a4cf4bff66f924d5381f61383e0e707962e9682",
+      "made": "procedural",
+      "idea": "Silver query rails run between two guard posts while a gold intent peg checks each crossing bar."
+    },
+    {
+      "number": 1367,
+      "source": "github:zuhalsicim/sql-rewrite-scorecard",
+      "caption": "REWRITE SCORECARD TILES",
+      "file": "media/cards/card-1367-rewrite-scorecard-tiles.webp",
+      "sha256": "3fe2516884e094eb49a7c1f16b1f78adb15dc4cd5e5100cedd9a73c91f5e8e3c",
+      "made": "procedural",
+      "idea": "Seven scorecard tiles stand in a row, five mint and two coral, under a silver rewrite arrow."
+    },
+    {
+      "number": 1368,
+      "source": "arxiv:2609.00381",
+      "caption": "CONDITIONED ERROR BAND",
+      "file": "media/cards/card-1368-conditioned-error-band.webp",
+      "sha256": "9a440d19b62d626237d5f90f8a5fa5ff211e56c8b920cb6bde4360607a017103",
+      "made": "procedural",
+      "idea": "A violet aggregate curve runs inside a widening amber error band judged against a gold exact line."
+    },
+    {
+      "number": 1369,
+      "source": "doi:10.21203/rs.3.rs-12241056/v1",
+      "caption": "ALLOCATION SWAP PRINT",
+      "file": "media/cards/card-1369-allocation-swap-print.webp",
+      "sha256": "b76a6ba236402ce673960f0e9466950e42ed1be6d2992bfd19efa609f95550bb",
+      "made": "procedural",
+      "idea": "Two gold token stacks trade places along crossing silver arcs while their total height stays level."
+    },
+    {
+      "number": 1370,
+      "source": "url:https://doc4.ai/v/9VnNgj",
+      "caption": "NINETY DAY DEFENSE LOG",
+      "file": "media/cards/card-1370-ninety-day-defense-log.webp",
+      "sha256": "c46142f79ad6cf01a020e9fe09a01b106110073f66f0e53013f36f9c959f212c",
+      "made": "procedural",
+      "idea": "A coral shield plate stands over ninety small brass day ticks on an ink ledger."
+    },
+    {
+      "number": 1371,
+      "source": "url:https://code.claude.com/docs/en/memory",
+      "caption": "AUTOMATIC MEMORY SHELF",
+      "file": "media/cards/card-1371-automatic-memory-shelf.webp",
+      "sha256": "c3fd8bbe6a4c42a8d36f112eeaf3863dcd390606c7963da1136fbda96b0eee63",
+      "made": "procedural",
+      "idea": "Mint memory blocks settle themselves onto a silver shelf beside a gold notebook."
+    },
+    {
+      "number": 1372,
+      "source": "url:https://datatracker.ietf.org/doc/draft-ni-oauth-batch-authorization-delegation",
+      "caption": "BATCH DELEGATION KEYS",
+      "file": "media/cards/card-1372-batch-delegation-keys.webp",
+      "sha256": "04db48cd5182652e6d4f0d401c749183e6377aca4e2de56110827d0b24ddf123",
+      "made": "procedural",
+      "idea": "Three brass keys hang from one lapis delegation ring above a sealed gate."
+    },
+    {
+      "number": 1373,
+      "source": "url:https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure",
+      "caption": "REVOCATION CLOSURE SEAL",
+      "file": "media/cards/card-1373-revocation-closure-seal.webp",
+      "sha256": "4b60606e2477d25780adc60c7850013f0a535d8ef013042aee5c979f0f93215d",
+      "made": "procedural",
+      "idea": "A red revocation bar closes over a jade authority ring in three honest segments."
+    },
+    {
+      "number": 1374,
+      "source": "url:https://expressjs.com/en/guide/behind-proxies.html",
+      "caption": "TRUSTED PROXY GATE",
+      "file": "media/cards/card-1374-trusted-proxy-gate.webp",
+      "sha256": "ee3ea089886164a3e9b930e59a683e8686489e5e275e8f310bf1618747f27260",
+      "made": "procedural",
+      "idea": "A silver proxy gate passes one gold request bead and stops a coral impostor."
+    },
+    {
+      "number": 1375,
+      "source": "url:https://ir-measur.es/en/latest/measures.html",
+      "caption": "MEASURE RULER SET",
+      "file": "media/cards/card-1375-measure-ruler-set.webp",
+      "sha256": "242e308e44dde99702ad325b54a810164a9a1b47023c5ea301ebdd0902c63adc",
+      "made": "procedural",
+      "idea": "Five brass rulers of different lengths measure one violet ranking staircase."
+    },
+    {
+      "number": 1376,
+      "source": "url:https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",
+      "caption": "CONTROLLED MEASURE PEG",
+      "file": "media/cards/card-1376-controlled-measure-peg.webp",
+      "sha256": "0102da55342fe69342c6b2bda225e2f8d97617f73f353183397df019221dd4ad",
+      "made": "procedural",
+      "idea": "A gold reference peg stands inside mint control bands while silver readings scatter."
+    },
+    {
+      "number": 1377,
+      "source": "url:https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "caption": "PASSWORD RESET LOCK",
+      "file": "media/cards/card-1377-password-reset-lock.webp",
+      "sha256": "82c4ff30402c7c9b2fcd9bcd76f0670c48364f88c6eae08c6539d5395b52d9e6",
+      "made": "procedural",
+      "idea": "A brass reset key turns inside a lapis lock ring guarded by two mint checks."
+    },
+    {
+      "number": 1378,
+      "source": "arxiv:2612.45640",
+      "caption": "RERANKING SECOND LOOK",
+      "file": "media/cards/card-1378-reranking-second-look.webp",
+      "sha256": "43b0ceededb4c97d9bcfd0f6c475b21170a4b4bf85c1f8dcf3595aa155c2e9c6",
+      "made": "procedural",
+      "idea": "A violet ranking ladder is viewed again through a gold ring that reveals a missing rung."
+    },
+    {
+      "number": 1379,
+      "source": "arxiv:2612.48035",
+      "caption": "DISMISSIVE ASIDE FLAG",
+      "file": "media/cards/card-1379-dismissive-aside-flag.webp",
+      "sha256": "fe269bb770de20b5931925ca643e81d102e41e7d230c76be42f25010f431124a",
+      "made": "procedural",
+      "idea": "A coral aside flag tries to cover a mint safety bell on a silver log rail."
+    },
+    {
+      "number": 1380,
+      "source": "arxiv:2612.36374",
+      "caption": "ACCURACY HIDES CRACKS",
+      "file": "media/cards/card-1380-accuracy-hides-cracks.webp",
+      "sha256": "41da3743e0f47ac3c3c65764bf66fd3c4b97b71bc5dfe795bfcbfb06fe80da74",
+      "made": "procedural",
+      "idea": "A smooth gold accuracy disc hides coral cracks along its lower rim."
+    },
+    {
+      "number": 1381,
+      "source": "arxiv:2612.32947",
+      "caption": "SEALED COMPLETENESS CHAIN",
+      "file": "media/cards/card-1381-sealed-completeness-chain.webp",
+      "sha256": "0a2d1326be5b49f45d6550c713a3cd6813693f563d5eecf5b9ffc9706c473884",
+      "made": "procedural",
+      "idea": "A silver chain of sealed links keeps one coral deleted link visible in place."
+    },
+    {
+      "number": 1382,
+      "source": "arxiv:2612.38589",
+      "caption": "READINESS CERTIFICATE GATE",
+      "file": "media/cards/card-1382-readiness-certificate-gate.webp",
+      "sha256": "659631709312e18c59fa464423acab7e70d42fc0af820f5b58b4da1e15efb3c9",
+      "made": "procedural",
+      "idea": "A jade certificate plate must fit a brass gate before a long silver road opens."
+    },
+    {
+      "number": 1383,
+      "source": "arxiv:2612.29045",
+      "caption": "BATCH EFFECT WELLS",
+      "file": "media/cards/card-1383-batch-effect-wells.webp",
+      "sha256": "f8fa649c38c2ac86e71e81da9e1a8e9ba3f0ae1164c64bdf95e01e7788507025",
+      "made": "procedural",
+      "idea": "A grid of mint wells shows one coral batch row glowing apart from the rest."
+    },
+    {
+      "number": 1384,
+      "source": "doi:10.20944/preprints202612.2747.v1",
+      "caption": "OBSERVATION CACHE SHELF",
+      "file": "media/cards/card-1384-observation-cache-shelf.webp",
+      "sha256": "b5789e8027edf6e24fc9266b5bcbcee28a919087bca737126eceb875bbef8af5",
+      "made": "procedural",
+      "idea": "Silver observation beads age along a shelf while fresh gold ones stay near the front."
+    },
+    {
+      "number": 1385,
+      "source": "doi:10.21203/rs.3.rs-12057916/v1",
+      "caption": "CAUSAL SLICE BLADE",
+      "file": "media/cards/card-1385-causal-slice-blade.webp",
+      "sha256": "c19c87bbec03f656759c37edf77ac7c6d81e658431c2f2c4a2c93a303c327ec5",
+      "made": "procedural",
+      "idea": "A violet blade slices one gold causal thread out of a tangled silver audit chain."
+    },
+    {
+      "number": 1386,
+      "source": "arxiv:2612.47747",
+      "caption": "SPECTRAL GUARD POSTS",
+      "file": "media/cards/card-1386-spectral-guard-posts.webp",
+      "sha256": "2983a6fb7193b7690b41b6c04db482394d30aac6c0cc5b613a31251916481258",
+      "made": "procedural",
+      "idea": "Gold guard posts stand at the brightest crossings of a lapis tool graph."
+    },
+    {
+      "number": 1387,
+      "source": "arxiv:2612.48936",
+      "caption": "PROTOCOL STATE GATE",
+      "file": "media/cards/card-1387-protocol-state-gate.webp",
+      "sha256": "c26b39b05f1a692807cb15ce7b12533a0f4d9dfbffea33dbcf78e9092bf952ca",
+      "made": "procedural",
+      "idea": "A finite ring of jade state beads turns only through one brass protocol gate."
+    },
+    {
+      "number": 1388,
+      "source": "arxiv:2612.40035",
+      "caption": "CALIBRATION BALANCE",
+      "file": "media/cards/card-1388-calibration-balance.webp",
+      "sha256": "416d9906702ca16ab0892aa32b55f95524a81bdb8b7ef6685a1cc919b6bb2ec8",
+      "made": "procedural",
+      "idea": "A brass balance weighs mint verifier beads against coral distribution weights."
+    },
+    {
+      "number": 1389,
+      "source": "arxiv:2612.48948",
+      "caption": "SECOND LOOK CHECKPOINT",
+      "file": "media/cards/card-1389-second-look-checkpoint.webp",
+      "sha256": "2e09c526b648a6bee4447eff2ac9623cb299b67d271fae19f29f650e64e83844",
+      "made": "procedural",
+      "idea": "A gold checkpoint ring pauses a silver tool arm for one structured second look."
+    },
+    {
+      "number": 1390,
+      "source": "github:agentic-community/mcp-gateway-registry",
+      "caption": "GATEWAY REGISTRY BOARD",
+      "file": "media/cards/card-1390-gateway-registry-board.webp",
+      "sha256": "d9e4da590c9892b6b756d6ad3ac3fd97ad9c39d8ba8c7ec7af6743483fdcdd5c",
+      "made": "procedural",
+      "idea": "A lapis registry board lists silver gateway doors in neat brass rows."
+    },
+    {
+      "number": 1391,
+      "source": "github:ai3inc/redme-shield",
+      "caption": "DEDICATED PATH SHIELD",
+      "file": "media/cards/card-1391-dedicated-path-shield.webp",
+      "sha256": "04188c0e746476f2edc61cd3a851ea1bb0f6fb0f6fde7f28154b5c8201e09d18",
+      "made": "procedural",
+      "idea": "A coral shield guards one dedicated silver path while side lanes stay dark."
+    },
+    {
+      "number": 1392,
+      "source": "github:google/or-tools",
+      "caption": "CONSTRAINT SOLVER GRID",
+      "file": "media/cards/card-1392-constraint-solver-grid.webp",
+      "sha256": "eaaa53a7fb0e21d9638210d452669e622bb75bfc71433e235bf6f2f44eae02fa",
+      "made": "procedural",
+      "idea": "Gold tokens settle into a violet constraint grid where every row and column fits."
+    },
+    {
+      "number": 1393,
+      "source": "github:headroomlabs-ai/headroom",
+      "caption": "HEADROOM COMPRESSION RING",
+      "file": "media/cards/card-1393-headroom-compression-ring.webp",
+      "sha256": "2e46f4e95d2f2c6db924d425d06b067f46d0bfacc43c26b989a06667b1f18ca8",
+      "made": "procedural",
+      "idea": "A wide mint ring compresses silver context blocks without crushing the gold core."
+    },
+    {
+      "number": 1394,
+      "source": "github:microsoft/agent-governance-toolkit",
+      "caption": "SESSION KILL SWITCH",
+      "file": "media/cards/card-1394-session-kill-switch.webp",
+      "sha256": "a06aab47c830c2e429b4362d1bf7c18a77d943cdccb83348b3e95fb0dadcfb43",
+      "made": "procedural",
+      "idea": "A red kill switch lever stands ready beside a calm jade session ring."
+    },
+    {
+      "number": 1395,
+      "source": "github:nvidia/skillevaluator",
+      "caption": "SKILL EVALUATION STAGE",
+      "file": "media/cards/card-1395-skill-evaluation-stage.webp",
+      "sha256": "21a83e0db2d80e3e2d9d7b748c4c66498f5bd2431519fb528ee38ff4abb2326a",
+      "made": "procedural",
+      "idea": "A gold skill token is weighed on a silver stage under three mint judge lights."
+    },
+    {
+      "number": 1396,
+      "source": "github:rtk-ai/rtk",
+      "caption": "COLUMNAR FOLD PRESS",
+      "file": "media/cards/card-1396-columnar-fold-press.webp",
+      "sha256": "17ca2992d2916c95732e1ec501584af0e499e9bb5f15252494fdb171f3a7c466",
+      "made": "procedural",
+      "idea": "Silver JSON columns fold into one compact brass column under a mint press."
+    },
+    {
+      "number": 1397,
+      "source": "github:statsmodels/statsmodels",
+      "caption": "CONTINGENCY TABLE GRID",
+      "file": "media/cards/card-1397-contingency-table-grid.webp",
+      "sha256": "95372a09f9f1d586c2123e4911644c709721fee2a6ada6d1be6d31d044348896",
+      "made": "procedural",
+      "idea": "A brass contingency grid holds mint and coral count beads in matched cells."
+    },
+    {
+      "number": 1398,
+      "source": "github:usnistgov/trec_eval",
+      "caption": "JUDGMENT COVERAGE METER",
+      "file": "media/cards/card-1398-judgment-coverage-meter.webp",
+      "sha256": "ab16619acf5745c167a2a015386609e152d5144d04f5b782ef87e9ce041d27ed",
+      "made": "procedural",
+      "idea": "A silver coverage meter shows judged gold segments beside unjudged dark ones."
     }
   ]
 }

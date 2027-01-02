@@ -3,6 +3,53 @@ export const releases = [
   {
     "date": "2027-01-02",
     "versions": {
+      "semantic-crosscheck": [
+        "v0.70.0",
+        "v0.71.0"
+      ]
+    },
+    "added": [
+      "arxiv:2609.00381",
+      "arxiv:2612.29045",
+      "arxiv:2612.32947",
+      "arxiv:2612.36374",
+      "arxiv:2612.38209",
+      "arxiv:2612.38589",
+      "arxiv:2612.40035",
+      "arxiv:2612.45640",
+      "arxiv:2612.47747",
+      "arxiv:2612.48035",
+      "arxiv:2612.48936",
+      "arxiv:2612.48948",
+      "doi:10.20944/preprints202612.2747.v1",
+      "doi:10.21203/rs.3.rs-12057916/v1",
+      "doi:10.21203/rs.3.rs-12241056/v1",
+      "github:agentic-community/mcp-gateway-registry",
+      "github:ai3inc/redme-shield",
+      "github:google/or-tools",
+      "github:headroomlabs-ai/headroom",
+      "github:linkml/linkml",
+      "github:microsoft/agent-governance-toolkit",
+      "github:nvidia/skillevaluator",
+      "github:rtk-ai/rtk",
+      "github:statsmodels/statsmodels",
+      "github:usnistgov/trec_eval",
+      "github:zuhalsicim/sql-rewrite-scorecard",
+      "url:https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "url:https://code.claude.com/docs/en/memory",
+      "url:https://datatracker.ietf.org/doc/draft-ni-oauth-batch-authorization-delegation",
+      "url:https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure",
+      "url:https://doc4.ai/v/9VnNgj",
+      "url:https://expressjs.com/en/guide/behind-proxies.html",
+      "url:https://ir-measur.es/en/latest/measures.html",
+      "url:https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm"
+    ],
+    "removed": 0,
+    "total": 1385
+  },
+  {
+    "date": "2027-01-02",
+    "versions": {
       "agentic-vault": [
         "v0.93.0",
         "v0.95.0"
@@ -455,26 +502,6 @@ export const releases = [
       ]
     },
     "added": [],
-    "removed": 0,
-    "total": 1151
-  },
-  {
-    "date": "2026-12-28",
-    "versions": {
-      "agentic-vault": [
-        "v0.86.0",
-        "v0.90.0"
-      ]
-    },
-    "added": [
-      "arxiv:2507.15715",
-      "arxiv:2611.35443",
-      "arxiv:2611.35619",
-      "doi:10.1007/s10686-012-9296-z",
-      "doi:10.1016/j.softx.2021.100677",
-      "github:dagster-io/dagster",
-      "github:gwpy/gwpy"
-    ],
     "removed": 0,
     "total": 1151
   }
