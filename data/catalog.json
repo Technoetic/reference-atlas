@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T02:57:32+00:00",
+  "updatedAt": "2027-01-02T03:05:15+00:00",
   "terms": {
     "license": "MIT",
     "url": "https://github.com/Technoetic/reference-atlas/blob/main/docs/data.md#terms",
@@ -307,23 +307,23 @@
     "provenance": "데이터 계보·출처"
   },
   "counts": {
-    "paper": 531,
-    "project": 331,
-    "article": 337,
+    "paper": 543,
+    "project": 340,
+    "article": 345,
     "format": 157,
-    "total": 1356,
+    "total": 1385,
     "shared": 166,
-    "citations": 2574
+    "citations": 2618
   },
   "countsByPlugin": {
     "agentic-vault": {
       "paper": 138,
       "project": 97,
-      "article": 85,
+      "article": 86,
       "format": 17,
-      "total": 337,
+      "total": 338,
       "shared": 85,
-      "citations": 672
+      "citations": 673
     },
     "semantic-crosscheck": {
       "paper": 102,
@@ -336,21 +336,21 @@
     },
     "node-pg-defense": {
       "paper": 56,
-      "project": 73,
-      "article": 130,
+      "project": 74,
+      "article": 133,
       "format": 68,
-      "total": 327,
+      "total": 331,
       "shared": 74,
-      "citations": 446
+      "citations": 451
     },
     "decision-router": {
-      "paper": 123,
-      "project": 43,
-      "article": 20,
+      "paper": 126,
+      "project": 45,
+      "article": 21,
       "format": 4,
-      "total": 190,
+      "total": 196,
       "shared": 45,
-      "citations": 315
+      "citations": 323
     },
     "epcis": {
       "paper": 61,
@@ -362,22 +362,22 @@
       "citations": 208
     },
     "bqa": {
-      "paper": 60,
-      "project": 29,
-      "article": 34,
+      "paper": 62,
+      "project": 30,
+      "article": 35,
       "format": 21,
-      "total": 144,
+      "total": 148,
       "shared": 30,
-      "citations": 219
+      "citations": 227
     },
     "agent-cli-kit": {
-      "paper": 60,
-      "project": 19,
-      "article": 63,
+      "paper": 67,
+      "project": 24,
+      "article": 65,
       "format": 36,
-      "total": 178,
+      "total": 192,
       "shared": 55,
-      "citations": 273
+      "citations": 295
     }
   },
   "cited": [
@@ -6081,6 +6081,86 @@
     },
     {
       "keys": [
+        "url:https://platform.opentargets.org/"
+      ],
+      "title": "https://platform.opentargets.org/",
+      "reason": "service",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 275,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L275"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-126196"
+      ],
+      "title": "https://www.cve.org/CVERecord?id=CVE-2026-126196",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 215,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L215"
+            },
+            {
+              "file": "CHANGELOG.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/CHANGELOG.md#L9"
+            },
+            {
+              "file": "README.en.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/README.en.md#L19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
+        "cve:CVE-2026-126197"
+      ],
+      "title": "https://www.cve.org/CVERecord?id=CVE-2026-126197",
+      "reason": "vulnerability",
+      "see": null,
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 215,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L215"
+            },
+            {
+              "file": "README.en.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/README.en.md#L19"
+            },
+            {
+              "file": "README.md",
+              "line": 22,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/README.md#L22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "keys": [
         "name:ecma 262",
         "url:https://ecma-international.org/publications-and-standards/standards/ecma-262",
         "url:https://tc39.es/ecma262"
@@ -6561,6 +6641,43 @@
               "line": 62,
               "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L62",
               "excerpt": "- Agent Skills specification: https://agentskills.io/specification — `SKILL.md` frontmatter constraints (name ≤64 matching directory, description ≤1024, body ≤500 lines recommended)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://doc4.ai/v/9VnNgj",
+      "kind": "article",
+      "title": "AI 해킹 방어 90일의 기록",
+      "url": "https://doc4.ai/v/9VnNgj",
+      "year": null,
+      "summary": "AI 해킹 방어 운영 경험을 정리한 기록 문서",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "url:https://doc4.ai/v/9VnNgj"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "자체 점검 주제와 훈련 목표를 운영 기록 대조에 쓰고, 공유 IP 사례를 참고해 정상 요청 오탐을 따로 집계합니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 7,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L7",
+              "excerpt": "- [AI3, AI 해킹 방어 90일의 기록, 79쪽](https://doc4.ai/v/9VnNgj#79)의 16개 자체 점검 주제와 훈련 목표를 운영 기록 대조에 사용했다. [30~31쪽](https://doc4.ai/v/9VnNgj#30)의 공유 IP 사례를 참고해 정상 요청 오탐을 별도로 집계한다. 입력 형식과 판정 방법은 이 프로젝트가 정했다."
+            },
+            {
+              "file": "docs/operations.md",
+              "line": 40,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/operations.md#L40",
+              "excerpt": "번호는 [AI3 자체 점검표](https://doc4.ai/v/9VnNgj#79)의 순서입니다. 아래 필드와 대조 방식은 이 도구의 구현 기준입니다. 먼저 담당자가 각 범위와 기간을 확정한 후 해당 범위에서 수집한 기록 전체를 넣어야 합니다."
             }
           ]
         }
@@ -8314,6 +8431,37 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/804ae7781dec50043aed88322583c76727fb792c/assets/adapters/deny-guard/guide.md#L333",
               "excerpt": "- Claude Code 도구 참조(`code.claude.com/docs/en/tools-reference`): 도구 이름은 훅 matcher에 쓰는 글자이고, `Monitor`는 명령을 백그라운드에서 실행하며 Bash와 같은 권한 규칙을 쓰고(Windows에서는 Git Bash가 있어야 한다), WebSocket 감시는 `command` 대신 `ws`를 받는다. …",
               "lineEnd": 334
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://code.claude.com/docs/en/memory",
+      "kind": "article",
+      "title": "Claude Code memory documentation",
+      "url": "https://code.claude.com/docs/en/memory",
+      "year": null,
+      "summary": "Claude Code의 자동 기억이 동작하는 방식을 적은 공식 문서",
+      "tags": [
+        "에이전트 기억·검색"
+      ],
+      "keys": [
+        "url:https://code.claude.com/docs/en/memory"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agentic-vault",
+          "role": "reference",
+          "status": "background",
+          "purpose": "자동 기억과 이 저장소의 기억 방식을 견주는 표의 근거로 공식 문서를 읽고 적었습니다.",
+          "evidence": [
+            {
+              "file": "README.md",
+              "line": 99,
+              "url": "https://github.com/Technoetic/agentic-vault/blob/804ae7781dec50043aed88322583c76727fb792c/README.md#L99",
+              "excerpt": "Claude Code에는 자동 기억이 들어 있다. 표에서 자동 기억 쪽은 [공식 문서](https://code.claude.com/docs/en/memory)를 2026-12-31에 읽고 적었다."
             }
           ]
         }
@@ -11756,6 +11904,38 @@
       ]
     },
     {
+      "id": "url:https://datatracker.ietf.org/doc/draft-ni-oauth-batch-authorization-delegation",
+      "kind": "article",
+      "title": "draft-ni-oauth-batch-authorization-delegation",
+      "url": "https://datatracker.ietf.org/doc/draft-ni-oauth-batch-authorization-delegation",
+      "year": null,
+      "summary": "묶음 인가 위임을 다루는 IETF 초안",
+      "tags": [
+        "에이전트 보안",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "url:https://datatracker.ietf.org/doc/draft-ni-oauth-batch-authorization-delegation"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "may_act 검증과 묶음 토큰 거부를 선택 기능으로 구현하는 근거로 삼았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 221,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L221",
+              "excerpt": "- **IETF `draft-ni-oauth-batch-authorization-delegation-01`** (`may_act` / batch-token RS refusal): https://datatracker.ietf.org/doc/draft-ni-oauth-batch-authorization-delegation/ — opt-in `may_act` validation in `validateAuthorizationDetails()` and `forbidBatchTokenAtRs` in …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens",
       "kind": "article",
       "title": "draft-niyikiza-oauth-attenuating-agent-tokens-02 - Attenuating Authorization Tokens for Agentic Delegation Chains",
@@ -11784,6 +11964,38 @@
               "line": 191,
               "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L191",
               "excerpt": "- **IETF `draft-niyikiza-oauth-attenuating-agent-tokens-02`** (2026-10-27): https://datatracker.ietf.org/doc/draft-niyikiza-oauth-attenuating-agent-tokens/ — offline-verifiable attenuating authorization tokens profiling RFC 9396 RAR (`validateAttenuatedRarChain()`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure",
+      "kind": "article",
+      "title": "draft-watts-oauth-agent-revocation-closure",
+      "url": "https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure",
+      "year": null,
+      "summary": "에이전트 권한 철회의 마무리를 다루는 IETF 초안",
+      "tags": [
+        "에이전트 보안",
+        "암호·통신 규약"
+      ],
+      "keys": [
+        "url:https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "권한 세대 철회를 세 값으로 정직하게 보고하는 방식을 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 220,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L220",
+              "excerpt": "- **IETF `draft-watts-oauth-agent-revocation-closure-04`**: https://datatracker.ietf.org/doc/draft-watts-oauth-agent-revocation-closure/ — authority-epoch revocation closure with honest 3-value `CLOSED | PARTIAL | UNKNOWN` receipts and descendant cascade (`createAuthorityEpochRegistry()`, …"
             }
           ]
         }
@@ -11889,6 +12101,37 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/804ae7781dec50043aed88322583c76727fb792c/docs/releases/v0.43.0.md#L342",
               "excerpt": "- [Evaluating Context Compression for AI Agents](https://factory.com/news/evaluating-compression), published 2025-12-16: probe kinds. It is a vendor post on its own product, and it scores model answers, which the offline evaluator here does not.",
               "lineEnd": 344
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://expressjs.com/en/guide/behind-proxies.html",
+      "kind": "article",
+      "title": "Express behind proxies guide",
+      "url": "https://expressjs.com/en/guide/behind-proxies.html",
+      "year": null,
+      "summary": "프록시 뒤에서 Express의 신뢰 설정을 다루는 공식 안내",
+      "tags": [
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "url:https://expressjs.com/en/guide/behind-proxies.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "background",
+          "purpose": "프록시 신뢰 설정을 잘못 두면 생기는 우회를 막는 점검의 근거로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L9",
+              "excerpt": "- [Express 프록시 신뢰 설정](https://expressjs.com/en/guide/behind-proxies.html), [OWASP 비밀번호 복구 지침](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html), [비밀 관리 지침](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), [API 자원 소비 제한](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)을 전달 헤더 처리, 일회성 검증, 키 관리와 비용 한도 설계에 참고했다."
             }
           ]
         }
@@ -13419,6 +13662,37 @@
       ]
     },
     {
+      "id": "url:https://ir-measur.es/en/latest/measures.html",
+      "kind": "article",
+      "title": "ir-measures measures documentation",
+      "url": "https://ir-measur.es/en/latest/measures.html",
+      "year": null,
+      "summary": "정보 검색 평가 지표를 정리한 문서",
+      "tags": [
+        "모델 평가"
+      ],
+      "keys": [
+        "url:https://ir-measur.es/en/latest/measures.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "background",
+          "purpose": "판정 범위 보고를 포함한 평가 지표 정의의 참고로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 271,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L271",
+              "excerpt": "| [NIST trec_eval](https://github.com/usnistgov/trec_eval) · [ir-measures](https://ir-measur.es/en/latest/measures.html) | Evaluation reference: explicitly report judgment coverage, not merely ranking scores. | `judgment_audit` counts judged and unjudged candidates. No upstream code or data copied. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "url:https://docs.jj-vcs.dev/latest/guides/divergence",
       "kind": "article",
       "title": "Jujutsu docs — Divergent changes",
@@ -14361,6 +14635,44 @@
               "line": 1094,
               "url": "https://github.com/Technoetic/agentic-vault/blob/804ae7781dec50043aed88322583c76727fb792c/docs/memory-evaluation.md#L1094",
               "excerpt": "- NIST/SEMATECH e-Handbook of Statistical Methods, http://www.itl.nist.gov/div898/handbook/, 2026-10-30(접속일): §6.2.2의 LTPD·소비자 위험·OC 곡선 정의를 [실제 볼트 표본 감사](#실제-볼트-표본-감사초기하-정확-상한)의 `plan`(`strict_ltpd_sample_size`·`--oc`)에 썼다. §6.2.3.2의 이항 근사 두 점 설계는 N이 n보다 매우 크다는 전제라 쓰지 않았다. 쪽에는 날짜 표기가 없고 핸드북 첫 화면의 마지막 갱신일은 2022-04-27이다. …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",
+      "kind": "article",
+      "title": "NIST/SEMATECH e-Handbook: statistical control of a measurement process",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",
+      "year": null,
+      "summary": "측정 과정의 통계적 관리를 다루는 NIST 핸드북 절",
+      "tags": [
+        "바코드 품질·판독",
+        "통계·실험 설계"
+      ],
+      "keys": [
+        "url:https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "background",
+          "purpose": "관리되는 기준 측정과 편향, 변동을 가르는 근거로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 159,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/references.md#L159",
+              "excerpt": "125. **NIST/SEMATECH e-Handbook, statistical control of a measurement process** — https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm — Distinguish controlled reference measurement, bias, and variability from unverified observations."
+            },
+            {
+              "file": "docs/statistical-comparison.md",
+              "line": 38,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/statistical-comparison.md#L38",
+              "excerpt": "[NIST 측정 관리](https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm), [BioQ 측정 근거](https://bioq.bio/docs), [AstroQ 대조군 계약](https://astroq.ai3discovery.com/docs), [배치 효과 논문](https://arxiv.org/abs/2612.29045), [영상 평가 논문](https://arxiv.org/abs/2612.36374) 및 [statsmodels 대응·층화표](https://github.com/statsmodels/statsmodels/blob/main/statsmodels/stats/contingency_tables.py)의 평가 설계만 참고했습니다. 새 라이브러리, 데이터셋, API 또는 자격 증명은 런타임에 포함하지 않습니다."
             }
           ]
         }
@@ -15524,6 +15836,37 @@
               "line": 314,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L314",
               "excerpt": "| 36 | [OWASP Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) | TLS 인증서 체인·호스트명 검증 강제 및 검증 비활성 금지 기준 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "url:https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "kind": "article",
+      "title": "OWASP Forgot Password Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "year": null,
+      "summary": "비밀번호 복구 흐름의 보안 지침을 모은 OWASP 문서",
+      "tags": [
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "url:https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "background",
+          "purpose": "비밀번호 복구 흐름 점검 항목의 근거 지침으로 인용했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 9,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L9",
+              "excerpt": "- [Express 프록시 신뢰 설정](https://expressjs.com/en/guide/behind-proxies.html), [OWASP 비밀번호 복구 지침](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html), [비밀 관리 지침](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), [API 자원 소비 제한](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)을 전달 헤더 처리, 일회성 검증, 키 관리와 비용 한도 설계에 참고했다."
             }
           ]
         }
@@ -28496,6 +28839,39 @@
       ]
     },
     {
+      "id": "arxiv:2612.45640",
+      "kind": "paper",
+      "title": "A Second Look at System One: What Reranking Benchmarks Miss",
+      "url": "https://arxiv.org/abs/2612.45640",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "재정렬 벤치마크가 놓치는 판정 누락을 다룬 연구",
+      "tags": [
+        "모델 평가",
+        "에이전트 기억·검색"
+      ],
+      "keys": [
+        "arxiv:2612.45640"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "background",
+          "purpose": "빠진 판정이 비교를 바꿀 수 있다는 설계 배경으로 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 270,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L270",
+              "excerpt": "| [A Second Look at System One: What Reranking Benchmarks Miss](https://arxiv.org/abs/2612.45640) | Design background: missing judgments can change comparisons; known relevant and needed evidence are different. | `judgment_audit` paired bounds with shared unknown judgments; no judge imputation. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2611.05251",
       "kind": "paper",
       "title": "A semi-autonomous multi-agent pipeline for high-energy astrophysics research with enforced provenance and verifiable self-extension",
@@ -28528,6 +28904,50 @@
               "line": 248,
               "url": "https://github.com/Technoetic/semantic-checker/blob/649766f034e44794ac37a3480e2c60aa88e8400b/docs/references.md#L248",
               "excerpt": "- **강제 프로비넌스 2단 바인딩** ([arXiv:2611.05251](https://arxiv.org/abs/2611.05251), AstroQ 문헌 검색) — 보고 수치와 실행 산출물 건수의 2단 일치 검증을 `disagreement.query_provenance_audit`에 반영했다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.48035",
+      "kind": "paper",
+      "title": "A Shrug in the Log: Dismissive Asides Suppress Safety Checks in Agentic Workflows",
+      "url": "https://arxiv.org/abs/2612.48035",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "무시하는 곁말이 안전 점검을 누르는 현상을 다룬 연구",
+      "tags": [
+        "에이전트 보안"
+      ],
+      "keys": [
+        "arxiv:2612.48035"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "무시하는 곁말을 탐지하는 점검의 근거로 삼았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 227,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L227",
+              "excerpt": "- *A Shrug in the Log: Dismissive Asides Suppress Safety Checks in Agentic Workflows* (`arXiv:2612.48035`): https://arxiv.org/abs/2612.48035 — basis for `detectDismissiveAsides()` (`lib/scrubber.mjs`) and opt-in `detectDismissiveAside` → `PROMPT_DISMISSIVE_ASIDE_BYPASS` (`lib/mcp-pin.mjs`)."
+            },
+            {
+              "file": "README.en.md",
+              "line": 56,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/README.en.md#L56",
+              "excerpt": "… OWASP `ASI01`, Hines et al. (`arXiv:2403.14720`), `arXiv:2612.48035`"
+            },
+            {
+              "file": "README.md",
+              "line": 139,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/README.md#L139",
+              "excerpt": "… OWASP `ASI01`, Hines et al. (`arXiv:2403.14720`), `arXiv:2612.48035`, BioQ `[SEQ1]`·NextRxiv 64 KiB 사전 검사"
             }
           ]
         }
@@ -28988,7 +29408,8 @@
         "통계·실험 설계"
       ],
       "keys": [
-        "arxiv:2103.05331"
+        "arxiv:2103.05331",
+        "url:https://proceedings.mlr.press/v139/kossen21a"
       ],
       "aliases": [],
       "uses": [
@@ -29009,6 +29430,18 @@
               "line": 785,
               "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/deviations.md#L785",
               "excerpt": "### [Active Testing: Sample-Efficient Model Evaluation (arXiv:2103.05331)](https://arxiv.org/abs/2103.05331)"
+            },
+            {
+              "file": "docs/references.md",
+              "line": 272,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L272",
+              "excerpt": "| [Active Testing: Sample-Efficient Model Evaluation](https://proceedings.mlr.press/v139/kossen21a.html) · [jlko/active-testing](https://github.com/jlko/active-testing) | Partial adoption: replay the actual sampling design before interpreting LURE. | `review_evidence` validates a supplied plan against the original pool and selection procedure. |"
+            },
+            {
+              "file": "docs/deviations.md",
+              "line": 861,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/deviations.md#L861",
+              "excerpt": "### [Active Testing: Sample-Efficient Model Evaluation](https://proceedings.mlr.press/v139/kossen21a.html)"
             }
           ]
         }
@@ -31057,6 +31490,44 @@
       ]
     },
     {
+      "id": "arxiv:2612.36374",
+      "kind": "paper",
+      "title": "Benchmark accuracy conceals visual and textual vulnerabilities in vision-language models for pathology",
+      "url": "https://arxiv.org/abs/2612.36374",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "벤치마크 정확도가 가리는 취약성을 다룬 연구",
+      "tags": [
+        "모델 평가"
+      ],
+      "keys": [
+        "arxiv:2612.36374"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "정확성과 견고성 근거를 따로 두는 평가 방식을 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 161,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/references.md#L161",
+              "excerpt": "127. **Han et al. (2026), Benchmark accuracy conceals visual and textual vulnerabilities in vision-language models for pathology** — https://arxiv.org/abs/2612.36374 — Separate correctness and robustness evidence; methodology only, not barcode performance."
+            },
+            {
+              "file": "docs/statistical-comparison.md",
+              "line": 38,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/statistical-comparison.md#L38",
+              "excerpt": "[NIST 측정 관리](https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm), [BioQ 측정 근거](https://bioq.bio/docs), [AstroQ 대조군 계약](https://astroq.ai3discovery.com/docs), [배치 효과 논문](https://arxiv.org/abs/2612.29045), [영상 평가 논문](https://arxiv.org/abs/2612.36374) 및 [statsmodels 대응·층화표](https://github.com/statsmodels/statsmodels/blob/main/statsmodels/stats/contingency_tables.py)의 평가 설계만 참고했습니다. 새 라이브러리, 데이터셋, API 또는 자격 증명은 런타임에 포함하지 않습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2610.36523",
       "kind": "paper",
       "title": "Benchmarking Task Takeover Across Agent Handoffs",
@@ -31422,6 +31893,77 @@
               "line": 73,
               "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/real-image-benchmark.md#L73",
               "excerpt": "[BarBeR 공개 코드](https://github.com/Henvezz95/BarBeR)는 위치 검출과 평가 프로토콜의 참고 자료이며, [Beyond Visual Denoising](https://arxiv.org/abs/2612.27796)의 방법론과 같이 시각적 복원과 최종 목적 지표의 차이를 구분합니다. 어느 자료도 현장 판독률 보증이나 등급 인증으로 해석하지 않습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.32947",
+      "kind": "paper",
+      "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution",
+      "url": "https://arxiv.org/abs/2612.32947",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "기록 삭제로 실패 책임을 지우는 공격을 다룬 연구",
+      "tags": [
+        "에이전트 보안",
+        "데이터 계보·출처"
+      ],
+      "keys": [
+        "arxiv:2612.32947"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "게이트웨이 쪽 외부 완전성 확인 기록으로 기록 삭제를 드러내는 방식을 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 223,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L223",
+              "excerpt": "- *Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution* (`arXiv:2612.32947`): https://arxiv.org/abs/2612.32947 — gateway-side external completeness receipts sealing `{ session_id, total_entries, head_seq, head_hash }` (`signCompletenessReceipt()`, `verifyCompletenessReceipt()`, …"
+            },
+            {
+              "file": "docs/releases/v0.15.0.md",
+              "line": 12,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/releases/v0.15.0.md#L12",
+              "excerpt": "… opt-in `completenessReceipt` validation in `verifyAuditChain()` (`arXiv:2612.32947`); extended `verifyAuditReceiptSignature()` with `pinned` vs … `lib/audit-chain.mjs`, `lib/proxy.mjs`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.38589",
+      "kind": "paper",
+      "title": "Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents",
+      "url": "https://arxiv.org/abs/2612.38589",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "긴 작업 에이전트의 준비 조건을 증명서로 다루는 연구",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "arxiv:2612.38589"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "background",
+          "purpose": "전제 조건은 약속하기 전에 확인할 조건이라는 설계 배경으로 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 268,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L268",
+              "excerpt": "| [Bottleneck Certificates: Counterfactual Distillation for Readiness-Aware Long-Horizon LLM Agents](https://arxiv.org/abs/2612.38589) | Design background: a prerequisite is a condition to check before committing, not proof of successful execution. | `catalog_audit` preserves complete supplied task bundles. |"
             }
           ]
         }
@@ -34781,6 +35323,45 @@
       ]
     },
     {
+      "id": "arxiv:2612.29045",
+      "kind": "paper",
+      "title": "Detecting microplate batch effects during closed-loop experiments in AI self-driving laboratories",
+      "url": "https://arxiv.org/abs/2612.29045",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "닫힌 고리 실험에서 배치 효과를 찾는 연구",
+      "tags": [
+        "통계·실험 설계",
+        "과학 데이터"
+      ],
+      "keys": [
+        "arxiv:2612.29045"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "배치 효과와 전처리 평가 설계, 고정 비교 층의 방식을 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 160,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/references.md#L160",
+              "excerpt": "… (2026), Detecting microplate batch effects during closed-loop experiments in AI self-driving laboratories** — https://arxiv.org/abs/2612.29045 — Batch effect and preprocessing evaluation design; fixed comparable strata and raw outcomes retained, no biological data or algorithms imported."
+            },
+            {
+              "file": "docs/statistical-comparison.md",
+              "line": 38,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/statistical-comparison.md#L38",
+              "excerpt": "[NIST 측정 관리](https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm), [BioQ 측정 근거](https://bioq.bio/docs), [AstroQ 대조군 계약](https://astroq.ai3discovery.com/docs), [배치 효과 논문](https://arxiv.org/abs/2612.29045), [영상 평가 논문](https://arxiv.org/abs/2612.36374) 및 [statsmodels 대응·층화표](https://github.com/statsmodels/statsmodels/blob/main/statsmodels/stats/contingency_tables.py)의 평가 설계만 참고했습니다. 새 라이브러리, 데이터셋, API 또는 자격 증명은 런타임에 포함하지 않습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2007.08292",
       "kind": "paper",
       "title": "Detecting Optimization Bugs in Database Engines via Non-Optimizing Reference Engine Construction",
@@ -35514,6 +36095,45 @@
               "line": 93,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L93",
               "excerpt": "| 58 · 임계 ML-DSA(로드맵) | [ePrint 2026/013 — Efficient Threshold ML-DSA](https://eprint.iacr.org/2026/013) · [arXiv:2601.20917 — FIPS 204-Compatible Threshold ML-DSA via Shamir Nonce DKG](https://arxiv.org/abs/2601.20917) | Nonce DKG·프로액티브 리프레시 가정이 필요하므로 FIPS 204 단일키 운영 기준선과 분리한 감시 항목으로만 기록(통제 통과 조건으로 승격하지 않음) |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.20944/preprints202612.2747.v1",
+      "kind": "paper",
+      "title": "Empirical Analysis of Tool Observation Lifetime and Caching in LLM Agent Sessions",
+      "url": "https://doi.org/10.20944/preprints202612.2747.v1",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "도구 관찰의 수명과 캐싱을 실증한 연구",
+      "tags": [
+        "에이전트 기억·검색"
+      ],
+      "keys": [
+        "doi:10.20944/preprints202612.2747.v1",
+        "url:https://www.preprints.org/manuscript/202612.2747/v1"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "묶음 LRU 축출로 압축 비용을 줄이는 방식을 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 231,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L231",
+              "excerpt": "… Empirical Analysis of Tool Observation Lifetime and Caching in LLM Agent Sessions* (`doi:10.20944/preprints202612.2747.v1`): https://www.preprints.org/manuscript/202612.2747/v1 — Batch-LRU eviction (85% → 50% compaction) and budget-aware handle-stub admission gate (`createObservationCache()` in …"
+            },
+            {
+              "file": "docs/releases/v0.15.0.md",
+              "line": 21,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/releases/v0.15.0.md#L21",
+              "excerpt": "… + budget-aware handle-stub admission gate, `doi:10.20944/preprints202612.2747.v1`) and lossless `COLUMNAR_FOLD_SCHEMA` / `foldRepeatedRows()` / … `lib/read-result.mjs`, `lib/compact.mjs`"
             }
           ]
         }
@@ -40029,6 +40649,45 @@
       ]
     },
     {
+      "id": "doi:10.21203/rs.3.rs-12057916/v1",
+      "kind": "paper",
+      "title": "MEDISLICE: Causal Slicing for Post-Hoc Forensics over Agent Audit Chains",
+      "url": "https://doi.org/10.21203/rs.3.rs-12057916/v1",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "에이전트 감사 사슬을 인과적으로 잘라 보는 연구",
+      "tags": [
+        "데이터 계보·출처",
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "doi:10.21203/rs.3.rs-12057916/v1"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "결정적 역방향 인과 슬라이싱의 근거로 삼았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 228,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L228",
+              "excerpt": "- *MEDISLICE: Causal Slicing for Post-Hoc Forensics over Agent Audit Chains* (`doi:10.21203/rs.3.rs-12057916/v1`): https://www.researchsquare.com/article/rs-12057916/v1 — deterministic backward causal slicing (`sliceCausalChain()` in `lib/policy-replay.mjs`)."
+            },
+            {
+              "file": "docs/releases/v0.15.0.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/releases/v0.15.0.md#L19",
+              "excerpt": "… slicing over JSONL audit chains, `doi:10.21203/rs.3.rs-12057916/v1`) and `GUARD_PLACEMENT_SCHEMA` / `rankGuardPlacement()` (Perron-eigenvector … `lib/policy-replay.mjs`"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2605.12477",
       "kind": "paper",
       "title": "MEME: Multi-entity & Evolving Memory Evaluation",
@@ -42648,6 +43307,44 @@
       ]
     },
     {
+      "id": "arxiv:2612.47747",
+      "kind": "paper",
+      "title": "Placement, Not Variance: Spectral Guard Placement in Multi-Agent Tool Graphs",
+      "url": "https://arxiv.org/abs/2612.47747",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "도구 그래프에서 감시 지점 배치를 다룬 연구",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "arxiv:2612.47747"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "고유벡터 중심성으로 감시 배치 순위를 매기는 방식을 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 229,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L229",
+              "excerpt": "- *Placement, Not Variance: Spectral Guard Placement in Multi-Agent Tool Graphs* (`arXiv:2612.47747`): https://arxiv.org/abs/2612.47747 — Perron-eigenvector guard placement ranking (`rankGuardPlacement()` in `lib/policy-replay.mjs`)."
+            },
+            {
+              "file": "docs/releases/v0.15.0.md",
+              "line": 19,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/releases/v0.15.0.md#L19",
+              "excerpt": "… and `GUARD_PLACEMENT_SCHEMA` / `rankGuardPlacement()` (Perron-eigenvector spectral guard placement, `arXiv:2612.47747`) … `lib/policy-replay.mjs`"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2604.25345",
       "kind": "paper",
       "title": "Plausible but Wrong: A case study on Agentic Failures in Astrophysical Workflows",
@@ -43459,6 +44156,45 @@
               "url": "https://github.com/Technoetic/agentic-vault/blob/804ae7781dec50043aed88322583c76727fb792c/docs/memory-stage-evaluation.md#L50",
               "excerpt": "디자인 참고: [티타임즈의 미래 기억과 침묵 사례](https://www.youtube.com/watch?v=PDHSgAsz_IE&t=1966s), [Prospective Memory for Proactive LLM Agents](https://arxiv.org/abs/2611.05731). 영상이나 논문의 실험을 재현한 것이 아니다. 입력의 출처 진실성, 실제 시간, 알림 전달, 권한 또는 현장 성능은 검증하지 않는다. 기존 Vault 검색을 비교 측정한 결과가 아니다. 새 액션·스케줄러·알림·네트워크 호출·볼트 쓰기는 없다.",
               "lineEnd": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.48936",
+      "kind": "paper",
+      "title": "ProtoGuard: Deterministic Protocol Enforcement for Agentic Systems",
+      "url": "https://arxiv.org/abs/2612.48936",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "결정적 상태 기계로 에이전트 규약을 강제하는 연구",
+      "tags": [
+        "에이전트 설계·운영",
+        "정형 검증·증명"
+      ],
+      "keys": [
+        "arxiv:2612.48936"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "전달 전 결정적 규약 게이트의 근거로 삼았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 222,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L222",
+              "excerpt": "- *ProtoGuard: Deterministic Protocol Enforcement for Agentic Systems* (`arXiv:2612.48936`): https://arxiv.org/abs/2612.48936 — deterministic finite-state machine pre-delivery gate (`createProtocolGate()` in `lib/task-auth.mjs`, wired as opt-in `protocolGate` into `createCapabilitySession()` and …"
+            },
+            {
+              "file": "docs/releases/v0.15.0.md",
+              "line": 18,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/releases/v0.15.0.md#L18",
+              "excerpt": "… and deterministic FSM validator `createProtocolGate()` (`arXiv:2612.48936`), wired opt-in into both `createCapabilitySession()` and … `lib/task-auth.mjs`, `lib/proxy.mjs`"
             }
           ]
         }
@@ -44845,6 +45581,39 @@
               "line": 105,
               "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/standards-and-math.md#L105",
               "excerpt": "… `detectPeriodic1Norm` solves weighted 1-norm (L1) IRLS trigonometric regression (`arXiv:2405.12324`) with seeded permutation null and window-aliasing warning so sporadic extreme bursts cannot mask or spoof hardware periodicity. …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.40035",
+      "kind": "paper",
+      "title": "Robust Calibration of Interactive Verification Systems for LLM Agents",
+      "url": "https://arxiv.org/abs/2612.40035",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "상호작용 검증 시스템의 보정을 다룬 연구",
+      "tags": [
+        "모델 평가",
+        "통계·실험 설계"
+      ],
+      "keys": [
+        "arxiv:2612.40035"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "compared",
+          "purpose": "분포 위협 모형의 가정이 아직 서지 않아 향후 연구로만 두고 넣지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 274,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L274",
+              "excerpt": "| [Robust Calibration of Interactive Verification Systems for LLM Agents](https://arxiv.org/abs/2612.40035) | Future research only: its distributional threat model requires explicit assumptions not established by these fixtures. | No algorithm imported. |"
             }
           ]
         }
@@ -49650,6 +50419,44 @@
       ]
     },
     {
+      "id": "arxiv:2612.48948",
+      "kind": "paper",
+      "title": "When a Second Look Helps Tool-Using Agents",
+      "url": "https://arxiv.org/abs/2612.48948",
+      "year": 2026,
+      "yearBasis": "published",
+      "summary": "도구 사용 전 두 번째 확인이 돕는 경우를 다룬 연구",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "arxiv:2612.48948"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "실행 전 구조화된 확인 결과를 만드는 계약의 근거로 삼았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 230,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L230",
+              "excerpt": "- *When a Second Look Helps Tool-Using Agents* (`arXiv:2612.48948`): https://arxiv.org/abs/2612.48948 — structured `pre_execution_check: { ok, confirm_allowed, rejection_reasons, fix_hints }` in `buildDryRunConfirmContract()` (`lib/idempotency.mjs`)."
+            },
+            {
+              "file": "docs/releases/v0.15.0.md",
+              "line": 20,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/releases/v0.15.0.md#L20",
+              "excerpt": "… (`lib/mcp-pin.mjs`); added structured `pre_execution_check` (`rejection_reasons`, `fix_hints`) to `buildDryRunConfirmContract()` (`arXiv:2612.48948`) … `lib/scrubber.mjs`, `lib/mcp-pin.mjs`, `lib/idempotency.mjs`"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "arxiv:2607.17937",
       "kind": "paper",
       "title": "When and How Context Rot Appears in Coding Agents: A White-Box Study of Agent Skills in Code Auditing",
@@ -51077,6 +51884,37 @@
       ]
     },
     {
+      "id": "github:agentic-community/mcp-gateway-registry",
+      "kind": "project",
+      "title": "agentic-community/mcp-gateway-registry",
+      "url": "https://github.com/agentic-community/mcp-gateway-registry",
+      "year": null,
+      "summary": "MCP 게이트웨이 등록을 다루는 공개 저장소",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "github:agentic-community/mcp-gateway-registry"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "게이트웨이 등록 구조 패턴만 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 234,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L234",
+              "excerpt": "- **`NVIDIA/SkillEvaluator`** (https://github.com/NVIDIA/SkillEvaluator) & **`agentic-community/mcp-gateway-registry`** (https://github.com/agentic-community/mcp-gateway-registry) (architectural patterns only, zero runtime dependency): skill collection duplicate/trigger-overlap & 3-host harness …"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:ai-secure/agentpoison",
       "kind": "project",
       "title": "AI-secure/AgentPoison",
@@ -51239,6 +52077,37 @@
               "line": 59,
               "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L59",
               "excerpt": "| [ai3inc/opentoolsearch](https://github.com/ai3inc/opentoolsearch) | Model family & retrieval reference (0.6B embed/rerank ecosystem) | `decision_router/providers.py` (`EMBED`, `RERANK`), `decision_router/catalog.py` |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:ai3inc/redme-shield",
+      "kind": "project",
+      "title": "ai3inc/redme-shield",
+      "url": "https://github.com/ai3inc/redme-shield",
+      "year": null,
+      "summary": "전용 경로와 차단 범위를 다루는 방어 도구 저장소",
+      "tags": [
+        "데이터베이스 보안"
+      ],
+      "keys": [
+        "github:ai3inc/redme-shield"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "node-pg-defense",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "전용 경로, 적용 전 관찰, 정확한 차단 범위와 즉시 해제 방식을 운영 안내에서 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 8,
+              "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L8",
+              "excerpt": "- [Redme Shield](https://github.com/ai3inc/redme-shield)의 [운영 안내](https://github.com/ai3inc/redme-shield/blob/ab7fde342e44f29926bb862de6cdb590e4c88a84/docs/guide.md)에서 전용 경로, 적용 전 관찰, 정확한 차단 범위와 즉시 해제 방식을 참고했다. 식별은 호출 앱에 맡기고 외부 통신 없이 구현했다. 외부 코드, 정책 목록, 성능 수치는 포함하지 않았다."
             }
           ]
         }
@@ -55252,6 +56121,37 @@
       ]
     },
     {
+      "id": "github:google/or-tools",
+      "kind": "project",
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "year": null,
+      "summary": "제약 충족과 최적화를 푸는 공개 도구 모음",
+      "tags": [
+        "코드 분석·개발 도구"
+      ],
+      "keys": [
+        "github:google/or-tools"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "background",
+          "purpose": "개수와 바이트 제약을 함께 만족해야 한다는 설계 배경으로만 참고하고 솔버는 가져오지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 269,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L269",
+              "excerpt": "| [Google OR-Tools (Apache-2.0)](https://github.com/google/or-tools) | Design background: count and byte constraints must be satisfied together; no solver or dependency is imported. | `catalog_audit` deterministic proposal guard; no optimality claim. |"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:google/osv-scanner",
       "kind": "project",
       "title": "google/osv-scanner",
@@ -55644,6 +56544,37 @@
               "line": 289,
               "url": "https://github.com/Technoetic/semantic-checker/blob/649766f034e44794ac37a3480e2c60aa88e8400b/docs/references.md#L289",
               "excerpt": "- **SQLution (Haoran Ding et al., PVLDB 20(4) 2026-12, arXiv:2611.28516, Apache-2.0)** — [https://arxiv.org/abs/2611.28516](https://arxiv.org/abs/2611.28516), [haoran-ding/SQLution](https://github.com/haoran-ding/SQLution). …"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:headroomlabs-ai/headroom",
+      "kind": "project",
+      "title": "headroomlabs-ai/headroom",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "year": null,
+      "summary": "문맥 사용량을 줄이는 공개 도구",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "github:headroomlabs-ai/headroom"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "손실 없는 압축 구조 패턴만 가져오고 런타임 의존성은 두지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 233,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L233",
+              "excerpt": "- **`rtk-ai/rtk`** (https://github.com/rtk-ai/rtk) & **`headroomlabs-ai/headroom`** (https://github.com/headroomlabs-ai/headroom) (architectural pattern only, zero runtime dependency): lossless columnar JSON array folding (`foldRepeatedRows()` / `unfoldRepeatedRows()` in `lib/compact.mjs`)."
             }
           ]
         }
@@ -57627,6 +58558,37 @@
       ]
     },
     {
+      "id": "github:microsoft/agent-governance-toolkit",
+      "kind": "project",
+      "title": "microsoft/agent-governance-toolkit",
+      "url": "https://github.com/microsoft/agent-governance-toolkit",
+      "year": null,
+      "summary": "에이전트 운영 통제를 모은 공개 도구 모음",
+      "tags": [
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "github:microsoft/agent-governance-toolkit"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "즉시 세션을 끊는 지역 킬 스위치 같은 구조 패턴만 가져왔습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 224,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L224",
+              "excerpt": "- **`microsoft/agent-governance-toolkit`** (MIT, architectural pattern only, zero runtime dependency): https://github.com/microsoft/agent-governance-toolkit — instant local session kill switch (`session.kill(reason)` / `session.isKilled()`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:microsoft/pict",
       "kind": "project",
       "title": "microsoft/pict",
@@ -58371,6 +59333,38 @@
               "line": 45,
               "url": "https://github.com/Technoetic/agentic-vault/blob/804ae7781dec50043aed88322583c76727fb792c/docs/releases/v0.45.1.md#L45",
               "excerpt": "| [RULER, COLM 2024](https://arxiv.org/html/2404.06654v3) · [NVIDIA/RULER](https://github.com/NVIDIA/RULER/tree/db43f92ff634bbce1c33d1fb15858aec4bba509a) | Apache-2.0 코드가 공개된 합성 길이·복수 값·변수 연결 평가. 이 버전은 원본 합성 기록과 실제 recall 경로로 응용하며 코드·외부 데이터는 복사하지 않음 | 공개 대장과 조사한 기존 기록에서 미발견. `hsiehjackson/RULER`는 이전 주소, 규칙 배포 도구 `intellectronica/ruler`와 다름 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:nvidia/skillevaluator",
+      "kind": "project",
+      "title": "nvidia/skillevaluator",
+      "url": "https://github.com/nvidia/skillevaluator",
+      "year": null,
+      "summary": "에이전트 스킬의 품질을 평가하는 공개 도구",
+      "tags": [
+        "모델 평가",
+        "에이전트 설계·운영"
+      ],
+      "keys": [
+        "github:nvidia/skillevaluator"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "스킬 평가 구조 패턴만 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 234,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L234",
+              "excerpt": "- **`NVIDIA/SkillEvaluator`** (https://github.com/NVIDIA/SkillEvaluator) & **`agentic-community/mcp-gateway-registry`** (https://github.com/agentic-community/mcp-gateway-registry) (architectural patterns only, zero runtime dependency): skill collection duplicate/trigger-overlap & 3-host harness …"
             }
           ]
         }
@@ -61620,6 +62614,38 @@
       ]
     },
     {
+      "id": "github:rtk-ai/rtk",
+      "kind": "project",
+      "title": "rtk-ai/rtk",
+      "url": "https://github.com/rtk-ai/rtk",
+      "year": null,
+      "summary": "도구 출력을 줄여 주는 공개 도구",
+      "tags": [
+        "에이전트 설계·운영",
+        "데이터 형식·문자"
+      ],
+      "keys": [
+        "github:rtk-ai/rtk"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "agent-cli-kit",
+          "role": "reference",
+          "status": "partial",
+          "purpose": "손실 없는 열 방향 JSON 배열 접기 같은 구조 패턴만 가져왔습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 233,
+              "url": "https://github.com/Technoetic/cli-kit/blob/a41591c416d1d524dc1b7debd13a9c0e139d3984/docs/references.md#L233",
+              "excerpt": "- **`rtk-ai/rtk`** (https://github.com/rtk-ai/rtk) & **`headroomlabs-ai/headroom`** (https://github.com/headroomlabs-ai/headroom) (architectural pattern only, zero runtime dependency): lossless columnar JSON array folding (`foldRepeatedRows()` / `unfoldRepeatedRows()` in `lib/compact.mjs`)."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:rudof-project/rudof",
       "kind": "project",
       "title": "rudof-project/rudof",
@@ -62793,6 +63819,43 @@
       ]
     },
     {
+      "id": "github:statsmodels/statsmodels",
+      "kind": "project",
+      "title": "statsmodels/statsmodels",
+      "url": "https://github.com/statsmodels/statsmodels",
+      "year": null,
+      "summary": "통계 모형과 검정을 구현한 공개 라이브러리",
+      "tags": [
+        "통계·실험 설계"
+      ],
+      "keys": [
+        "github:statsmodels/statsmodels"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "bqa",
+          "role": "reference",
+          "status": "background",
+          "purpose": "층화·짝지은 이진 비교의 참고로만 쓰고 런타임 의존성은 두지 않았습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 162,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/references.md#L162",
+              "excerpt": "128. **statsmodels contingency tables** — https://github.com/statsmodels/statsmodels/blob/main/statsmodels/stats/contingency_tables.py — Reference for stratified and matched binary comparisons; no runtime dependency."
+            },
+            {
+              "file": "docs/statistical-comparison.md",
+              "line": 38,
+              "url": "https://github.com/Technoetic/bqa/blob/809e90386f6fbe9ae26061279b08656e4df9864e/docs/statistical-comparison.md#L38",
+              "excerpt": "[NIST 측정 관리](https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm), [BioQ 측정 근거](https://bioq.bio/docs), [AstroQ 대조군 계약](https://astroq.ai3discovery.com/docs), [배치 효과 논문](https://arxiv.org/abs/2612.29045), [영상 평가 논문](https://arxiv.org/abs/2612.36374) 및 [statsmodels 대응·층화표](https://github.com/statsmodels/statsmodels/blob/main/statsmodels/stats/contingency_tables.py)의 평가 설계만 참고했습니다. 새 라이브러리, 데이터셋, API 또는 자격 증명은 런타임에 포함하지 않습니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "github:stripe/pg-schema-diff",
       "kind": "project",
       "title": "stripe/pg-schema-diff",
@@ -63948,6 +65011,37 @@
               "line": 235,
               "url": "https://github.com/Technoetic/node-pg-defense/blob/2b57a6d60227e3009e9dbc41243492d1afb28c1d/docs/references.md#L235",
               "excerpt": "| 46 | [OpenSSL FIPS Provider 3.5.9 (CMVP #5586)](https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html) · [CMVP #5586 Security Policy PDF](https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5586.pdf) · [OpenSSL 3.5 Releases](https://github.com/openssl/openssl/releases) · [NIST ACVP-Server](https://github.com/usnistgov/ACVP-Server) | FIPS 140-3 검증 모듈(3.5.9 `#5586`)과 OpenSSL 3.5.10 패치 경계 구분 및 ACVP JSON 벡터 검증 하네스 |"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github:usnistgov/trec_eval",
+      "kind": "project",
+      "title": "usnistgov/trec_eval",
+      "url": "https://github.com/usnistgov/trec_eval",
+      "year": null,
+      "summary": "검색 순위 평가 지표를 계산하는 NIST 공개 도구",
+      "tags": [
+        "모델 평가"
+      ],
+      "keys": [
+        "github:usnistgov/trec_eval"
+      ],
+      "aliases": [],
+      "uses": [
+        {
+          "plugin": "decision-router",
+          "role": "reference",
+          "status": "background",
+          "purpose": "순위 점수만이 아니라 판정 범위를 함께 보고하는 평가 기준으로 참고했습니다.",
+          "evidence": [
+            {
+              "file": "docs/references.md",
+              "line": 271,
+              "url": "https://github.com/Technoetic/decision-router/blob/a717463a65751afcc33b6f1c678f112bc5763829/docs/references.md#L271",
+              "excerpt": "| [NIST trec_eval](https://github.com/usnistgov/trec_eval) · [ir-measures](https://ir-measur.es/en/latest/measures.html) | Evaluation reference: explicitly report judgment coverage, not merely ranking scores. | `judgment_audit` counts judged and unjudged candidates. No upstream code or data copied. |"
             }
           ]
         }
