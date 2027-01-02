@@ -3,6 +3,38 @@ export const releases = [
   {
     "date": "2027-01-02",
     "versions": {
+      "agentic-vault": [
+        "v0.93.0",
+        "v0.95.0"
+      ],
+      "semantic-crosscheck": [
+        "v0.68.0",
+        "v0.70.0"
+      ],
+      "node-pg-defense": [
+        "v0.37.0",
+        "v0.40.0"
+      ],
+      "decision-router": [
+        "v0.32.0",
+        "v0.33.0"
+      ],
+      "bqa": [
+        "v0.10.0",
+        "v0.11.0"
+      ],
+      "agent-cli-kit": [
+        "v0.14.0",
+        "v0.15.0"
+      ]
+    },
+    "added": [],
+    "removed": 0,
+    "total": 1351
+  },
+  {
+    "date": "2027-01-02",
+    "versions": {
       "epcis": [
         "v0.19.0",
         "v0.20.0"
@@ -445,38 +477,5 @@ export const releases = [
     ],
     "removed": 0,
     "total": 1151
-  },
-  {
-    "date": "2026-12-28",
-    "versions": {
-      "epcis": [
-        "v0.14.1",
-        "v0.17.0"
-      ]
-    },
-    "added": [
-      "arxiv:0711.0330",
-      "arxiv:1203.0847",
-      "arxiv:2011.12385",
-      "arxiv:2111.04127",
-      "arxiv:2203.04173",
-      "arxiv:2308.05011",
-      "arxiv:2403.14742",
-      "arxiv:2405.12324",
-      "arxiv:2407.14290",
-      "arxiv:2502.15074",
-      "arxiv:2505.06368",
-      "arxiv:2505.09198",
-      "arxiv:2610.04707",
-      "doi:10.14778/3551793.3551830",
-      "doi:10.17487/rfc9901",
-      "github:louisaxel-ambroise/epcis",
-      "github:openepcis/epcis-repository-ce",
-      "github:openepcis/openepcis-document-converter",
-      "github:spotd-com/epcis2.js",
-      "url:https://w3.org/tr/vc-di-bbs"
-    ],
-    "removed": 0,
-    "total": 1144
   }
 ];
