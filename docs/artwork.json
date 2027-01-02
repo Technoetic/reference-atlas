@@ -12282,6 +12282,348 @@
       "sha256": "1b4bcdaf5b320fa697c1f65b419896c23c839e74788efc0a8cc26539ba8df7d5",
       "made": "procedural",
       "idea": "A terraced circular citadel sits light on a flat plate with overlapping bronze shield arcs."
+    },
+    {
+      "number": 1327,
+      "source": "url:https://w3.org/tr/vc-bitstring-status-list",
+      "caption": "PUNCHED BIT RIBBON",
+      "file": "media/cards/card-1327-punched-bit-ribbon.webp",
+      "sha256": "c15893d0ffec23ba5a52d39658ac3d591cbf478733346b13b7f6464aeb81d3ca",
+      "made": "procedural",
+      "idea": "A coiled brass bit ribbon carries raised jade pins and three punched coral slots across an ink anvil."
+    },
+    {
+      "number": 1328,
+      "source": "url:https://w3.org/tr/vc-data-model-2.0",
+      "caption": "TWIN SEAL FOLIO",
+      "file": "media/cards/card-1328-twin-seal-folio.webp",
+      "sha256": "4123cef4d3b26975d6e1a116cf648d825080365ac5d2a58080a8a632935d9783",
+      "made": "procedural",
+      "idea": "Two hinged cream tablets sit inside a lapis frame linked by twin brass clasp rings."
+    },
+    {
+      "number": 1329,
+      "source": "github:digitalbazaar/vc-bitstring-status-list",
+      "caption": "COMPRESSED BIT DRUM",
+      "file": "media/cards/card-1329-compressed-bit-drum.webp",
+      "sha256": "cf17bcf5bd333280fcc85adbe2f6cdf0ac71be1c02cfdfcc31afc641298f6299",
+      "made": "procedural",
+      "idea": "A fluted silver cylinder feeds a dense spool of gold and mint beads into a narrow brass die."
+    },
+    {
+      "number": 1330,
+      "source": "doi:10.21203/rs.3.rs-11293635/v1",
+      "caption": "THE THINNING HERD",
+      "file": "media/cards/card-1330-the-thinning-herd.webp",
+      "sha256": "61f0f28cd7d4d7b5d87b8d6c6aec781c87619dd4ac9454ca97059a0dc9306641",
+      "made": "procedural",
+      "idea": "An outer ring of cream counters shrinks over three stepped arcs until one coral bead stands alone."
+    },
+    {
+      "number": 1331,
+      "source": "arxiv:2612.38116",
+      "caption": "STALE SEAL ALARM",
+      "file": "media/cards/card-1331-stale-seal-alarm.webp",
+      "sha256": "41ec3989136d8047c7b974b2a375962eb6cf35ef43b5f76d882a6033c74a9cda",
+      "made": "procedural",
+      "idea": "A tilted bronze hourglass stands over a severed red wax disc while a brass bezel ticks past zero."
+    },
+    {
+      "number": 1332,
+      "source": "github:transparency-dev/witness",
+      "caption": "QUORUM WITNESS RING",
+      "file": "media/cards/card-1332-quorum-witness-ring.webp",
+      "sha256": "69ce3ddaee5e6f9b1bc8cdeb726c92a5b4fad07d018844dff41997d3240cca62",
+      "made": "procedural",
+      "idea": "Five orbiting brass beacons cast matching gold pins onto a shared central lapis tablet."
+    },
+    {
+      "number": 1333,
+      "source": "github:transparency-dev/tessera",
+      "caption": "TILED APPEND LEDGER",
+      "file": "media/cards/card-1333-tiled-append-ledger.webp",
+      "sha256": "e886173cde712dc94872aa3f86460b3cbb597b1b453f15505024d4f36bce7ca7",
+      "made": "procedural",
+      "idea": "Stepped mosaic tiles of jade and silver climb an ascending terrace anchored by bronze corner posts."
+    },
+    {
+      "number": 1334,
+      "source": "url:https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc",
+      "caption": "HOLDER KEY CLASP",
+      "file": "media/cards/card-1334-holder-key-clasp.webp",
+      "sha256": "3a63dcf0a426bb51138897d4766382f98045bccc5e87f171c9ca0a5d0a985865",
+      "made": "procedural",
+      "idea": "A split ivory array tray reveals two lit tiles while a gold key clasp locks the front edge."
+    },
+    {
+      "number": 1335,
+      "source": "doi:10.1002/jps.2600600629",
+      "caption": "KINETIC CURVE THERMOMETER",
+      "file": "media/cards/card-1335-kinetic-curve-thermometer.webp",
+      "sha256": "88e4db64af3ff64fa591e93963ebbd5810cb33dc590395e0630024ba0ed2084d",
+      "made": "procedural",
+      "idea": "A sweeping ember arc rises above an ice thermal scale marked with graduated silver rings."
+    },
+    {
+      "number": 1336,
+      "source": "url:https://www.usp.org/health-quality-safety/usp-general-chapter-1079-2",
+      "caption": "EXCURSION BUDGET GAUGE",
+      "file": "media/cards/card-1336-excursion-budget-gauge.webp",
+      "sha256": "1f9bf9a389d6c0b9d620d5fad9afb399a0d67c9bb82041005251b0e974e92e00",
+      "made": "procedural",
+      "idea": "A tall translucent ice column holds two glowing coral excursion bands below a brass ceiling stop."
+    },
+    {
+      "number": 1337,
+      "source": "arxiv:2612.41248",
+      "caption": "THE SATELLITE HANDOFF",
+      "file": "media/cards/card-1337-the-satellite-handoff.webp",
+      "sha256": "722ee931a56d21339a1210bac961a3dc85ed1f5b3d58019daf8bdd6a43b78c33",
+      "made": "procedural",
+      "idea": "Two orbital tracks cross an elevated brass meridian where a jade arc steps down to a coral path."
+    },
+    {
+      "number": 1338,
+      "source": "arxiv:2509.13010",
+      "caption": "DRIFTING CALIBRATION ARC",
+      "file": "media/cards/card-1338-drifting-calibration-arc.webp",
+      "sha256": "25e0e1b58a7c6e45fde064958296a48d596c545e8e8310e2b2ace5e000effd80",
+      "made": "procedural",
+      "idea": "A curved silver baseline separates gently from a rose drift curve bridged by four bronze calipers."
+    },
+    {
+      "number": 1339,
+      "source": "arxiv:2204.03091",
+      "caption": "THE QUALITY VETO GATE",
+      "file": "media/cards/card-1339-the-quality-veto-gate.webp",
+      "sha256": "20624e4319acf22f7d5b7891de178c91a25aebc260589481fac5592e0828e98b",
+      "made": "procedural",
+      "idea": "A twin-channel stream passes beneath a raised violet veto shutter that diverts flagged ember beads."
+    },
+    {
+      "number": 1340,
+      "source": "arxiv:2112.05698",
+      "caption": "OUTLIER FILTER SIEVE",
+      "file": "media/cards/card-1340-outlier-filter-sieve.webp",
+      "sha256": "1b24a00aa82d5037fb82c2f8caebd9246763b393a1f0ec682d5c11202d50b773",
+      "made": "procedural",
+      "idea": "Three rogue coral spheres catch on a tiered brass screen while clean mint beads settle beneath."
+    },
+    {
+      "number": 1341,
+      "source": "arxiv:2612.29853",
+      "caption": "UNFORCED BALANCE BEAM",
+      "file": "media/cards/card-1341-unforced-balance-beam.webp",
+      "sha256": "c173e538340ec02fa4681b31e32591dd9bb528227b89ee899fc142dbb58e4ad5",
+      "made": "procedural",
+      "idea": "An honest bronze scale beam tilts unfixed under an unequal load beside an untouched seal block."
+    },
+    {
+      "number": 1342,
+      "source": "arxiv:2611.33282",
+      "caption": "PRECISION OVER FIDELITY",
+      "file": "media/cards/card-1342-precision-over-fidelity.webp",
+      "sha256": "f252360d1e23a7a4f9106034dd2d57b29fa80a929d01a5f104d46d79ccbc4943",
+      "made": "procedural",
+      "idea": "A finely ticked gold micrometer caliper measures a wide frosted ice band of systematic drift."
+    },
+    {
+      "number": 1343,
+      "source": "doi:10.21203/rs.3.rs-11913967/v1",
+      "caption": "CONSERVATION ABACUS",
+      "file": "media/cards/card-1343-conservation-abacus.webp",
+      "sha256": "3bc0bfc76d189d91a684c9283a8834ff6f974864d1cb2ddd53ec6379a515ea54",
+      "made": "procedural",
+      "idea": "Four parallel brass rods hold matching counts of jade, cream, silver and coral beads inside one frame."
+    },
+    {
+      "number": 1344,
+      "source": "doi:10.21203/rs.3.rs-11789905/v1",
+      "caption": "COLLAPSED NAMESPACE FORK",
+      "file": "media/cards/card-1344-collapsed-namespace-fork.webp",
+      "sha256": "2ae6e8c4fe192d0e347eb17376267cbcc603b47855442f4c5d121ab67b33cad9",
+      "made": "procedural",
+      "idea": "Two distinct lapis and olive conduits collide inside a single brass funnel while a red warning ring glows."
+    },
+    {
+      "number": 1345,
+      "source": "doi:10.17487/rfc5114",
+      "caption": "RETIRED PRIME ARCH",
+      "file": "media/cards/card-1345-retired-prime-arch.webp",
+      "sha256": "ea13bc8430e5fa02b35dbdbfcfed9233f9396dec61852d1bfbf65a8691fa6d64",
+      "made": "procedural",
+      "idea": "Three bronze modular rings stand behind a red prohibition bar across an aged stone plinth."
+    },
+    {
+      "number": 1346,
+      "source": "doi:10.17487/rfc9370",
+      "caption": "NESTED EXCHANGE RINGS",
+      "file": "media/cards/card-1346-nested-exchange-rings.webp",
+      "sha256": "a00fa27741d6f0399503be5d11a1ba1e224838b0aec50ada780d8ec38de59748",
+      "made": "procedural",
+      "idea": "Concentric jade and gold exchange rings interlock along a twin-rail tunnel bridge."
+    },
+    {
+      "number": 1347,
+      "source": "doi:10.1145/359168.359176",
+      "caption": "THRESHOLD CURVE SHARES",
+      "file": "media/cards/card-1347-threshold-curve-shares.webp",
+      "sha256": "1928b5bdac321f8a511baee0d7f06d022df20aa176241ccc5b41b9288b3f10fd",
+      "made": "procedural",
+      "idea": "Five gold share tokens sit along a smooth violet curve where three pins suffice to lock the crest."
+    },
+    {
+      "number": 1348,
+      "source": "github:paragonie/ciphersweet",
+      "caption": "BLIND INDEX DRAWERS",
+      "file": "media/cards/card-1348-blind-index-drawers.webp",
+      "sha256": "cf1713b122882e53822458cfdcf4df4f6f0a0958f5bf455c0b54103b418b95fe",
+      "made": "procedural",
+      "idea": "Three sealed lapis vaults display matching brass tag plates on a staggered bronze rack."
+    },
+    {
+      "number": 1349,
+      "source": "url:https://www.cisa.gov/quantum",
+      "caption": "QUANTUM TRANSITION COMPASS",
+      "file": "media/cards/card-1349-quantum-transition-compass.webp",
+      "sha256": "b71bd1b177b01150694396061ee908182005128a9cd0184a4ff491b2b3bd1669",
+      "made": "procedural",
+      "idea": "A silver compass rose rotates toward a raised emerald horizon arc over retiring copper bearings."
+    },
+    {
+      "number": 1350,
+      "source": "github:nodejs/undici",
+      "caption": "BOUNDED CACHE STREAM",
+      "file": "media/cards/card-1350-bounded-cache-stream.webp",
+      "sha256": "f3562e1f8d15a38d34bf2e3e33230bdf959390f00048c223ecc18a50f971adb3",
+      "made": "procedural",
+      "idea": "Measured silver stream packets file through a collared brass valve before an amber overflow lip."
+    },
+    {
+      "number": 1351,
+      "source": "github:vrana/adminer",
+      "caption": "PINNED CONSOLE SLATE",
+      "file": "media/cards/card-1351-pinned-console-slate.webp",
+      "sha256": "84cfed6c352c7fa651fce62f0ccd6a5add4fe877b918ac838e80e1c36456922d",
+      "made": "procedural",
+      "idea": "A single ivory ledger slab rests inside a locked brass bezel with a coral version bolt."
+    },
+    {
+      "number": 1352,
+      "source": "url:https://www.postgresql.org/docs/18/runtime-config-replication.html",
+      "caption": "STANDBY REPLICA CHANNEL",
+      "file": "media/cards/card-1352-standby-replica-channel.webp",
+      "sha256": "488bc6fa7c85723ae454ca55c1af1b24e370bfe8acc35afb5b2c52dd17c4f00f",
+      "made": "procedural",
+      "idea": "A mirrored pair of bronze cylinders link via a shielded silver conduit past a hidden key recess."
+    },
+    {
+      "number": 1353,
+      "source": "url:https://www.postgresql.org/docs/18/sql-createsubscription.html",
+      "caption": "LOGICAL SUBSCRIPTION GATE",
+      "file": "media/cards/card-1353-logical-subscription-gate.webp",
+      "sha256": "4df710d6a7847475b86d9621cfc654aa487b0892e149d18d7852f687b7edac0d",
+      "made": "procedural",
+      "idea": "Directional jade chevrons carry records from a publishing drum through a brass gate to a receiver."
+    },
+    {
+      "number": 1354,
+      "source": "url:https://www.postgresql.org/docs/18/libpq-connect.html",
+      "caption": "CHANNEL BINDING COUPLER",
+      "file": "media/cards/card-1354-channel-binding-coupler.webp",
+      "sha256": "c21d2825b2699536f86b1fac58dcd2d586a0b595f20a27a80a81286abd4ff6aa",
+      "made": "procedural",
+      "idea": "Twin silver sleeve collars grip a brass coupling rod ringed by verification bands."
+    },
+    {
+      "number": 1355,
+      "source": "url:https://nodejs.org/api/cli.html",
+      "caption": "KEYLOG SWITCH GUARD",
+      "file": "media/cards/card-1355-keylog-switch-guard.webp",
+      "sha256": "fd46aeb87a816efdd3367c28553440a3d358078e173b97ab4a859adc0b2f5457",
+      "made": "procedural",
+      "idea": "A covered bronze toggle box shields a bright amber trace switch beside a muted indicator lamp."
+    },
+    {
+      "number": 1356,
+      "source": "arxiv:2612.39945",
+      "caption": "PAIRED DRIFT FACTORIAL",
+      "file": "media/cards/card-1356-paired-drift-factorial.webp",
+      "sha256": "a8ac95a2a12a3c05b2504ce85cab94ab3986b32a2e933e761c89f2b849bda542",
+      "made": "procedural",
+      "idea": "Four quadrant pedestals test intersecting drift rods while one clean jade corner stays quiet."
+    },
+    {
+      "number": 1357,
+      "source": "url:https://ditto.ing.unimore.it/barber",
+      "caption": "POLYGON BARCODE FRAME",
+      "file": "media/cards/card-1357-polygon-barcode-frame.webp",
+      "sha256": "2600871f26e516c36e4a343b83fc4d200f261528b531473c789a612135a33e44",
+      "made": "procedural",
+      "idea": "An angled brass quadrilateral frame aligns cleanly around seven high-contrast slate bars."
+    },
+    {
+      "number": 1358,
+      "source": "github:henvezz95/barber",
+      "caption": "LOCALIZER BENCHMARK GRID",
+      "file": "media/cards/card-1358-localizer-benchmark-grid.webp",
+      "sha256": "20f80f168e36c64f57273936b2849ff690f4f240af1f7a58b9889451c07b917f",
+      "made": "procedural",
+      "idea": "Calibrated silver sight rails scan across three tilted barcode tiles on a dark optical table."
+    },
+    {
+      "number": 1359,
+      "source": "arxiv:2612.27796",
+      "caption": "DOWNSTREAM TASK LENS",
+      "file": "media/cards/card-1359-downstream-task-lens.webp",
+      "sha256": "5cc2965817ed82a406d8614f93d024814bf4c0d2e583fc1b8512b6a48f3ed459",
+      "made": "procedural",
+      "idea": "A polished optical disc refracts blurred amber light into a sharp emerald target ring."
+    },
+    {
+      "number": 1360,
+      "source": "url:https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/attribute-agreement-analysis/attribute-agreement-analysis/interpret-the-results/all-statistics-and-graphs/assessment-agreement",
+      "caption": "REPEAT APPRAISER MATRIX",
+      "file": "media/cards/card-1360-repeat-appraiser-matrix.webp",
+      "sha256": "4124677b70ab20ed738c91cb2eca035834b15b32d5e40dfe54b47b7211c9e953",
+      "made": "procedural",
+      "idea": "Three aligned brass columns hold repeated jade verdicts beside one split coral dissent."
+    },
+    {
+      "number": 1361,
+      "source": "url:https://cran.r-project.org/package=irrCAC",
+      "caption": "CHANCE ADJUSTED DIAL",
+      "file": "media/cards/card-1361-chance-adjusted-dial.webp",
+      "sha256": "19a8d5e538bcb1ed59725de869c84b55ff21e951391ad6090cad4cc801a40ed7",
+      "made": "procedural",
+      "idea": "A graduated silver dial separates observed agreement from chance baseline with dual gold needles."
+    },
+    {
+      "number": 1362,
+      "source": "url:https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm",
+      "caption": "QUANTILE CAPABILITY ARCH",
+      "file": "media/cards/card-1362-quantile-capability-arch.webp",
+      "sha256": "66b74eead6ec3ab4b3cbde9ea0461d403828cc93ed384834cce3839e63efaab3",
+      "made": "procedural",
+      "idea": "A smooth bronze bell arch rests securely between twin sapphire specification boundary walls."
+    },
+    {
+      "number": 1363,
+      "source": "github:luca-scr/qcc",
+      "caption": "GEOMETRIC INTERVAL CHART",
+      "file": "media/cards/card-1363-geometric-interval-chart.webp",
+      "sha256": "2d1fdb81d132e7cbfa756be3e920759e538bc0e0be492d7a0dca6d48c3fb337b",
+      "made": "procedural",
+      "idea": "Spaced brass interval posts count rising gaps between rare coral defect beads along a track."
+    },
+    {
+      "number": 1364,
+      "source": "arxiv:2612.36354",
+      "caption": "AGREEMENT OFF CENTER",
+      "file": "media/cards/card-1364-agreement-off-center.webp",
+      "sha256": "7c0ae72402a7e2934fe934282c3ffe5d8aab9bca998b8554e127f35957c8a9a8",
+      "made": "procedural",
+      "idea": "Three bronze judges cluster tightly together on one side while a lone jade reference peg sits apart."
     }
   ]
 }
